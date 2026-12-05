@@ -20,6 +20,8 @@ def checked_path(root,name):
 def install(archive,root,manifest):
     if archive.stat().st_size!=manifest['archive']['bytes'] or digest(archive)!=manifest['archive']['sha256']:
         raise ValueError('Archive identity mismatch; no files installed')
+    prefix=manifest['archive'].get('entryPrefix','')
+    if prefix not in ['', 'assets/game/']:raise ValueError('Invalid archive entry prefix')
     rows=manifest['files'];seen=set();targets={};existing=set()
     for row in rows:
         name=row['path']
@@ -38,7 +40,7 @@ def install(archive,root,manifest):
                 raise ValueError('Ambiguous ZIP entry')
             names.add(info.filename);folded.add(info.filename.casefold())
         for row in rows:
-            if row['path'] not in names or z.getinfo(row['path']).file_size!=row['bytes']:
+            if prefix+row['path'] not in names or z.getinfo(prefix+row['path']).file_size!=row['bytes']:
                 raise ValueError('Missing or wrong-size resource: '+row['path'])
         installed=0
         for row in rows:
@@ -48,7 +50,7 @@ def install(archive,root,manifest):
             fd,temp=tempfile.mkstemp(prefix='.kgame-resource-',dir=target.parent)
             try:
                 h=hashlib.sha256()
-                with os.fdopen(fd,'wb') as dest,z.open(name) as source:
+                with os.fdopen(fd,'wb') as dest,z.open(prefix+name) as source:
                     for block in iter(lambda:source.read(1024*1024),b''):dest.write(block);h.update(block)
                 if h.hexdigest()!=row['sha256']:raise ValueError('Resource SHA mismatch: '+name)
                 checked_path(root,name)

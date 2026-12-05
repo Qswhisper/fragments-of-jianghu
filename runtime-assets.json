@@ -3,9 +3,10 @@
   "tag": "v1.5.0",
   "scope": "Runtime resources for the complete Fragments of Jianghu game; individual asset terms remain applicable.",
   "archive": {
-    "fileName": "Jianghu-1.5.0-Resources.zip",
-    "bytes": 1988311140,
-    "sha256": "95e6bce994697a2c767efdeaf96b7ac0cfffdf86e2449ba4f871f5b07af1ed23"
+    "fileName": "Jianghu-1.5.0-Android.apk",
+    "bytes": 2036966611,
+    "sha256": "69ba7ccb1876145d2459b35abcc33420c0a1a7b495525221f4b97e8943ff59d3",
+    "entryPrefix": "assets/game/"
   },
   "files": [
     {

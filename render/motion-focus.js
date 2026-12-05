@@ -40,7 +40,9 @@
       const F=G.scenes.combat.feedback,view=F.getView(s),boxes=G.scenes.combat.getEnemyLayoutBoxes(view),active=F.attentionBeat();
       boxes.forEach(b=>{
         const e=b.enemy;if(!e||e.hp<=0)return;
-        const a=window.KGAME_MOBILE?G.render.mobileCombat.intentAnchor(b):{x:(b.baseX??b.x)+b.width/2,y:(b.baseY??b.y)+10},r=window.KGAME_MOBILE?30:23;
+ 
+        const mobile=!!window.KGAME_MOBILE,P=G.render.realisticCombat,a=mobile?G.render.mobileCombat.intentAnchor(b):{x:(b.baseX??b.x)+b.width/2,y:(b.baseY??b.y)+10};
+        const r=P?.intentRadius?P.intentRadius(mobile,b.referenceSlots>3||!!e.refSide):mobile?30:23;
         const pulse=pulses.find(p=>p.id===e.id);if(pulse)ripple(ctx,a.x,a.y,r,pulse.age/760,.8);
         if(active?.actor===e.id&&active.target==='player')ripple(ctx,a.x,a.y,r,clamp(active.age/active.duration),1.4);
       });

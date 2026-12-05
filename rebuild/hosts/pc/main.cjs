@@ -1,0 +1,59 @@
+'use strict';
+const {app,BrowserWindow,Menu,protocol,session,ipcMain}=require('electron');
+const fs=require('node:fs'),path=require('node:path'),{spawn}=require('node:child_process');
+const {createGameHandler}=require('./game-protocol.cjs');
+const {openSaveStore}=require('./save-store.cjs');
+const verify=process.argv.includes('--kgame-verify'),dataArg=process.argv.find(a=>a.startsWith('--kgame-data='));
+const bundle=process.env.KGAME_REFERENCE_BUNDLE||process.env.KGAME_S3_BUNDLE||path.resolve(process.resourcesPath,'..');
+const profile=dataArg?.slice(13)||path.join(app.getPath('appData'),'FragmentsOfJianghu','production-v1');
+if(!path.isAbsolute(profile))throw Error('Profile must be absolute');
+fs.mkdirSync(profile,{recursive:true});app.setPath('userData',profile);
+app.setAppUserModelId('com.kgame.jianghu.desktop');
+if(verify){app.commandLine.appendSwitch('mute-audio');app.commandLine.appendSwitch('headless');}
+protocol.registerSchemesAsPrivileged([{scheme:'jianghu',privileges:{standard:true,secure:true,supportFetchAPI:true,stream:true}}]);
+let service,window;
+const saveFile=path.join(profile,'reference-saves.json');
+const saveStore=openSaveStore(saveFile);
+ipcMain.on('kgame-app-quit',e=>{if(e.senderFrame.url.startsWith('jianghu://game/rebuild/product.html'))app.quit();});
+ipcMain.on('kgame-storage-load',e=>{e.returnValue=e.senderFrame.url.startsWith('jianghu://game/')?saveStore.load():{ok:false,error:'Invalid origin'};});
+ipcMain.on('kgame-storage-write',(e,key,value)=>{
+  try{
+    if(!e.senderFrame.url.startsWith('jianghu://game/'))throw Error('Invalid origin');
+    e.returnValue=saveStore.write(key,value);
+  }catch(error){e.returnValue={ok:false,error:error.message};}
+});
+async function main(){
+  Menu.setApplicationMenu(null);
+  const game=path.join(bundle,'game'),manifest=JSON.parse(fs.readFileSync(path.join(bundle,'game-manifest.json'),'utf8'));
+  service=spawn(path.join(bundle,'rules','KGame.Rebuild.exe'),[],{windowsHide:true,env:{...process.env,KGAME_CONTENT_ROOT:game,KGAME_BIND_URL:'http://127.0.0.1:0',KGAME_PARENT_PID:String(process.pid)},stdio:['ignore','pipe','pipe']});
+  service.stderr.on('data',d=>process.stderr.write(d));
+  const base=await new Promise((resolve,reject)=>{let log='';const timer=setTimeout(()=>reject(Error('Rule service startup timed out')),30000);service.once('error',reject);service.once('exit',code=>reject(Error('Rule service exited: '+code)));service.stdout.on('data',d=>{log+=d;const match=/Now listening on: (http:\/\/127\.0\.0\.1:\d+)/.exec(log);if(match){clearTimeout(timer);resolve(match[1]);}});});
+  const assets=createGameHandler(game,manifest);
+  if(verify)app.kgameS3={servicePid:service.pid,base,bundle};
+  protocol.handle('jianghu',async request=>{
+    const url=new URL(request.url);
+    if(url.hostname!=='game')return new Response(null,{status:403});
+    if(url.pathname.startsWith('/api/')){
+      if(!['GET','POST'].includes(request.method))return new Response(null,{status:403});
+      const response=await fetch(base+url.pathname,{method:request.method,headers:{'Content-Type':'application/json'},body:request.method==='POST'?await request.text():undefined});
+      return new Response(await response.text(),{status:response.status,headers:{'Content-Type':'application/json','Cache-Control':'no-store'}});
+    }
+    return assets(request);
+  });
+  session.defaultSession.setPermissionRequestHandler((_w,_p,cb)=>cb(false));
+  session.defaultSession.setPermissionCheckHandler(()=>false);
+  session.defaultSession.webRequest.onBeforeRequest((d,cb)=>cb({cancel:!d.url.startsWith('jianghu://game/')&&!d.url.startsWith('data:')&&!d.url.startsWith('blob:jianghu://game/')}));
+  window=new BrowserWindow({width:1280,height:760,title:'江湖残卷',icon:path.join(__dirname,'brand_icon.png'),show:!verify,backgroundColor:'#101411',autoHideMenuBar:true,webPreferences:{preload:path.join(__dirname,'preload.cjs'),nodeIntegration:false,contextIsolation:true,sandbox:true,devTools:verify,backgroundThrottling:!verify,offscreen:verify}});
+  if(verify){window.webContents.setFrameRate(60);window.webContents.startPainting();}
+  window.webContents.setWindowOpenHandler(()=>({action:'deny'}));
+  window.webContents.on('will-navigate',(e,url)=>{if(!url.startsWith('jianghu://game/'))e.preventDefault();});
+  window.on('closed',()=>app.quit());
+  await window.loadURL('jianghu://game/rebuild/product.html');
+  if(verify)app.kgameS3.entryLoaded=true;
+}
+if(app.requestSingleInstanceLock()){
+  app.on('second-instance',()=>{if(window&&!verify){if(window.isMinimized())window.restore();window.focus();}});
+  app.whenReady().then(main).catch(e=>{console.error(e);app.exit(1);});
+}else app.quit();
+app.on('before-quit',()=>{session.defaultSession.flushStorageData();service?.kill();});
+app.on('window-all-closed',()=>app.quit());

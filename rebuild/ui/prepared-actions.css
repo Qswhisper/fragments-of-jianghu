@@ -1,0 +1,17 @@
+/* Compact action notches beside the player; full values are available by tapping. */
+#prepared-actions{position:absolute;left:26%;top:62%;width:36%;height:16%;z-index:4;border:0;border-left:1px solid #a78d6355;background:linear-gradient(90deg,#111513c9,#11151355,transparent);padding:4px 8px;color:#d2c2a2;text-align:left;font-family:'KGame Song',serif;cursor:pointer;box-sizing:border-box}
+#prepared-actions[hidden]{display:none}
+#prepared-actions:focus-visible{outline:1px solid #b59a71;outline-offset:2px}
+.prepared-heading{display:block;font-size:clamp(10px,1.7cqw,23px);line-height:1.3;margin-bottom:3px;color:#c3aa80}
+.prepared-marks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px 6px}
+.prepared-mark{font-size:clamp(10px,1.5cqw,21px);line-height:1.15;white-space:nowrap;color:#c7bda8}
+.prepared-mark small{display:block;font-size:clamp(9px,1.3cqw,19px);color:#9d9888;padding-left:1em}
+@media(pointer:coarse){#prepared-actions{top:48%;left:24%;width:38%}}
+#reader .prepared-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px}
+#reader .prepared-detail{min-height:44px;border-top:1px solid #7c6a4d77;padding-top:10px}
+#reader .prepared-detail h3{margin:0 0 10px;font-size:25px;color:#d3bb93}
+#reader .prepared-detail p{margin:6px 0;line-height:1.6}
+dialog#reader.prepared-reading[open]{display:flex;flex-direction:column;overflow:hidden}
+#reader.prepared-reading header{flex:none}
+#reader.prepared-reading #reader-body{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#78664c transparent}
+@media(max-height:450px){#reader .prepared-detail h3{font-size:22px}#reader .prepared-detail p{font-size:17px}#reader .prepared-list{gap:10px 20px}}

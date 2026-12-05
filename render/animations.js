@@ -203,25 +203,24 @@ G.render.animations = G.render.animations || {};
         return;
       }
 
-      if ((effect.ageMs || 0) < (effect.delayMs || 0)) {
-        return;
-      }
-
+      // Delay is part of the move. Its hand slot stays empty until arrival.
       activeIds[effect.cardId] = getVisibleProgress(effect);
     });
 
     return activeIds;
   }
 
-  function clearEffects(sceneName) {
+  function clearEffects(sceneName, keep) {
     if (!sceneName) {
       effects = [];
       cardDrag = null;
       return;
     }
 
+    // Optional keep(effect): purely visual tails (a falling foe, guard shards) may finish after the
+    // rule playback hands control back; nothing kept here gates input or touches rule state.
     effects = effects.filter(function (effect) {
-      return effect.scene && effect.scene !== sceneName;
+      return (effect.scene && effect.scene !== sceneName) || (typeof keep === "function" && keep(effect));
     });
 
     if (cardDrag && cardDrag.scene === sceneName) {
@@ -726,7 +725,9 @@ G.render.animations = G.render.animations || {};
 
   function renderCardMove(ctx, effect) {
     var progress = getVisibleProgress(effect);
-    var alpha = clamp(lerp(effect.fromAlpha, effect.toAlpha, easeOutQuad(progress)), 0, 1);
+    var discard = effect.tag === "discard_card_move";
+    var fade = discard ? clamp((progress - 0.65) / 0.35, 0, 1) : progress;
+    var alpha = clamp(lerp(effect.fromAlpha, effect.toAlpha, easeOutQuad(fade)), 0, 1);
     var scale = lerp(effect.fromScale, effect.toScale, easeOutQuad(progress));
     var rotation = lerp(effect.fromRotation, effect.toRotation, easeOutQuad(progress));
     var x = lerp(effect.fromX, effect.toX, easeOutCubic(progress));
@@ -734,7 +735,9 @@ G.render.animations = G.render.animations || {};
     var arcLift = Math.sin(progress * Math.PI) * (effect.arcHeight || 0);
     var popScale = Math.sin(progress * Math.PI) * (effect.popScale || 0);
 
-    if (!effect.card || !G.render.ui || typeof G.render.ui.drawCardSlot !== "function" || (effect.ageMs || 0) < (effect.delayMs || 0)) {
+    // A staggered discard stays in its original slot while waiting to depart.
+    if (!effect.card || !G.render.ui || typeof G.render.ui.drawCardSlot !== "function" ||
+        (!discard && (effect.ageMs || 0) < (effect.delayMs || 0))) {
       return;
     }
 
@@ -744,6 +747,7 @@ G.render.animations = G.render.animations || {};
       width: effect.width || 145,
       height: effect.height || 138,
       alpha: alpha,
+      cacheAnimatedAlpha: true,
       scale: scale + popScale,
       rotation: rotation,
       glowColor: null,
@@ -825,6 +829,7 @@ G.render.animations = G.render.animations || {};
   }
 
   function renderDefeatEcho(ctx, effect) {
+    if (G.render.combatVfx?.renderDefeat?.(ctx, effect)) return;
     var progress = getVisibleProgress(effect);
     var holdRatio = clamp(effect.holdRatio || 0, 0, 0.65);
     var motionProgress = progress <= holdRatio ? 0 : (progress - holdRatio) / (1 - holdRatio);

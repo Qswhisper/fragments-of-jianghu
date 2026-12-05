@@ -7,13 +7,16 @@
   const oldLayout=S.getLayout;S.getLayout=()=>({...oldLayout(),fight:layout.fight});
   Object.assign(G.render.journeyRedesign.detailBox,layout.record);
   let painted=[];
-  function text(c,s,x,y,size=24,color='#332a23',weight=600){
-    G.render.ui.drawLabel(c,String(s||''),x,y,{size,color,weight,fontFamily:"'KGame Ink',serif",opticalCenter:true,shadow:false});
+ 
+  const face=(size,weight,role)=>G.type?(role?G.type.text(role,weight,"'KGame Ink',serif"):G.type.title(size,weight)):["'KGame Ink',serif",weight];
+  function text(c,s,x,y,size=24,color='#332a23',weight=600,role=null){
+    const [fontFamily,w]=face(size,weight,role);
+    G.render.ui.drawLabel(c,String(s||''),x,y,{size,color:G.type?G.type.ink(color):color,weight:w,fontFamily,opticalCenter:true,shadow:false});
     painted.push({text:String(s||''),x,y,size});
   }
   function lines(c,s,x,y,width,size=24,color='#45392c',lineHeight=31){
-    c.save();c.font='600 '+size+"px 'KGame Ink',serif";
-    let line='',row=0;for(const ch of String(s||'')){if(line&&c.measureText(line+ch).width>width){text(c,line,x,y+row++*lineHeight,size,color);line='';}line+=ch;}if(line)text(c,line,x,y+row++*lineHeight,size,color);c.restore();return y+row*lineHeight;
+    c.save();c.font=G.type?G.type.font(face(size,600,'body'),size):'600 '+size+"px 'KGame Ink',serif";
+    let line='',row=0;for(const ch of String(s||'')){if(line&&c.measureText(line+ch).width>width){text(c,line,x,y+row++*lineHeight,size,color,600,'body');line='';}line+=ch;}if(line)text(c,line,x,y+row++*lineHeight,size,color,600,'body');c.restore();return y+row*lineHeight;
   }
   function group(c,id,delay,paint){if(G.render.sceneEntry?.active())G.render.sceneEntry.part(c,id,{delay,duration:340,y:10},paint);else paint();}
   function summary(n){

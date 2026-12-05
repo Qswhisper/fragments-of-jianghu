@@ -8,12 +8,20 @@
   const clamp=t=>Math.max(0,Math.min(1,t)),ease=t=>1-Math.pow(1-clamp(t),3);
   const eligible=(a,b)=>a.scene!==b.scene&&!(a.scene==='title'&&b.scene!=='arrival')&&!(b.scene==='title'&&b.title?.mode!=='report')&&b.scene!=='arrival';
   function active(){return !!entry&&!M.disabled();}
+  const elapsed=scene=>active()&&entry.scene===scene?entry.age:null;
+  const figureTiming=(player,index)=>({delay:player?35:100+index*65,duration:player?570:590,x:player?-370:390});
+  const opacity=(age,options)=>ease((age-(options.delay||0))/(options.duration||340));
+  function figurePose(player,index=0){
+    const age=elapsed('combat'),timing=figureTiming(player,index);
+    const alpha=age===null?1:opacity(age,timing);
+    return {alpha,x:(1-alpha)*timing.x};
+  }
   function emit(cue){if(cue.done)return;cue.done=true;cue.run();history.push({scene:entry?.scene,cue:cue.key,age:entry?.age});history=history.slice(-20);}
   function queueCue(key,run,at=115){if(!active())return false;const cue=entry.cues.find(c=>c.key===key);if(cue&&!cue.done){cue.run=run;return true;}if(!cue)entry.cues.push({key,run,at,done:false});return true;}
   function finish(){if(!entry)return;entry.cues.filter(c=>c.key==='draw').forEach(emit);entry=null;}
   function part(ctx,id,options,paint){
     if(!active()||depth||ctx.canvas.id!=='game-canvas'){return paint();}
-    const o=options||{},t=ease((entry.age-(o.delay||0))/(o.duration||340));
+    const o=options||{},t=opacity(entry.age,o);
     if(t<=0)return;
     ctx.save();ctx.globalAlpha*=t;ctx.translate((1-t)*(o.x||0),(1-t)*(o.y||0));depth++;
     try{paint();}finally{depth--;ctx.restore();}
@@ -58,7 +66,7 @@
     // copies for callers; doing that for every entering figure wastes a frame.
     const s=frameState||G.main.getState(),player=args[1]===P.playerArt(s.player.chosenStyle||'blade');
     const boxes=G.scenes.combat.getEnemyLayoutBoxes(s),index=Math.max(0,boxes.findIndex(b=>Math.abs(b.x-args[2].x)<30));
-    return {delay:player?35:100+index*65,duration:player?570:590,x:player?-370:390};
+    return figureTiming(player,index);
   });
   wrap(P,'roundPlaque',{delay:300,duration:300,y:-14});
   wrap(P,'enemyInfo',args=>({delay:420+Math.max(0,args[3]?.formationIndex||0)*65,duration:300,y:9}));
@@ -77,7 +85,7 @@
   wrap(materials,'ledger',{delay:310,duration:310,y:10});
   wrap(materials,'sheet',args=>({delay:140+clamp(args[1].y/720)*80,duration:350,y:12}));
   wrap(materials,'action',{delay:280,duration:300,y:8});
-  G.render.sceneEntry={active,part,text,queueCue,finish,cacheGroups:true,inPart:()=>depth>0&&active(),
+  G.render.sceneEntry={active,elapsed,figurePose,opacity,part,text,queueCue,finish,cacheGroups:true,inPart:()=>depth>0&&active(),
     focusReady:()=>!active()||entry.scene!=='combat'||entry.age>=620,
     ownsTransition:(a,b)=>active()&&a.scene!==b.scene&&['combat','rest','shop','reward'].includes(b.scene),
     debug:()=>({entry:entry?{scene:entry.scene,age:entry.age,duration:entry.duration,cues:entry.cues.map(({key,at,done})=>({key,at,done}))}:null,history:[...history]})};

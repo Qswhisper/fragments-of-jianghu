@@ -59,7 +59,7 @@
   const frameEntries=G.render.portraitFrames;Object.keys(frameEntries).forEach(key=>{frameEntries[key].fadeStart=.85;});
   routeAssets.filter(p=>p.includes('-20261005-r2')).forEach(p=>{frameEntries[p.split('/').pop().replace('.png','')]={top:.008,bottom:.89,fadeStart:.88};});
   Object.values(G.render.journeyArt?.identities||{}).flatMap(stages=>Object.values(stages)).forEach(p=>{frameEntries[p.split('/').pop().replace('.png','')]={top:.008,bottom:.89,fadeStart:.88};});
-  Object.assign(frameEntries,G.render.journeyArt?.revision?.frames||{});
+  Object.assign(frameEntries,G.render.journeyArt?.revision?.frames||{},G.render.journeyArt?.redraw?.frames||{});
   const originalMuzzle=R.gunMuzzle;
   G.render.journeyGunAnchors={
     'chief-carbine-aim-20261005-r2':{x:.024,y:.167},'chief-revolver-aim-20261005-r2':{x:.047,y:.125},'chief-rifle-aim-20261005-r2':{x:.023,y:.18},
@@ -68,10 +68,10 @@
   // Reserve the caption's ink ascenders below the hips. The old frame ended
   // 16px below the name baseline; an early .69 matte only concealed that overlap.
   // Drawing and firearm anchors share this exact frame transformation.
-  function naturalFrame(path,b){return /20261005|expansion-20261007|revision-20261008|correction-20261008|art-refresh-20261013|portrait-feedback-20261014|feedback52|enemy_routed_qing_soldier_gpt4ovip_01/.test(path)&&b.height<=310?{...b,y:b.y+8,height:b.height-40}:b;}
+  function naturalFrame(path,b){return /20261005|expansion-20261007|revision-20261008|correction-20261008|art-refresh-20261013|portrait-feedback-20261014|feedback52|redraw-20261128|enemy_routed_qing_soldier_gpt4ovip_01/.test(path)&&b.height<=310?{...b,y:b.y+8,height:b.height-40}:b;}
   const portraitGrade='saturate(.92) contrast(1.30) brightness(.66) sepia(.14)';
   function routeFigure(ctx,path,b,flip){
-    if(!/20261005|expansion-20261007|revision-20261008|correction-20261008|art-refresh-20261013|portrait-feedback-20261014|feedback52/.test(path))return R.figure(ctx,path,naturalFrame(path,b),flip);
+    if(!/20261005|expansion-20261007|revision-20261008|correction-20261008|art-refresh-20261013|portrait-feedback-20261014|feedback52|redraw-20261128/.test(path))return R.figure(ctx,path,naturalFrame(path,b),flip);
     // Grade only the new enemy portraits; preserve the opening/player art.
     // W.figure caches this treatment once per path/size/density.
     ctx.save();ctx.filter=portraitGrade;const result=W.figure(ctx,path,naturalFrame(path,b),flip);ctx.restore();return result;
@@ -79,7 +79,7 @@
   G.render.journeyPortraitGrade=portraitGrade;
   function routeMuzzle(enemy,b){
     const path=routeEnemyArt(enemy),key=path.split('/').pop().replace(/\.png$/,''),frame=G.render.portraitFrames[key];
-    if(path.includes('-20261005-r2')||path.includes('/expansion-20261007/')||path.includes('/revision-20261008/')||path.includes('/correction-20261008/')||path.includes('/art-refresh-20261013/')||path.includes('/portrait-feedback-20261014/')||path.includes('/feedback52/')){
+    if(path.includes('-20261005-r2')||path.includes('/expansion-20261007/')||path.includes('/revision-20261008/')||path.includes('/correction-20261008/')||path.includes('/art-refresh-20261013/')||path.includes('/portrait-feedback-20261014/')||path.includes('/feedback52/')||path.includes('/redraw-20261128/')){
       const anchors={...G.render.journeyGunAnchors,...G.render.journeyArt?.gunAnchors},anchor=anchors[key];const entry=A.getImageEntry(path);if(!anchor||!entry.loaded)return originalMuzzle(enemy,b);
       const target=naturalFrame(path,{x:b.x,y:b.y+32,width:b.width,height:Math.min(310,b.height-82),slotRole:b.slotRole}),source=entry.image,{top,scale}=W.figureGeometry(path,target,R.enemyFlip(enemy));
       return {x:target.x+(target.width-source.width*scale)/2+source.width*scale*(R.enemyFlip(enemy)?1-anchor.x:anchor.x),y:target.y+(source.height*anchor.y-top)*scale};
@@ -95,7 +95,7 @@
   }
   R.gunMuzzle=routeMuzzle;
   const originalEnemyFlip=R.enemyFlip;
-  R.enemyFlip=e=>G.render.journeyArt?.enemyPortrait(e)?.flip??originalEnemyFlip(e);
+  R.enemyFlip=e=>{const flip=G.render.journeyArt?.enemyPortrait(e)?.flip??originalEnemyFlip(e);if(e.refSide&&e.refPortraitFacing)return e.refPortraitFacing!==(e.refSide==='left'?'right':'left');return e.refSide==='left'?!flip:flip;};
   W.combatPresentation={...R,figure:routeFigure,enemyArt:routeEnemyArt,gunMuzzle:routeMuzzle};
   function backdrop(ctx, path='assets/ui/map_jiaotu_yidao_background_gpt4ovip_01.png') {
     ctx.fillStyle='#11161a';ctx.fillRect(0,0,1280,720);
@@ -159,7 +159,7 @@
       if(entry)text(ctx,entry.name,n.x,n.y+63,14,'#d0a284','center');
     });
     if(hover){
-      const copy={street:'寻常交锋，获大洋与招式。',elite:'强敌截杀，胜后可取旧物。',gate:'本卷关底，胜后进入下一卷。',rest:'裹伤恢复三成最大气血，或精进一张招式。',shop:'购买招式、旧物，或付费撤去一张牌。',event:'先看代价，再做决定。',nemesis:'旧敌记住了你的打法。迎战前可查看他的准备。'};
+      const copy={street:'寻常交锋，获'+(state.referenceCurrencyLabel||'大洋')+'与招式。',elite:'强敌截杀，胜后可取旧物。',gate:'本卷关底，胜后进入下一卷。',rest:'裹伤恢复三成最大气血，或精进一张招式。',shop:'购买招式、旧物，或付费撤去一张牌。',event:'先看代价，再做决定。',nemesis:'旧敌记住了你的打法。迎战前可查看他的准备。'};
       const intel=hover.type==='elite'&&G.relicRuntime.hasRelic(state,'settlement_map')?G.enemies.getEliteEncounterForState(state)?.name:null;
       const enemy=hover.type==='nemesis'?G.nemesis.getEntryById(state,hover.nemesisEntryId):null;
       const risk=enemy?enemy.name+' · '+enemy.level+' 阶 · '+G.nemesis.getFirearmLabel(G.nemesis.getLevelProfile(enemy.level).firearmStage)+'。 ':'';

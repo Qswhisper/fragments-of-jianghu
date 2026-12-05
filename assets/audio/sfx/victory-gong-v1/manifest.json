@@ -1,0 +1,46 @@
+{
+  "id": "victory-gong-v1",
+  "sourceManifest": "art/audio-elevenlabs/audition-20261025T154335Z-dc4f65/manifest.json",
+  "processing": "Mono48k PCM16; 90Hz highpass/6.5kHz lowpass; leading near-silence trim with 5ms guard; 2ms attack fade and 80ms tail fade; exponential natural-tail attenuation; -5dBTP ceiling. No pitch shift, synthetic layer, repeated strike or changed combat timing.",
+  "assets": [
+    {
+      "file": "assets/audio/sfx/victory-gong-v1/ordinary.wav",
+      "sha256": "b8d8d49325c6924b2b02f707c323b323806ba9146115012d8f7e78c4997fb885",
+      "source": "art/audio-elevenlabs/audition-20261025T154335Z-dc4f65/originals/victory-gong.mp3",
+      "sourceSHA256": "c51a762576ce086ffff15c84c7527e9a8c6107174878532c962eefc146532af5",
+      "runtimeVolume": 0.4,
+      "durationSeconds": 1.15,
+      "leadingTrimMs": 0.0,
+      "decayPerSecond": 1.7,
+      "truePeakDb": -5.000254428476464,
+      "defaultPeakDb": -17.780816753957748,
+      "clippedSamples": 0
+    },
+    {
+      "file": "assets/audio/sfx/victory-gong-v1/gate.wav",
+      "sha256": "4735cc415b5799ccdd828144a7d4f1aa7f4e3fc5305a0ebeddbd3fa234263baa",
+      "source": "art/audio-elevenlabs/audition-20261025T154335Z-dc4f65/originals/victory-gong.mp3",
+      "sourceSHA256": "c51a762576ce086ffff15c84c7527e9a8c6107174878532c962eefc146532af5",
+      "runtimeVolume": 0.5,
+      "durationSeconds": 2.0,
+      "leadingTrimMs": 0.0,
+      "decayPerSecond": 0.25,
+      "truePeakDb": -5.000254428476464,
+      "defaultPeakDb": -15.842616493796617,
+      "clippedSamples": 0
+    }
+  ],
+  "terms": [
+    {
+      "url": "https://elevenlabs.io/creative-terms",
+      "file": "licenses/creative-terms.html",
+      "sha256": "7ad5ead16be2def1c8132aaf3bb05697af752318b6740edee8caf5651817cc28"
+    },
+    {
+      "url": "https://elevenlabs.io/terms-of-use",
+      "file": "licenses/terms-of-use.html",
+      "sha256": "d9e97a3ed0e585f7db6875eb052425284a8a73d30c7cbf10f27f72af2e47a02a"
+    }
+  ],
+  "provenanceRecordSha256": "c8b004ff00ba906a2d0a66f23a631acaba2da8ba1de3e3bb554ebe9027e16d0c"
+}

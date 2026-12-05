@@ -360,7 +360,7 @@ G.scenes = G.scenes || {};
       return enemy.hp > 0;
     }).map(function (enemy) {
       return enemy.id;
-    }).slice(0, 3);
+    }).slice(0, previousState.combat.enemies.some(function (e) { return typeof e.refIndex === 'number'; }) ? previousState.combat.enemies.length : 3);
     survivingCount = (nextState.combat.enemies || []).filter(function (enemy) {
       return enemy.hp > 0;
     }).length;
@@ -896,7 +896,7 @@ G.scenes = G.scenes || {};
       layout.cheatCuff = {x:164,y:Math.min(610,708-touchHeight),width:136,height:touchHeight};
       layout.combatDetails = {x:36,y:92,width:224,height:touchHeight};
     }
-    return layout;
+    return G.render.referenceComposition?.layout(layout) || layout;
   }
 
   function getEnemySlotRole(slotCount, slotIndex) {
@@ -990,7 +990,8 @@ G.scenes = G.scenes || {};
   function getEnemyFormationLock(state) {
     if(G.scenes.combat.feedback?.reflowOwns?.(state.combat.enemies))return null;
     var presentation = state && state.combat ? state.combat.presentation : null;
-    var ids = presentation && Array.isArray(presentation.enemyLayoutEnemyIds) ? presentation.enemyLayoutEnemyIds.slice(0, 3) : null;
+    var reference = state.combat.enemies.some(function (e) { return typeof e.refIndex === 'number'; });
+    var ids = presentation && Array.isArray(presentation.enemyLayoutEnemyIds) ? presentation.enemyLayoutEnemyIds.slice(0, reference ? presentation.enemyLayoutEnemyIds.length : 3) : null;
 
     if (!ids || ids.length === 0 || !(presentation.enemyLayoutHoldMs > 0)) {
       return null;
@@ -1029,10 +1030,14 @@ G.scenes = G.scenes || {};
     var centerY = layout.handY + layout.cardHeight / 2 +
       Math.abs(normalized) * layout.handEdgeDrop -
       centerLift -
-      (selected ? 26 : 0);
-    var rotation = normalized * layout.handFanAngle + jitter;
+      (selected ? (layout.handSelectedLift || 26) : 0);
+    var rotation = selected && layout.handStraightSelected ? 0 : normalized * layout.handFanAngle + jitter;
     var cosine = Math.abs(Math.cos(rotation));
     var sine = Math.abs(Math.sin(rotation));
+    if (selected && layout.handSelectedBottom) {
+      centerY = Math.min(centerY, layout.handSelectedBottom -
+        (layout.cardWidth * sine + layout.cardHeight * cosine) * 1.04 / 2);
+    }
     var hitWidth = layout.cardWidth * cosine + layout.cardHeight * sine + 12;
     var hitHeight = layout.cardWidth * sine + layout.cardHeight * cosine + 12;
 
@@ -1083,7 +1088,7 @@ G.scenes = G.scenes || {};
     var ordered = getHandPaintOrder(handBoxes, state.combat.selectedCardId);
 
     for (i = ordered.length - 1; i >= 0; i -= 1) {
-      if (!arriving[ordered[i].cardId] && isInside(point, ordered[i])) {
+      if (!Object.hasOwn(arriving, ordered[i].cardId) && isInside(point, ordered[i])) {
         return {
           card: state.combat.hand[ordered[i].index],
           box: ordered[i]
@@ -1106,6 +1111,9 @@ G.scenes = G.scenes || {};
     var livingById = {};
     var usedIds = {};
     var presets = null;
+    // The separate reference entry can have more opponents than the legacy three-slot game.
+    var reference = enemies.some(function (enemy) { return typeof enemy.refIndex === 'number'; });
+    var capacity = reference ? Math.max(3, enemies.length, (lockedEnemyIds || []).length) : 3;
 
     enemies.forEach(function (enemy, index) {
       if (enemy.hp > 0) {
@@ -1117,7 +1125,7 @@ G.scenes = G.scenes || {};
     });
 
     if (Array.isArray(lockedEnemyIds) && lockedEnemyIds.length > 0) {
-      lockedEnemyIds.slice(0, 3).forEach(function (enemyId, formationIndex) {
+      lockedEnemyIds.slice(0, capacity).forEach(function (enemyId, formationIndex) {
         var entry = livingById[enemyId];
 
         if (!entry) {
@@ -1164,10 +1172,28 @@ G.scenes = G.scenes || {};
     }
 
     presets = layout.enemyPresets[Math.max(1, Math.min(3, (Array.isArray(lockedEnemyIds) && lockedEnemyIds.length > 0) ? lockedEnemyIds.length : (living.length || 1)))];
+    var slotCount = (Array.isArray(lockedEnemyIds) && lockedEnemyIds.length) || living.length;
+    if (reference && slotCount > 3 && G.render.referenceComposition?.enemies) {
+      presets = G.render.referenceComposition.enemies(slotCount);
+    } else if (reference && slotCount > 3) {
+      // Figure scale follows the existing depth staging, not the number of hit lanes.
+      // Adjacent shoulders may overlap; captions and target bands remain separate.
+      var span = 810, left = 438, step = span / slotCount;
+      presets = Array.from({length:slotCount}, function (_, index) {
+        var center=left+(index+.5)*step;
+        if(window.KGAME_MOBILE&&index===0&&slotCount<6)center=Math.min(center,498);
+        var width=slotCount===4?[246,258,270,282][index]:[220,234,230,250,240,252][index%6];
+        width=Math.min(width,(1280-center)*2-4);
+        var nearPlaque=center>508&&center<774;
+        var y=window.KGAME_MOBILE?(nearPlaque?136:[72,60,58,70,50,80][index%6]):center>550&&center<730?100:[110,68,112,66,112,72][index%6];
+        var bottom=window.KGAME_MOBILE?(nearPlaque?438:[424,438,414,430,416,434][index%6]):[486,470,500,480,506,494][index%6];
+        return {x:center-width/2,y:y,width:width,height:bottom-y,z:bottom,hitX:left+index*step+3,hitY:window.KGAME_MOBILE?104:72,hitWidth:step-6,hitHeight:window.KGAME_MOBILE?306:388,captionWidth:step-16};
+      });
+    }
 
-    return living.slice(0, 3).map(function (entry, index) {
+    return living.slice(0, capacity).map(function (entry, index) {
       var presetIndex = typeof entry.formationIndex === "number" ? entry.formationIndex : index;
-      var preset = presets[Math.max(0, Math.min(presets.length - 1, presetIndex))];
+      var preset = G.render.referenceComposition?.pincerEnemy?.(entry.enemy) || presets[Math.max(0, Math.min(presets.length - 1, presetIndex))];
       var renderDepth = typeof preset.z === "number" ? preset.z : presetIndex;
       var staggerOffset = G.render &&
         G.render.animations &&
@@ -1179,18 +1205,21 @@ G.scenes = G.scenes || {};
         enemy: entry.enemy,
         index: entry.index,
         formationIndex: presetIndex,
+        referenceSlots: reference ? slotCount : 0,
+        referenceCaptionWidth: preset.captionWidth,
+        referenceIntentY: preset.intentY,
         x: preset.x + (staggerOffset.x || 0),
         y: preset.y + (staggerOffset.y || 0),
         baseX: preset.x,
         baseY: preset.y,
-        hitX: window.KGAME_MOBILE ? preset.x : undefined,
-        hitY: window.KGAME_MOBILE ? 18 : undefined,
-        hitWidth: window.KGAME_MOBILE ? preset.width : undefined,
-        hitHeight: window.KGAME_MOBILE ? 396 : undefined,
+        hitX: preset.hitX ?? (window.KGAME_MOBILE ? preset.x : undefined),
+        hitY: preset.hitY ?? (window.KGAME_MOBILE ? 18 : undefined),
+        hitWidth: preset.hitWidth ?? (window.KGAME_MOBILE ? preset.width : undefined),
+        hitHeight: preset.hitHeight ?? (window.KGAME_MOBILE ? 396 : undefined),
         width: preset.width,
         height: preset.height,
         zIndex: renderDepth,
-        slotRole: getEnemySlotRole(presets.length, presetIndex)
+        slotRole: preset.slotRole || getEnemySlotRole(presets.length, presetIndex)
       };
       return G.scenes.combat.feedback?.layoutBox ? G.scenes.combat.feedback.layoutBox(box,enemies) : box;
     });
@@ -1223,6 +1252,7 @@ G.scenes = G.scenes || {};
   function buildDraggedCard(card) {
     return {
       artRole: "combat",
+      sourceCard: card,
       cost: card.cost,
       name: card.name,
       playable: card.playable,
@@ -1246,12 +1276,11 @@ G.scenes = G.scenes || {};
     return palettes[style] || palettes.basic;
   }
 
-  function getPileGhostPosition(pileBox, width, height, scale) {
-    var appliedScale = scale || 1;
-
+  function getPileGhostPosition(pileBox, width, height) {
+    // The card renderer scales around the unscaled card centre.
     return {
-      x: pileBox.x + pileBox.width / 2 - (width * appliedScale) / 2,
-      y: pileBox.y + pileBox.height / 2 - (height * appliedScale) / 2
+      x: pileBox.x + pileBox.width / 2 - width / 2,
+      y: pileBox.y + pileBox.height / 2 - height / 2
     };
   }
 
@@ -1264,8 +1293,8 @@ G.scenes = G.scenes || {};
     var nextBoxes = getHandBoxes(layout, nextHand, nextState && nextState.combat ? nextState.combat.selectedCardId : null);
     var previousById = {};
     var nextById = {};
-    var discardTarget = getPileGhostPosition(layout.discardPile, layout.cardWidth, layout.cardHeight, 0.72);
-    var drawOrigin = getPileGhostPosition(layout.drawPile, layout.cardWidth, layout.cardHeight, 0.72);
+    var discardTarget = getPileGhostPosition(layout.discardPile, layout.cardWidth, layout.cardHeight);
+    var drawOrigin = getPileGhostPosition(layout.drawPile, layout.cardWidth, layout.cardHeight);
     var discardCenterX = layout.discardPile.x + layout.discardPile.width / 2;
     var discardCenterY = layout.discardPile.y + layout.discardPile.height / 2;
     var drawCenterX = layout.drawPile.x + layout.drawPile.width / 2;
@@ -1298,6 +1327,7 @@ G.scenes = G.scenes || {};
       }
 
       entry = previousById[cardId];
+      var delayMs = (options.discardDelayMs || 0) + discardIndex * 22;
       G.render.animations.spawnCardMove({
         scene: "combat",
         tag: "discard_card_move",
@@ -1312,13 +1342,13 @@ G.scenes = G.scenes || {};
         fromScale: entry.box.scale || 1,
         toScale: 0.72,
         fromAlpha: 1,
-        toAlpha: 1,
+        toAlpha: 0,
         arcHeight: 10,
         popScale: 0,
         width: layout.cardWidth,
         height: layout.cardHeight,
-        durationMs: 300,
-        delayMs: (options.discardDelayMs || 0) + discardIndex * 22
+        durationMs: delayMs + 300,
+        delayMs: delayMs
       });
       G.render.animations.spawnPulse({
         scene: "combat",
@@ -1329,7 +1359,7 @@ G.scenes = G.scenes || {};
         radius: 34,
         lineWidth: 3,
         durationMs: 220,
-        delayMs: (options.discardDelayMs || 0) + discardIndex * 22
+        delayMs: delayMs
       });
       discardIndex += 1;
     });
@@ -1342,6 +1372,7 @@ G.scenes = G.scenes || {};
       }
 
       entry = nextById[cardId];
+      var delayMs = (options.drawDelayMs || 0) + drawIndex * 36;
       G.render.animations.spawnCardMove({
         scene: "combat",
         tag: "draw_card_move",
@@ -1355,14 +1386,14 @@ G.scenes = G.scenes || {};
         toRotation: entry.box.rotation || 0,
         fromScale: 0.72,
         toScale: entry.box.scale || 1,
-        fromAlpha: 1,
+        fromAlpha: 0,
         toAlpha: 1,
         arcHeight: 18,
         popScale: 0,
         width: layout.cardWidth,
         height: layout.cardHeight,
-        durationMs: 360,
-        delayMs: (options.drawDelayMs || 0) + drawIndex * 36
+        durationMs: delayMs + 360,
+        delayMs: delayMs
       });
       G.render.animations.spawnPulse({
         scene: "combat",
@@ -1373,18 +1404,7 @@ G.scenes = G.scenes || {};
         radius: 30,
         lineWidth: 3,
         durationMs: 220,
-        delayMs: (options.drawDelayMs || 0) + drawIndex * 36
-      });
-      G.render.animations.spawnPulse({
-        scene: "combat",
-        tag: "draw_arrival_snap",
-        x: entry.box.centerX,
-        y: entry.box.centerY,
-        color: "#efe0c1",
-        radius: 28,
-        lineWidth: 3,
-        durationMs: 180,
-        delayMs: (options.drawDelayMs || 0) + drawIndex * 36 + 230
+        delayMs: delayMs
       });
       drawIndex += 1;
     });
@@ -2938,7 +2958,7 @@ G.scenes = G.scenes || {};
       draggingThisCard = !!(drag && drag.dragging && drag.cardId === card.id);
       cardAlpha = inspected ? 1 - inspectFade * 0.52 : 1;
 
-      if (pendingDrawCardIds[card.id]) {
+      if (Object.hasOwn(pendingDrawCardIds, card.id)) {
         continue;
       }
 

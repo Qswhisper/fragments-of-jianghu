@@ -1,0 +1,245 @@
+{
+  "schema": "asset-identity-v1",
+  "assets": [
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b2/armaments-builtin.png",
+      "bytes": 1783776,
+      "sha256": "6cead156dbb729516200d25eaa4dd7569fecf5f3d6f428d8b628b7dd588a6814",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b2/battle-trance-builtin.png",
+      "bytes": 1784737,
+      "sha256": "a46870bb86ed89660c62694d6bdd34e9d79e2d82ae705316647a337990d14539",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b2/rampage-builtin.png",
+      "bytes": 1926971,
+      "sha256": "8e2a6c3f3f53d58e35a4d749213615b1fdc8d6912f23ed8fa7493944999a817d",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b2/true-grit-builtin.png",
+      "bytes": 1970960,
+      "sha256": "87d4cfd7d2c216cffcc99328da835d4ef18a95adddab2e259471709174f4fb11",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b2/inflame-builtin.png",
+      "bytes": 1868959,
+      "sha256": "7a8068127ffdada331488828bdddeb37b24ef8ba51e0a4bacae11fa8848aa6c6",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b2/shrug-it-off-builtin.png",
+      "bytes": 1575164,
+      "sha256": "f9f1ee918ef39b7a9a11fbac4bf574871fa99707c33f844d5a44e944c2b9d47c",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b2/acrobatics-builtin.png",
+      "bytes": 1314645,
+      "sha256": "37a333b5d590afed3ec5007c7ca200504d0bdc30a6a33a9f7493d3429a870a58",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b2/adrenaline-builtin.png",
+      "bytes": 2207519,
+      "sha256": "09edf0649b73ee25abf9b0be78c98df99a641d4da58e88282d3f6d8df1a9075d",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b2/calculated-gamble-builtin.png",
+      "bytes": 1617132,
+      "sha256": "2ed67dd51786a7acc1dc014f133632517e80b3fa434f45f8414e05f6328cd7ec",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b2/tools-of-the-trade-builtin.png",
+      "bytes": 1918365,
+      "sha256": "85eef95c5048c516756571f6e0ed26348f767d300eb43c790dd98525440df9d8",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b2/well-laid-plans-builtin.png",
+      "bytes": 2072813,
+      "sha256": "b1ddde9c6c6a8ce9fce18009404300f34d40735c94aa8b4bdc8581681101432a",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b2/expertise-builtin.png",
+      "bytes": 1788261,
+      "sha256": "5fecce68bd932aca4c09e28b0d96ed61df2b5955bdf8734d3ebc01ebe183bf2c",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b2/astral-pulse-builtin.png",
+      "bytes": 1793110,
+      "sha256": "1aabc9afa427aaa1b295b81d5c0ee6a0aeab01c6ff97cdbe9cb99b45f9e23d8c",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b2/crescent-spear-builtin.png",
+      "bytes": 1261002,
+      "sha256": "806bbfc5ba0836b2293e47cd773c22783b87d5b501d583791a7c37c5916e19aa",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b2/heavenly-drill-builtin.png",
+      "bytes": 1817426,
+      "sha256": "f14336e094f150e03d1410994c88bba5699539ce707ccc3fd5ea51e12e975abe",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b2/parry-builtin.png",
+      "bytes": 1980168,
+      "sha256": "4babcac8836e54d64f506a5b6e20a89413a20c9aa3d015af5a259aea85d96e7e",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b2/heirloom-hammer-builtin.png",
+      "bytes": 1528375,
+      "sha256": "ace40ac95449c86805757b4c5575aa47400957bdecd4b606ca88f1379b182333",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b2/bombardment-builtin.png",
+      "bytes": 1947585,
+      "sha256": "dcd64d9fe6fba12d726d40824b640a6cfc6af1da240fb913cd43fa439874d122",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b2/beam-cell-builtin.png",
+      "bytes": 2300133,
+      "sha256": "4441772ed8908d75f6f0faaf4608ccba872aaec7f40d066ad0b7f0d961322c5e",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b2/helix-drill-builtin.png",
+      "bytes": 1211793,
+      "sha256": "3e64c94d2329804dbb181a49d912cabd76b4e20f4847516bab44d9c6ead24239",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b2/reboot-builtin.png",
+      "bytes": 2386716,
+      "sha256": "1c01f84f5da6550ebd0485f6c962336a0267b6a3f8c296280c8fa07b4b5f2f62",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b2/capacitor-builtin.png",
+      "bytes": 1790221,
+      "sha256": "fd486db1a8e58ae8519ed252f6079fe5f4d159d8ec8d950d068195f1aaf123fb",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b2/defragment-builtin.png",
+      "bytes": 1880334,
+      "sha256": "b7841ad4f04365ea253cd9ebdb9f48e2fdc905773648b1df2d66488af7b4a32c",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b2/fusion-builtin.png",
+      "bytes": 2331582,
+      "sha256": "f25ce01d28973f84a8cab9269383a7ac6d43a88c5f3085116287124f6c687bab",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    }
+  ]
+}

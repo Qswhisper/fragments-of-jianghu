@@ -1,0 +1,768 @@
+{
+  "ui": {
+    "style": {
+      "id": "defect",
+      "name": "贴身短打",
+      "description": "街巷拳脚考究招路预备与换气衔接，拳掌肘膝随势而发，在快手、护架、蓄重、调息与扫打之间轮转应敌。"
+    },
+    "focusLabel": "熟练",
+    "capacityLabel": "布招上限",
+    "queueLabel": "招路",
+    "firstLabel": "先入",
+    "lastLabel": "后入",
+    "passiveLabel": "被动",
+    "evokeLabel": "激发",
+    "emptyLabel": "空位",
+    "helpTitle": "招路与熟练",
+    "queueHelp": "[gold]布置[/gold]招路时，新招路会排入队列[gold]后入[/gold]端；队列最前端为[gold]先入[/gold]招路。除[gold]调息[/gold]在你的回合开始时触发被动外，其余招路均在你的回合结束时触发被动，触发被动不会移出招路。[gold]激发[/gold]会触发招路的激发效果并将其移出队列。当招路已达[gold]布招上限[/gold]时，再次布置会先激发[gold]先入[/gold]的那一路，再排入新招路。",
+    "focusHelp": "[gold]熟练[/gold]会提高或降低招路数值（可为负值，最低令对应数值降为0，且不等同于[gold]劲力[/gold]）。[gold]调息[/gold]不受熟练影响；[gold]蓄重[/gold]在布置时的初始值不受熟练影响，但每次触发被动时的蓄积增幅受当前熟练影响；[gold]扫打[/gold]每个实例的剩余值独立衰减，其激发伤害始终为当前被动伤害的两倍。",
+    "orbs": {
+      "Lightning": {
+        "name": "快手",
+        "passiveText": "回合结束时，随机对一名敌人造成[blue]{value}[/blue]点伤害。",
+        "evokeText": "随机对一名敌人造成[blue]{value}[/blue]点伤害。",
+        "timing": "回合结束"
+      },
+      "Frost": {
+        "name": "护架",
+        "passiveText": "回合结束时，获得[blue]{value}[/blue]点[gold]架势[/gold]。",
+        "evokeText": "获得[blue]{value}[/blue]点[gold]架势[/gold]。",
+        "timing": "回合结束"
+      },
+      "Dark": {
+        "name": "蓄重",
+        "passiveText": "回合结束时，该招路的激发伤害提高[blue]{value}[/blue]点。",
+        "evokeText": "对当前气血最低的敌人造成[blue]{value}[/blue]点伤害。",
+        "timing": "回合结束"
+      },
+      "Plasma": {
+        "name": "调息",
+        "passiveText": "回合开始时，获得{value}点体力。",
+        "evokeText": "激发时，立刻获得{value}点体力。",
+        "timing": "回合开始"
+      },
+      "Glass": {
+        "name": "扫打",
+        "passiveText": "回合结束时，若当前被动值>0，对所有敌人造成{value}点伤害，并令此实例的剩余基础被动值降低1（最低0）。受[gold]熟练[/gold]影响后的被动值最低为0。",
+        "evokeText": "对所有敌人造成[blue]{value}[/blue]点伤害（当前被动伤害的两倍）。",
+        "timing": "回合结束"
+      }
+    },
+    "cardDamageLabel": "伤害",
+    "cardBlockLabel": "架势"
+  },
+  "cards": {
+    "ADAPTIVE_STRIKE": {
+      "id": "ADAPTIVE_STRIKE",
+      "name": "随势击",
+      "text": "造成18点伤害。\n将一张耗费为0[energy:1]的本牌复制品放入你的[gold]弃牌堆[/gold]。",
+      "upgradeText": "造成23点伤害。\n将一张耗费为0[energy:1]的本牌复制品放入你的[gold]弃牌堆[/gold]。"
+    },
+    "ALL_FOR_ONE": {
+      "id": "ALL_FOR_ONE",
+      "name": "众招归一",
+      "text": "造成10点伤害。\n将你[gold]弃牌堆[/gold]中所有耗费为0[energy:1]的牌放入你的[gold]手牌[/gold]。",
+      "upgradeText": "造成14点伤害。\n将你[gold]弃牌堆[/gold]中所有耗费为0[energy:1]的牌放入你的[gold]手牌[/gold]。"
+    },
+    "BALL_LIGHTNING": {
+      "id": "BALL_LIGHTNING",
+      "name": "奔雷冲拳",
+      "text": "造成7点伤害。\n[gold]布置[/gold]1路[gold]快手[/gold]。",
+      "upgradeText": "造成10点伤害。\n[gold]布置[/gold]1路[gold]快手[/gold]。"
+    },
+    "BARRAGE": {
+      "id": "BARRAGE",
+      "name": "连珠快打",
+      "text": "你每有一路已[gold]布置[/gold]的招路，造成5点伤害。",
+      "upgradeText": "你每有一路已[gold]布置[/gold]的招路，造成7点伤害。"
+    },
+    "BEAM_CELL": {
+      "id": "BEAM_CELL",
+      "name": "戳肋寸劲",
+      "text": "造成3点伤害。\n施加1层[gold]易伤[/gold]。",
+      "upgradeText": "造成4点伤害。\n施加2层[gold]易伤[/gold]。"
+    },
+    "BIASED_COGNITION": {
+      "id": "BIASED_COGNITION",
+      "name": "偏执催劲",
+      "text": "获得4点[gold]熟练[/gold]。\n在你的回合开始时，失去1点[gold]熟练[/gold]。",
+      "upgradeText": "获得5点[gold]熟练[/gold]。\n在你的回合开始时，失去1点[gold]熟练[/gold]。"
+    },
+    "BOOST_AWAY": {
+      "id": "BOOST_AWAY",
+      "name": "急退垫步",
+      "text": "获得6点[gold]架势[/gold]。\n将一张[gold]昏沉[/gold]放入你的[gold]弃牌堆[/gold]。",
+      "upgradeText": "获得9点[gold]架势[/gold]。\n将一张[gold]昏沉[/gold]放入你的[gold]弃牌堆[/gold]。"
+    },
+    "BOOT_SEQUENCE": {
+      "id": "BOOT_SEQUENCE",
+      "name": "起手抱架",
+      "text": "[gold]固有[/gold]。\n获得10点[gold]架势[/gold]。\n[gold]消耗[/gold]。",
+      "upgradeText": "[gold]固有[/gold]。\n获得13点[gold]架势[/gold]。\n[gold]消耗[/gold]。"
+    },
+    "BUFFER": {
+      "id": "BUFFER",
+      "name": "卸力护身",
+      "text": "阻止下1次你将受到的气血损失。",
+      "upgradeText": "阻止下2次你将受到的气血损失。"
+    },
+    "BULK_UP": {
+      "id": "BULK_UP",
+      "name": "沉肩扎马",
+      "text": "失去1个[gold]布招上限[/gold]。\n获得2点[gold]劲力[/gold]。\n获得2点[gold]身法[/gold]。",
+      "upgradeText": "失去1个[gold]布招上限[/gold]。\n获得3点[gold]劲力[/gold]。\n获得3点[gold]身法[/gold]。"
+    },
+    "CAPACITOR": {
+      "id": "CAPACITOR",
+      "name": "开步展架",
+      "text": "获得2个[gold]布招上限[/gold]。",
+      "upgradeText": "获得3个[gold]布招上限[/gold]。"
+    },
+    "CHAOS": {
+      "id": "CHAOS",
+      "name": "乱拳生变",
+      "text": "随机[gold]布置[/gold]1路招路。",
+      "upgradeText": "随机[gold]布置[/gold]2路招路。"
+    },
+    "CHARGE_BATTERY": {
+      "id": "CHARGE_BATTERY",
+      "name": "蓄气敛架",
+      "text": "获得7点[gold]架势[/gold]。\n下回合获得[energy:1]。",
+      "upgradeText": "获得10点[gold]架势[/gold]。\n下回合获得[energy:1]。"
+    },
+    "CHILL": {
+      "id": "CHILL",
+      "name": "凝神定架",
+      "text": "每有一名敌人，[gold]布置[/gold]1路[gold]护架[/gold]。\n[gold]消耗[/gold]。",
+      "upgradeText": "每有一名敌人，[gold]布置[/gold]1路[gold]护架[/gold]。"
+    },
+    "CLAW": {
+      "id": "CLAW",
+      "name": "虎爪掏心",
+      "text": "造成3点伤害。\n在本场战斗中，使所有[gold]虎爪掏心[/gold]的伤害提高2点。",
+      "upgradeText": "造成4点伤害。\n在本场战斗中，使所有[gold]虎爪掏心[/gold]的伤害提高3点。"
+    },
+    "COLD_SNAP": {
+      "id": "COLD_SNAP",
+      "name": "截手封打",
+      "text": "造成6点伤害。\n[gold]布置[/gold]1路[gold]护架[/gold]。",
+      "upgradeText": "造成9点伤害。\n[gold]布置[/gold]1路[gold]护架[/gold]。"
+    },
+    "COMPACT": {
+      "id": "COMPACT",
+      "name": "纳浊归息",
+      "text": "获得6点[gold]架势[/gold]。\n将你[gold]手牌[/gold]中的所有状态牌[gold]转化[/gold]为[gold]急促换气[/gold]。",
+      "upgradeText": "获得7点[gold]架势[/gold]。\n将你[gold]手牌[/gold]中的所有状态牌[gold]转化[/gold]为[gold]急促换气+[/gold]。"
+    },
+    "COMPILE_DRIVER": {
+      "id": "COMPILE_DRIVER",
+      "name": "融招进击",
+      "text": "造成7点伤害。\n你每拥有一种不同的招路，抽1张牌。",
+      "upgradeText": "造成10点伤害。\n你每拥有一种不同的招路，抽1张牌。"
+    },
+    "CONSUMING_SHADOW": {
+      "id": "CONSUMING_SHADOW",
+      "name": "沉劲催发",
+      "text": "[gold]布置[/gold]2路[gold]蓄重[/gold]。\n在你的回合结束时，[gold]激发[/gold]你[gold]后入[/gold]的招路。",
+      "upgradeText": "[gold]布置[/gold]3路[gold]蓄重[/gold]。\n在你的回合结束时，[gold]激发[/gold]你[gold]后入[/gold]的招路。"
+    },
+    "COOLANT": {
+      "id": "COOLANT",
+      "name": "稳步守中",
+      "text": "在你的回合开始时，你每拥有一种不同的招路，获得2点[gold]架势[/gold]。",
+      "upgradeText": "在你的回合开始时，你每拥有一种不同的招路，获得3点[gold]架势[/gold]。"
+    },
+    "COOLHEADED": {
+      "id": "COOLHEADED",
+      "name": "沉着换步",
+      "text": "[gold]布置[/gold]1路[gold]护架[/gold]。\n抽1张牌。",
+      "upgradeText": "[gold]布置[/gold]1路[gold]护架[/gold]。\n抽2张牌。"
+    },
+    "CREATIVE_AI": {
+      "id": "CREATIVE_AI",
+      "name": "临阵推演",
+      "text": "在你的回合开始时，随机将一张能力牌加入你的[gold]手牌[/gold]。",
+      "upgradeText": "在你的回合开始时，随机将一张能力牌加入你的[gold]手牌[/gold]。（耗费变为2[energy:1]）"
+    },
+    "DARKNESS": {
+      "id": "DARKNESS",
+      "name": "敛气蓄重",
+      "text": "[gold]布置[/gold]1路[gold]蓄重[/gold]。\n触发所有[gold]蓄重[/gold]招路的被动效果。",
+      "upgradeText": "[gold]布置[/gold]1路[gold]蓄重[/gold]。\n触发所有[gold]蓄重[/gold]招路的被动效果2次。"
+    },
+    "DEFEND_DEFECT": {
+      "id": "DEFEND_DEFECT",
+      "name": "格挡",
+      "text": "获得5点[gold]架势[/gold]。",
+      "upgradeText": "获得8点[gold]架势[/gold]。"
+    },
+    "DEFRAGMENT": {
+      "id": "DEFRAGMENT",
+      "name": "理顺拳路",
+      "text": "获得1点[gold]熟练[/gold]。",
+      "upgradeText": "获得2点[gold]熟练[/gold]。"
+    },
+    "DOUBLE_ENERGY": {
+      "id": "DOUBLE_ENERGY",
+      "name": "倍提真气",
+      "text": "使你的体力翻倍。\n[gold]消耗[/gold]。",
+      "upgradeText": "使你的体力翻倍。\n[gold]消耗[/gold]。（耗费变为0[energy:1]）"
+    },
+    "DUALCAST": {
+      "id": "DUALCAST",
+      "name": "双催招路",
+      "text": "[gold]激发[/gold]你[gold]先入[/gold]的招路2次。",
+      "upgradeText": "[gold]激发[/gold]你[gold]先入[/gold]的招路2次。（耗费变为0[energy:1]）"
+    },
+    "ECHO_FORM": {
+      "id": "ECHO_FORM",
+      "name": "连环套路",
+      "text": "[gold]虚无[/gold]。\n每回合你打出的第一张牌会额外打出一次。",
+      "upgradeText": "每回合你打出的第一张牌会额外打出一次。"
+    },
+    "FTL": {
+      "id": "FTL",
+      "name": "抢步快拳",
+      "text": "造成5点伤害。\n如果你本回合打出的牌少于3张，抽1张牌。",
+      "upgradeText": "造成6点伤害。\n如果你本回合打出的牌少于4张，抽1张牌。"
+    },
+    "FERAL": {
+      "id": "FERAL",
+      "name": "缠斗不休",
+      "text": "每回合你第一次打出耗费为0[energy:1]的攻击牌时，将其返回你的[gold]手牌[/gold]。",
+      "upgradeText": "每回合你第一次打出耗费为0[energy:1]的攻击牌时，将其返回你的[gold]手牌[/gold]。（耗费变为1[energy:1]）"
+    },
+    "FIGHT_THROUGH": {
+      "id": "FIGHT_THROUGH",
+      "name": "硬挨死扛",
+      "text": "获得13点[gold]架势[/gold]。\n将2张[gold]皮肉伤[/gold]放入你的[gold]弃牌堆[/gold]。",
+      "upgradeText": "获得17点[gold]架势[/gold]。\n将2张[gold]皮肉伤[/gold]放入你的[gold]弃牌堆[/gold]。"
+    },
+    "FLAK_CANNON": {
+      "id": "FLAK_CANNON",
+      "name": "借滞发威",
+      "text": "[gold]消耗[/gold]你所有的状态牌。\n每[gold]消耗[/gold]一张牌，随机对一名敌人造成8点伤害。",
+      "upgradeText": "[gold]消耗[/gold]你所有的状态牌。\n每[gold]消耗[/gold]一张牌，随机对一名敌人造成11点伤害。"
+    },
+    "FOCUSED_STRIKE": {
+      "id": "FOCUSED_STRIKE",
+      "name": "凝神直拳",
+      "text": "造成9点伤害。\n本回合获得1点[gold]熟练[/gold]。",
+      "upgradeText": "造成11点伤害。\n本回合获得2点[gold]熟练[/gold]。"
+    },
+    "FUEL": {
+      "id": "FUEL",
+      "name": "急促换气",
+      "text": "获得[energy:1]。\n抽1张牌。\n[gold]消耗[/gold]。",
+      "upgradeText": "获得[energy:1]。\n抽2张牌。\n[gold]消耗[/gold]。"
+    },
+    "FUSION": {
+      "id": "FUSION",
+      "name": "引气调息",
+      "text": "[gold]布置[/gold]1路[gold]调息[/gold]。\n[gold]消耗[/gold]。",
+      "upgradeText": "[gold]布置[/gold]1路[gold]调息[/gold]。"
+    },
+    "GENETIC_ALGORITHM": {
+      "id": "GENETIC_ALGORITHM",
+      "name": "日久功深",
+      "text": "获得1点[gold]架势[/gold]。\n永久使本牌的[gold]架势[/gold]提高3点。\n[gold]消耗[/gold]。",
+      "upgradeText": "获得1点[gold]架势[/gold]。\n永久使本牌的[gold]架势[/gold]提高4点。\n[gold]消耗[/gold]。"
+    },
+    "GLACIER": {
+      "id": "GLACIER",
+      "name": "盘步双架",
+      "text": "获得6点[gold]架势[/gold]。\n[gold]布置[/gold]2路[gold]护架[/gold]。",
+      "upgradeText": "获得9点[gold]架势[/gold]。\n[gold]布置[/gold]2路[gold]护架[/gold]。"
+    },
+    "GLASSWORK": {
+      "id": "GLASSWORK",
+      "name": "护身旋扫",
+      "text": "获得5点[gold]架势[/gold]。\n[gold]布置[/gold]1路[gold]扫打[/gold]。",
+      "upgradeText": "获得8点[gold]架势[/gold]。\n[gold]布置[/gold]1路[gold]扫打[/gold]。"
+    },
+    "GO_FOR_THE_EYES": {
+      "id": "GO_FOR_THE_EYES",
+      "name": "虚晃封眼",
+      "text": "造成3点伤害。\n如果敌人意图攻击，施加1层[gold]虚弱[/gold]。",
+      "upgradeText": "造成4点伤害。\n如果敌人意图攻击，施加2层[gold]虚弱[/gold]。"
+    },
+    "GUNK_UP": {
+      "id": "GUNK_UP",
+      "name": "泥泞缠打",
+      "text": "造成4点伤害3次。\n将一张[gold]泥淖[/gold]放入你的[gold]弃牌堆[/gold]。",
+      "upgradeText": "造成5点伤害3次。\n将一张[gold]泥淖[/gold]放入你的[gold]弃牌堆[/gold]。"
+    },
+    "HAILSTORM": {
+      "id": "HAILSTORM",
+      "name": "守中带攻",
+      "text": "在你的回合结束时，如果你拥有[gold]护架[/gold]，对所有敌人造成6点伤害。",
+      "upgradeText": "在你的回合结束时，如果你拥有[gold]护架[/gold]，对所有敌人造成8点伤害。"
+    },
+    "HELIX_DRILL": {
+      "id": "HELIX_DRILL",
+      "name": "旋身钻拳",
+      "text": "本回合此前每消耗过1点[energy:1]，造成3点伤害。",
+      "upgradeText": "本回合此前每消耗过1点[energy:1]，造成5点伤害。"
+    },
+    "HOLOGRAM": {
+      "id": "HOLOGRAM",
+      "name": "回手拾招",
+      "text": "获得3点[gold]架势[/gold]。\n将你[gold]弃牌堆[/gold]中的一张牌放入你的[gold]手牌[/gold]。\n[gold]消耗[/gold]。",
+      "upgradeText": "获得5点[gold]架势[/gold]。\n将你[gold]弃牌堆[/gold]中的一张牌放入你的[gold]手牌[/gold]。"
+    },
+    "HOTFIX": {
+      "id": "HOTFIX",
+      "name": "急整手法",
+      "text": "本回合获得2点[gold]熟练[/gold]。\n[gold]消耗[/gold]。",
+      "upgradeText": "本回合获得2点[gold]熟练[/gold]。"
+    },
+    "HYPERBEAM": {
+      "id": "HYPERBEAM",
+      "name": "倾力崩打",
+      "text": "对所有敌人造成28点伤害。\n失去3点[gold]熟练[/gold]。",
+      "upgradeText": "对所有敌人造成36点伤害。\n失去3点[gold]熟练[/gold]。"
+    },
+    "ICE_LANCE": {
+      "id": "ICE_LANCE",
+      "name": "迎门重撞",
+      "text": "造成19点伤害。\n[gold]布置[/gold]3路[gold]护架[/gold]。",
+      "upgradeText": "造成24点伤害。\n[gold]布置[/gold]3路[gold]护架[/gold]。"
+    },
+    "ITERATION": {
+      "id": "ITERATION",
+      "name": "绝处生变",
+      "text": "每回合你第一次抽到状态牌时，抽2张牌。",
+      "upgradeText": "每回合你第一次抽到状态牌时，抽3张牌。"
+    },
+    "LEAP": {
+      "id": "LEAP",
+      "name": "纵步闪身",
+      "text": "获得9点[gold]架势[/gold]。",
+      "upgradeText": "获得12点[gold]架势[/gold]。"
+    },
+    "LIGHTNING_ROD": {
+      "id": "LIGHTNING_ROD",
+      "name": "引手待发",
+      "text": "获得4点[gold]架势[/gold]。\n在下2个回合开始时，[gold]布置[/gold]1路[gold]快手[/gold]。",
+      "upgradeText": "获得7点[gold]架势[/gold]。\n在下2个回合开始时，[gold]布置[/gold]1路[gold]快手[/gold]。"
+    },
+    "LOOP": {
+      "id": "LOOP",
+      "name": "周天运转",
+      "text": "在你的回合开始时，触发你[gold]先入[/gold]招路的被动效果。",
+      "upgradeText": "在你的回合开始时，触发你[gold]先入[/gold]招路的被动效果2次。"
+    },
+    "MACHINE_LEARNING": {
+      "id": "MACHINE_LEARNING",
+      "name": "熟能生巧",
+      "text": "在你的回合开始时，额外抽1张牌。",
+      "upgradeText": "[gold]固有[/gold]。\n在你的回合开始时，额外抽1张牌。"
+    },
+    "METEOR_STRIKE": {
+      "id": "METEOR_STRIKE",
+      "name": "坠星重锤",
+      "text": "造成24点伤害。\n[gold]布置[/gold]3路[gold]调息[/gold]。",
+      "upgradeText": "造成30点伤害。\n[gold]布置[/gold]3路[gold]调息[/gold]。"
+    },
+    "MODDED": {
+      "id": "MODDED",
+      "name": "拓路换步",
+      "text": "获得1个[gold]布招上限[/gold]。\n抽1张牌。使本牌的耗费增加1[energy:1]。",
+      "upgradeText": "获得1个[gold]布招上限[/gold]。\n抽2张牌。使本牌的耗费增加1[energy:1]。"
+    },
+    "MOMENTUM_STRIKE": {
+      "id": "MOMENTUM_STRIKE",
+      "name": "顺势连击",
+      "text": "造成10点伤害。\n将本牌的耗费变为0[energy:1]。",
+      "upgradeText": "造成13点伤害。\n将本牌的耗费变为0[energy:1]。"
+    },
+    "MULTI_CAST": {
+      "id": "MULTI_CAST",
+      "name": "叠劲催发",
+      "text": "[gold]激发[/gold]你[gold]先入[/gold]的招路X次。",
+      "upgradeText": "[gold]激发[/gold]你[gold]先入[/gold]的招路X+1次。"
+    },
+    "NULL": {
+      "id": "NULL",
+      "name": "截脉沉锤",
+      "text": "造成10点伤害。\n施加2层[gold]虚弱[/gold]。\n[gold]布置[/gold]1路[gold]蓄重[/gold]。",
+      "upgradeText": "造成13点伤害。\n施加3层[gold]虚弱[/gold]。\n[gold]布置[/gold]1路[gold]蓄重[/gold]。"
+    },
+    "OVERCLOCK": {
+      "id": "OVERCLOCK",
+      "name": "强催火候",
+      "text": "抽2张牌。\n将一张[gold]灼伤[/gold]放入你的[gold]弃牌堆[/gold]。",
+      "upgradeText": "抽3张牌。\n将一张[gold]灼伤[/gold]放入你的[gold]弃牌堆[/gold]。"
+    },
+    "QUADCAST": {
+      "id": "QUADCAST",
+      "name": "四催招路",
+      "text": "[gold]激发[/gold]你[gold]先入[/gold]的招路4次。",
+      "upgradeText": "[gold]激发[/gold]你[gold]先入[/gold]的招路4次。（耗费变为0[energy:1]）"
+    },
+    "RAINBOW": {
+      "id": "RAINBOW",
+      "name": "三势连环",
+      "text": "[gold]布置[/gold]1路[gold]快手[/gold]。\n[gold]布置[/gold]1路[gold]护架[/gold]。\n[gold]布置[/gold]1路[gold]蓄重[/gold]。\n[gold]消耗[/gold]。",
+      "upgradeText": "[gold]布置[/gold]1路[gold]快手[/gold]。\n[gold]布置[/gold]1路[gold]护架[/gold]。\n[gold]布置[/gold]1路[gold]蓄重[/gold]。"
+    },
+    "REBOOT": {
+      "id": "REBOOT",
+      "name": "收势重来",
+      "text": "将你所有的牌洗入你的[gold]抽牌堆[/gold]。\n抽4张牌。\n[gold]消耗[/gold]。",
+      "upgradeText": "将你所有的牌洗入你的[gold]抽牌堆[/gold]。\n抽6张牌。\n[gold]消耗[/gold]。"
+    },
+    "REFRACT": {
+      "id": "REFRACT",
+      "name": "双折扫堂",
+      "text": "造成9点伤害2次。\n[gold]布置[/gold]2路[gold]扫打[/gold]。",
+      "upgradeText": "造成12点伤害2次。\n[gold]布置[/gold]2路[gold]扫打[/gold]。"
+    },
+    "ROCKET_PUNCH": {
+      "id": "ROCKET_PUNCH",
+      "name": "借势冲拳",
+      "text": "造成13点伤害。\n抽1张牌。\n每当你生成一张状态牌时，将本牌的耗费变为0[energy:1]直到打出。",
+      "upgradeText": "造成14点伤害。\n抽2张牌。\n每当你生成一张状态牌时，将本牌的耗费变为0[energy:1]直到打出。"
+    },
+    "SCAVENGE": {
+      "id": "SCAVENGE",
+      "name": "弃旧蓄气",
+      "text": "[gold]消耗[/gold]一张牌。\n下回合获得[energy:2]。",
+      "upgradeText": "[gold]消耗[/gold]一张牌。\n下回合获得[energy:3]。"
+    },
+    "SCRAPE": {
+      "id": "SCRAPE",
+      "name": "掠手快取",
+      "text": "造成7点伤害。\n抽4张牌。\n弃掉以此法抽到的所有耗费不为0[energy:1]的牌。",
+      "upgradeText": "造成10点伤害。\n抽5张牌。\n弃掉以此法抽到的所有耗费不为0[energy:1]的牌。"
+    },
+    "SHADOW_SHIELD": {
+      "id": "SHADOW_SHIELD",
+      "name": "敛架藏锋",
+      "text": "获得11点[gold]架势[/gold]。\n[gold]布置[/gold]1路[gold]蓄重[/gold]。",
+      "upgradeText": "获得15点[gold]架势[/gold]。\n[gold]布置[/gold]1路[gold]蓄重[/gold]。"
+    },
+    "SHATTER": {
+      "id": "SHATTER",
+      "name": "尽催群招",
+      "text": "对所有敌人造成7点伤害。\n[gold]激发[/gold]你所有的招路2次。",
+      "upgradeText": "对所有敌人造成11点伤害。\n[gold]激发[/gold]你所有的招路2次。"
+    },
+    "SIGNAL_BOOST": {
+      "id": "SIGNAL_BOOST",
+      "name": "催发劲力",
+      "text": "你打出的下一张能力牌额外打出一次。\n[gold]消耗[/gold]。",
+      "upgradeText": "你打出的下一张能力牌额外打出一次。\n[gold]消耗[/gold]。（耗费变为0[energy:1]）"
+    },
+    "SKIM": {
+      "id": "SKIM",
+      "name": "耳听八方",
+      "text": "抽3张牌。",
+      "upgradeText": "抽4张牌。"
+    },
+    "SMOKESTACK": {
+      "id": "SMOKESTACK",
+      "name": "借滞扬威",
+      "text": "每当你生成一张状态牌时，对所有敌人造成5点伤害。",
+      "upgradeText": "每当你生成一张状态牌时，对所有敌人造成7点伤害。"
+    },
+    "SPINNER": {
+      "id": "SPINNER",
+      "name": "连环扫堂",
+      "text": "在你的回合开始时，[gold]布置[/gold]1路[gold]扫打[/gold]。",
+      "upgradeText": "[gold]布置[/gold]1路[gold]扫打[/gold]。\n在你的回合开始时，[gold]布置[/gold]1路[gold]扫打[/gold]。"
+    },
+    "STORM": {
+      "id": "STORM",
+      "name": "随功起手",
+      "text": "每当你打出一张能力牌时，[gold]布置[/gold]1路[gold]快手[/gold]。",
+      "upgradeText": "每当你打出一张能力牌时，[gold]布置[/gold]2路[gold]快手[/gold]。"
+    },
+    "STRIKE_DEFECT": {
+      "id": "STRIKE_DEFECT",
+      "name": "打击",
+      "text": "造成6点伤害。",
+      "upgradeText": "造成9点伤害。"
+    },
+    "SUBROUTINE": {
+      "id": "SUBROUTINE",
+      "name": "换气法门",
+      "text": "每当你打出一张能力牌时，获得[energy:1]。",
+      "upgradeText": "每当你打出一张能力牌时，获得[energy:1]。（耗费变为0[energy:1]）"
+    },
+    "SUNDER": {
+      "id": "SUNDER",
+      "name": "破颅重击",
+      "text": "造成24点伤害。\n如果本牌斩杀敌人，获得[energy:3]。",
+      "upgradeText": "造成32点伤害。\n如果本牌斩杀敌人，获得[energy:3]。"
+    },
+    "SUPERCRITICAL": {
+      "id": "SUPERCRITICAL",
+      "name": "沸血提气",
+      "text": "获得[energy:4]。\n[gold]消耗[/gold]。",
+      "upgradeText": "获得[energy:6]。\n[gold]消耗[/gold]。"
+    },
+    "SWEEPING_BEAM": {
+      "id": "SWEEPING_BEAM",
+      "name": "横扫摆掌",
+      "text": "对所有敌人造成6点伤害。\n抽1张牌。",
+      "upgradeText": "对所有敌人造成9点伤害。\n抽1张牌。"
+    },
+    "SYNCHRONIZE": {
+      "id": "SYNCHRONIZE",
+      "name": "诸路齐心",
+      "text": "你每拥有一种不同的招路，本回合获得2点[gold]熟练[/gold]。\n[gold]消耗[/gold]。",
+      "upgradeText": "你每拥有一种不同的招路，本回合获得2点[gold]熟练[/gold]。"
+    },
+    "SYNTHESIS": {
+      "id": "SYNTHESIS",
+      "name": "融功进击",
+      "text": "造成14点伤害。\n你打出的下一张能力牌耗费变为0[energy:1]。",
+      "upgradeText": "造成20点伤害。\n你打出的下一张能力牌耗费变为0[energy:1]。"
+    },
+    "TURBO": {
+      "id": "TURBO",
+      "name": "强提真气",
+      "text": "获得[energy:2]。\n将一张[gold]气促[/gold]放入你的[gold]弃牌堆[/gold]。",
+      "upgradeText": "获得[energy:3]。\n将一张[gold]气促[/gold]放入你的[gold]弃牌堆[/gold]。"
+    },
+    "TEMPEST": {
+      "id": "TEMPEST",
+      "name": "疾风快打",
+      "text": "[gold]布置[/gold]X路[gold]快手[/gold]。",
+      "upgradeText": "[gold]布置[/gold]X+1路[gold]快手[/gold]。"
+    },
+    "TESLA_COIL": {
+      "id": "TESLA_COIL",
+      "name": "引劲合击",
+      "text": "造成3点伤害。\n对该名敌人触发你所有[gold]快手[/gold]的被动效果。",
+      "upgradeText": "造成4点伤害。\n对该名敌人触发你所有[gold]快手[/gold]的被动效果2次。"
+    },
+    "THUNDER": {
+      "id": "THUNDER",
+      "name": "惊雷追击",
+      "text": "每当你[gold]激发快手[/gold]时，对每个被命中的敌人造成6点伤害。",
+      "upgradeText": "每当你[gold]激发快手[/gold]时，对每个被命中的敌人造成8点伤害。"
+    },
+    "TRASH_TO_TREASURE": {
+      "id": "TRASH_TO_TREASURE",
+      "name": "化腐为奇",
+      "text": "每当你生成一张状态牌时，随机[gold]布置[/gold]1路招路。",
+      "upgradeText": "[gold]固有[/gold]。\n每当你生成一张状态牌时，随机[gold]布置[/gold]1路招路。"
+    },
+    "UPROAR": {
+      "id": "UPROAR",
+      "name": "喧声乱打",
+      "text": "造成6点伤害2次。\n随机打出你[gold]抽牌堆[/gold]中的一张攻击牌。",
+      "upgradeText": "造成8点伤害2次。\n随机打出你[gold]抽牌堆[/gold]中的一张攻击牌。"
+    },
+    "VOLTAIC": {
+      "id": "VOLTAIC",
+      "name": "层叠快手",
+      "text": "本场战斗中每已[gold]布置[/gold]过1路[gold]快手[/gold]，便[gold]布置[/gold]1路[gold]快手[/gold]。\n[gold]消耗[/gold]。",
+      "upgradeText": "本场战斗中每已[gold]布置[/gold]过1路[gold]快手[/gold]，便[gold]布置[/gold]1路[gold]快手[/gold]。"
+    },
+    "WHITE_NOISE": {
+      "id": "WHITE_NOISE",
+      "name": "偶得拳意",
+      "text": "随机将一张能力牌加入你的[gold]手牌[/gold]。本回合其耗费变为0[energy:1]。\n[gold]消耗[/gold]。",
+      "upgradeText": "随机将一张能力牌加入你的[gold]手牌[/gold]。本回合其耗费变为0[energy:1]。\n[gold]消耗[/gold]。（耗费变为0[energy:1]）"
+    },
+    "ZAP": {
+      "id": "ZAP",
+      "name": "起手快拳",
+      "text": "[gold]布置[/gold]1路[gold]快手[/gold]。",
+      "upgradeText": "[gold]布置[/gold]1路[gold]快手[/gold]。（耗费变为0[energy:1]）"
+    }
+  },
+  "relics": {
+    "CRACKED_CORE": {
+      "id": "CRACKED_CORE",
+      "name": "磨旧绑手带",
+      "text": "每场战斗开始时，[gold]布置[/gold][blue]1[/blue]路[gold]快手[/gold]。"
+    },
+    "DATA_DISK": {
+      "id": "DATA_DISK",
+      "name": "记招木牌",
+      "text": "每场战斗开始时，获得[blue]1[/blue]点[gold]熟练[/gold]。"
+    },
+    "EMOTION_CHIP": {
+      "id": "EMOTION_CHIP",
+      "name": "染血护腕",
+      "text": "如果你在上一回合失去过气血，则在你的回合开始时触发所有招路的被动效果。"
+    },
+    "GOLD_PLATED_CABLES": {
+      "id": "GOLD_PLATED_CABLES",
+      "name": "铜扣缠腕",
+      "text": "你[gold]先入[/gold]的招路额外触发一次被动效果。"
+    },
+    "INFUSED_CORE": {
+      "id": "INFUSED_CORE",
+      "name": "浸药绑手带",
+      "text": "每场战斗开始时，[gold]布置[/gold][blue]3[/blue]路[gold]快手[/gold]。[gold]快手[/gold]额外造成[blue]1[/blue]点伤害。"
+    },
+    "METRONOME": {
+      "id": "METRONOME",
+      "name": "报更竹梆",
+      "text": "每场战斗中你第一次累计[gold]布置[/gold][blue]7[/blue]路[gold]招路[/gold]时，对所有敌人造成[blue]30[/blue]点伤害。"
+    },
+    "POWER_CELL": {
+      "id": "POWER_CELL",
+      "name": "随身砂袋",
+      "text": "每场战斗开始时，从你的[gold]抽牌堆[/gold]中将[blue]2[/blue]张耗费为0[energy:1]的牌放入你的[gold]手牌[/gold]。"
+    },
+    "RUNIC_CAPACITOR": {
+      "id": "RUNIC_CAPACITOR",
+      "name": "九宫步谱",
+      "text": "每场战斗开始时，额外获得[blue]3[/blue]个[gold]布招上限[/gold]。"
+    },
+    "SYMBIOTIC_VIRUS": {
+      "id": "SYMBIOTIC_VIRUS",
+      "name": "沉铅护肘",
+      "text": "每场战斗开始时，[gold]布置[/gold][blue]1[/blue]路[gold]蓄重[/gold]。"
+    }
+  },
+  "potions": {
+    "ESSENCE_OF_DARKNESS": {
+      "id": "ESSENCE_OF_DARKNESS",
+      "name": "沉脉汤",
+      "text": "你每有一个[gold]布招上限[/gold]，便[gold]布置[/gold]1路[gold]蓄重[/gold]。"
+    },
+    "FOCUS_POTION": {
+      "id": "FOCUS_POTION",
+      "name": "醒神散",
+      "text": "获得[blue]2[/blue]点[gold]熟练[/gold]。"
+    },
+    "POTION_OF_CAPACITY": {
+      "id": "POTION_OF_CAPACITY",
+      "name": "拓步汤",
+      "text": "获得[blue]2[/blue]个[gold]布招上限[/gold]。"
+    }
+  },
+  "powers": {
+    "ARTIFACT": {
+      "name": "避毒丹",
+      "text": "抵消[blue]{amount}[/blue]次负面状态。"
+    },
+    "BIASED_COGNITION": {
+      "name": "偏执催劲",
+      "text": "在你的回合开始时，失去[blue]{amount}[/blue]点[gold]熟练[/gold]。"
+    },
+    "BLOCK_NEXT_TURN": {
+      "name": "预备架势",
+      "text": "在你的下回合开始时，获得[blue]{amount}[/blue]点[gold]架势[/gold]。"
+    },
+    "CONSUMING_SHADOW": {
+      "name": "沉劲催发",
+      "text": "在你的回合结束时，[gold]激发[/gold]你[gold]后入[/gold]的[blue]{amount}[/blue]路招路。"
+    },
+    "COOLANT": {
+      "name": "稳步守中",
+      "text": "在你的回合开始时，你每拥有一种不同的招路，获得[blue]{amount}[/blue]点[gold]架势[/gold]。"
+    },
+    "CREATIVE_AI": {
+      "name": "推演",
+      "text": "在你的回合开始时，随机将[blue]{amount}[/blue]张能力牌加入[gold]手牌[/gold]。"
+    },
+    "DEXTERITY": {
+      "name": "身法",
+      "text": "使从卡牌获得的[gold]架势[/gold]提高[blue]{amount}[/blue]点。"
+    },
+    "ECHO_FORM": {
+      "name": "连环套路",
+      "text": "每回合你打出的前[blue]{amount}[/blue]张牌会额外打出一次。"
+    },
+    "ENERGY_NEXT_TURN": {
+      "name": "回气待发",
+      "text": "下回合获得[blue]{amount}[/blue]点额外[gold]体力[/gold]。"
+    },
+    "FERAL": {
+      "name": "缠斗不休",
+      "text": "每回合你前[blue]{amount}[/blue]次打出耗费0[energy:1]的攻击牌时，将其返回你的[gold]手牌[/gold]。"
+    },
+    "FOCUS": {
+      "name": "熟练",
+      "text": "当前总熟练值为{amount}。它会提高或降低适用的招路数值（最低降至0）。此效果不影响调息类招路的体力被动与激发值。被动蓄重布置初值及已蓄激发值不受直接加成，仅被动每次蓄积量受此熟练影响。"
+    },
+    "HAILSTORM": {
+      "name": "守中带攻",
+      "text": "在你的回合结束时，如果你拥有[gold]护架[/gold]，对所有敌人造成[blue]{amount}[/blue]点伤害。"
+    },
+    "INTANGIBLE": {
+      "name": "避锋",
+      "text": "受到来自对方的攻击时，每击至多失去[blue]1[/blue]点气血（不减免主动失血、毒伤、持续伤损与环境危险）。敌方回合结束时减少[blue]1[/blue]层（剩余[blue]{amount}[/blue]层）。"
+    },
+    "ITERATION": {
+      "name": "绝处生变",
+      "text": "每回合你第一次抽到状态牌时，抽[blue]{amount}[/blue]张牌。"
+    },
+    "LIGHTNING_ROD": {
+      "name": "引手待发",
+      "text": "在下[blue]{amount}[/blue]个回合开始时，[gold]布置[/gold][blue]1[/blue]路[gold]快手[/gold]。"
+    },
+    "LOOP": {
+      "name": "周天运转",
+      "text": "在你的回合开始时，触发你[gold]先入[/gold]招路的被动效果[blue]{amount}[/blue]次。"
+    },
+    "MACHINE_LEARNING": {
+      "name": "熟能生巧",
+      "text": "在你的回合开始时，额外抽[blue]{amount}[/blue]张牌。"
+    },
+    "NO_DRAW": {
+      "name": "断续",
+      "text": "本回合你不能再抽牌。"
+    },
+    "SIGNAL_BOOST": {
+      "name": "催发劲力",
+      "text": "你打出的下[blue]{amount}[/blue]张能力牌额外生效一次。"
+    },
+    "SMOKESTACK": {
+      "name": "借滞扬威",
+      "text": "每当你生成一张状态牌时，对所有敌人造成[blue]{amount}[/blue]点伤害。"
+    },
+    "SPINNER": {
+      "name": "连环扫堂",
+      "text": "在你的回合开始时，[gold]布置[/gold][blue]{amount}[/blue]路[gold]扫打[/gold]。"
+    },
+    "STORM": {
+      "name": "随功起手",
+      "text": "每当你打出一张能力牌时，[gold]布置[/gold][blue]{amount}[/blue]路[gold]快手[/gold]。"
+    },
+    "STRENGTH": {
+      "name": "劲力",
+      "text": "使攻击伤害提高[blue]{amount}[/blue]点。"
+    },
+    "SUBROUTINE": {
+      "name": "换气法门",
+      "text": "每当你打出一张能力牌时，获得[blue]{amount}[/blue][energy:1]。"
+    },
+    "THUNDER": {
+      "name": "惊雷追击",
+      "text": "每当你[gold]激发快手[/gold]时，对每个被命中的敌人造成[blue]{amount}[/blue]点伤害。"
+    },
+    "TRASH_TO_TREASURE": {
+      "name": "化腐为奇",
+      "text": "每当你生成一张状态牌时，随机[gold]布置[/gold][blue]{amount}[/blue]路招路。"
+    },
+    "VIGOR": {
+      "name": "蓄劲",
+      "text": "[gold]该目标[/gold]的下一张攻击牌额外造成 [blue]{amount}[/blue] 点伤害。"
+    },
+    "VULNERABLE": {
+      "name": "易伤",
+      "text": "在 [blue]{amount}[/blue] 个回合内，受到的攻击伤害增加 [blue]50%[/blue]。"
+    },
+    "WEAK": {
+      "name": "虚弱",
+      "text": "在 [blue]{amount}[/blue] 个回合内，攻击造成的伤害减少 [blue]25%[/blue]。"
+    },
+    "CLAW_DAMAGE": {
+      "name": "虎爪掏心强化",
+      "text": "本场战斗中，所有[gold]虎爪掏心[/gold]的伤害提升{amount}。"
+    },
+    "TEMPORARY_FOCUS": {
+      "name": "临时熟练",
+      "text": "本回合内[gold]熟练[/gold]改变{amount}。回合结束时，移除此部分的[gold]熟练[/gold]增减。"
+    }
+  }
+}

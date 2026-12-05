@@ -3,6 +3,8 @@
   'use strict';
   const root='assets/journey/expansion-20261007/',portraits='assets/portraits/expansion-20261007/';
   const revision=window.KGAME_ART_REVISION;
+  // 2026-11-28 elite/boss redraw: only the stages r8 reaches; everything else falls back to the revision.
+  const redraw=window.KGAME_ENEMY_REDRAW;
   const names=['沦陷九城','焦土驿道','津门租界','北洋铁路营','南下渡口'];
   const places=Object.fromEntries(names.flatMap((name,i)=>['street','gate'].map(kind=>{
     const act=i+1,id='act'+act+'-'+kind;
@@ -15,6 +17,20 @@
     const act=['title','arrival'].includes(state?.scene)?1:Math.max(1,Math.min(5,Number(inBattle?state.combat?.actNumber:state?.map?.actNumber)||1));
     const kind=inBattle&&state.combat?.nodeType==='gate'?'gate':'street';
     return places['act'+act+'-'+kind];
+  }
+  function openingFollowUp(view){
+    return view?.rules==='kgame-wuxia-0.107.1-r8'&&view.act===1&&view.position?.y===0&&
+      view.ancient?.id==='NEOW'&&view.ancient.proceed&&
+      ['TransformSelect','CardReward','RelicReward','BundleSelect'].includes(view.phase);
+  }
+  function openingUpgrade(view){
+    return openingFollowUp(view)&&view.phase==='TransformSelect'&&view.choose?.kind==='Upgrade';
+  }
+  function rewardArt(view){
+    if(view?.rules==='kgame-wuxia-0.107.1-r8'&&view.act===1&&(view.phase==='Ancient'||openingFollowUp(view)))
+      return 'assets/journey/spoils-20261117/act1-street.png';
+    if(!['RelicReward','CardReward'].includes(view?.phase))return null;
+    return places['act'+(view.act===3?5:view.act)+'-street']?.rewardPath??null;
   }
   function enemyArt(enemy){
     const selected=enemyPortrait(enemy);if(selected)return selected.path;
@@ -29,7 +45,7 @@
     const id=enemy.templateId||enemy.sourceTemplateId,row=revision?.enemies[id];if(!row)return null;
     const d=enemy.intentData||{},raw=enemy.firearmStage||d.firearmStage;
     const weapon=enemy.kind==='nemesis'?({none:'blade',mauser:'carbine',gatling:'rifle'})[raw]||raw||'blade':row.kind==='normal'?'normal':id==='act4_elite_qin_biao'?'rifle':row.behavior==='mack'?'revolver':'blade';
-    const stages=row.stages[weapon]||row.stages.normal;if(!stages)return null;
+    const stages={...(row.stages[weapon]||row.stages.normal||{}),...(redraw?.enemies?.[id]?.stages?.[weapon]||{})};if(!Object.keys(stages).length)return null;
     const aim=weapon!=='blade'&&(d.gunPose==='aim'||d.firearm&&(d.damage>0||(d.firearmStep||0)>=(enemy.kind==='nemesis'&&weapon==='revolver'?2:1)));
     return stages[weapon==='blade'?'blade':aim?'aim':'ready']||stages.ready||stages.blade||stages.aim;
   }
@@ -50,7 +66,7 @@
     act5_boss_final:[[.036,.181],[.057,.179],[.029,.157]]
   };
   const gunAnchors=Object.fromEntries(Object.entries(tips).flatMap(([id,points])=>points.map(([x,y],i)=>[id+'-'+['revolver','carbine','rifle'][i],{x,y}])));
-  Object.assign(gunAnchors,revision?.gunAnchors||{});
+  Object.assign(gunAnchors,revision?.gunAnchors||{},redraw?.gunAnchors||{});
   if(revision)Object.entries(revision.cards).forEach(([id,entry])=>Object.assign(KGAME_CARD_ART_MANIFEST.cards[id],entry,{label:G.cards.definitions[id].name}));
-  G.render.journeyArt={places,identities,place,enemyArt,enemyPortrait,gunAnchors,revision};
+  G.render.journeyArt={places,identities,place,rewardArt,openingUpgrade,openingFollowUp,enemyArt,enemyPortrait,gunAnchors,revision,redraw};
 })();

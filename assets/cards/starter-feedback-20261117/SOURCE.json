@@ -1,0 +1,19 @@
+{
+  "tool": "built-in image_gen",
+  "date": "2026-11-17",
+  "status": "Card images: Neutralize and Dualcast.",
+  "assets": [
+    {
+      "key": "neutralize",
+      "path": "assets/cards/starter-feedback-20261117/323-neutralize.png",
+      "sha256": "25d0c35a908b115cb6468f54b79d98b71e6c0ad19200867887d9bc60e133a26a"
+    },
+    {
+      "key": "dualcast",
+      "path": "assets/cards/starter-feedback-20261117/156-dualcast.png",
+      "sha256": "083a3b8e552776b79f03bfa2aee81c86754aaca4cd6d43b7a848d026ee0a9230"
+    }
+  ],
+  "adoptedBuild": 110013,
+  "provenanceRecordSha256": "a42e5dc8636965d936e419c1bd89ffa37dfbffc23d85805eb3e239669b17cc08"
+}

@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-15",
+  "purpose": "Style selection background layers. The figure and street are retained; the clean plate removes baked-in interface text.",
+  "files": [
+    {
+      "path": "street-preparation-reference.png",
+      "source": "local-production-source:concept.png",
+      "sha256": "a45ad7675c78a14817b04d9548630ebc0693f4958e05559e568f34a62a19be26"
+    },
+    {
+      "path": "street-preparation-clean.png",
+      "source": "local-production-source:clean-plate.png",
+      "sha256": "235bdbc644229790e1f3ae5234341b10f9db6067e9bcb6ccd2b84fd92170cc2b"
+    }
+  ],
+  "generation": "Built-in imagegen; original prompts and reference lineage retained in the linked maintenance studies.",
+  "status": "Resource source and processing record.",
+  "provenanceRecordSha256": "8e8842f012e199a11703d11a96c0291a27357ec14b43204d7b28cd8b47ead454"
+}

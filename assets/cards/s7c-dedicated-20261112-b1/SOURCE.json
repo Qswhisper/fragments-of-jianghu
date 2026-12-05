@@ -1,0 +1,165 @@
+{
+  "schema": "asset-identity-v1",
+  "assets": [
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b1/bulwark-builtin.png",
+      "bytes": 2778254,
+      "sha256": "4e5d474293ccfd921f403823de7c116a909b930d4aeb84124de86e7e59ce9ba2",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b1/gather-light-builtin.png",
+      "bytes": 2616425,
+      "sha256": "e9e4e83912ed748a6774ebd8a5e48ad946d606b8379f4abbe5e25732c37e6797",
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b1/kingly-kick.png",
+      "bytes": 3114468,
+      "sha256": "f872e74acdef221f2a27017335bf9287c5f8f15c276c0f551e5d5974359d389b",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b1/kingly-punch-builtin.png",
+      "bytes": 2510720,
+      "sha256": "03787c427ca5bd273f8dd231db0d86836491e2a028d3acdd02374a100d49ac37",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b1/reflect-builtin.png",
+      "bytes": 2191710,
+      "sha256": "4ff48d86e96d253c9c38d6e0c5a090b3873c2b647cff470878d9a403c08a5e5e",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b1/seven-stars-builtin.png",
+      "bytes": 1471523,
+      "sha256": "28834f8bb1b656b7368d08d87b7ecbf3a9ee360021d77fb6c73c2f6d57bd7d47",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b1/the-smith-r2-builtin.png",
+      "bytes": 2057080,
+      "sha256": "8599574f2b77cb1d66f147937b970a13b0f0839274e68435a37bde82a2218da6",
+      "size": [
+        1505,
+        1045
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b1/big-bang-r2-builtin.png",
+      "bytes": 2420632,
+      "sha256": "780ba6abd7540b4503a72f54764fe8485bbb281d4a6499f19151d642b3352736",
+      "size": [
+        1585,
+        992
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b1/all-for-one-builtin.png",
+      "bytes": 1345489,
+      "sha256": "532b858dd2a24a628c3833c4a2a4aab66a9abc18061fc3e3b6e680cedec6cf0e",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b1/ball-lightning-builtin.png",
+      "bytes": 1639113,
+      "sha256": "651b7a9812af43f90ae2831898611c5957936beb56f0a2f2f3b898ee53b8932f",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b1/barrage-builtin.png",
+      "bytes": 1755039,
+      "sha256": "944c8a417516f4e5a8acf6c1e7dee43ac0e7c668baeb3cb4b4eb85a88468bbf1",
+      "size": [
+        1586,
+        992
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b1/claw-builtin.png",
+      "bytes": 2043648,
+      "sha256": "69f0fa8ac6d8457a32084c580ba32123dc62eaee3170abf1ba01cf5b15c0fc32",
+      "size": [
+        1505,
+        1045
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b1/compile-driver-r2-builtin.png",
+      "bytes": 1646470,
+      "sha256": "aaccbfa73f514f39c375d1eeabf29bd105251fcf90faa4f7ba00b5ddb75db1cf",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b1/focused-strike-builtin.png",
+      "bytes": 1188389,
+      "sha256": "d431f3a45a16039d991fd549db7e6cac7383269964924873649b1e04c1b6e287",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b1/ftl-builtin.png",
+      "bytes": 1384115,
+      "sha256": "16762c06d3c3a4130bfa65d5d78a8e5d11ef7a507a8e5820b7d4001fdbe60296",
+      "size": [
+        1513,
+        1040
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b1/tesla-coil-builtin.png",
+      "bytes": 1473960,
+      "sha256": "6337573aa33a01ee6cc5b061db55209d5a268b047d3738322f409b7e5ca2aa94",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    }
+  ]
+}

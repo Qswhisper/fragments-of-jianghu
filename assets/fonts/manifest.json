@@ -1,0 +1,46 @@
+{
+  "license": "SIL Open Font License 1.1; source copyright and full licenses retained",
+  "strategy": "Three renamed WOFF2 subsets embedded as binary in local JS, no font URLs/local() or external network. FontFace loaded before first game paint; fonts cover all current runtime Chinese and common GB2312; original fonts retained.",
+  "requestedCodepoints": 7683,
+  "currentChineseCodepoints": 1623,
+  "bundleBytes": 8551960,
+  "bundleSHA256": "4cc79d30104cf5a368ea2e6fc5fbc4eb97ff3aaa0c1ccc059720da6e6a241df0",
+  "fonts": [
+    {
+      "family": "KGame Ink",
+      "source": "art/fonts/lxgw-wenkai/LXGWWenKai-original.ttf",
+      "sourceSHA256": "2d73eea94ad808999d90c0000c239a84a33b09d4bc6ab6c5b8bbf1eda8a7fc8b",
+      "derived": "art/fonts/runtime-subsets-v1/ink.woff2",
+      "sha256": "e16ca2a4608a4d2fc15315f2229e6b3a2e1776469b3716eda800aa6cbef8e40f",
+      "bytes": 1631628,
+      "weights": "400",
+      "glyphCodepoints": 7645,
+      "missingCurrentChinese": [],
+      "license": "ink-OFL.txt"
+    },
+    {
+      "family": "KGame Song",
+      "source": "art/fonts/noto-serif-sc/NotoSerifSC-original.ttf",
+      "sourceSHA256": "050080d9255a86808f2945bffac582b31ef32bc36411ce29563b4961670c66f9",
+      "derived": "art/fonts/runtime-subsets-v1/song.woff2",
+      "sha256": "e16aac3534fc6c2f20fded68b3734375ae2af42d7af30d6a2de219de3a182b9b",
+      "bytes": 2744936,
+      "weights": "200 900",
+      "glyphCodepoints": 7644,
+      "missingCurrentChinese": [],
+      "license": "song-OFL.txt"
+    },
+    {
+      "family": "KGame Sans",
+      "source": "art/fonts/noto-sans-sc/NotoSansSC-original.ttf",
+      "sourceSHA256": "a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da",
+      "derived": "art/fonts/runtime-subsets-v1/sans.woff2",
+      "sha256": "6a1a0bf93f0bd2ae4f29ff8431d720679765d5639399e351a2dec877b6b3c185",
+      "bytes": 2036300,
+      "weights": "100 900",
+      "glyphCodepoints": 7644,
+      "missingCurrentChinese": [],
+      "license": "sans-OFL.txt"
+    }
+  ]
+}

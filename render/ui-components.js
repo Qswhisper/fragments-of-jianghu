@@ -22,7 +22,7 @@ G.render.ui = G.render.ui || {};
       if (range.start > cursor) ctx.fillText(text.slice(cursor, range.start), left + ctx.measureText(text.slice(0, cursor)).width, y);
       var start = left + ctx.measureText(text.slice(0, range.start)).width;
       ctx.font = font.replace(/^(\d+) /, function (_, weight) { return Math.min(800, Number(weight) + 100) + " "; });
-      ctx.fillStyle = color; ctx.fillText(text.slice(range.start, range.end), start, y); cursor = range.end;
+      ctx.fillStyle = range.color || color; ctx.fillText(text.slice(range.start, range.end), start, y); cursor = range.end;
     });
     ctx.font = font; ctx.fillStyle = ink;
     if (cursor < text.length) ctx.fillText(text.slice(cursor), left + ctx.measureText(text.slice(0, cursor)).width, y);
@@ -54,7 +54,26 @@ G.render.ui = G.render.ui || {};
     return getUiBodyFontFamily();
   }
 
+  function getReferenceBurden(card) {
+    var source = getCardDataSource(card) || {};
+    if (source.referenceRules !== "kgame-wuxia-0.107.1-r8") return null;
+    if (source.type === "curse") return {label: "咒", note: "诅咒", fill: "rgba(73, 56, 42, 0.92)", shape: "diamond"};
+    if (source.type === "status") return {label: "状", note: "状态", fill: "rgba(56, 56, 60, 0.92)", shape: "square"};
+    return null;
+  }
+
   function getCardTypeBadge(card) {
+    var seal = window.KGameCardSeals && KGameCardSeals.meta(card);
+    if (seal) return seal;
+    var burden = getReferenceBurden(card);
+    if (burden) return burden;
+    var reference = getCardDataSource(card) || {};
+    if (reference.referenceRules === 'kgame-wuxia-0.107.1-r8') {
+      // A skill which raises another card's damage is still a skill. Classify
+      // current native cards by their data, never by translated wording.
+      if (reference.type === 'attack') return {label:'攻',fill:'rgba(96, 28, 30, 0.94)'};
+      if (reference.type === 'skill' || reference.type === 'power') return (reference.block || 0) > 0 ? {label:'守',fill:'rgba(56, 56, 60, 0.92)'} : {label:'技',fill:'rgba(73, 56, 42, 0.92)'};
+    }
     var text = String(card && card.text ? card.text : "");
     var hasAttack = /\u9020\u6210|\u4f24\u5bb3/.test(text);
     var hasDefense = /\u67b6\u52bf|\u683c\u6321|\u9632\u5fa1|\u62a4\u7532/.test(text);
@@ -91,6 +110,10 @@ G.render.ui = G.render.ui || {};
   }
 
   function getCombatCardReadout(card) {
+    var seal = window.KGameCardSeals && KGameCardSeals.meta(card);
+    if (seal) return {type: seal};
+    var burden = getReferenceBurden(card);
+    if (burden) return {type: burden};
     var source = getCardDataSource(card) || {};
     var definition = G.cards && G.cards.getCardByName ? G.cards.getCardByName(source.name || card.name) : null;
     source = Object.assign({}, definition || {}, source);
@@ -110,6 +133,8 @@ G.render.ui = G.render.ui || {};
   }
 
   function getCardEffectNote(card) {
+    var burden = getReferenceBurden(card);
+    if (burden) return {label: burden.note, family: "neutral"};
     var source = getCardDataSource(card) || {};
 
     if (typeof source.executeDamage === "number" && source.executeDamage > 0) {
@@ -364,9 +389,9 @@ G.render.ui = G.render.ui || {};
       ctx.shadowOffsetY = typeof opts.shadowOffsetY === "number" ? opts.shadowOffsetY : 1;
     }
 
-    var keywordOffset = 0, keywordSpans = opts.keywordColor ? mechanicSpans(lines.join("")) : [];
+    var keywordOffset = 0, keywordSpans = opts.keywordSpans ? opts.keywordSpans(lines.join("")) : opts.keywordColor ? mechanicSpans(lines.join("")) : [];
     for (i = 0; i < lines.length; i += 1) {
-      var rowSpans = keywordSpans.filter(function (range) { return range.end > keywordOffset && range.start < keywordOffset + lines[i].length; }).map(function (range) { return {start: Math.max(0, range.start - keywordOffset), end: Math.min(lines[i].length, range.end - keywordOffset)}; });
+      var rowSpans = keywordSpans.filter(function (range) { return range.end > keywordOffset && range.start < keywordOffset + lines[i].length; }).map(function (range) { return {start: Math.max(0, range.start - keywordOffset), end: Math.min(lines[i].length, range.end - keywordOffset), color: range.color}; });
       drawY = y + i * lineHeight;
       if (opts.fadeOverflow && layout.truncated && i === lines.length - 1) {
         ctx.restore();
@@ -501,7 +526,18 @@ G.render.ui = G.render.ui || {};
         keywordPaint.addColorStop(fadeStartRatio, withAlpha(opts.keywordColor, 1));
         keywordPaint.addColorStop(1, withAlpha(opts.keywordColor, 0));
       }
-      drawMechanicText(ctx, label, x, y, keywordPaint, opts.keywordRanges);
+      var fadingRanges = opts.keywordRanges;
+      if (maxWidth > 0 && shouldFade && fadingRanges) {
+        fadingRanges = fadingRanges.map(function (range) {
+          if (!range.color) return range;
+          var paint = ctx.createLinearGradient(x, y, fadeEndX, y);
+          paint.addColorStop(0, withAlpha(range.color, 1));
+          paint.addColorStop(fadeStartRatio, withAlpha(range.color, 1));
+          paint.addColorStop(1, withAlpha(range.color, 0));
+          return {start: range.start, end: range.end, color: paint};
+        });
+      }
+      drawMechanicText(ctx, label, x, y, keywordPaint, fadingRanges);
     } else ctx.fillText(label, x, y);
 
     ctx.restore();
@@ -1515,7 +1551,9 @@ G.render.ui = G.render.ui || {};
     var isExpandedTextLayout = isRewardLayout || isDetailLayout;
     var combatReadout = card.artRole === "combat" ? getCombatCardReadout(card) : null;
     var isCombatHand = !!combatReadout && !isExpandedTextLayout;
-    var ruleText = card.text;
+    var currentReading = card.referenceRules === 'kgame-wuxia-0.107.1-r8' || sourceCard && sourceCard.referenceRules === 'kgame-wuxia-0.107.1-r8';
+    var cardSeal = currentReading && window.KGameCardSeals && KGameCardSeals.meta(card);
+    var ruleText = currentReading && (card.referenceFaceText || sourceCard && sourceCard.referenceFaceText) || card.text;
     var artInsetX = 9;
     var artInsetY = 9;
     var artX = 0;
@@ -1567,14 +1605,14 @@ G.render.ui = G.render.ui || {};
     var effectNotePalette = getCardEffectNotePalette(effectNote);
     var effectTokens = buildCardEffectTokens(card);
     var showFooterTokens = typeof card.showFooterTokens === "boolean" ? card.showFooterTokens : !isExpandedTextLayout;
-    var footerTokens = showFooterTokens && height >= 176 ? effectTokens.slice(0, 3) : [];
+    var footerTokens = cardSeal ? cardSeal.tags : (showFooterTokens && height >= 176 ? effectTokens.slice(0, 3) : []);
     var footerText = footerTokens.join(" \u00b7 ");
-    var footerHeight = footerText ? 16 : 0;
+    var footerHeight = cardSeal || footerText ? 16 : 0;
     var effectChipWidth = effectNote && effectNote.label ? Math.max(30, effectNote.label.length * 11 + 10) : 0;
     var effectChipHeight = 13;
     var effectChipX = 0;
     var effectChipY = 0;
-    if (isCombatHand) effectChipWidth = 0;
+    if (isCombatHand || cardSeal) effectChipWidth = 0;
     var titleTextWidth = 0;
     var titleText = String(card.name || "");
     var readableFontFamily = getUiReadableFontFamily();
@@ -1582,6 +1620,7 @@ G.render.ui = G.render.ui || {};
     var ruleTextSize = isDetailLayout ? 12 : (isRewardLayout ? (height >= 188 ? 12.5 : 12) : (height >= 188 ? 12 : 11.5));
     var titleFontSize = isDetailLayout ? 17 : (height >= 188 ? 17 : 16);
     var readingScale = card.readingScale || 1;
+    var useCardTypesetting = readingScale > 1 || isCombatHand || !!(sourceCard && sourceCard.referenceCard);
     ruleTextSize *= readingScale;
 
     function refreshMetrics() {
@@ -1595,6 +1634,7 @@ G.render.ui = G.render.ui || {};
           Math.floor(height * (height >= 188 ? (isExpandedTextLayout ? (isDetailLayout ? 0.4 : 0.34) : 0.43) : (isExpandedTextLayout ? (isDetailLayout ? 0.38 : 0.33) : 0.39)))
         )
       );
+      if (cardSeal && isCombatHand) artHeight = Math.max(46, artHeight - 8);
       titleBandY = artY + artHeight + 8;
       if (readingScale > 1) { artHeight *= .78; titleBandY = artY + artHeight + 8; }
       bodyX = x + 11;
@@ -1654,6 +1694,10 @@ G.render.ui = G.render.ui || {};
       ctx.restore();
     }
 
+ 
+
+    if (isDetailLayout && window.KGameCardRarity) KGameCardRarity.board(ctx, { x: x, y: y, width: width, height: height, name: card.name, referenceRarity: card.referenceRarity }, sourceCard);
+
     ctx.save();
     ctx.shadowColor = card.shadowColor || "rgba(0, 0, 0, 0.6)";
     ctx.shadowBlur = typeof card.shadowBlur === "number" ? card.shadowBlur : 8;
@@ -1707,14 +1751,31 @@ G.render.ui = G.render.ui || {};
     drawCardParchmentPatina(ctx, x, y, width, height);
 
     ctx.save();
-    bodyGradient = ctx.createLinearGradient(bodyX, bodyY - 2, bodyX, bodyY + bodyHeight + 4);
+    var paperBodyHeight = bodyHeight + (cardSeal ? footerHeight + 6 : 0);
+    if (cardSeal) {
+      // One continuous piece of old paper carries both rules and optional notes.
+      // The transparent torn edge of the outer asset must not split off a footer.
+      ctx.fillStyle = "#c7b596";
+      ctx.fillRect(bodyX, bodyY - 2, bodyWidth, paperBodyHeight + 4);
+      var bodyPaper = G.render.assets.getImageEntry("assets/ui/combat_card_torn_rice_paper_gpt4ovip_transparent_01.png");
+      if (bodyPaper.loaded) {
+        ctx.save();
+        ctx.globalAlpha *= .85;
+        ctx.globalCompositeOperation = "multiply";
+        ctx.drawImage(bodyPaper.image, bodyPaper.image.width * .08, bodyPaper.image.height * .15,
+          bodyPaper.image.width * .84, bodyPaper.image.height * .7,
+          bodyX, bodyY - 2, bodyWidth, paperBodyHeight + 4);
+        ctx.restore();
+      }
+    }
+    bodyGradient = ctx.createLinearGradient(bodyX, bodyY - 2, bodyX, bodyY + paperBodyHeight + 4);
     bodyGradient.addColorStop(0, card.playable ? "rgba(249, 244, 236, 0.36)" : "rgba(232, 228, 221, 0.22)");
     bodyGradient.addColorStop(1, bodyFill);
     ctx.fillStyle = bodyGradient;
-    ctx.fillRect(bodyX, bodyY - 2, bodyWidth, bodyHeight + 4);
+    ctx.fillRect(bodyX, bodyY - 2, bodyWidth, paperBodyHeight + 4);
     ctx.strokeStyle = bodyStroke;
     ctx.lineWidth = 1;
-    ctx.strokeRect(bodyX + 0.5, bodyY - 1.5, bodyWidth - 1, bodyHeight + 2);
+    ctx.strokeRect(bodyX + 0.5, bodyY - 1.5, bodyWidth - 1, paperBodyHeight + 2);
     ctx.restore();
 
     if (G.render.assets && typeof G.render.assets.drawCardArt === "function") {
@@ -1788,6 +1849,23 @@ G.render.ui = G.render.ui || {};
       shadow: false,
       fontFamily: getUiBodyFontFamily()
     });
+    if (card.referenceStarCost != null && card.referenceRules === 'kgame-wuxia-0.107.1-r8') {
+      // Both are payments. Group the secondary cost beside the unchanged
+      // energy circle; native type and synergy marks stay separate.
+      var starValue = (card.referenceStarX ? 'X·' : '') + card.referenceStarCost;
+      var starLabel = card.referenceStarLabel || '余势';
+      var starLeft = x + 39, starTop = costCenterY - 10;
+      ctx.save();
+      ctx.font = '700 14px ' + getUiBodyFontFamily();
+      var starWidth = Math.max(44, 31 + ctx.measureText(starValue).width);
+      ctx.fillStyle = 'rgba(34,30,27,.94)';
+      ctx.strokeStyle = 'rgba(181,154,115,.72)';
+      ctx.lineWidth = .8;
+      ctx.beginPath();ctx.roundRect(starLeft,starTop,starWidth,20,3);ctx.fill();ctx.stroke();
+      ctx.restore();
+      drawLabel(ctx, starLabel, starLeft + 5, costCenterY, {size:8.5,color:'#d4c2a0',align:'left',weight:'700',shadow:false,fontFamily:getUiBodyFontFamily()});
+      drawLabel(ctx, starValue, starLeft + starWidth - 5, costCenterY, {size:14,color:'#efd49a',align:'right',weight:'700',shadow:false,fontFamily:getUiBodyFontFamily()});
+    }
     if (unpaidCost) {
       ctx.save();
       ctx.strokeStyle = "#b36c58";
@@ -1799,7 +1877,13 @@ G.render.ui = G.render.ui || {};
       ctx.restore();
     }
 
-    if (isCombatHand) {
+    if (cardSeal) {
+      // Preserve both existing cost positions. Dual-cost hand cards place the
+      // type seal below the secondary cost rather than moving a cost label.
+      var sealY = artY + 1;
+      if (isCombatHand && card.referenceStarCost != null) sealY = Math.max(sealY, costCenterY + 12);
+      KGameCardSeals.seal(ctx, cardSeal, {x:x+width-artInsetX-29,y:sealY,width:26,height:36});
+    } else if (isCombatHand) {
       ctx.save();
       ctx.fillStyle = typeBadge.fill;
       ctx.strokeStyle = "rgba(237, 223, 201, 0.66)";
@@ -1834,7 +1918,7 @@ G.render.ui = G.render.ui || {};
       ctx.strokeRect(stampX + 0.5, typeStampY + 0.5, stampSize - 1, stampSize - 1);
       ctx.restore();
     }
-    drawLabel(ctx, typeBadge.label, stampX + stampSize / 2, typeStampY + stampSize / 2, {
+    if (!cardSeal) drawLabel(ctx, typeBadge.label, stampX + stampSize / 2, typeStampY + stampSize / 2, {
       size: isCombatHand ? (typeBadge.label.length > 1 ? 12 : 17) : 10,
       color: "#efe3d2",
       align: "center",
@@ -1870,7 +1954,7 @@ G.render.ui = G.render.ui || {};
       var availableTextHeight = bodyY + bodyHeight - 3 - textStartY;
       for (var fitSize = ruleTextSize; fitSize >= 10; fitSize -= 0.25) {
         ctx.font = "700 " + fitSize + "px " + readableFontFamily;
-        var fullLines = (readingScale > 1 || isCombatHand) && G.render.journeyTypesetting ? G.render.journeyTypesetting.lines(ctx,ruleText,bodyWidth-12).length : buildWrappedLineLayout(ctx, ruleText, bodyWidth - 12, 0).lines.length;
+        var fullLines = useCardTypesetting && G.render.journeyTypesetting ? G.render.journeyTypesetting.lines(ctx,ruleText,bodyWidth-12).length : buildWrappedLineLayout(ctx, ruleText, bodyWidth - 12, 0).lines.length;
         var fitLeading = Math.max(11, fitSize + 2);
         if (fullLines * fitLeading <= availableTextHeight + fitLeading / 2) {
           ruleTextSize = fitSize; textLineHeight = fitLeading; maxLines = fullLines; break;
@@ -1888,6 +1972,19 @@ G.render.ui = G.render.ui || {};
       }
       ctx.restore();
     }
+ 
+
+    if (isExpandedTextLayout && readingScale > 1) {
+      ctx.save();
+      var readRoom = bodyY + bodyHeight - 3 - textStartY;
+      for (var readSize = ruleTextSize; readSize >= 12; readSize -= 0.25) {
+        ctx.font = "700 " + readSize + "px " + readableFontFamily;
+        var readLines = useCardTypesetting && G.render.journeyTypesetting ? G.render.journeyTypesetting.lines(ctx, ruleText, bodyWidth - 12).length : buildWrappedLineLayout(ctx, ruleText, bodyWidth - 12, 0).lines.length;
+        var readLeading = readSize * 14 / 12;
+        if (readLines * readLeading <= readRoom + 2 || readSize - 0.25 < 12) { ruleTextSize = readSize; textLineHeight = readLeading; maxLines = readLines; break; }
+      }
+      ctx.restore();
+    }
     drawOverflowFadeLabel(ctx, titleText, bodyX + 6, titleBandY + titleBandHeight / 2, titleTextWidth, {
       size: titleFontSize,
       color: card.comboDiscounted ? "#4d1814" : "#1a1410",
@@ -1899,12 +1996,13 @@ G.render.ui = G.render.ui || {};
     });
     ctx.save();
     if (isCombatHand) {
-      ctx.beginPath();ctx.rect(bodyX, textStartY - 1, bodyWidth, Math.max(0, y + height - 8 - textStartY));ctx.clip();
+      ctx.beginPath();ctx.rect(bodyX, textStartY - 1, bodyWidth, Math.max(0, (cardSeal && footerText ? bodyY + bodyHeight : y + height - 8) - textStartY));ctx.clip();
     }
     drawWrappedLabel(ctx, ruleText, bodyX + 6, textStartY, bodyWidth - 12, textLineHeight, {
       size: ruleTextSize,
       keywordColor: mechanicPalette.paper,
-      journeyTypeset: readingScale > 1 || isCombatHand,
+      keywordSpans: (card.referenceRules === 'kgame-wuxia-0.107.1-r8' || sourceCard && sourceCard.referenceRules === 'kgame-wuxia-0.107.1-r8') && window.KGameReadingClarity ? KGameReadingClarity.ranges : null,
+      journeyTypeset: useCardTypesetting,
       color: isRewardLayout ? "#17100c" : "#18120f",
       maxLines: maxLines,
       fadeOverflow: true,
@@ -1915,8 +2013,11 @@ G.render.ui = G.render.ui || {};
     });
     ctx.restore();
 
-    if (footerText) {
+    if (footerText || cardSeal) {
       var footerY = bodyY + bodyHeight + 6;
+      if (cardSeal) {
+        KGameCardSeals.tags(ctx, cardSeal, {x:bodyX,y:footerY,width:bodyWidth,height:footerHeight});
+      } else {
       var footerLineY = footerY + 0.5;
       ctx.save();
       ctx.strokeStyle = "rgba(112, 95, 76, 0.18)";
@@ -1938,6 +2039,7 @@ G.render.ui = G.render.ui || {};
         shadow: false,
         fontFamily: readableFontFamily
       });
+      }
     }
 
     if (card.comboTag) {

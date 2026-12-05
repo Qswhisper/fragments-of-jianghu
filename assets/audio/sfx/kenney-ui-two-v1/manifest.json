@@ -1,0 +1,58 @@
+{
+  "date": "2026-11-19",
+  "status": "Two interface sounds: ordinary click and confirmation.",
+  "author": "Kenney Vleugels",
+  "sourcePage": "https://kenney.nl/assets/ui-audio",
+  "license": "CC0 1.0",
+  "sourceArchive": "local-production-source:kenney-ui.zip",
+  "sourceArchiveSha256": "946fc23a63d535d693eb31b2eabb80c8c28d6351e2186b344ceb71b2cb1d5eb6",
+  "roles": "All ordinary/select/return/page/open/toggle/reject/target controls reuse click1. Explicit confirm and end-turn reuse click2. No pitch or speed differences.",
+  "volumeBasis": "Asset volume compensates for the existing 0.82 SFX bus; master volume 0.8 and SFX volume 1.",
+  "classSoundStatus": "Class-selection sounds are listed in class-selection-stock-v1.",
+  "assets": [
+    {
+      "id": "ui-press",
+      "file": "assets/audio/sfx/kenney-ui-two-v1/click1.ogg",
+      "source": "local-production-source:click1.ogg",
+      "sourcePage": "https://kenney.nl/assets/ui-audio",
+      "author": "Kenney Vleugels",
+      "license": "CC0 1.0",
+      "sha256": "59175ac17cd49a68dd736285738441287636112a84a6f7ce0d89921bda5a5360",
+      "bytes": 4983,
+      "roles": [
+        "ui_press",
+        "ui_soft",
+        "ui_select",
+        "ui_toggle",
+        "ui_return",
+        "ui_page",
+        "card_inspect",
+        "ui_reject",
+        "ui_target"
+      ],
+      "playbackRate": 1,
+      "standaloneVolume": 0.7408,
+      "engineVolume": 0.90341463,
+      "processing": "none; original OGG bytes; playback volume only"
+    },
+    {
+      "id": "ui-confirm",
+      "file": "assets/audio/sfx/kenney-ui-two-v1/click2.ogg",
+      "source": "local-production-source:click2.ogg",
+      "sourcePage": "https://kenney.nl/assets/ui-audio",
+      "author": "Kenney Vleugels",
+      "license": "CC0 1.0",
+      "sha256": "c394b46bc6737f7f7edfbfa3031ce621b7a43d498d456d6198364eee9cd3e306",
+      "bytes": 4656,
+      "roles": [
+        "ui_confirm",
+        "turn_confirm"
+      ],
+      "playbackRate": 1,
+      "standaloneVolume": 0.42272,
+      "engineVolume": 0.5155122,
+      "processing": "none; original OGG bytes; playback volume only"
+    }
+  ],
+  "provenanceRecordSha256": "045baaf520c328de866d5801f68977b7938749fc61131392970494347f6831ac"
+}

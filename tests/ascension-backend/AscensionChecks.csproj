@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><AssemblyName>KGame.Rebuild</AssemblyName></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../rebuild/runtime/KGame.Runtime.csproj" />
+    <Compile Include="../../rebuild/engine/BalancePolicy.cs" Link="BalancePolicy.cs" />
+    <Compile Include="../../rebuild/engine/BalanceModels.cs" Link="BalanceModels.cs" />
+  </ItemGroup>
+</Project>

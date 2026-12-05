@@ -1,0 +1,3782 @@
+{
+  "schema": 1,
+  "rules": "kgame-wuxia-0.107.1-r1",
+  "cards": {
+    "1": {
+      "key": "ABRASIVE",
+      "art": "blade_rain_cut",
+      "path": "assets/art/revision-20261008/cards/blade_rain_cut.png"
+    },
+    "2": {
+      "key": "ACCELERANT",
+      "art": "dirty_poison_nail",
+      "path": "assets/art/revision-20261008/cards/dirty_poison_nail.png"
+    },
+    "3": {
+      "key": "ACCURACY",
+      "art": "dirty_sleeve_needle",
+      "path": "assets/art/revision-20261008/cards/dirty_sleeve_needle.png"
+    },
+    "4": {
+      "key": "ACROBATICS",
+      "art": "combo_short_guard",
+      "path": "assets/art/revision-20261008/cards/combo_short_guard.png"
+    },
+    "6": {
+      "key": "ADRENALINE",
+      "art": "combo_short_guard",
+      "path": "assets/art/revision-20261008/cards/combo_short_guard.png"
+    },
+    "7": {
+      "key": "AFTERIMAGE",
+      "art": "iron_bridge_guard",
+      "path": "assets/art/revision-20261008/cards/iron_bridge_guard.png"
+    },
+    "9": {
+      "key": "AGGRESSION",
+      "art": "combo_short_guard",
+      "path": "assets/art/revision-20261008/cards/combo_short_guard.png"
+    },
+    "10": {
+      "key": "ALCHEMIZE",
+      "art": "dirty_dirty_hands",
+      "path": "assets/art/revision-20261008/cards/dirty_dirty_hands.png"
+    },
+    "13": {
+      "key": "ANGER",
+      "art": "combo_short_guard",
+      "path": "assets/art/revision-20261008/cards/combo_short_guard.png"
+    },
+    "14": {
+      "key": "ANOINTED",
+      "art": "combo_short_guard",
+      "path": "assets/art/revision-20261008/cards/combo_short_guard.png"
+    },
+    "15": {
+      "key": "ANTICIPATE",
+      "art": "iron_bridge_guard",
+      "path": "assets/art/revision-20261008/cards/iron_bridge_guard.png"
+    },
+    "16": {
+      "key": "APOTHEOSIS",
+      "art": "combo_short_guard",
+      "path": "assets/art/revision-20261008/cards/combo_short_guard.png"
+    },
+    "17": {
+      "key": "APPARITION",
+      "art": "blade_step_past",
+      "path": "assets/art/revision-20261008/cards/blade_step_past.png"
+    },
+    "18": {
+      "key": "ARMAMENTS",
+      "art": "combo_short_guard",
+      "path": "assets/art/revision-20261008/cards/combo_short_guard.png"
+    },
+    "20": {
+      "key": "ASHEN_STRIKE",
+      "art": "combo_short_guard",
+      "path": "assets/art/revision-20261008/cards/combo_short_guard.png"
+    },
+    "21": {
+      "key": "ASSASSINATE",
+      "art": "combo_short_guard",
+      "path": "assets/art/revision-20261008/cards/combo_short_guard.png"
+    },
+    "23": {
+      "key": "AUTOMATION",
+      "art": "combo_short_guard",
+      "path": "assets/art/revision-20261008/cards/combo_short_guard.png"
+    },
+    "24": {
+      "key": "BACKFLIP",
+      "art": "iron_bridge_guard",
+      "path": "assets/art/revision-20261008/cards/iron_bridge_guard.png"
+    },
+    "25": {
+      "key": "BACKSTAB",
+      "art": "combo_short_guard",
+      "path": "assets/art/revision-20261008/cards/combo_short_guard.png"
+    },
+    "29": {
+      "key": "BARRICADE",
+      "art": "iron_bell_gate",
+      "path": "assets/art/revision-20261008/cards/iron_bell_gate.png"
+    },
+    "30": {
+      "key": "BASH",
+      "art": "iron_bone_break",
+      "path": "assets/cards/iron_bone_break_technique_20260330_v5.png"
+    },
+    "31": {
+      "key": "BATTLE_TRANCE",
+      "art": "combo_short_guard",
+      "path": "assets/art/revision-20261008/cards/combo_short_guard.png"
+    },
+    "34": {
+      "key": "BEAT_DOWN",
+      "art": "combo_follow_knee",
+      "path": "assets/art/revision-20261008/cards/combo_follow_knee.png"
+    },
+    "36": {
+      "key": "BECKON",
+      "art": "blade_sacrifice",
+      "path": "assets/cards/blade_sacrifice_woodcut_20260929_v1.png"
+    },
+    "42": {
+      "key": "BLADE_DANCE",
+      "art": "dirty_hidden_blade",
+      "path": "assets/cards/dirty_hidden_blade_technique_20260330_v5.png"
+    },
+    "43": {
+      "key": "BLADE_OF_INK",
+      "art": "dirty_sleeve_needle",
+      "path": "assets/art/revision-20261008/cards/dirty_sleeve_needle.png"
+    },
+    "45": {
+      "key": "BLOODLETTING",
+      "art": "blade_life_trade",
+      "path": "assets/art/revision-20261008/cards/blade_life_trade.png"
+    },
+    "46": {
+      "key": "BLOOD_WALL",
+      "art": "blade_life_trade",
+      "path": "assets/art/revision-20261008/cards/blade_life_trade.png"
+    },
+    "47": {
+      "key": "BLUDGEON",
+      "art": "blade_quick_cut",
+      "path": "assets/cards/blade_quick_cut_technique_20260330_v5.png"
+    },
+    "48": {
+      "key": "BLUR",
+      "art": "iron_bridge_guard",
+      "path": "assets/art/revision-20261008/cards/iron_bridge_guard.png"
+    },
+    "50": {
+      "key": "BODY_SLAM",
+      "art": "iron_body_ram",
+      "path": "assets/art/revision-20261008/cards/iron_body_ram.png"
+    },
+    "51": {
+      "key": "BOLAS",
+      "art": "dirty_sleeve_needle",
+      "path": "assets/art/revision-20261008/cards/dirty_sleeve_needle.png"
+    },
+    "57": {
+      "key": "BOUNCING_FLASK",
+      "art": "dirty_poison_nail",
+      "path": "assets/art/revision-20261008/cards/dirty_poison_nail.png"
+    },
+    "58": {
+      "key": "BRAND",
+      "art": "blade_life_trade",
+      "path": "assets/art/revision-20261008/cards/blade_life_trade.png"
+    },
+    "59": {
+      "key": "BREAK",
+      "art": "blade_quick_cut",
+      "path": "assets/cards/blade_quick_cut_technique_20260330_v5.png"
+    },
+    "60": {
+      "key": "BREAKTHROUGH",
+      "art": "blade_life_trade",
+      "path": "assets/art/revision-20261008/cards/blade_life_trade.png"
+    },
+    "61": {
+      "key": "BRIGHTEST_FLAME",
+      "art": "blade_life_trade",
+      "path": "assets/art/revision-20261008/cards/blade_life_trade.png"
+    },
+    "62": {
+      "key": "BUBBLE_BUBBLE",
+      "art": "dirty_poison_nail",
+      "path": "assets/art/revision-20261008/cards/dirty_poison_nail.png"
+    },
+    "65": {
+      "key": "BULLET_TIME",
+      "art": "combo_short_guard",
+      "path": "assets/art/revision-20261008/cards/combo_short_guard.png"
+    },
+    "66": {
+      "key": "BULLY",
+      "art": "blade_chase_life",
+      "path": "assets/art/revision-20261008/cards/blade_chase_life.png"
+    },
+    "69": {
+      "key": "BURNING_PACT",
+      "art": "combo_short_guard",
+      "path": "assets/art/revision-20261008/cards/combo_short_guard.png"
+    },
+    "70": {
+      "key": "BURST",
+      "art": "combo_follow_knee",
+      "path": "assets/art/revision-20261008/cards/combo_follow_knee.png"
+    },
+    "72": {
+      "key": "BYRD_SWOOP",
+      "art": "dirty_sleeve_needle",
+      "path": "assets/art/revision-20261008/cards/dirty_sleeve_needle.png"
+    },
+    "73": {
+      "key": "CALAMITY",
+      "art": "combo_follow_knee",
+      "path": "assets/art/revision-20261008/cards/combo_follow_knee.png"
+    },
+    "75": {
+      "key": "CALCULATED_GAMBLE",
+      "art": "combo_short_guard",
+      "path": "assets/art/revision-20261008/cards/combo_short_guard.png"
+    },
+    "77": {
+      "key": "CALTROPS",
+      "art": "blade_rain_cut",
+      "path": "assets/art/revision-20261008/cards/blade_rain_cut.png"
+    },
+    "80": {
+      "key": "CATASTROPHE",
+      "art": "combo_follow_knee",
+      "path": "assets/art/revision-20261008/cards/combo_follow_knee.png"
+    },
+    "87": {
+      "key": "CINDER",
+      "art": "combo_short_guard",
+      "path": "assets/art/revision-20261008/cards/combo_short_guard.png"
+    },
+    "88": {
+      "key": "CLASH",
+      "art": "blade_chase_life",
+      "path": "assets/art/revision-20261008/cards/blade_chase_life.png"
+    },
+    "91": {
+      "key": "CLOAK_AND_DAGGER",
+      "art": "dirty_sleeve_needle",
+      "path": "assets/art/revision-20261008/cards/dirty_sleeve_needle.png"
+    },
+    "95": {
+      "key": "COLOSSUS",
+      "art": "blade_chase_life",
+      "path": "assets/art/revision-20261008/cards/blade_chase_life.png"
+    },
+    "99": {
+      "key": "CONFLAGRATION",
+      "art": "blade_rain_cut",
+      "path": "assets/art/revision-20261008/cards/blade_rain_cut.png"
+    },
+    "106": {
+      "key": "CORROSIVE_WAVE",
+      "art": "dirty_lime_throw",
+      "path": "assets/cards/dirty_lime_throw_technique_20260330_v5.png"
+    },
+    "107": {
+      "key": "CORRUPTION",
+      "art": "combo_short_guard",
+      "path": "assets/art/revision-20261008/cards/combo_short_guard.png"
+    },
+    "113": {
+      "key": "CRIMSON_MANTLE",
+      "art": "blade_life_trade",
+      "path": "assets/art/revision-20261008/cards/blade_life_trade.png"
+    },
+    "114": {
+      "key": "CRUELTY",
+      "art": "blade_chase_life",
+      "path": "assets/art/revision-20261008/cards/blade_chase_life.png"
+    },
+    "116": {
+      "key": "DAGGER_SPRAY",
+      "art": "blade_rain_cut",
+      "path": "assets/art/revision-20261008/cards/blade_rain_cut.png"
+    },
+    "117": {
+      "key": "DAGGER_THROW",
+      "art": "combo_follow_knee",
+      "path": "assets/art/revision-20261008/cards/combo_follow_knee.png"
+    },
+    "119": {
+      "key": "DARK_EMBRACE",
+      "art": "combo_short_guard",
+      "path": "assets/art/revision-20261008/cards/combo_short_guard.png"
+    },
+    "121": {
+      "key": "DARK_SHACKLES",
+      "art": "dirty_lime_throw",
+      "path": "assets/cards/dirty_lime_throw_technique_20260330_v5.png"
+    },
+    "122": {
+      "key": "DASH",
+      "art": "iron_bridge_guard",
+      "path": "assets/art/revision-20261008/cards/iron_bridge_guard.png"
+    },
+    "123": {
+      "key": "DEADLY_POISON",
+      "art": "dirty_poison_nail",
+      "path": "assets/art/revision-20261008/cards/dirty_poison_nail.png"
+    },
+    "128": {
+      "key": "DEBRIS",
+      "art": "blade_sacrifice",
+      "path": "assets/cards/blade_sacrifice_woodcut_20260929_v1.png"
+    },
+    "131": {
+      "key": "DEFEND_IRONCLAD",
+      "art": "iron_bridge_guard",
+      "path": "assets/art/revision-20261008/cards/iron_bridge_guard.png"
+    },
+    "134": {
+      "key": "DEFEND_SILENT",
+      "art": "combo_short_guard",
+      "path": "assets/art/revision-20261008/cards/combo_short_guard.png"
+    },
+    "136": {
+      "key": "DEFLECT",
+      "art": "iron_bridge_guard",
+      "path": "assets/art/revision-20261008/cards/iron_bridge_guard.png"
+    },
+    "141": {
+      "key": "DEMON_FORM",
+      "art": "iron_bridge_guard",
+      "path": "assets/art/revision-20261008/cards/iron_bridge_guard.png"
+    },
+    "146": {
+      "key": "DISCOVERY",
+      "art": "combo_follow_knee",
+      "path": "assets/art/revision-20261008/cards/combo_follow_knee.png"
+    },
+    "147": {
+      "key": "DISMANTLE",
+      "art": "blade_chase_life",
+      "path": "assets/art/revision-20261008/cards/blade_chase_life.png"
+    },
+    "148": {
+      "key": "DISTRACTION",
+      "art": "combo_follow_knee",
+      "path": "assets/art/revision-20261008/cards/combo_follow_knee.png"
+    },
+    "149": {
+      "key": "DODGE_AND_ROLL",
+      "art": "iron_bridge_guard",
+      "path": "assets/art/revision-20261008/cards/iron_bridge_guard.png"
+    },
+    "150": {
+      "key": "DOMINATE",
+      "art": "blade_chase_life",
+      "path": "assets/art/revision-20261008/cards/blade_chase_life.png"
+    },
+    "153": {
+      "key": "DRAMATIC_ENTRANCE",
+      "art": "blade_rain_cut",
+      "path": "assets/art/revision-20261008/cards/blade_rain_cut.png"
+    },
+    "155": {
+      "key": "DRUM_OF_BATTLE",
+      "art": "combo_short_guard",
+      "path": "assets/art/revision-20261008/cards/combo_short_guard.png"
+    },
+    "157": {
+      "key": "DUAL_WIELD",
+      "art": "combo_follow_knee",
+      "path": "assets/art/revision-20261008/cards/combo_follow_knee.png"
+    },
+    "160": {
+      "key": "ECHOING_SLASH",
+      "art": "blade_rain_cut",
+      "path": "assets/art/revision-20261008/cards/blade_rain_cut.png"
+    },
+    "165": {
+      "key": "ENLIGHTENMENT",
+      "art": "combo_short_guard",
+      "path": "assets/art/revision-20261008/cards/combo_short_guard.png"
+    },
+    "166": {
+      "key": "ENTHRALLED",
+      "art": "blade_sacrifice",
+      "path": "assets/cards/blade_sacrifice_woodcut_20260929_v1.png"
+    },
+    "167": {
+      "key": "ENTRENCH",
+      "art": "iron_monument_hammer",
+      "path": "assets/cards/iron_monument_hammer_technique_20260331_v6.png"
+    },
+    "168": {
+      "key": "ENTROPY",
+      "art": "combo_follow_knee",
+      "path": "assets/art/revision-20261008/cards/combo_follow_knee.png"
+    },
+    "169": {
+      "key": "ENVENOM",
+      "art": "dirty_poison_nail",
+      "path": "assets/art/revision-20261008/cards/dirty_poison_nail.png"
+    },
+    "170": {
+      "key": "EQUILIBRIUM",
+      "art": "iron_bridge_guard",
+      "path": "assets/art/revision-20261008/cards/iron_bridge_guard.png"
+    },
+    "172": {
+      "key": "ESCAPE_PLAN",
+      "art": "iron_bridge_guard",
+      "path": "assets/art/revision-20261008/cards/iron_bridge_guard.png"
+    },
+    "173": {
+      "key": "ETERNAL_ARMOR",
+      "art": "iron_bridge_guard",
+      "path": "assets/art/revision-20261008/cards/iron_bridge_guard.png"
+    },
+    "174": {
+      "key": "EVIL_EYE",
+      "art": "combo_short_guard",
+      "path": "assets/art/revision-20261008/cards/combo_short_guard.png"
+    },
+    "175": {
+      "key": "EXPECT_A_FIGHT",
+      "art": "combo_short_guard",
+      "path": "assets/art/revision-20261008/cards/combo_short_guard.png"
+    },
+    "176": {
+      "key": "EXPERTISE",
+      "art": "combo_short_guard",
+      "path": "assets/art/revision-20261008/cards/combo_short_guard.png"
+    },
+    "177": {
+      "key": "EXPOSE",
+      "art": "dirty_lime_throw",
+      "path": "assets/cards/dirty_lime_throw_technique_20260330_v5.png"
+    },
+    "178": {
+      "key": "EXTERMINATE",
+      "art": "blade_rain_cut",
+      "path": "assets/art/revision-20261008/cards/blade_rain_cut.png"
+    },
+    "180": {
+      "key": "FAN_OF_KNIVES",
+      "art": "dirty_sleeve_needle",
+      "path": "assets/art/revision-20261008/cards/dirty_sleeve_needle.png"
+    },
+    "181": {
+      "key": "FASTEN",
+      "art": "iron_bridge_guard",
+      "path": "assets/art/revision-20261008/cards/iron_bridge_guard.png"
+    },
+    "183": {
+      "key": "FEED",
+      "art": "blade_throat_seal",
+      "path": "assets/art/revision-20261008/cards/blade_throat_seal.png"
+    },
+    "184": {
+      "key": "FEEDING_FRENZY",
+      "art": "iron_bridge_guard",
+      "path": "assets/art/revision-20261008/cards/iron_bridge_guard.png"
+    },
+    "185": {
+      "key": "FEEL_NO_PAIN",
+      "art": "combo_short_guard",
+      "path": "assets/art/revision-20261008/cards/combo_short_guard.png"
+    },
+    "188": {
+      "key": "FIEND_FIRE",
+      "art": "combo_short_guard",
+      "path": "assets/art/revision-20261008/cards/combo_short_guard.png"
+    },
+    "189": {
+      "key": "FIGHT_ME",
+      "art": "iron_bridge_guard",
+      "path": "assets/art/revision-20261008/cards/iron_bridge_guard.png"
+    },
+    "191": {
+      "key": "FINESSE",
+      "art": "iron_bridge_guard",
+      "path": "assets/art/revision-20261008/cards/iron_bridge_guard.png"
+    },
+    "192": {
+      "key": "FINISHER",
+      "art": "blade_chase_life",
+      "path": "assets/art/revision-20261008/cards/blade_chase_life.png"
+    },
+    "193": {
+      "key": "FISTICUFFS",
+      "art": "iron_bridge_guard",
+      "path": "assets/art/revision-20261008/cards/iron_bridge_guard.png"
+    },
+    "195": {
+      "key": "FLAME_BARRIER",
+      "art": "blade_rain_cut",
+      "path": "assets/art/revision-20261008/cards/blade_rain_cut.png"
+    },
+    "197": {
+      "key": "FLASH_OF_STEEL",
+      "art": "combo_follow_knee",
+      "path": "assets/art/revision-20261008/cards/combo_follow_knee.png"
+    },
+    "199": {
+      "key": "FLECHETTES",
+      "art": "blade_chase_life",
+      "path": "assets/art/revision-20261008/cards/blade_chase_life.png"
+    },
+    "200": {
+      "key": "FLICK_FLACK",
+      "art": "blade_rain_cut",
+      "path": "assets/art/revision-20261008/cards/blade_rain_cut.png"
+    },
+    "202": {
+      "key": "FOOTWORK",
+      "art": "combo_side_step",
+      "path": "assets/art/revision-20261008/cards/combo_side_step.png"
+    },
+    "205": {
+      "key": "FORGOTTEN_RITUAL",
+      "art": "combo_short_guard",
+      "path": "assets/art/revision-20261008/cards/combo_short_guard.png"
+    },
+    "206": {
+      "key": "FRANTIC_ESCAPE",
+      "art": "blade_sacrifice",
+      "path": "assets/cards/blade_sacrifice_woodcut_20260929_v1.png"
+    },
+    "209": {
+      "key": "FUEL",
+      "art": "combo_short_guard",
+      "path": "assets/art/revision-20261008/cards/combo_short_guard.png"
+    },
+    "217": {
+      "key": "GIANT_ROCK",
+      "art": "dirty_sleeve_needle",
+      "path": "assets/art/revision-20261008/cards/dirty_sleeve_needle.png"
+    },
+    "225": {
+      "key": "GOLD_AXE",
+      "art": "blade_chase_life",
+      "path": "assets/art/revision-20261008/cards/blade_chase_life.png"
+    },
+    "226": {
+      "key": "GRAND_FINALE",
+      "art": "blade_chase_life",
+      "path": "assets/art/revision-20261008/cards/blade_chase_life.png"
+    },
+    "234": {
+      "key": "HAND_OF_GREED",
+      "art": "blade_throat_seal",
+      "path": "assets/art/revision-20261008/cards/blade_throat_seal.png"
+    },
+    "235": {
+      "key": "HAND_TRICK",
+      "art": "combo_short_guard",
+      "path": "assets/art/revision-20261008/cards/combo_short_guard.png"
+    },
+    "238": {
+      "key": "HAVOC",
+      "art": "combo_follow_knee",
+      "path": "assets/art/revision-20261008/cards/combo_follow_knee.png"
+    },
+    "239": {
+      "key": "HAZE",
+      "art": "combo_body_chain",
+      "path": "assets/art/revision-20261008/cards/combo_body_chain.png"
+    },
+    "240": {
+      "key": "HEADBUTT",
+      "art": "combo_follow_knee",
+      "path": "assets/art/revision-20261008/cards/combo_follow_knee.png"
+    },
+    "245": {
+      "key": "HELLO_WORLD",
+      "art": "combo_follow_knee",
+      "path": "assets/art/revision-20261008/cards/combo_follow_knee.png"
+    },
+    "246": {
+      "key": "HELLRAISER",
+      "art": "blade_strike",
+      "path": "assets/art/revision-20261008/cards/blade_strike.png"
+    },
+    "247": {
+      "key": "HEMOKINESIS",
+      "art": "blade_life_trade",
+      "path": "assets/art/revision-20261008/cards/blade_life_trade.png"
+    },
+    "249": {
+      "key": "HIDDEN_DAGGERS",
+      "art": "dirty_sleeve_needle",
+      "path": "assets/art/revision-20261008/cards/dirty_sleeve_needle.png"
+    },
+    "250": {
+      "key": "HIDDEN_GEM",
+      "art": "combo_follow_knee",
+      "path": "assets/art/revision-20261008/cards/combo_follow_knee.png"
+    },
+    "254": {
+      "key": "HOWL_FROM_BEYOND",
+      "art": "combo_body_chain",
+      "path": "assets/art/revision-20261008/cards/combo_body_chain.png"
+    },
+    "260": {
+      "key": "IMPATIENCE",
+      "art": "combo_short_guard",
+      "path": "assets/art/revision-20261008/cards/combo_short_guard.png"
+    },
+    "261": {
+      "key": "IMPERVIOUS",
+      "art": "iron_bridge_guard",
+      "path": "assets/art/revision-20261008/cards/iron_bridge_guard.png"
+    },
+    "262": {
+      "key": "INFERNAL_BLADE",
+      "art": "combo_follow_knee",
+      "path": "assets/art/revision-20261008/cards/combo_follow_knee.png"
+    },
+    "263": {
+      "key": "INFERNO",
+      "art": "blade_life_trade",
+      "path": "assets/art/revision-20261008/cards/blade_life_trade.png"
+    },
+    "264": {
+      "key": "INFINITE_BLADES",
+      "art": "dirty_sleeve_needle",
+      "path": "assets/art/revision-20261008/cards/dirty_sleeve_needle.png"
+    },
+    "265": {
+      "key": "INFLAME",
+      "art": "iron_bridge_guard",
+      "path": "assets/art/revision-20261008/cards/iron_bridge_guard.png"
+    },
+    "268": {
+      "key": "IRON_WAVE",
+      "art": "iron_bridge_guard",
+      "path": "assets/art/revision-20261008/cards/iron_bridge_guard.png"
+    },
+    "270": {
+      "key": "JACK_OF_ALL_TRADES",
+      "art": "combo_follow_knee",
+      "path": "assets/art/revision-20261008/cards/combo_follow_knee.png"
+    },
+    "271": {
+      "key": "JACKPOT",
+      "art": "combo_follow_knee",
+      "path": "assets/art/revision-20261008/cards/combo_follow_knee.png"
+    },
+    "272": {
+      "key": "JUGGERNAUT",
+      "art": "iron_counter_slam",
+      "path": "assets/art/revision-20261008/cards/iron_counter_slam.png"
+    },
+    "273": {
+      "key": "JUGGLING",
+      "art": "combo_follow_knee",
+      "path": "assets/art/revision-20261008/cards/combo_follow_knee.png"
+    },
+    "276": {
+      "key": "KNIFE_TRAP",
+      "art": "dirty_sleeve_needle",
+      "path": "assets/art/revision-20261008/cards/dirty_sleeve_needle.png"
+    },
+    "281": {
+      "key": "LEADING_STRIKE",
+      "art": "dirty_sleeve_needle",
+      "path": "assets/art/revision-20261008/cards/dirty_sleeve_needle.png"
+    },
+    "284": {
+      "key": "LEG_SWEEP",
+      "art": "iron_bridge_guard",
+      "path": "assets/art/revision-20261008/cards/iron_bridge_guard.png"
+    },
+    "289": {
+      "key": "LUMINESCE",
+      "art": "combo_short_guard",
+      "path": "assets/art/revision-20261008/cards/combo_short_guard.png"
+    },
+    "294": {
+      "key": "MALAISE",
+      "art": "dirty_lime_throw",
+      "path": "assets/cards/dirty_lime_throw_technique_20260330_v5.png"
+    },
+    "295": {
+      "key": "MANGLE",
+      "art": "dirty_lime_throw",
+      "path": "assets/cards/dirty_lime_throw_technique_20260330_v5.png"
+    },
+    "297": {
+      "key": "MASTER_OF_STRATEGY",
+      "art": "combo_short_guard",
+      "path": "assets/art/revision-20261008/cards/combo_short_guard.png"
+    },
+    "298": {
+      "key": "MASTER_PLANNER",
+      "art": "combo_short_guard",
+      "path": "assets/art/revision-20261008/cards/combo_short_guard.png"
+    },
+    "299": {
+      "key": "MAUL",
+      "art": "dirty_sleeve_needle",
+      "path": "assets/art/revision-20261008/cards/dirty_sleeve_needle.png"
+    },
+    "300": {
+      "key": "MAYHEM",
+      "art": "combo_follow_knee",
+      "path": "assets/art/revision-20261008/cards/combo_follow_knee.png"
+    },
+    "302": {
+      "key": "MEMENTO_MORI",
+      "art": "blade_chase_life",
+      "path": "assets/art/revision-20261008/cards/blade_chase_life.png"
+    },
+    "303": {
+      "key": "METAMORPHOSIS",
+      "art": "combo_follow_knee",
+      "path": "assets/art/revision-20261008/cards/combo_follow_knee.png"
+    },
+    "307": {
+      "key": "MIND_BLAST",
+      "art": "blade_chase_life",
+      "path": "assets/art/revision-20261008/cards/blade_chase_life.png"
+    },
+    "311": {
+      "key": "MIRAGE",
+      "art": "iron_bridge_guard",
+      "path": "assets/art/revision-20261008/cards/iron_bridge_guard.png"
+    },
+    "313": {
+      "key": "MOLTEN_FIST",
+      "art": "blade_chase_life",
+      "path": "assets/art/revision-20261008/cards/blade_chase_life.png"
+    },
+    "318": {
+      "key": "MURDER",
+      "art": "blade_chase_life",
+      "path": "assets/art/revision-20261008/cards/blade_chase_life.png"
+    },
+    "321": {
+      "key": "NEOWS_FURY",
+      "art": "blade_chase_life",
+      "path": "assets/art/revision-20261008/cards/blade_chase_life.png"
+    },
+    "323": {
+      "key": "NEUTRALIZE",
+      "art": "dirty_tendon_cut",
+      "path": "assets/cards/dirty_tendon_cut_technique_20260331_v6.png"
+    },
+    "325": {
+      "key": "NIGHTMARE",
+      "art": "combo_follow_knee",
+      "path": "assets/art/revision-20261008/cards/combo_follow_knee.png"
+    },
+    "327": {
+      "key": "NOSTALGIA",
+      "art": "combo_follow_knee",
+      "path": "assets/art/revision-20261008/cards/combo_follow_knee.png"
+    },
+    "328": {
+      "key": "NOT_YET",
+      "art": "iron_horse_stance",
+      "path": "assets/cards/iron_horse_stance_technique_20260401_v7.png"
+    },
+    "329": {
+      "key": "NOXIOUS_FUMES",
+      "art": "dirty_ground_lime",
+      "path": "assets/art/revision-20261008/cards/dirty_ground_lime.png"
+    },
+    "332": {
+      "key": "OFFERING",
+      "art": "blade_life_trade",
+      "path": "assets/art/revision-20261008/cards/blade_life_trade.png"
+    },
+    "333": {
+      "key": "OMNISLICE",
+      "art": "blade_rain_cut",
+      "path": "assets/art/revision-20261008/cards/blade_rain_cut.png"
+    },
+    "334": {
+      "key": "ONE_TWO_PUNCH",
+      "art": "combo_follow_knee",
+      "path": "assets/art/revision-20261008/cards/combo_follow_knee.png"
+    },
+    "336": {
+      "key": "OUTBREAK",
+      "art": "combo_body_chain",
+      "path": "assets/art/revision-20261008/cards/combo_body_chain.png"
+    },
+    "337": {
+      "key": "OUTMANEUVER",
+      "art": "combo_short_guard",
+      "path": "assets/art/revision-20261008/cards/combo_short_guard.png"
+    },
+    "339": {
+      "key": "PACTS_END",
+      "art": "combo_short_guard",
+      "path": "assets/art/revision-20261008/cards/combo_short_guard.png"
+    },
+    "342": {
+      "key": "PANACHE",
+      "art": "combo_body_chain",
+      "path": "assets/art/revision-20261008/cards/combo_body_chain.png"
+    },
+    "343": {
+      "key": "PANIC_BUTTON",
+      "art": "iron_bridge_guard",
+      "path": "assets/art/revision-20261008/cards/iron_bridge_guard.png"
+    },
+    "348": {
+      "key": "PECK",
+      "art": "dirty_sleeve_needle",
+      "path": "assets/art/revision-20261008/cards/dirty_sleeve_needle.png"
+    },
+    "349": {
+      "key": "PERFECTED_STRIKE",
+      "art": "blade_strike",
+      "path": "assets/art/revision-20261008/cards/blade_strike.png"
+    },
+    "350": {
+      "key": "PHANTOM_BLADES",
+      "art": "dirty_sleeve_needle",
+      "path": "assets/art/revision-20261008/cards/dirty_sleeve_needle.png"
+    },
+    "352": {
+      "key": "PIERCING_WAIL",
+      "art": "dirty_lime_throw",
+      "path": "assets/cards/dirty_lime_throw_technique_20260330_v5.png"
+    },
+    "353": {
+      "key": "PILLAGE",
+      "art": "combo_follow_knee",
+      "path": "assets/art/revision-20261008/cards/combo_follow_knee.png"
+    },
+    "355": {
+      "key": "PINPOINT",
+      "art": "blade_chase_life",
+      "path": "assets/art/revision-20261008/cards/blade_chase_life.png"
+    },
+    "356": {
+      "key": "POISONED_STAB",
+      "art": "dirty_poison_nail",
+      "path": "assets/art/revision-20261008/cards/dirty_poison_nail.png"
+    },
+    "358": {
+      "key": "POMMEL_STRIKE",
+      "art": "combo_follow_knee",
+      "path": "assets/art/revision-20261008/cards/combo_follow_knee.png"
+    },
+    "359": {
+      "key": "POUNCE",
+      "art": "iron_bridge_guard",
+      "path": "assets/art/revision-20261008/cards/iron_bridge_guard.png"
+    },
+    "360": {
+      "key": "PRECISE_CUT",
+      "art": "blade_chase_life",
+      "path": "assets/art/revision-20261008/cards/blade_chase_life.png"
+    },
+    "361": {
+      "key": "PREDATOR",
+      "art": "blade_chase_life",
+      "path": "assets/art/revision-20261008/cards/blade_chase_life.png"
+    },
+    "362": {
+      "key": "PREPARED",
+      "art": "combo_short_guard",
+      "path": "assets/art/revision-20261008/cards/combo_short_guard.png"
+    },
+    "363": {
+      "key": "PREP_TIME",
+      "art": "iron_bridge_guard",
+      "path": "assets/art/revision-20261008/cards/iron_bridge_guard.png"
+    },
+    "364": {
+      "key": "PRIMAL_FORCE",
+      "art": "combo_short_guard",
+      "path": "assets/art/revision-20261008/cards/combo_short_guard.png"
+    },
+    "365": {
+      "key": "PRODUCTION",
+      "art": "combo_short_guard",
+      "path": "assets/art/revision-20261008/cards/combo_short_guard.png"
+    },
+    "366": {
+      "key": "PROLONG",
+      "art": "iron_bridge_guard",
+      "path": "assets/art/revision-20261008/cards/iron_bridge_guard.png"
+    },
+    "369": {
+      "key": "PROWESS",
+      "art": "iron_bridge_guard",
+      "path": "assets/art/revision-20261008/cards/iron_bridge_guard.png"
+    },
+    "372": {
+      "key": "PURITY",
+      "art": "combo_short_guard",
+      "path": "assets/art/revision-20261008/cards/combo_short_guard.png"
+    },
+    "374": {
+      "key": "PYRE",
+      "art": "iron_bridge_guard",
+      "path": "assets/art/revision-20261008/cards/iron_bridge_guard.png"
+    },
+    "378": {
+      "key": "RAGE",
+      "art": "iron_bridge_guard",
+      "path": "assets/art/revision-20261008/cards/iron_bridge_guard.png"
+    },
+    "381": {
+      "key": "RAMPAGE",
+      "art": "combo_short_guard",
+      "path": "assets/art/revision-20261008/cards/combo_short_guard.png"
+    },
+    "388": {
+      "key": "REBOUND",
+      "art": "combo_follow_knee",
+      "path": "assets/art/revision-20261008/cards/combo_follow_knee.png"
+    },
+    "391": {
+      "key": "REFLEX",
+      "art": "combo_short_guard",
+      "path": "assets/art/revision-20261008/cards/combo_short_guard.png"
+    },
+    "393": {
+      "key": "RELAX",
+      "art": "iron_horse_stance",
+      "path": "assets/cards/iron_horse_stance_technique_20260401_v7.png"
+    },
+    "394": {
+      "key": "REND",
+      "art": "blade_chase_life",
+      "path": "assets/art/revision-20261008/cards/blade_chase_life.png"
+    },
+    "396": {
+      "key": "RESTLESSNESS",
+      "art": "combo_short_guard",
+      "path": "assets/art/revision-20261008/cards/combo_short_guard.png"
+    },
+    "397": {
+      "key": "RICOCHET",
+      "art": "blade_rain_cut",
+      "path": "assets/art/revision-20261008/cards/blade_rain_cut.png"
+    },
+    "399": {
+      "key": "RIP_AND_TEAR",
+      "art": "blade_rain_cut",
+      "path": "assets/art/revision-20261008/cards/blade_rain_cut.png"
+    },
+    "401": {
+      "key": "ROLLING_BOULDER",
+      "art": "combo_body_chain",
+      "path": "assets/art/revision-20261008/cards/combo_body_chain.png"
+    },
+    "404": {
+      "key": "RUPTURE",
+      "art": "blade_life_trade",
+      "path": "assets/art/revision-20261008/cards/blade_life_trade.png"
+    },
+    "406": {
+      "key": "SALVO",
+      "art": "combo_follow_knee",
+      "path": "assets/art/revision-20261008/cards/combo_follow_knee.png"
+    },
+    "407": {
+      "key": "SCARE",
+      "art": "dirty_lime_throw",
+      "path": "assets/cards/dirty_lime_throw_technique_20260330_v5.png"
+    },
+    "411": {
+      "key": "SCRAWL",
+      "art": "combo_short_guard",
+      "path": "assets/art/revision-20261008/cards/combo_short_guard.png"
+    },
+    "414": {
+      "key": "SECOND_WIND",
+      "art": "combo_short_guard",
+      "path": "assets/art/revision-20261008/cards/combo_short_guard.png"
+    },
+    "415": {
+      "key": "SECRET_TECHNIQUE",
+      "art": "combo_short_guard",
+      "path": "assets/art/revision-20261008/cards/combo_short_guard.png"
+    },
+    "416": {
+      "key": "SECRET_WEAPON",
+      "art": "combo_short_guard",
+      "path": "assets/art/revision-20261008/cards/combo_short_guard.png"
+    },
+    "417": {
+      "key": "SEEKER_STRIKE",
+      "art": "combo_follow_knee",
+      "path": "assets/art/revision-20261008/cards/combo_follow_knee.png"
+    },
+    "420": {
+      "key": "SERPENT_FORM",
+      "art": "combo_body_chain",
+      "path": "assets/art/revision-20261008/cards/combo_body_chain.png"
+    },
+    "421": {
+      "key": "SETUP_STRIKE",
+      "art": "iron_bridge_guard",
+      "path": "assets/art/revision-20261008/cards/iron_bridge_guard.png"
+    },
+    "424": {
+      "key": "SHADOWMELD",
+      "art": "iron_bridge_guard",
+      "path": "assets/art/revision-20261008/cards/iron_bridge_guard.png"
+    },
+    "426": {
+      "key": "SHADOW_STEP",
+      "art": "blade_chase_life",
+      "path": "assets/art/revision-20261008/cards/blade_chase_life.png"
+    },
+    "430": {
+      "key": "SHIV",
+      "art": "dirty_sleeve_needle",
+      "path": "assets/art/revision-20261008/cards/dirty_sleeve_needle.png"
+    },
+    "431": {
+      "key": "SHOCKWAVE",
+      "art": "dirty_lime_throw",
+      "path": "assets/cards/dirty_lime_throw_technique_20260330_v5.png"
+    },
+    "433": {
+      "key": "SHRUG_IT_OFF",
+      "art": "iron_bridge_guard",
+      "path": "assets/art/revision-20261008/cards/iron_bridge_guard.png"
+    },
+    "436": {
+      "key": "SKEWER",
+      "art": "blade_rain_cut",
+      "path": "assets/art/revision-20261008/cards/blade_rain_cut.png"
+    },
+    "439": {
+      "key": "SLICE",
+      "art": "blade_quick_cut",
+      "path": "assets/cards/blade_quick_cut_technique_20260330_v5.png"
+    },
+    "440": {
+      "key": "SLIMED",
+      "art": "dirty_ground_lime",
+      "path": "assets/art/revision-20261008/cards/dirty_ground_lime.png"
+    },
+    "442": {
+      "key": "SNAKEBITE",
+      "art": "dirty_poison_nail",
+      "path": "assets/art/revision-20261008/cards/dirty_poison_nail.png"
+    },
+    "451": {
+      "key": "SPEEDSTER",
+      "art": "combo_body_chain",
+      "path": "assets/art/revision-20261008/cards/combo_body_chain.png"
+    },
+    "454": {
+      "key": "SPITE",
+      "art": "blade_life_trade",
+      "path": "assets/art/revision-20261008/cards/blade_life_trade.png"
+    },
+    "455": {
+      "key": "SPLASH",
+      "art": "combo_follow_knee",
+      "path": "assets/art/revision-20261008/cards/combo_follow_knee.png"
+    },
+    "457": {
+      "key": "SPORE_MIND",
+      "art": "blade_sacrifice",
+      "path": "assets/cards/blade_sacrifice_woodcut_20260929_v1.png"
+    },
+    "459": {
+      "key": "SQUASH",
+      "art": "blade_quick_cut",
+      "path": "assets/cards/blade_quick_cut_technique_20260330_v5.png"
+    },
+    "461": {
+      "key": "STACK",
+      "art": "iron_bridge_guard",
+      "path": "assets/art/revision-20261008/cards/iron_bridge_guard.png"
+    },
+    "462": {
+      "key": "STAMPEDE",
+      "art": "combo_follow_knee",
+      "path": "assets/art/revision-20261008/cards/combo_follow_knee.png"
+    },
+    "464": {
+      "key": "STOKE",
+      "art": "combo_follow_knee",
+      "path": "assets/art/revision-20261008/cards/combo_follow_knee.png"
+    },
+    "465": {
+      "key": "STOMP",
+      "art": "blade_chase_life",
+      "path": "assets/art/revision-20261008/cards/blade_chase_life.png"
+    },
+    "466": {
+      "key": "STONE_ARMOR",
+      "art": "iron_bridge_guard",
+      "path": "assets/art/revision-20261008/cards/iron_bridge_guard.png"
+    },
+    "468": {
+      "key": "STORM_OF_STEEL",
+      "art": "dirty_sleeve_needle",
+      "path": "assets/art/revision-20261008/cards/dirty_sleeve_needle.png"
+    },
+    "469": {
+      "key": "STRANGLE",
+      "art": "combo_body_chain",
+      "path": "assets/art/revision-20261008/cards/combo_body_chain.png"
+    },
+    "470": {
+      "key": "STRATAGEM",
+      "art": "combo_short_guard",
+      "path": "assets/art/revision-20261008/cards/combo_short_guard.png"
+    },
+    "472": {
+      "key": "STRIKE_IRONCLAD",
+      "art": "blade_strike",
+      "path": "assets/art/revision-20261008/cards/blade_strike.png"
+    },
+    "475": {
+      "key": "STRIKE_SILENT",
+      "art": "dirty_hidden_blade",
+      "path": "assets/cards/dirty_hidden_blade_technique_20260330_v5.png"
+    },
+    "477": {
+      "key": "SUCKER_PUNCH",
+      "art": "blade_quick_cut",
+      "path": "assets/cards/blade_quick_cut_technique_20260330_v5.png"
+    },
+    "482": {
+      "key": "SUPPRESS",
+      "art": "blade_quick_cut",
+      "path": "assets/cards/blade_quick_cut_technique_20260330_v5.png"
+    },
+    "483": {
+      "key": "SURVIVOR",
+      "art": "combo_short_guard",
+      "path": "assets/art/revision-20261008/cards/combo_short_guard.png"
+    },
+    "486": {
+      "key": "SWORD_BOOMERANG",
+      "art": "blade_rain_cut",
+      "path": "assets/art/revision-20261008/cards/blade_rain_cut.png"
+    },
+    "490": {
+      "key": "TACTICIAN",
+      "art": "combo_short_guard",
+      "path": "assets/art/revision-20261008/cards/combo_short_guard.png"
+    },
+    "493": {
+      "key": "TAUNT",
+      "art": "iron_bridge_guard",
+      "path": "assets/art/revision-20261008/cards/iron_bridge_guard.png"
+    },
+    "494": {
+      "key": "TEAR_ASUNDER",
+      "art": "blade_life_trade",
+      "path": "assets/art/revision-20261008/cards/blade_life_trade.png"
+    },
+    "498": {
+      "key": "THE_BOMB",
+      "art": "dirty_ground_lime",
+      "path": "assets/art/revision-20261008/cards/dirty_ground_lime.png"
+    },
+    "500": {
+      "key": "THE_HUNT",
+      "art": "blade_throat_seal",
+      "path": "assets/art/revision-20261008/cards/blade_throat_seal.png"
+    },
+    "504": {
+      "key": "THINKING_AHEAD",
+      "art": "combo_short_guard",
+      "path": "assets/art/revision-20261008/cards/combo_short_guard.png"
+    },
+    "505": {
+      "key": "THRASH",
+      "art": "combo_short_guard",
+      "path": "assets/art/revision-20261008/cards/combo_short_guard.png"
+    },
+    "506": {
+      "key": "THRUMMING_HATCHET",
+      "art": "dirty_sleeve_needle",
+      "path": "assets/art/revision-20261008/cards/dirty_sleeve_needle.png"
+    },
+    "508": {
+      "key": "THUNDERCLAP",
+      "art": "blade_rain_cut",
+      "path": "assets/art/revision-20261008/cards/blade_rain_cut.png"
+    },
+    "510": {
+      "key": "TOOLS_OF_THE_TRADE",
+      "art": "combo_short_guard",
+      "path": "assets/art/revision-20261008/cards/combo_short_guard.png"
+    },
+    "511": {
+      "key": "TORIC_TOUGHNESS",
+      "art": "iron_bridge_guard",
+      "path": "assets/art/revision-20261008/cards/iron_bridge_guard.png"
+    },
+    "512": {
+      "key": "TOXIC",
+      "art": "blade_sacrifice",
+      "path": "assets/cards/blade_sacrifice_woodcut_20260929_v1.png"
+    },
+    "513": {
+      "key": "TRACKING",
+      "art": "blade_chase_life",
+      "path": "assets/art/revision-20261008/cards/blade_chase_life.png"
+    },
+    "516": {
+      "key": "TREMBLE",
+      "art": "dirty_lime_throw",
+      "path": "assets/cards/dirty_lime_throw_technique_20260330_v5.png"
+    },
+    "517": {
+      "key": "TRUE_GRIT",
+      "art": "combo_short_guard",
+      "path": "assets/art/revision-20261008/cards/combo_short_guard.png"
+    },
+    "519": {
+      "key": "TWIN_STRIKE",
+      "art": "blade_rain_cut",
+      "path": "assets/art/revision-20261008/cards/blade_rain_cut.png"
+    },
+    "521": {
+      "key": "ULTIMATE_DEFEND",
+      "art": "iron_bridge_guard",
+      "path": "assets/art/revision-20261008/cards/iron_bridge_guard.png"
+    },
+    "522": {
+      "key": "ULTIMATE_STRIKE",
+      "art": "blade_quick_cut",
+      "path": "assets/cards/blade_quick_cut_technique_20260330_v5.png"
+    },
+    "525": {
+      "key": "UNMOVABLE",
+      "art": "iron_bridge_guard",
+      "path": "assets/art/revision-20261008/cards/iron_bridge_guard.png"
+    },
+    "526": {
+      "key": "UNRELENTING",
+      "art": "iron_bridge_guard",
+      "path": "assets/art/revision-20261008/cards/iron_bridge_guard.png"
+    },
+    "527": {
+      "key": "UNTOUCHABLE",
+      "art": "combo_short_guard",
+      "path": "assets/art/revision-20261008/cards/combo_short_guard.png"
+    },
+    "528": {
+      "key": "UP_MY_SLEEVE",
+      "art": "dirty_sleeve_needle",
+      "path": "assets/art/revision-20261008/cards/dirty_sleeve_needle.png"
+    },
+    "529": {
+      "key": "UPPERCUT",
+      "art": "blade_quick_cut",
+      "path": "assets/cards/blade_quick_cut_technique_20260330_v5.png"
+    },
+    "533": {
+      "key": "VICIOUS",
+      "art": "blade_chase_life",
+      "path": "assets/art/revision-20261008/cards/blade_chase_life.png"
+    },
+    "535": {
+      "key": "VOLLEY",
+      "art": "blade_rain_cut",
+      "path": "assets/art/revision-20261008/cards/blade_rain_cut.png"
+    },
+    "537": {
+      "key": "WELL_LAID_PLANS",
+      "art": "combo_short_guard",
+      "path": "assets/art/revision-20261008/cards/combo_short_guard.png"
+    },
+    "538": {
+      "key": "WHIRLWIND",
+      "art": "blade_rain_cut",
+      "path": "assets/art/revision-20261008/cards/blade_rain_cut.png"
+    },
+    "539": {
+      "key": "WHISTLE",
+      "art": "blade_rain_cut",
+      "path": "assets/art/revision-20261008/cards/blade_rain_cut.png"
+    },
+    "541": {
+      "key": "WISH",
+      "art": "combo_short_guard",
+      "path": "assets/art/revision-20261008/cards/combo_short_guard.png"
+    },
+    "543": {
+      "key": "WRAITH_FORM",
+      "art": "combo_side_step",
+      "path": "assets/art/revision-20261008/cards/combo_side_step.png"
+    },
+    "546": {
+      "key": "CASCADE",
+      "art": "combo_follow_knee",
+      "path": "assets/art/revision-20261008/cards/combo_follow_knee.png"
+    },
+    "10001": {
+      "key": "ASCENDERS_BANE",
+      "art": "blade_sacrifice",
+      "path": "assets/cards/blade_sacrifice_woodcut_20260929_v1.png"
+    },
+    "10002": {
+      "key": "DAZED",
+      "art": "combo_short_guard",
+      "path": "assets/art/revision-20261008/cards/combo_short_guard.png"
+    },
+    "10008": {
+      "key": "INFECTION",
+      "art": "blade_sacrifice",
+      "path": "assets/cards/blade_sacrifice_woodcut_20260929_v1.png"
+    },
+    "10009": {
+      "key": "BURN",
+      "art": "blade_sacrifice",
+      "path": "assets/cards/blade_sacrifice_woodcut_20260929_v1.png"
+    },
+    "10010": {
+      "key": "DISINTEGRATION",
+      "art": "blade_sacrifice",
+      "path": "assets/cards/blade_sacrifice_woodcut_20260929_v1.png"
+    },
+    "10011": {
+      "key": "WOUND",
+      "art": "blade_sacrifice",
+      "path": "assets/cards/blade_sacrifice_woodcut_20260929_v1.png"
+    },
+    "10012": {
+      "key": "WITHER",
+      "art": "blade_sacrifice",
+      "path": "assets/cards/blade_sacrifice_woodcut_20260929_v1.png"
+    },
+    "10020": {
+      "key": "SPOILS_MAP",
+      "art": "blade_throat_seal",
+      "path": "assets/art/revision-20261008/cards/blade_throat_seal.png"
+    },
+    "10021": {
+      "key": "BAD_LUCK",
+      "art": "blade_sacrifice",
+      "path": "assets/cards/blade_sacrifice_woodcut_20260929_v1.png"
+    },
+    "10022": {
+      "key": "BYRDONIS_EGG",
+      "art": "combo_ground_burst",
+      "path": "assets/art/revision-20261008/cards/combo_ground_burst.png"
+    },
+    "10023": {
+      "key": "CLUMSY",
+      "art": "blade_sacrifice",
+      "path": "assets/cards/blade_sacrifice_woodcut_20260929_v1.png"
+    },
+    "10024": {
+      "key": "CURSE_OF_THE_BELL",
+      "art": "blade_sacrifice",
+      "path": "assets/cards/blade_sacrifice_woodcut_20260929_v1.png"
+    },
+    "10025": {
+      "key": "DEBT",
+      "art": "blade_sacrifice",
+      "path": "assets/cards/blade_sacrifice_woodcut_20260929_v1.png"
+    },
+    "10026": {
+      "key": "DECAY",
+      "art": "blade_sacrifice",
+      "path": "assets/cards/blade_sacrifice_woodcut_20260929_v1.png"
+    },
+    "10027": {
+      "key": "DOUBT",
+      "art": "blade_sacrifice",
+      "path": "assets/cards/blade_sacrifice_woodcut_20260929_v1.png"
+    },
+    "10028": {
+      "key": "FOLLY",
+      "art": "blade_sacrifice",
+      "path": "assets/cards/blade_sacrifice_woodcut_20260929_v1.png"
+    },
+    "10029": {
+      "key": "GREED",
+      "art": "blade_sacrifice",
+      "path": "assets/cards/blade_sacrifice_woodcut_20260929_v1.png"
+    },
+    "10030": {
+      "key": "GUILTY",
+      "art": "blade_sacrifice",
+      "path": "assets/cards/blade_sacrifice_woodcut_20260929_v1.png"
+    },
+    "10031": {
+      "key": "INJURY",
+      "art": "blade_sacrifice",
+      "path": "assets/cards/blade_sacrifice_woodcut_20260929_v1.png"
+    },
+    "10032": {
+      "key": "LANTERN_KEY",
+      "art": "blade_throat_seal",
+      "path": "assets/art/revision-20261008/cards/blade_throat_seal.png"
+    },
+    "10033": {
+      "key": "MIND_ROT",
+      "art": "blade_sacrifice",
+      "path": "assets/cards/blade_sacrifice_woodcut_20260929_v1.png"
+    },
+    "10034": {
+      "key": "NORMALITY",
+      "art": "blade_sacrifice",
+      "path": "assets/cards/blade_sacrifice_woodcut_20260929_v1.png"
+    },
+    "10035": {
+      "key": "POOR_SLEEP",
+      "art": "blade_sacrifice",
+      "path": "assets/cards/blade_sacrifice_woodcut_20260929_v1.png"
+    },
+    "10036": {
+      "key": "REGRET",
+      "art": "blade_sacrifice",
+      "path": "assets/cards/blade_sacrifice_woodcut_20260929_v1.png"
+    },
+    "10037": {
+      "key": "SHAME",
+      "art": "blade_sacrifice",
+      "path": "assets/cards/blade_sacrifice_woodcut_20260929_v1.png"
+    },
+    "10038": {
+      "key": "SLOTH",
+      "art": "blade_sacrifice",
+      "path": "assets/cards/blade_sacrifice_woodcut_20260929_v1.png"
+    },
+    "10039": {
+      "key": "SOOT",
+      "art": "blade_sacrifice",
+      "path": "assets/cards/blade_sacrifice_woodcut_20260929_v1.png"
+    },
+    "10040": {
+      "key": "VOID",
+      "art": "blade_sacrifice",
+      "path": "assets/cards/blade_sacrifice_woodcut_20260929_v1.png"
+    },
+    "10041": {
+      "key": "WASTE_AWAY",
+      "art": "blade_sacrifice",
+      "path": "assets/cards/blade_sacrifice_woodcut_20260929_v1.png"
+    },
+    "10042": {
+      "key": "WRITHE",
+      "art": "blade_sacrifice",
+      "path": "assets/cards/blade_sacrifice_woodcut_20260929_v1.png"
+    }
+  },
+  "relics": {
+    "1": {
+      "key": "AKABEKO",
+      "art": "beiyang_boots",
+      "path": "assets/ui/shop_relic_beiyang_boots_gpt15all_01.png"
+    },
+    "2": {
+      "key": "ALCHEMICAL_COFFER",
+      "art": "iron_canteen",
+      "path": "assets/ui/shop_relic_iron_canteen_gpt15all_01.png"
+    },
+    "3": {
+      "key": "AMETHYST_AUBERGINE",
+      "art": "heavy_money_bag",
+      "path": "assets/ui/shop_relic_heavy_money_bag_gpt15all_01.png"
+    },
+    "4": {
+      "key": "ANCHOR",
+      "art": "beiyang_boots",
+      "path": "assets/ui/shop_relic_beiyang_boots_gpt15all_01.png"
+    },
+    "5": {
+      "key": "ARCANE_SCROLL",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "6": {
+      "key": "ARCHAIC_TOOTH",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "7": {
+      "key": "ART_OF_WAR",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "8": {
+      "key": "ASTROLABE",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "9": {
+      "key": "BAG_OF_MARBLES",
+      "art": "beiyang_boots",
+      "path": "assets/ui/shop_relic_beiyang_boots_gpt15all_01.png"
+    },
+    "10": {
+      "key": "BAG_OF_PREPARATION",
+      "art": "heavy_money_bag",
+      "path": "assets/ui/shop_relic_heavy_money_bag_gpt15all_01.png",
+      "reuseStatus": "existing-object-category"
+    },
+    "11": {
+      "key": "BEATING_REMNANT",
+      "art": "rusty_mirror",
+      "path": "assets/ui/shop_relic_rusty_mirror_gpt15all_01.png"
+    },
+    "12": {
+      "key": "BEAUTIFUL_BRACELET",
+      "art": "whetstone",
+      "path": "assets/ui/shop_relic_whetstone_gpt15all_01.png"
+    },
+    "13": {
+      "key": "BELLOWS",
+      "art": "whetstone",
+      "path": "assets/ui/shop_relic_whetstone_gpt15all_01.png"
+    },
+    "14": {
+      "key": "BELT_BUCKLE",
+      "art": "rusty_mirror",
+      "path": "assets/ui/shop_relic_rusty_mirror_gpt15all_01.png"
+    },
+    "16": {
+      "key": "BIG_MUSHROOM",
+      "art": "blood_bandage",
+      "path": "assets/ui/shop_relic_blood_bandage_gpt15all_01.png"
+    },
+    "17": {
+      "key": "BIIIG_HUG",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "18": {
+      "key": "BING_BONG",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "19": {
+      "key": "BLACK_BLOOD",
+      "art": "blood_bandage",
+      "path": "assets/ui/shop_relic_blood_bandage_gpt15all_01.png"
+    },
+    "20": {
+      "key": "BLACK_STAR",
+      "art": "heavy_money_bag",
+      "path": "assets/ui/shop_relic_heavy_money_bag_gpt15all_01.png"
+    },
+    "21": {
+      "key": "BLESSED_ANTLER",
+      "art": "chipped_blade",
+      "path": "assets/ui/shop_relic_chipped_blade_gpt15all_01.png"
+    },
+    "22": {
+      "key": "BLOOD_SOAKED_ROSE",
+      "art": "chipped_blade",
+      "path": "assets/ui/shop_relic_chipped_blade_gpt15all_01.png"
+    },
+    "23": {
+      "key": "BLOOD_VIAL",
+      "art": "blood_bandage",
+      "path": "assets/ui/shop_relic_blood_bandage_gpt15all_01.png"
+    },
+    "25": {
+      "key": "BONE_TEA",
+      "art": "whetstone",
+      "path": "assets/ui/shop_relic_whetstone_gpt15all_01.png"
+    },
+    "27": {
+      "key": "BOOK_OF_FIVE_RINGS",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png",
+      "reuseStatus": "existing-object-category"
+    },
+    "29": {
+      "key": "BOOMING_CONCH",
+      "art": "beiyang_boots",
+      "path": "assets/ui/shop_relic_beiyang_boots_gpt15all_01.png"
+    },
+    "31": {
+      "key": "BOWLER_HAT",
+      "art": "heavy_money_bag",
+      "path": "assets/ui/shop_relic_heavy_money_bag_gpt15all_01.png"
+    },
+    "32": {
+      "key": "BREAD",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "33": {
+      "key": "BRILLIANT_SCARF",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "34": {
+      "key": "BRIMSTONE",
+      "art": "chipped_blade",
+      "path": "assets/ui/shop_relic_chipped_blade_gpt15all_01.png"
+    },
+    "35": {
+      "key": "BRONZE_SCALES",
+      "art": "chipped_blade",
+      "path": "assets/ui/shop_relic_chipped_blade_gpt15all_01.png"
+    },
+    "36": {
+      "key": "BURNING_BLOOD",
+      "art": "blood_bandage",
+      "path": "assets/ui/shop_relic_blood_bandage_gpt15all_01.png"
+    },
+    "37": {
+      "key": "BURNING_STICKS",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "38": {
+      "key": "BYRDPIP",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "39": {
+      "key": "CALLING_BELL",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "40": {
+      "key": "CANDELABRA",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "41": {
+      "key": "CAPTAINS_WHEEL",
+      "art": "rusty_mirror",
+      "path": "assets/ui/shop_relic_rusty_mirror_gpt15all_01.png"
+    },
+    "42": {
+      "key": "CAULDRON",
+      "art": "iron_canteen",
+      "path": "assets/ui/shop_relic_iron_canteen_gpt15all_01.png"
+    },
+    "43": {
+      "key": "CENTENNIAL_PUZZLE",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "44": {
+      "key": "CHANDELIER",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "45": {
+      "key": "CHARONS_ASHES",
+      "art": "sleeve_trigger",
+      "path": "assets/ui/shop_relic_sleeve_trigger_gpt15all_01.png"
+    },
+    "46": {
+      "key": "CHEMICAL_X",
+      "art": "lime_packet",
+      "path": "assets/ui/shop_relic_lime_packet_gpt15all_01.png",
+      "reuseStatus": "existing-object-category"
+    },
+    "47": {
+      "key": "CHOICES_PARADOX",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "48": {
+      "key": "CHOSEN_CHEESE",
+      "art": "blood_bandage",
+      "path": "assets/ui/shop_relic_blood_bandage_gpt15all_01.png"
+    },
+    "49": {
+      "key": "CIRCLET",
+      "art": "doomed_watch",
+      "path": "assets/ui/shop_relic_doomed_watch_gpt15all_01.png"
+    },
+    "50": {
+      "key": "CLAWS",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "51": {
+      "key": "CLOAK_CLASP",
+      "art": "rusty_mirror",
+      "path": "assets/ui/shop_relic_rusty_mirror_gpt15all_01.png"
+    },
+    "53": {
+      "key": "CROSSBOW",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "54": {
+      "key": "CURSED_PEARL",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "55": {
+      "key": "DARKSTONE_PERIAPT",
+      "art": "blood_bandage",
+      "path": "assets/ui/shop_relic_blood_bandage_gpt15all_01.png"
+    },
+    "57": {
+      "key": "DAUGHTER_OF_THE_WIND",
+      "art": "rusty_mirror",
+      "path": "assets/ui/shop_relic_rusty_mirror_gpt15all_01.png"
+    },
+    "58": {
+      "key": "DELICATE_FROND",
+      "art": "iron_canteen",
+      "path": "assets/ui/shop_relic_iron_canteen_gpt15all_01.png"
+    },
+    "59": {
+      "key": "DEMON_TONGUE",
+      "art": "blood_bandage",
+      "path": "assets/ui/shop_relic_blood_bandage_gpt15all_01.png"
+    },
+    "60": {
+      "key": "DIAMOND_DIADEM",
+      "art": "rusty_mirror",
+      "path": "assets/ui/shop_relic_rusty_mirror_gpt15all_01.png"
+    },
+    "61": {
+      "key": "DINGY_RUG",
+      "art": "heavy_money_bag",
+      "path": "assets/ui/shop_relic_heavy_money_bag_gpt15all_01.png"
+    },
+    "62": {
+      "key": "DISTINGUISHED_CAPE",
+      "art": "beiyang_boots",
+      "path": "assets/ui/shop_relic_beiyang_boots_gpt15all_01.png"
+    },
+    "65": {
+      "key": "DOLLYS_MIRROR",
+      "art": "rusty_mirror",
+      "path": "assets/ui/shop_relic_rusty_mirror_gpt15all_01.png",
+      "reuseStatus": "existing-object-category"
+    },
+    "66": {
+      "key": "DRAGON_FRUIT",
+      "art": "heavy_money_bag",
+      "path": "assets/ui/shop_relic_heavy_money_bag_gpt15all_01.png"
+    },
+    "67": {
+      "key": "DREAM_CATCHER",
+      "art": "settlement_map",
+      "path": "assets/ui/shop_relic_settlement_map_gpt15all_01.png"
+    },
+    "68": {
+      "key": "DRIFTWOOD",
+      "art": "heavy_money_bag",
+      "path": "assets/ui/shop_relic_heavy_money_bag_gpt15all_01.png"
+    },
+    "69": {
+      "key": "DUSTY_TOME",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "70": {
+      "key": "ECTOPLASM",
+      "art": "chipped_blade",
+      "path": "assets/ui/shop_relic_chipped_blade_gpt15all_01.png"
+    },
+    "71": {
+      "key": "ELECTRIC_SHRYMP",
+      "art": "whetstone",
+      "path": "assets/ui/shop_relic_whetstone_gpt15all_01.png"
+    },
+    "72": {
+      "key": "EMBER_TEA",
+      "art": "whetstone",
+      "path": "assets/ui/shop_relic_whetstone_gpt15all_01.png"
+    },
+    "74": {
+      "key": "EMPTY_CAGE",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "75": {
+      "key": "ETERNAL_FEATHER",
+      "art": "blood_bandage",
+      "path": "assets/ui/shop_relic_blood_bandage_gpt15all_01.png"
+    },
+    "76": {
+      "key": "FAKE_ANCHOR",
+      "art": "beiyang_boots",
+      "path": "assets/ui/shop_relic_beiyang_boots_gpt15all_01.png"
+    },
+    "77": {
+      "key": "FAKE_BLOOD_VIAL",
+      "art": "blood_bandage",
+      "path": "assets/ui/shop_relic_blood_bandage_gpt15all_01.png"
+    },
+    "78": {
+      "key": "FAKE_HAPPY_FLOWER",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "79": {
+      "key": "FAKE_LEES_WAFFLE",
+      "art": "blood_bandage",
+      "path": "assets/ui/shop_relic_blood_bandage_gpt15all_01.png"
+    },
+    "80": {
+      "key": "FAKE_MANGO",
+      "art": "blood_bandage",
+      "path": "assets/ui/shop_relic_blood_bandage_gpt15all_01.png"
+    },
+    "81": {
+      "key": "FAKE_MERCHANTS_RUG",
+      "art": "doomed_watch",
+      "path": "assets/ui/shop_relic_doomed_watch_gpt15all_01.png"
+    },
+    "82": {
+      "key": "FAKE_ORICHALCUM",
+      "art": "rusty_mirror",
+      "path": "assets/ui/shop_relic_rusty_mirror_gpt15all_01.png"
+    },
+    "83": {
+      "key": "FAKE_SNECKO_EYE",
+      "art": "chipped_blade",
+      "path": "assets/ui/shop_relic_chipped_blade_gpt15all_01.png"
+    },
+    "84": {
+      "key": "FAKE_STRIKE_DUMMY",
+      "art": "whetstone",
+      "path": "assets/ui/shop_relic_whetstone_gpt15all_01.png"
+    },
+    "85": {
+      "key": "FAKE_VENERABLE_TEA_SET",
+      "art": "settlement_map",
+      "path": "assets/ui/shop_relic_settlement_map_gpt15all_01.png"
+    },
+    "87": {
+      "key": "FESTIVE_POPPER",
+      "art": "burning_liquor",
+      "path": "assets/ui/shop_relic_burning_liquor_gpt15all_01.png"
+    },
+    "88": {
+      "key": "FIDDLE",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "89": {
+      "key": "FISHING_ROD",
+      "art": "whetstone",
+      "path": "assets/ui/shop_relic_whetstone_gpt15all_01.png"
+    },
+    "90": {
+      "key": "FORGOTTEN_SOUL",
+      "art": "sleeve_trigger",
+      "path": "assets/ui/shop_relic_sleeve_trigger_gpt15all_01.png"
+    },
+    "91": {
+      "key": "FRAGRANT_MUSHROOM",
+      "art": "blood_bandage",
+      "path": "assets/ui/shop_relic_blood_bandage_gpt15all_01.png"
+    },
+    "92": {
+      "key": "FRESNEL_LENS",
+      "art": "whetstone",
+      "path": "assets/ui/shop_relic_whetstone_gpt15all_01.png"
+    },
+    "93": {
+      "key": "FROZEN_EGG",
+      "art": "whetstone",
+      "path": "assets/ui/shop_relic_whetstone_gpt15all_01.png"
+    },
+    "97": {
+      "key": "GAMBLING_CHIP",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "98": {
+      "key": "GAME_PIECE",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "99": {
+      "key": "GHOST_SEED",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "100": {
+      "key": "GIRYA",
+      "art": "settlement_map",
+      "path": "assets/ui/shop_relic_settlement_map_gpt15all_01.png"
+    },
+    "101": {
+      "key": "GLASS_EYE",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "102": {
+      "key": "GLITTER",
+      "art": "heavy_money_bag",
+      "path": "assets/ui/shop_relic_heavy_money_bag_gpt15all_01.png"
+    },
+    "103": {
+      "key": "GNARLED_HAMMER",
+      "art": "whetstone",
+      "path": "assets/ui/shop_relic_whetstone_gpt15all_01.png"
+    },
+    "104": {
+      "key": "GOLDEN_COMPASS",
+      "art": "settlement_map",
+      "path": "assets/ui/shop_relic_settlement_map_gpt15all_01.png"
+    },
+    "105": {
+      "key": "GOLDEN_PEARL",
+      "art": "heavy_money_bag",
+      "path": "assets/ui/shop_relic_heavy_money_bag_gpt15all_01.png"
+    },
+    "107": {
+      "key": "GORGET",
+      "art": "beiyang_boots",
+      "path": "assets/ui/shop_relic_beiyang_boots_gpt15all_01.png"
+    },
+    "108": {
+      "key": "GREMLIN_HORN",
+      "art": "whetstone",
+      "path": "assets/ui/shop_relic_whetstone_gpt15all_01.png"
+    },
+    "109": {
+      "key": "HAND_DRILL",
+      "art": "whetstone",
+      "path": "assets/ui/shop_relic_whetstone_gpt15all_01.png"
+    },
+    "110": {
+      "key": "HAPPY_FLOWER",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "111": {
+      "key": "HEFTY_TABLET",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "112": {
+      "key": "HELICAL_DART",
+      "art": "whetstone",
+      "path": "assets/ui/shop_relic_whetstone_gpt15all_01.png"
+    },
+    "113": {
+      "key": "HISTORY_COURSE",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "114": {
+      "key": "HORN_CLEAT",
+      "art": "rusty_mirror",
+      "path": "assets/ui/shop_relic_rusty_mirror_gpt15all_01.png"
+    },
+    "115": {
+      "key": "ICE_CREAM",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "117": {
+      "key": "INTIMIDATING_HELMET",
+      "art": "rusty_mirror",
+      "path": "assets/ui/shop_relic_rusty_mirror_gpt15all_01.png"
+    },
+    "118": {
+      "key": "IRON_CLUB",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "120": {
+      "key": "JEWELED_MASK",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "121": {
+      "key": "JEWELRY_BOX",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "122": {
+      "key": "JOSS_PAPER",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "123": {
+      "key": "JUZU_BRACELET",
+      "art": "settlement_map",
+      "path": "assets/ui/shop_relic_settlement_map_gpt15all_01.png"
+    },
+    "125": {
+      "key": "KIFUDA",
+      "art": "whetstone",
+      "path": "assets/ui/shop_relic_whetstone_gpt15all_01.png"
+    },
+    "126": {
+      "key": "KUNAI",
+      "art": "rusty_mirror",
+      "path": "assets/ui/shop_relic_rusty_mirror_gpt15all_01.png"
+    },
+    "127": {
+      "key": "KUSARIGAMA",
+      "art": "sleeve_trigger",
+      "path": "assets/ui/shop_relic_sleeve_trigger_gpt15all_01.png"
+    },
+    "128": {
+      "key": "LANTERN",
+      "art": "unillustrated",
+      "path": "assets/ui/ui_torn_rice_paper_overlay_gpt4ovip_transparent_cropped_01.png",
+      "reuseStatus": "paper-label-awaiting-dedicated-art"
+    },
+    "129": {
+      "key": "LARGE_CAPSULE",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "130": {
+      "key": "LASTING_CANDY",
+      "art": "heavy_money_bag",
+      "path": "assets/ui/shop_relic_heavy_money_bag_gpt15all_01.png"
+    },
+    "131": {
+      "key": "LAVA_LAMP",
+      "art": "heavy_money_bag",
+      "path": "assets/ui/shop_relic_heavy_money_bag_gpt15all_01.png"
+    },
+    "132": {
+      "key": "LAVA_ROCK",
+      "art": "heavy_money_bag",
+      "path": "assets/ui/shop_relic_heavy_money_bag_gpt15all_01.png"
+    },
+    "133": {
+      "key": "LEAD_PAPERWEIGHT",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "134": {
+      "key": "LEAFY_POULTICE",
+      "art": "blood_bandage",
+      "path": "assets/ui/shop_relic_blood_bandage_gpt15all_01.png",
+      "reuseStatus": "existing-object-category"
+    },
+    "135": {
+      "key": "LEES_WAFFLE",
+      "art": "blood_bandage",
+      "path": "assets/ui/shop_relic_blood_bandage_gpt15all_01.png"
+    },
+    "136": {
+      "key": "LETTER_OPENER",
+      "art": "sleeve_trigger",
+      "path": "assets/ui/shop_relic_sleeve_trigger_gpt15all_01.png"
+    },
+    "137": {
+      "key": "LIZARD_TAIL",
+      "art": "blood_bandage",
+      "path": "assets/ui/shop_relic_blood_bandage_gpt15all_01.png"
+    },
+    "138": {
+      "key": "LOOMING_FRUIT",
+      "art": "blood_bandage",
+      "path": "assets/ui/shop_relic_blood_bandage_gpt15all_01.png"
+    },
+    "139": {
+      "key": "LORDS_PARASOL",
+      "art": "heavy_money_bag",
+      "path": "assets/ui/shop_relic_heavy_money_bag_gpt15all_01.png"
+    },
+    "140": {
+      "key": "LOST_COFFER",
+      "art": "iron_canteen",
+      "path": "assets/ui/shop_relic_iron_canteen_gpt15all_01.png"
+    },
+    "141": {
+      "key": "LOST_WISP",
+      "art": "sleeve_trigger",
+      "path": "assets/ui/shop_relic_sleeve_trigger_gpt15all_01.png"
+    },
+    "142": {
+      "key": "LUCKY_FYSH",
+      "art": "heavy_money_bag",
+      "path": "assets/ui/shop_relic_heavy_money_bag_gpt15all_01.png"
+    },
+    "144": {
+      "key": "MANGO",
+      "art": "blood_bandage",
+      "path": "assets/ui/shop_relic_blood_bandage_gpt15all_01.png"
+    },
+    "146": {
+      "key": "MAW_BANK",
+      "art": "heavy_money_bag",
+      "path": "assets/ui/shop_relic_heavy_money_bag_gpt15all_01.png"
+    },
+    "147": {
+      "key": "MEAL_TICKET",
+      "art": "blood_bandage",
+      "path": "assets/ui/shop_relic_blood_bandage_gpt15all_01.png"
+    },
+    "148": {
+      "key": "MEAT_CLEAVER",
+      "art": "settlement_map",
+      "path": "assets/ui/shop_relic_settlement_map_gpt15all_01.png"
+    },
+    "149": {
+      "key": "MEAT_ON_THE_BONE",
+      "art": "blood_bandage",
+      "path": "assets/ui/shop_relic_blood_bandage_gpt15all_01.png"
+    },
+    "150": {
+      "key": "MEMBERSHIP_CARD",
+      "art": "heavy_money_bag",
+      "path": "assets/ui/shop_relic_heavy_money_bag_gpt15all_01.png"
+    },
+    "151": {
+      "key": "MERCURY_HOURGLASS",
+      "art": "sleeve_trigger",
+      "path": "assets/ui/shop_relic_sleeve_trigger_gpt15all_01.png"
+    },
+    "153": {
+      "key": "MINIATURE_CANNON",
+      "art": "whetstone",
+      "path": "assets/ui/shop_relic_whetstone_gpt15all_01.png"
+    },
+    "154": {
+      "key": "MINIATURE_TENT",
+      "art": "settlement_map",
+      "path": "assets/ui/shop_relic_settlement_map_gpt15all_01.png"
+    },
+    "156": {
+      "key": "MOLTEN_EGG",
+      "art": "whetstone",
+      "path": "assets/ui/shop_relic_whetstone_gpt15all_01.png"
+    },
+    "157": {
+      "key": "MR_STRUGGLES",
+      "art": "sleeve_trigger",
+      "path": "assets/ui/shop_relic_sleeve_trigger_gpt15all_01.png"
+    },
+    "158": {
+      "key": "MUMMIFIED_HAND",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "159": {
+      "key": "MUSIC_BOX",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "160": {
+      "key": "MYSTIC_LIGHTER",
+      "art": "whetstone",
+      "path": "assets/ui/shop_relic_whetstone_gpt15all_01.png"
+    },
+    "161": {
+      "key": "NEOWS_BONES",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "162": {
+      "key": "NEOWS_TALISMAN",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "163": {
+      "key": "NEOWS_TORMENT",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "164": {
+      "key": "NEW_LEAF",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "165": {
+      "key": "NINJA_SCROLL",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "166": {
+      "key": "NUNCHAKU",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "167": {
+      "key": "NUTRITIOUS_OYSTER",
+      "art": "blood_bandage",
+      "path": "assets/ui/shop_relic_blood_bandage_gpt15all_01.png"
+    },
+    "168": {
+      "key": "NUTRITIOUS_SOUP",
+      "art": "whetstone",
+      "path": "assets/ui/shop_relic_whetstone_gpt15all_01.png"
+    },
+    "169": {
+      "key": "ODDLY_SMOOTH_STONE",
+      "art": "beiyang_boots",
+      "path": "assets/ui/shop_relic_beiyang_boots_gpt15all_01.png"
+    },
+    "170": {
+      "key": "OLD_COIN",
+      "art": "heavy_money_bag",
+      "path": "assets/ui/shop_relic_heavy_money_bag_gpt15all_01.png"
+    },
+    "172": {
+      "key": "ORICHALCUM",
+      "art": "rusty_mirror",
+      "path": "assets/ui/shop_relic_rusty_mirror_gpt15all_01.png"
+    },
+    "173": {
+      "key": "ORNAMENTAL_FAN",
+      "art": "rusty_mirror",
+      "path": "assets/ui/shop_relic_rusty_mirror_gpt15all_01.png"
+    },
+    "174": {
+      "key": "ORRERY",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "175": {
+      "key": "PAELS_BLOOD",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "176": {
+      "key": "PAELS_CLAW",
+      "art": "whetstone",
+      "path": "assets/ui/shop_relic_whetstone_gpt15all_01.png"
+    },
+    "177": {
+      "key": "PAELS_EYE",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "178": {
+      "key": "PAELS_FLESH",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "179": {
+      "key": "PAELS_GROWTH",
+      "art": "whetstone",
+      "path": "assets/ui/shop_relic_whetstone_gpt15all_01.png"
+    },
+    "180": {
+      "key": "PAELS_HORN",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "181": {
+      "key": "PAELS_LEGION",
+      "art": "rusty_mirror",
+      "path": "assets/ui/shop_relic_rusty_mirror_gpt15all_01.png"
+    },
+    "182": {
+      "key": "PAELS_TEARS",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "183": {
+      "key": "PAELS_TOOTH",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "184": {
+      "key": "PAELS_WING",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "185": {
+      "key": "PANDORAS_BOX",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "186": {
+      "key": "PANTOGRAPH",
+      "art": "blood_bandage",
+      "path": "assets/ui/shop_relic_blood_bandage_gpt15all_01.png"
+    },
+    "187": {
+      "key": "PAPER_KRANE",
+      "art": "whetstone",
+      "path": "assets/ui/shop_relic_whetstone_gpt15all_01.png"
+    },
+    "188": {
+      "key": "PAPER_PHROG",
+      "art": "whetstone",
+      "path": "assets/ui/shop_relic_whetstone_gpt15all_01.png"
+    },
+    "189": {
+      "key": "PARRYING_SHIELD",
+      "art": "sleeve_trigger",
+      "path": "assets/ui/shop_relic_sleeve_trigger_gpt15all_01.png"
+    },
+    "190": {
+      "key": "PEAR",
+      "art": "blood_bandage",
+      "path": "assets/ui/shop_relic_blood_bandage_gpt15all_01.png"
+    },
+    "191": {
+      "key": "PENDULUM",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "192": {
+      "key": "PEN_NIB",
+      "art": "whetstone",
+      "path": "assets/ui/shop_relic_whetstone_gpt15all_01.png"
+    },
+    "193": {
+      "key": "PERMAFROST",
+      "art": "rusty_mirror",
+      "path": "assets/ui/shop_relic_rusty_mirror_gpt15all_01.png"
+    },
+    "194": {
+      "key": "PETRIFIED_TOAD",
+      "art": "iron_canteen",
+      "path": "assets/ui/shop_relic_iron_canteen_gpt15all_01.png"
+    },
+    "195": {
+      "key": "PHIAL_HOLSTER",
+      "art": "iron_canteen",
+      "path": "assets/ui/shop_relic_iron_canteen_gpt15all_01.png"
+    },
+    "196": {
+      "key": "PHILOSOPHERS_STONE",
+      "art": "chipped_blade",
+      "path": "assets/ui/shop_relic_chipped_blade_gpt15all_01.png"
+    },
+    "198": {
+      "key": "PLANISPHERE",
+      "art": "blood_bandage",
+      "path": "assets/ui/shop_relic_blood_bandage_gpt15all_01.png"
+    },
+    "199": {
+      "key": "POCKETWATCH",
+      "art": "doomed_watch",
+      "path": "assets/ui/shop_relic_doomed_watch_gpt15all_01.png",
+      "reuseStatus": "existing-object-category"
+    },
+    "200": {
+      "key": "POLLINOUS_CORE",
+      "art": "lime_packet",
+      "path": "assets/ui/shop_relic_lime_packet_gpt15all_01.png",
+      "reuseStatus": "existing-object-category"
+    },
+    "201": {
+      "key": "POMANDER",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "202": {
+      "key": "POTION_BELT",
+      "art": "iron_canteen",
+      "path": "assets/ui/shop_relic_iron_canteen_gpt15all_01.png"
+    },
+    "204": {
+      "key": "PRAYER_WHEEL",
+      "art": "heavy_money_bag",
+      "path": "assets/ui/shop_relic_heavy_money_bag_gpt15all_01.png"
+    },
+    "205": {
+      "key": "PRECARIOUS_SHEARS",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "206": {
+      "key": "PRECISE_SCISSORS",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "207": {
+      "key": "PRESERVED_FOG",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "208": {
+      "key": "PRISMATIC_GEM",
+      "art": "chipped_blade",
+      "path": "assets/ui/shop_relic_chipped_blade_gpt15all_01.png"
+    },
+    "209": {
+      "key": "PUMPKIN_CANDLE",
+      "art": "settlement_map",
+      "path": "assets/ui/shop_relic_settlement_map_gpt15all_01.png"
+    },
+    "210": {
+      "key": "PUNCH_DAGGER",
+      "art": "whetstone",
+      "path": "assets/ui/shop_relic_whetstone_gpt15all_01.png"
+    },
+    "211": {
+      "key": "RADIANT_PEARL",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "212": {
+      "key": "RAINBOW_RING",
+      "art": "whetstone",
+      "path": "assets/ui/shop_relic_whetstone_gpt15all_01.png"
+    },
+    "213": {
+      "key": "RAZOR_TOOTH",
+      "art": "whetstone",
+      "path": "assets/ui/shop_relic_whetstone_gpt15all_01.png"
+    },
+    "214": {
+      "key": "RED_MASK",
+      "art": "beiyang_boots",
+      "path": "assets/ui/shop_relic_beiyang_boots_gpt15all_01.png"
+    },
+    "215": {
+      "key": "RED_SKULL",
+      "art": "beiyang_boots",
+      "path": "assets/ui/shop_relic_beiyang_boots_gpt15all_01.png"
+    },
+    "217": {
+      "key": "REGAL_PILLOW",
+      "art": "blood_bandage",
+      "path": "assets/ui/shop_relic_blood_bandage_gpt15all_01.png"
+    },
+    "218": {
+      "key": "REPTILE_TRINKET",
+      "art": "whetstone",
+      "path": "assets/ui/shop_relic_whetstone_gpt15all_01.png"
+    },
+    "219": {
+      "key": "RINGING_TRIANGLE",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "220": {
+      "key": "RING_OF_THE_DRAKE",
+      "art": "unillustrated",
+      "path": "assets/ui/ui_torn_rice_paper_overlay_gpt4ovip_transparent_cropped_01.png",
+      "reuseStatus": "paper-label-awaiting-dedicated-art"
+    },
+    "221": {
+      "key": "RING_OF_THE_SNAKE",
+      "art": "unillustrated",
+      "path": "assets/ui/ui_torn_rice_paper_overlay_gpt4ovip_transparent_cropped_01.png",
+      "reuseStatus": "paper-label-awaiting-dedicated-art"
+    },
+    "222": {
+      "key": "RIPPLE_BASIN",
+      "art": "rusty_mirror",
+      "path": "assets/ui/shop_relic_rusty_mirror_gpt15all_01.png"
+    },
+    "223": {
+      "key": "ROYAL_POISON",
+      "art": "burning_liquor",
+      "path": "assets/ui/shop_relic_burning_liquor_gpt15all_01.png",
+      "reuseStatus": "existing-object-category"
+    },
+    "224": {
+      "key": "ROYAL_STAMP",
+      "art": "whetstone",
+      "path": "assets/ui/shop_relic_whetstone_gpt15all_01.png"
+    },
+    "225": {
+      "key": "RUINED_HELMET",
+      "art": "beiyang_boots",
+      "path": "assets/ui/shop_relic_beiyang_boots_gpt15all_01.png"
+    },
+    "227": {
+      "key": "RUNIC_PYRAMID",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "228": {
+      "key": "SAI",
+      "art": "rusty_mirror",
+      "path": "assets/ui/shop_relic_rusty_mirror_gpt15all_01.png"
+    },
+    "229": {
+      "key": "SAND_CASTLE",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "230": {
+      "key": "SCREAMING_FLAGON",
+      "art": "sleeve_trigger",
+      "path": "assets/ui/shop_relic_sleeve_trigger_gpt15all_01.png"
+    },
+    "231": {
+      "key": "SCROLL_BOXES",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "232": {
+      "key": "SEA_GLASS",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "233": {
+      "key": "SEAL_OF_GOLD",
+      "art": "heavy_money_bag",
+      "path": "assets/ui/shop_relic_heavy_money_bag_gpt15all_01.png"
+    },
+    "234": {
+      "key": "SELF_FORMING_CLAY",
+      "art": "whetstone",
+      "path": "assets/ui/shop_relic_whetstone_gpt15all_01.png"
+    },
+    "235": {
+      "key": "SERE_TALON",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "236": {
+      "key": "SHOVEL",
+      "art": "settlement_map",
+      "path": "assets/ui/shop_relic_settlement_map_gpt15all_01.png"
+    },
+    "237": {
+      "key": "SHURIKEN",
+      "art": "whetstone",
+      "path": "assets/ui/shop_relic_whetstone_gpt15all_01.png"
+    },
+    "238": {
+      "key": "SIGNET_RING",
+      "art": "heavy_money_bag",
+      "path": "assets/ui/shop_relic_heavy_money_bag_gpt15all_01.png"
+    },
+    "239": {
+      "key": "SILKEN_TRESS",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "240": {
+      "key": "SILVER_CRUCIBLE",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "241": {
+      "key": "SLING_OF_COURAGE",
+      "art": "beiyang_boots",
+      "path": "assets/ui/shop_relic_beiyang_boots_gpt15all_01.png"
+    },
+    "242": {
+      "key": "SMALL_CAPSULE",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "243": {
+      "key": "SNECKO_EYE",
+      "art": "chipped_blade",
+      "path": "assets/ui/shop_relic_chipped_blade_gpt15all_01.png"
+    },
+    "244": {
+      "key": "SNECKO_SKULL",
+      "art": "lime_packet",
+      "path": "assets/ui/shop_relic_lime_packet_gpt15all_01.png"
+    },
+    "245": {
+      "key": "SOZU",
+      "art": "chipped_blade",
+      "path": "assets/ui/shop_relic_chipped_blade_gpt15all_01.png"
+    },
+    "246": {
+      "key": "SPARKLING_ROUGE",
+      "art": "beiyang_boots",
+      "path": "assets/ui/shop_relic_beiyang_boots_gpt15all_01.png"
+    },
+    "247": {
+      "key": "SPIKED_GAUNTLETS",
+      "art": "chipped_blade",
+      "path": "assets/ui/shop_relic_chipped_blade_gpt15all_01.png"
+    },
+    "248": {
+      "key": "STONE_CALENDAR",
+      "art": "burning_liquor",
+      "path": "assets/ui/shop_relic_burning_liquor_gpt15all_01.png"
+    },
+    "249": {
+      "key": "STONE_CRACKER",
+      "art": "whetstone",
+      "path": "assets/ui/shop_relic_whetstone_gpt15all_01.png"
+    },
+    "250": {
+      "key": "STONE_HUMIDIFIER",
+      "art": "blood_bandage",
+      "path": "assets/ui/shop_relic_blood_bandage_gpt15all_01.png"
+    },
+    "251": {
+      "key": "STORYBOOK",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "252": {
+      "key": "STRAWBERRY",
+      "art": "blood_bandage",
+      "path": "assets/ui/shop_relic_blood_bandage_gpt15all_01.png"
+    },
+    "253": {
+      "key": "STRIKE_DUMMY",
+      "art": "whetstone",
+      "path": "assets/ui/shop_relic_whetstone_gpt15all_01.png"
+    },
+    "254": {
+      "key": "STURDY_CLAMP",
+      "art": "rusty_mirror",
+      "path": "assets/ui/shop_relic_rusty_mirror_gpt15all_01.png"
+    },
+    "255": {
+      "key": "SWORD_OF_JADE",
+      "art": "whetstone",
+      "path": "assets/ui/shop_relic_whetstone_gpt15all_01.png"
+    },
+    "256": {
+      "key": "SWORD_OF_STONE",
+      "art": "whetstone",
+      "path": "assets/ui/shop_relic_whetstone_gpt15all_01.png"
+    },
+    "258": {
+      "key": "TANXS_WHISTLE",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "259": {
+      "key": "TEA_OF_DISCOURTESY"
+    },
+    "260": {
+      "key": "THE_ABACUS",
+      "art": "rusty_mirror",
+      "path": "assets/ui/shop_relic_rusty_mirror_gpt15all_01.png"
+    },
+    "261": {
+      "key": "THE_BOOT",
+      "art": "beiyang_boots",
+      "path": "assets/ui/shop_relic_beiyang_boots_gpt15all_01.png",
+      "reuseStatus": "existing-object-category"
+    },
+    "262": {
+      "key": "THE_COURIER",
+      "art": "heavy_money_bag",
+      "path": "assets/ui/shop_relic_heavy_money_bag_gpt15all_01.png"
+    },
+    "263": {
+      "key": "THROWING_AXE",
+      "art": "whetstone",
+      "path": "assets/ui/shop_relic_whetstone_gpt15all_01.png"
+    },
+    "264": {
+      "key": "TINGSHA",
+      "art": "sleeve_trigger",
+      "path": "assets/ui/shop_relic_sleeve_trigger_gpt15all_01.png"
+    },
+    "265": {
+      "key": "TINY_MAILBOX",
+      "art": "settlement_map",
+      "path": "assets/ui/shop_relic_settlement_map_gpt15all_01.png"
+    },
+    "266": {
+      "key": "TOASTY_MITTENS",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "267": {
+      "key": "TOOLBOX",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "268": {
+      "key": "TOUCH_OF_OROBAS",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "269": {
+      "key": "TOUGH_BANDAGES",
+      "art": "blood_bandage",
+      "path": "assets/ui/shop_relic_blood_bandage_gpt15all_01.png",
+      "reuseStatus": "existing-object-category"
+    },
+    "270": {
+      "key": "TOXIC_EGG",
+      "art": "whetstone",
+      "path": "assets/ui/shop_relic_whetstone_gpt15all_01.png"
+    },
+    "271": {
+      "key": "TOY_BOX",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "272": {
+      "key": "TRI_BOOMERANG",
+      "art": "whetstone",
+      "path": "assets/ui/shop_relic_whetstone_gpt15all_01.png"
+    },
+    "273": {
+      "key": "TUNGSTEN_ROD",
+      "art": "rusty_mirror",
+      "path": "assets/ui/shop_relic_rusty_mirror_gpt15all_01.png"
+    },
+    "274": {
+      "key": "TUNING_FORK",
+      "art": "rusty_mirror",
+      "path": "assets/ui/shop_relic_rusty_mirror_gpt15all_01.png"
+    },
+    "275": {
+      "key": "TWISTED_FUNNEL"
+    },
+    "276": {
+      "key": "UNCEASING_TOP",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "278": {
+      "key": "UNSETTLING_LAMP",
+      "art": "whetstone",
+      "path": "assets/ui/shop_relic_whetstone_gpt15all_01.png"
+    },
+    "279": {
+      "key": "VAJRA",
+      "art": "beiyang_boots",
+      "path": "assets/ui/shop_relic_beiyang_boots_gpt15all_01.png"
+    },
+    "280": {
+      "key": "VAMBRACE",
+      "art": "rusty_mirror",
+      "path": "assets/ui/shop_relic_rusty_mirror_gpt15all_01.png"
+    },
+    "281": {
+      "key": "VELVET_CHOKER",
+      "art": "chipped_blade",
+      "path": "assets/ui/shop_relic_chipped_blade_gpt15all_01.png"
+    },
+    "282": {
+      "key": "VENERABLE_TEA_SET",
+      "art": "settlement_map",
+      "path": "assets/ui/shop_relic_settlement_map_gpt15all_01.png"
+    },
+    "283": {
+      "key": "VERY_HOT_COCOA",
+      "art": "beiyang_boots",
+      "path": "assets/ui/shop_relic_beiyang_boots_gpt15all_01.png"
+    },
+    "284": {
+      "key": "VEXING_PUZZLEBOX",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "286": {
+      "key": "WAR_HAMMER",
+      "art": "whetstone",
+      "path": "assets/ui/shop_relic_whetstone_gpt15all_01.png"
+    },
+    "287": {
+      "key": "WAR_PAINT",
+      "art": "whetstone",
+      "path": "assets/ui/shop_relic_whetstone_gpt15all_01.png"
+    },
+    "288": {
+      "key": "WHETSTONE",
+      "art": "whetstone",
+      "path": "assets/ui/shop_relic_whetstone_gpt15all_01.png"
+    },
+    "289": {
+      "key": "WHISPERING_EARRING",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "290": {
+      "key": "WHITE_BEAST_STATUE",
+      "art": "heavy_money_bag",
+      "path": "assets/ui/shop_relic_heavy_money_bag_gpt15all_01.png"
+    },
+    "291": {
+      "key": "WHITE_STAR",
+      "art": "heavy_money_bag",
+      "path": "assets/ui/shop_relic_heavy_money_bag_gpt15all_01.png"
+    },
+    "292": {
+      "key": "WING_CHARM",
+      "art": "whetstone",
+      "path": "assets/ui/shop_relic_whetstone_gpt15all_01.png"
+    },
+    "293": {
+      "key": "WINGED_BOOTS",
+      "art": "beiyang_boots",
+      "path": "assets/ui/shop_relic_beiyang_boots_gpt15all_01.png",
+      "reuseStatus": "existing-object-category"
+    },
+    "294": {
+      "key": "WONGO_CUSTOMER_APPRECIATION_BADGE",
+      "art": "doomed_watch",
+      "path": "assets/ui/shop_relic_doomed_watch_gpt15all_01.png"
+    },
+    "295": {
+      "key": "WONGOS_MYSTERY_TICKET",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "296": {
+      "key": "YUMMY_COOKIE",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    }
+  },
+  "potions": {
+    "1": {
+      "key": "ASHWATER",
+      "art": "iron_canteen",
+      "path": "assets/ui/shop_relic_iron_canteen_gpt15all_01.png"
+    },
+    "2": {
+      "key": "ATTACK_POTION",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "3": {
+      "key": "BEETLE_JUICE",
+      "art": "lime_packet",
+      "path": "assets/ui/shop_relic_lime_packet_gpt15all_01.png"
+    },
+    "4": {
+      "key": "BLESSING_OF_THE_FORGE",
+      "art": "iron_canteen",
+      "path": "assets/ui/shop_relic_iron_canteen_gpt15all_01.png"
+    },
+    "5": {
+      "key": "BLOCK_POTION",
+      "art": "blood_bandage",
+      "path": "assets/ui/shop_relic_blood_bandage_gpt15all_01.png"
+    },
+    "6": {
+      "key": "BLOOD_POTION",
+      "art": "blood_bandage",
+      "path": "assets/ui/shop_relic_blood_bandage_gpt15all_01.png"
+    },
+    "8": {
+      "key": "BOTTLED_POTENTIAL",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "9": {
+      "key": "CLARITY",
+      "art": "iron_canteen",
+      "path": "assets/ui/shop_relic_iron_canteen_gpt15all_01.png"
+    },
+    "10": {
+      "key": "COLORLESS_POTION",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "12": {
+      "key": "CUNNING_POTION",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "13": {
+      "key": "CURE_ALL",
+      "art": "blood_bandage",
+      "path": "assets/ui/shop_relic_blood_bandage_gpt15all_01.png"
+    },
+    "14": {
+      "key": "DEXTERITY_POTION",
+      "art": "blood_bandage",
+      "path": "assets/ui/shop_relic_blood_bandage_gpt15all_01.png"
+    },
+    "15": {
+      "key": "DISTILLED_CHAOS",
+      "art": "iron_canteen",
+      "path": "assets/ui/shop_relic_iron_canteen_gpt15all_01.png"
+    },
+    "16": {
+      "key": "DROPLET_OF_PRECOGNITION",
+      "art": "iron_canteen",
+      "path": "assets/ui/shop_relic_iron_canteen_gpt15all_01.png"
+    },
+    "17": {
+      "key": "DUPLICATOR",
+      "art": "iron_canteen",
+      "path": "assets/ui/shop_relic_iron_canteen_gpt15all_01.png"
+    },
+    "18": {
+      "key": "ENERGY_POTION",
+      "art": "blood_bandage",
+      "path": "assets/ui/shop_relic_blood_bandage_gpt15all_01.png"
+    },
+    "19": {
+      "key": "ENTROPIC_BREW",
+      "art": "iron_canteen",
+      "path": "assets/ui/shop_relic_iron_canteen_gpt15all_01.png"
+    },
+    "21": {
+      "key": "EXPLOSIVE_AMPOULE",
+      "art": "lime_packet",
+      "path": "assets/ui/shop_relic_lime_packet_gpt15all_01.png"
+    },
+    "22": {
+      "key": "FAIRY_IN_A_BOTTLE",
+      "art": "blood_bandage",
+      "path": "assets/ui/shop_relic_blood_bandage_gpt15all_01.png"
+    },
+    "23": {
+      "key": "FIRE_POTION",
+      "art": "burning_liquor",
+      "path": "assets/ui/shop_relic_burning_liquor_gpt15all_01.png"
+    },
+    "24": {
+      "key": "FLEX_POTION",
+      "art": "blood_bandage",
+      "path": "assets/ui/shop_relic_blood_bandage_gpt15all_01.png"
+    },
+    "26": {
+      "key": "FORTIFIER",
+      "art": "blood_bandage",
+      "path": "assets/ui/shop_relic_blood_bandage_gpt15all_01.png"
+    },
+    "27": {
+      "key": "FOUL_POTION",
+      "art": "burning_liquor",
+      "path": "assets/ui/shop_relic_burning_liquor_gpt15all_01.png"
+    },
+    "28": {
+      "key": "FRUIT_JUICE",
+      "art": "blood_bandage",
+      "path": "assets/ui/shop_relic_blood_bandage_gpt15all_01.png"
+    },
+    "29": {
+      "key": "FYSH_OIL",
+      "art": "blood_bandage",
+      "path": "assets/ui/shop_relic_blood_bandage_gpt15all_01.png"
+    },
+    "30": {
+      "key": "GAMBLERS_BREW",
+      "art": "iron_canteen",
+      "path": "assets/ui/shop_relic_iron_canteen_gpt15all_01.png"
+    },
+    "31": {
+      "key": "GHOST_IN_A_JAR",
+      "art": "beiyang_boots",
+      "path": "assets/ui/shop_relic_beiyang_boots_gpt15all_01.png"
+    },
+    "32": {
+      "key": "GIGANTIFICATION_POTION",
+      "art": "blood_bandage",
+      "path": "assets/ui/shop_relic_blood_bandage_gpt15all_01.png"
+    },
+    "33": {
+      "key": "GLOWWATER_POTION",
+      "art": "iron_canteen",
+      "path": "assets/ui/shop_relic_iron_canteen_gpt15all_01.png"
+    },
+    "34": {
+      "key": "HEART_OF_IRON",
+      "art": "blood_bandage",
+      "path": "assets/ui/shop_relic_blood_bandage_gpt15all_01.png"
+    },
+    "36": {
+      "key": "LIQUID_BRONZE",
+      "art": "chipped_blade",
+      "path": "assets/ui/shop_relic_chipped_blade_gpt15all_01.png"
+    },
+    "37": {
+      "key": "LIQUID_MEMORIES",
+      "art": "iron_canteen",
+      "path": "assets/ui/shop_relic_iron_canteen_gpt15all_01.png"
+    },
+    "38": {
+      "key": "LUCKY_TONIC",
+      "art": "rusty_mirror",
+      "path": "assets/ui/shop_relic_rusty_mirror_gpt15all_01.png"
+    },
+    "39": {
+      "key": "MAZALETHS_GIFT",
+      "art": "blood_bandage",
+      "path": "assets/ui/shop_relic_blood_bandage_gpt15all_01.png"
+    },
+    "40": {
+      "key": "OROBIC_ACID",
+      "art": "lime_packet",
+      "path": "assets/ui/shop_relic_lime_packet_gpt15all_01.png"
+    },
+    "41": {
+      "key": "POISON_POTION",
+      "art": "lime_packet",
+      "path": "assets/ui/shop_relic_lime_packet_gpt15all_01.png"
+    },
+    "42": {
+      "key": "POTION_OF_BINDING",
+      "art": "lime_packet",
+      "path": "assets/ui/shop_relic_lime_packet_gpt15all_01.png"
+    },
+    "45": {
+      "key": "POTION_SHAPED_ROCK",
+      "art": "chipped_blade",
+      "path": "assets/ui/shop_relic_chipped_blade_gpt15all_01.png"
+    },
+    "47": {
+      "key": "POWDERED_DEMISE",
+      "art": "lime_packet",
+      "path": "assets/ui/shop_relic_lime_packet_gpt15all_01.png"
+    },
+    "48": {
+      "key": "POWER_POTION",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "49": {
+      "key": "RADIANT_TINCTURE",
+      "art": "blood_bandage",
+      "path": "assets/ui/shop_relic_blood_bandage_gpt15all_01.png"
+    },
+    "50": {
+      "key": "REGEN_POTION",
+      "art": "blood_bandage",
+      "path": "assets/ui/shop_relic_blood_bandage_gpt15all_01.png"
+    },
+    "51": {
+      "key": "SHACKLING_POTION",
+      "art": "lime_packet",
+      "path": "assets/ui/shop_relic_lime_packet_gpt15all_01.png"
+    },
+    "52": {
+      "key": "SHIP_IN_A_BOTTLE",
+      "art": "blood_bandage",
+      "path": "assets/ui/shop_relic_blood_bandage_gpt15all_01.png"
+    },
+    "53": {
+      "key": "SKILL_POTION",
+      "art": "secret_manual",
+      "path": "assets/ui/shop_relic_secret_manual_gpt15all_01.png"
+    },
+    "54": {
+      "key": "SNECKO_OIL",
+      "art": "iron_canteen",
+      "path": "assets/ui/shop_relic_iron_canteen_gpt15all_01.png"
+    },
+    "55": {
+      "key": "SOLDIERS_STEW",
+      "art": "iron_canteen",
+      "path": "assets/ui/shop_relic_iron_canteen_gpt15all_01.png"
+    },
+    "56": {
+      "key": "SPEED_POTION",
+      "art": "blood_bandage",
+      "path": "assets/ui/shop_relic_blood_bandage_gpt15all_01.png"
+    },
+    "57": {
+      "key": "STABLE_SERUM",
+      "art": "iron_canteen",
+      "path": "assets/ui/shop_relic_iron_canteen_gpt15all_01.png"
+    },
+    "59": {
+      "key": "STRENGTH_POTION",
+      "art": "blood_bandage",
+      "path": "assets/ui/shop_relic_blood_bandage_gpt15all_01.png"
+    },
+    "60": {
+      "key": "SWIFT_POTION",
+      "art": "iron_canteen",
+      "path": "assets/ui/shop_relic_iron_canteen_gpt15all_01.png"
+    },
+    "61": {
+      "key": "TOUCH_OF_INSANITY",
+      "art": "iron_canteen",
+      "path": "assets/ui/shop_relic_iron_canteen_gpt15all_01.png"
+    },
+    "62": {
+      "key": "VULNERABLE_POTION",
+      "art": "lime_packet",
+      "path": "assets/ui/shop_relic_lime_packet_gpt15all_01.png"
+    },
+    "63": {
+      "key": "WEAK_POTION",
+      "art": "lime_packet",
+      "path": "assets/ui/shop_relic_lime_packet_gpt15all_01.png"
+    }
+  },
+  "enemies": {
+    "1": {
+      "key": "AEONGLASS",
+      "template": "act5_boss_final",
+      "weapon": "carbine",
+      "variants": []
+    },
+    "3": {
+      "key": "ASSASSIN_RUBY_RAIDER",
+      "template": "foreign_scout",
+      "weapon": "normal",
+      "variants": []
+    },
+    "4": {
+      "key": "AXEBOT",
+      "template": "act4_supply_chopper",
+      "weapon": "normal",
+      "variants": [
+        {
+          "template": "act4_rail_guard",
+          "weapon": "normal"
+        },
+        {
+          "template": "act4_supply_chopper",
+          "weapon": "normal"
+        },
+        {
+          "template": "act4_beiyang_squad",
+          "weapon": "normal"
+        }
+      ]
+    },
+    "5": {
+      "key": "AXE_RUBY_RAIDER",
+      "template": "act4_supply_chopper",
+      "weapon": "normal",
+      "variants": []
+    },
+    "6": {
+      "key": "BOWLBUG_EGG",
+      "template": "act4_rail_guard",
+      "weapon": "normal",
+      "variants": []
+    },
+    "7": {
+      "key": "BOWLBUG_NECTAR",
+      "template": "act2_cinder_looter",
+      "weapon": "normal",
+      "variants": []
+    },
+    "8": {
+      "key": "BOWLBUG_ROCK",
+      "template": "routed_qing_soldier",
+      "weapon": "normal",
+      "variants": []
+    },
+    "9": {
+      "key": "BOWLBUG_SILK",
+      "template": "act5_water_knifer",
+      "weapon": "normal",
+      "variants": []
+    },
+    "10": {
+      "key": "BRUTE_RUBY_RAIDER",
+      "template": "boxer",
+      "weapon": "normal",
+      "variants": []
+    },
+    "11": {
+      "key": "BYGONE_EFFIGY",
+      "template": "act2_elite_han_bao",
+      "weapon": "blade",
+      "variants": []
+    },
+    "12": {
+      "key": "BYRDONIS",
+      "template": "act2_elite_zhuo_san",
+      "weapon": "blade",
+      "variants": []
+    },
+    "14": {
+      "key": "CALCIFIED_CULTIST",
+      "template": "boxer",
+      "weapon": "normal",
+      "variants": []
+    },
+    "15": {
+      "key": "CEREMONIAL_BEAST",
+      "template": "boss_guard_chief",
+      "weapon": "blade",
+      "variants": []
+    },
+    "16": {
+      "key": "CHOMPER",
+      "template": "act4_beiyang_squad",
+      "weapon": "normal",
+      "variants": []
+    },
+    "17": {
+      "key": "CORPSE_SLUG",
+      "template": "act2_cinder_looter",
+      "weapon": "normal",
+      "variants": []
+    },
+    "18": {
+      "key": "CROSSBOW_RUBY_RAIDER",
+      "template": "act2_rifle_cart",
+      "weapon": "normal",
+      "variants": []
+    },
+    "19": {
+      "key": "CRUSHER",
+      "template": "act3_elite_shen_lie",
+      "weapon": "blade",
+      "variants": [],
+      "portraitFacing": "right"
+    },
+    "20": {
+      "key": "CUBEX_CONSTRUCT",
+      "template": "act2_rifle_cart",
+      "weapon": "normal",
+      "variants": []
+    },
+    "21": {
+      "key": "DAMP_CULTIST",
+      "template": "boxer_leader",
+      "weapon": "normal",
+      "variants": []
+    },
+    "22": {
+      "key": "DECIMILLIPEDE_SEGMENT",
+      "template": "act4_rail_guard",
+      "weapon": "normal",
+      "variants": [
+        {
+          "template": "act4_rail_guard",
+          "weapon": "normal"
+        },
+        {
+          "template": "act4_supply_chopper",
+          "weapon": "normal"
+        },
+        {
+          "template": "act4_beiyang_squad",
+          "weapon": "normal"
+        }
+      ]
+    },
+    "23": {
+      "key": "DEVOTED_SCULPTOR",
+      "template": "act5_incense_deadman",
+      "weapon": "normal",
+      "variants": []
+    },
+    "24": {
+      "key": "ENTOMANCER",
+      "template": "act4_elite_luo_wu",
+      "weapon": "blade",
+      "variants": []
+    },
+    "25": {
+      "key": "EXOSKELETON",
+      "template": "act4_rail_guard",
+      "weapon": "normal",
+      "variants": []
+    },
+    "26": {
+      "key": "EYE_WITH_TEETH",
+      "template": "act2_courier_scout",
+      "weapon": "normal",
+      "variants": [
+        {
+          "template": "act2_courier_scout",
+          "weapon": "normal"
+        },
+        {
+          "template": "routed_qing_soldier",
+          "weapon": "normal"
+        },
+        {
+          "template": "act2_road_blade",
+          "weapon": "normal"
+        },
+        {
+          "template": "act2_cinder_looter",
+          "weapon": "normal"
+        }
+      ]
+    },
+    "27": {
+      "key": "FABRICATOR",
+      "template": "act4_beiyang_squad",
+      "weapon": "normal",
+      "variants": []
+    },
+    "28": {
+      "key": "FAT_GREMLIN",
+      "template": "act2_cinder_looter",
+      "weapon": "normal",
+      "variants": []
+    },
+    "29": {
+      "key": "FLAIL_KNIGHT",
+      "template": "act4_elite_luo_wu",
+      "weapon": "blade",
+      "variants": []
+    },
+    "30": {
+      "key": "FLYCONID",
+      "template": "act5_water_knifer",
+      "weapon": "normal",
+      "variants": []
+    },
+    "31": {
+      "key": "FOGMOG",
+      "template": "act2_imperial_tracker",
+      "weapon": "normal",
+      "variants": []
+    },
+    "32": {
+      "key": "FOSSIL_STALKER",
+      "template": "act5_water_knifer",
+      "weapon": "normal",
+      "variants": []
+    },
+    "33": {
+      "key": "FROG_KNIGHT",
+      "template": "act4_rail_guard",
+      "weapon": "normal",
+      "variants": []
+    },
+    "34": {
+      "key": "FUZZY_WURM_CRAWLER",
+      "template": "act2_cinder_looter",
+      "weapon": "normal",
+      "variants": []
+    },
+    "36": {
+      "key": "GLOBE_HEAD",
+      "template": "act4_quick_officer",
+      "weapon": "normal",
+      "variants": []
+    },
+    "37": {
+      "key": "GREMLIN_MERC",
+      "template": "act2_road_blade",
+      "weapon": "normal",
+      "variants": []
+    },
+    "38": {
+      "key": "GUARDBOT",
+      "template": "act4_rail_guard",
+      "weapon": "normal",
+      "variants": []
+    },
+    "39": {
+      "key": "HAUNTED_SHIP",
+      "template": "act5_incense_deadman",
+      "weapon": "normal",
+      "variants": []
+    },
+    "40": {
+      "key": "HUNTER_KILLER",
+      "template": "city_tracker",
+      "weapon": "normal",
+      "variants": []
+    },
+    "41": {
+      "key": "INFESTED_PRISM",
+      "template": "act3_elite_shen_lie",
+      "weapon": "blade",
+      "variants": []
+    },
+    "42": {
+      "key": "INKLET",
+      "template": "act3_runner",
+      "weapon": "normal",
+      "variants": []
+    },
+    "43": {
+      "key": "KIN_FOLLOWER",
+      "template": "routed_qing_soldier",
+      "weapon": "normal",
+      "variants": []
+    },
+    "44": {
+      "key": "KIN_PRIEST",
+      "template": "boxer_leader",
+      "weapon": "normal",
+      "variants": []
+    },
+    "45": {
+      "key": "KNOWLEDGE_DEMON",
+      "template": "act2_boss_reaper",
+      "weapon": "blade",
+      "variants": []
+    },
+    "46": {
+      "key": "LAGAVULIN_MATRIARCH",
+      "template": "act2_elite_han_bao",
+      "weapon": "blade",
+      "variants": []
+    },
+    "47": {
+      "key": "LEAF_SLIME_M",
+      "template": "act2_road_blade",
+      "weapon": "normal",
+      "variants": []
+    },
+    "48": {
+      "key": "LEAF_SLIME_S",
+      "template": "act2_courier_scout",
+      "weapon": "normal",
+      "variants": []
+    },
+    "49": {
+      "key": "LIVING_FOG",
+      "template": "act5_incense_deadman",
+      "weapon": "normal",
+      "variants": []
+    },
+    "50": {
+      "key": "LIVING_SHIELD",
+      "template": "act4_rail_guard",
+      "weapon": "normal",
+      "variants": []
+    },
+    "51": {
+      "key": "LOUSE_PROGENITOR",
+      "template": "act3_settlement_patrol",
+      "weapon": "normal",
+      "variants": []
+    },
+    "52": {
+      "key": "MAGI_KNIGHT",
+      "template": "act3_elite_barlow",
+      "weapon": "carbine",
+      "variants": []
+    },
+    "53": {
+      "key": "MAWLER",
+      "template": "act2_road_blade",
+      "weapon": "normal",
+      "variants": []
+    },
+    "54": {
+      "key": "MECHA_KNIGHT",
+      "template": "act4_elite_qin_biao",
+      "weapon": "rifle",
+      "variants": []
+    },
+    "55": {
+      "key": "MYTE",
+      "template": "act5_water_knifer",
+      "weapon": "normal",
+      "variants": []
+    },
+    "56": {
+      "key": "NIBBIT",
+      "template": "boxer",
+      "weapon": "normal",
+      "variants": []
+    },
+    "57": {
+      "key": "NOISEBOT",
+      "template": "act2_courier_scout",
+      "weapon": "normal",
+      "variants": []
+    },
+    "59": {
+      "key": "OVICOPTER",
+      "template": "act2_imperial_tracker",
+      "weapon": "normal",
+      "variants": []
+    },
+    "60": {
+      "key": "OWL_MAGISTRATE",
+      "template": "act3_settlement_patrol",
+      "weapon": "normal",
+      "variants": []
+    },
+    "62": {
+      "key": "PARAFRIGHT",
+      "template": "act2_road_blade",
+      "weapon": "normal",
+      "variants": [
+        {
+          "template": "act2_courier_scout",
+          "weapon": "normal"
+        },
+        {
+          "template": "routed_qing_soldier",
+          "weapon": "normal"
+        },
+        {
+          "template": "act2_road_blade",
+          "weapon": "normal"
+        },
+        {
+          "template": "act2_cinder_looter",
+          "weapon": "normal"
+        }
+      ]
+    },
+    "63": {
+      "key": "PHANTASMAL_GARDENER",
+      "template": "act3_runner",
+      "weapon": "normal",
+      "variants": []
+    },
+    "64": {
+      "key": "PHROG_PARASITE",
+      "template": "act2_imperial_tracker",
+      "weapon": "normal",
+      "variants": []
+    },
+    "65": {
+      "key": "PUNCH_CONSTRUCT",
+      "template": "boxer",
+      "weapon": "normal",
+      "variants": []
+    },
+    "66": {
+      "key": "QUEEN",
+      "template": "act3_boss_chief_inspector",
+      "weapon": "carbine",
+      "variants": []
+    },
+    "67": {
+      "key": "ROCKET",
+      "template": "act3_elite_barlow",
+      "weapon": "carbine",
+      "variants": [],
+      "portraitFacing": "left"
+    },
+    "68": {
+      "key": "SCROLL_OF_BITING",
+      "template": "act5_loyal_blade",
+      "weapon": "normal",
+      "variants": []
+    },
+    "69": {
+      "key": "SEAPUNK",
+      "template": "act3_green_gang",
+      "weapon": "normal",
+      "variants": []
+    },
+    "70": {
+      "key": "SEWER_CLAM",
+      "template": "act2_rifle_cart",
+      "weapon": "normal",
+      "variants": []
+    },
+    "71": {
+      "key": "SHRINKER_BEETLE",
+      "template": "city_tracker",
+      "weapon": "normal",
+      "variants": []
+    },
+    "72": {
+      "key": "SKULKING_COLONY",
+      "template": "act4_rail_guard",
+      "weapon": "normal",
+      "variants": []
+    },
+    "73": {
+      "key": "SLIMED_BERSERKER",
+      "template": "act3_green_gang",
+      "weapon": "normal",
+      "variants": []
+    },
+    "74": {
+      "key": "SLITHERING_STRANGLER",
+      "template": "city_tracker",
+      "weapon": "normal",
+      "variants": []
+    },
+    "75": {
+      "key": "SLUDGE_SPINNER",
+      "template": "act5_water_knifer",
+      "weapon": "normal",
+      "variants": []
+    },
+    "76": {
+      "key": "SLUMBERING_BEETLE",
+      "template": "act4_rail_guard",
+      "weapon": "normal",
+      "variants": []
+    },
+    "77": {
+      "key": "SNAPPING_JAXFRUIT",
+      "template": "foreign_scout",
+      "weapon": "normal",
+      "variants": []
+    },
+    "78": {
+      "key": "SNEAKY_GREMLIN",
+      "template": "act2_courier_scout",
+      "weapon": "normal",
+      "variants": []
+    },
+    "79": {
+      "key": "SOUL_FYSH",
+      "template": "act2_elite_zhuo_san",
+      "weapon": "revolver",
+      "variants": []
+    },
+    "80": {
+      "key": "SOUL_NEXUS",
+      "template": "act5_elite_meng_kui",
+      "weapon": "carbine",
+      "variants": []
+    },
+    "81": {
+      "key": "SPECTRAL_KNIGHT",
+      "template": "act5_elite_xie_qi",
+      "weapon": "blade",
+      "variants": []
+    },
+    "82": {
+      "key": "SPINY_TOAD",
+      "template": "act4_supply_chopper",
+      "weapon": "normal",
+      "variants": []
+    },
+    "83": {
+      "key": "STABBOT",
+      "template": "act5_loyal_blade",
+      "weapon": "normal",
+      "variants": []
+    },
+    "84": {
+      "key": "TERROR_EEL",
+      "template": "elite_mack",
+      "weapon": "revolver",
+      "variants": []
+    },
+    "85": {
+      "key": "THE_ADVERSARY_MK_ONE",
+      "template": "act4_quick_officer",
+      "weapon": "normal",
+      "variants": []
+    },
+    "86": {
+      "key": "THE_ADVERSARY_MK_THREE",
+      "template": "act4_quick_officer",
+      "weapon": "normal",
+      "variants": []
+    },
+    "87": {
+      "key": "THE_ADVERSARY_MK_TWO",
+      "template": "act4_quick_officer",
+      "weapon": "normal",
+      "variants": []
+    },
+    "88": {
+      "key": "THE_FORGOTTEN",
+      "template": "act3_runner",
+      "weapon": "normal",
+      "variants": []
+    },
+    "89": {
+      "key": "THE_INSATIABLE",
+      "template": "act4_boss_warlord",
+      "weapon": "blade",
+      "variants": []
+    },
+    "90": {
+      "key": "THE_LOST",
+      "template": "act3_green_gang",
+      "weapon": "normal",
+      "variants": []
+    },
+    "91": {
+      "key": "THE_OBSCURA",
+      "template": "act2_imperial_tracker",
+      "weapon": "normal",
+      "variants": []
+    },
+    "92": {
+      "key": "THIEVING_HOPPER",
+      "template": "act3_runner",
+      "weapon": "normal",
+      "variants": []
+    },
+    "93": {
+      "key": "TOADPOLE",
+      "template": "routed_qing_soldier",
+      "weapon": "normal",
+      "variants": []
+    },
+    "94": {
+      "key": "TORCH_HEAD_AMALGAM",
+      "template": "act5_loyal_blade",
+      "weapon": "normal",
+      "variants": []
+    },
+    "95": {
+      "key": "TOUGH_EGG",
+      "template": "act2_courier_scout",
+      "weapon": "normal",
+      "variants": []
+    },
+    "96": {
+      "key": "TRACKER_RUBY_RAIDER",
+      "template": "city_tracker",
+      "weapon": "normal",
+      "variants": []
+    },
+    "97": {
+      "key": "TUNNELER",
+      "template": "act4_rail_guard",
+      "weapon": "normal",
+      "variants": []
+    },
+    "98": {
+      "key": "TURRET_OPERATOR",
+      "template": "act4_machine_loader",
+      "weapon": "normal",
+      "variants": []
+    },
+    "99": {
+      "key": "TWIG_SLIME_M",
+      "template": "act2_cinder_looter",
+      "weapon": "normal",
+      "variants": []
+    },
+    "100": {
+      "key": "TWIG_SLIME_S",
+      "template": "routed_qing_soldier",
+      "weapon": "normal",
+      "variants": []
+    },
+    "101": {
+      "key": "TWO_TAILED_RAT",
+      "template": "act2_cinder_looter",
+      "weapon": "normal",
+      "variants": []
+    },
+    "102": {
+      "key": "VANTOM",
+      "template": "elite_mack",
+      "weapon": "revolver",
+      "variants": []
+    },
+    "103": {
+      "key": "VINE_SHAMBLER",
+      "template": "city_tracker",
+      "weapon": "normal",
+      "variants": []
+    },
+    "104": {
+      "key": "WATERFALL_GIANT",
+      "template": "act4_elite_qin_biao",
+      "weapon": "rifle",
+      "variants": []
+    },
+    "105": {
+      "key": "WRIGGLER",
+      "template": "act2_courier_scout",
+      "weapon": "normal",
+      "variants": [
+        {
+          "template": "act2_courier_scout",
+          "weapon": "normal"
+        },
+        {
+          "template": "routed_qing_soldier",
+          "weapon": "normal"
+        },
+        {
+          "template": "act2_road_blade",
+          "weapon": "normal"
+        },
+        {
+          "template": "act2_cinder_looter",
+          "weapon": "normal"
+        }
+      ]
+    },
+    "106": {
+      "key": "ZAPBOT",
+      "template": "foreign_scout",
+      "weapon": "normal",
+      "variants": []
+    },
+    "10003": {
+      "key": "FAKE_MERCHANT_MONSTER",
+      "template": "act2_cinder_looter",
+      "weapon": "normal",
+      "variants": []
+    },
+    "10007": {
+      "key": "TEST_SUBJECT",
+      "template": "act4_elite_luo_wu",
+      "weapon": "blade",
+      "variants": [
+        {
+          "template": "act4_elite_luo_wu",
+          "weapon": "blade"
+        },
+        {
+          "template": "act5_elite_meng_kui",
+          "weapon": "carbine"
+        },
+        {
+          "template": "act5_elite_xie_qi",
+          "weapon": "blade"
+        }
+      ]
+    }
+  }
+}

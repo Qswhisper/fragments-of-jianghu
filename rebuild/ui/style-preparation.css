@@ -1,0 +1,14 @@
+/* Canvas text is the visible layer; native buttons retain focus and input semantics. */
+html[data-kgame-product] #entry-ui.street-preparation .preparation-hit {
+  display:block;padding:0;min-width:0;min-height:0;border:0;border-radius:0;
+  background:none;box-shadow:none;outline:none;color:transparent;font-size:0;text-shadow:none;
+  clip-path:none;filter:none;transform:none;scale:1;translate:none;animation:none;transition:none;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+}
+html[data-kgame-product] #entry-ui.street-preparation .preparation-hit::before,
+html[data-kgame-product] #entry-ui.street-preparation .preparation-hit::after {content:none;}
+html[data-kgame-product] #entry-ui.street-preparation .preparation-hit:hover,
+html[data-kgame-product] #entry-ui.street-preparation .preparation-hit:active {background:none;color:transparent;filter:none;transform:none;scale:1;}
+html[data-kgame-product] #entry-ui.street-preparation .preparation-hit:focus-visible {outline:2px solid #dfd2b7;outline-offset:3px;}
+#entry-ui.street-preparation .preparation-accessible {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;padding:0;margin:0;border:0;}
+#entry-ui.street-preparation[data-art-ready="false"] .preparation-hit {visibility:hidden;}

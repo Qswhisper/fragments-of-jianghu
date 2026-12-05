@@ -254,7 +254,7 @@ G.render.assets = G.render.assets || {};
       return false;
     }
 
-    scale = Math.max(width / imageWidth, height / imageHeight);
+    scale = Math.max(width / imageWidth, height / imageHeight) * (typeof opts.zoom === "number" ? clamp(opts.zoom, 1, 2) : 1);
     drawWidth = imageWidth * scale;
     drawHeight = imageHeight * scale;
     drawX = x - (drawWidth - width) * focusX;
@@ -2897,6 +2897,11 @@ G.render.assets = G.render.assets || {};
     var artSpec = getCardArtEntry(config);
     var artPath = artSpec && artSpec.path ? artSpec.path : null;
     var artFocus = getCardArtFocus(config, artSpec);
+    var framing = config.card && config.card.referenceArtFraming || config.sourceCard && config.sourceCard.referenceArtFraming;
+    if (framing) {
+      if (typeof framing.x === "number") artFocus.x = clamp(framing.x, 0, 1);
+      if (typeof framing.y === "number") artFocus.y = clamp(framing.y, 0, 1);
+    }
     var entry = null;
     var gradient = null;
 
@@ -2915,7 +2920,8 @@ G.render.assets = G.render.assets || {};
       ctx.fillRect(x, y, width, height);
       drawImageCover(ctx, entry, x, y, width, height, {
         focusX: artFocus.x,
-        focusY: artFocus.y
+        focusY: artFocus.y,
+        zoom: framing && framing.zoom
       });
       gradient = ctx.createLinearGradient(x, y, x, y + height);
       gradient.addColorStop(0, "rgba(255, 247, 234, 0.08)");

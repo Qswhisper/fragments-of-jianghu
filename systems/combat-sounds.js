@@ -27,14 +27,9 @@ window.G = window.G || {};
   });
   var powder=group('powder',3,.5),needle=group('needle',3,.5);
   powder.concat(needle).forEach(function(key){assets[key].src='assets/audio/sfx/dirty-actions-v1/'+key.replace('selected_','').replace(/_(\d+)$/, '-$1')+'.wav';});
-  // Existing CC0 recorded firearm excerpts, with three real source variations.
-  // A shared generic shot bank, not a claim of model-specific revolver sounds.
-  var shots=[];
-  for(var n=1;n<=3;n++){
-    var key='recorded_rifle_'+n;
-    assets[key]={src:'assets/audio/candidates/combat-v1/rifle-'+n+'.wav',volume:.32,playbackRate:1};
-    shots.push(key);
-  }
+  // The approved C shot includes its full stereo reflections and decay.
+  var shots=['firearm_echo'];
+  assets.firearm_echo={src:'assets/audio/sfx/firearm-echo-v1/shot.wav',volume:.95,playbackRate:1,finishNaturally:true,overlapVolumeCap:.51};
   G.adoptedCombatSounds = {id:'material-metal-v1',assets:assets,groups:{
     style_blade:blade,style_iron:parry,style_dirty:fist,style_combo:heavy,
     player_blade:swing,player_combo:swing,player_iron:swing,player_dirty:swing,player_basic:swing,
@@ -44,5 +39,24 @@ window.G = window.G || {};
     enemy_contact_blade:blade,enemy_contact_fist:fist,enemy_contact_heavy:heavy,
     gunshot_revolver:shots,gunshot_carbine:shots,gunshot_rifle:shots,
     gunshot_mauser:shots,gunshot_heavy:shots,gunshot_gatling:shots
+  }};
+  // Menu identities and interface Foley are separate from combat contacts.
+  // Changing a school preview must not replace its actual punch/parry bank.
+  var uiRoot='assets/audio/sfx/kenney-ui-two-v1/', schoolRoot='assets/audio/sfx/class-selection-stock-v1/';
+  G.interfaceSounds={id:'kenney-ui-two-v1',manifest:uiRoot+'manifest.json',assets:{
+    ui_press:{src:uiRoot+'click1.ogg',volume:0.90341463,playbackRate:1},
+    ui_soft:{src:uiRoot+'click1.ogg',volume:0.90341463,playbackRate:1},
+    ui_select:{src:uiRoot+'click1.ogg',volume:0.90341463,playbackRate:1},
+    ui_toggle:{src:uiRoot+'click1.ogg',volume:0.90341463,playbackRate:1},
+    ui_return:{src:uiRoot+'click1.ogg',volume:0.90341463,playbackRate:1},
+    ui_page:{src:uiRoot+'click1.ogg',volume:0.90341463,playbackRate:1},
+    card_inspect:{src:uiRoot+'click1.ogg',volume:0.90341463,playbackRate:1},
+    ui_reject:{src:uiRoot+'click1.ogg',volume:0.90341463,playbackRate:1},
+    ui_target:{src:uiRoot+'click1.ogg',volume:0.90341463,playbackRate:1},
+    ui_confirm:{src:uiRoot+'click2.ogg',volume:0.5155122,playbackRate:1},
+    turn_confirm:{src:uiRoot+'click2.ogg',volume:0.5155122,playbackRate:1},
+    // Adopted class-selection identities; combat banks above stay unchanged.
+    style_dirty:{src:schoolRoot+'dirty-dagger.wav',volume:0.65278049,playbackRate:1},
+    style_iron:{src:schoolRoot+'iron-guard.mp3',volume:0.29773171,playbackRate:1}
   }};
 })();

@@ -1,0 +1,31 @@
+/* Reading only: existing wood/blood shell, card art, geometry and input stay intact. */
+dialog#reader.clarity-reading[open]{display:flex;flex-direction:column;overflow:hidden}
+#reader.clarity-reading header{flex:none}
+#reader.clarity-reading #reader-body{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#78664c transparent}
+.r8-reading{font-family:'KGame Song',serif;font-size:18px;line-height:1.8;color:#d8c9b1}
+.r8-reading p{margin:8px 0 12px;white-space:pre-line}
+.r8-reading h3{font-family:'KGame Song',serif;font-size:22px;font-weight:600;line-height:1.5;margin:0 0 7px}
+.reading-term{font-weight:800;text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:1px;text-underline-offset:3px}
+.reading-resource{color:#8ed0df}.reading-stars{color:#edd097}.reading-attack{color:#f0a49a}.reading-guard{color:#a3d0ad}.reading-queue{color:#c7b7e8}.reading-status{color:#e8cc8f}.reading-category{color:#c7c7c2}.reading-debuff{color:#e6aeb3}.reading-value{color:#ead5a3;text-decoration:none}
+.r8-reading .reading-current{margin:0 0 16px;padding:9px 12px;border-left:2px solid #ae9471;background:#d0b98a0a;font-size:19px}
+.reading-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 22px}
+.reading-block{min-width:0;padding:11px 13px;border:1px solid #bda07830;background:#181b1a}
+.reading-block p{margin-bottom:0}
+.reading-blades{margin-top:18px;border-top:1px solid #bda07838;padding-top:14px}
+.reading-basics{margin:0 0 16px;padding:8px 11px;border:1px solid #bda07838}
+.reading-basics summary{min-height:32px;cursor:pointer;color:#e2d0af}
+.reading-basics .reading-block{margin-top:9px}
+.r8-reading .prepared-list{margin:12px 0 18px;gap:12px 18px}
+.r8-reading .prepared-detail{padding:12px 13px;border:1px solid #bda07838;background:#151817}
+.r8-reading .prepared-detail h3{font-size:23px}
+.r8-reading .prepared-detail p{font-size:17px;line-height:1.7;margin:6px 0 9px}
+.r8-reading .prepared-detail .reading-trigger{padding-top:7px;border-top:1px solid #bda07826;color:#e3d4b8;font-size:16px}
+.r8-reading .reading-empty{color:#a9a28f}
+.reading-definitions{margin-top:16px;border-top:1px solid #bda07838;padding-top:13px}
+.reading-definitions h3{font-size:19px}
+.reading-definitions dl{margin:0}
+.reading-definitions dl>div{padding:8px 0;border-bottom:1px solid #bda07820}
+.reading-definitions dt{font-size:17px;margin-bottom:3px}
+.reading-definitions dd{font-size:16px;margin:0;color:#c9bfae;line-height:1.7}
+@media(max-height:450px){.r8-reading{font-size:17px}.r8-reading .reading-current{font-size:17px;margin-bottom:10px}.reading-block{padding:8px 10px}.reading-grid{gap:10px 14px}.r8-reading h3{font-size:20px}}
+@media(max-width:600px){.reading-grid{grid-template-columns:1fr}.r8-reading .prepared-list{grid-template-columns:1fr}}

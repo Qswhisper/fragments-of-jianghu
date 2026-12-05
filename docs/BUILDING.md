@@ -1,30 +1,38 @@
-# 构建
+# 构建与运行
 
-Node.js 20+、Python 3.11+。自动检查使用系统 Chrome；不需要下载 Chromium。
+## 依赖
 
-```sh
-npm ci
-npm run assets:setup
-# 已有完整 PC 包时：npm run assets:setup -- --archive /path/to/PC.zip
-npm test
-npm run test:narrative
-npm run build:release
-npm run package:offline
-```
+- Node.js 20 或更新版本；用 `npm ci` 安装锁定的依赖。
+- .NET 10 SDK。
+- Windows 源码启动脚本使用 PowerShell 7。
+- Android 构建另需对应的 .NET Android workload、Android SDK 与 JDK。
 
-资源版本由 `runtime-assets.json` 固定；恢复工具不会覆盖源码或已修改的资源。
+## 源码预览
 
-## Android
+`npm start` 编译并启动 `rebuild/engine`，随后访问 `http://127.0.0.1:17658/rebuild/product.html`。资源通过本地 HTTP 读取，直接打开 HTML 文件不能代替此流程。
 
-安装 JDK 17+、Android SDK 36 / Build Tools 36.0.0，配置 `JAVA_HOME` 与 `ANDROID_HOME`，再运行 `npm run package:android`。自行分发需使用自己的签名；仓库不提供原签名私钥。更换签名无法覆盖官方安装包。
+若端口已有预览服务，启动器会检查入口并复用可用服务；发现不匹配时会报告，不会自动终止其他服务。
 
-## Windows
+## 运行资源
 
-```sh
-npm ci --prefix desktop
-npm run package:windows -- --game-dir output/offline-package/KGame-offline
-```
+运行时使用 `assets/` 的图像、字体、音频，以及 `systems/music-library.js` 等资源模块。它们必须与当前源码匹配，只有代码不能完整运行游戏。
 
-需先生成离线目录，并安装 Pillow（`python -m pip install Pillow`）。EXE 自带 Electron 运行环境；默认构建不作数字签名。运行存档在 `%APPDATA%/FragmentsOfJianghu`，与浏览器版独立。封装细节见 [desktop/README](../desktop/README.md)。
+从源码仓库下载后，先安装 Python 3.11 或更新版本，再运行 `npm run assets:setup`，按固定哈希下载并恢复 1.5.0 的配套运行资源。已有资源包时可用 `python scripts/setup-assets.py --archive <资源ZIP路径>`；检查现有资源用 `python scripts/setup-assets.py --verify-only`。已有文件若不匹配会报告错误，不会覆盖。
 
-发行构建检查运行文字及素材索引格式。源码回归入口保留，正式包使用play.html；可用 `node scripts/build-release.mjs --output output/新目录` 构建到新路径。
+旧发行版 1.0.58 的资源清单不适用于 1.5.0。配套资源仅用于完整游戏，单项素材仍遵守各自许可。
+
+## 检查
+
+`npm test` 顺序执行 11 组检查。规则宿主编译到独立验证目录，浏览器检查使用系统 Chrome、隔离资料和静音后台模式，输出位于 `output/verification/`。
+
+共享规则库位于 `vendor/sts2-emulator/src/Sts2Emulator`；其测试项目位于同级 `Sts2Emulator.Tests`。项目来源及固定版本见 `vendor/sts2-emulator/upstream-manifest.json`。
+
+## 双端宿主
+
+- Windows：`rebuild/hosts/pc` 是 Electron 宿主，启动 `rebuild/engine` 的规则服务。
+- Android：`rebuild/hosts/android` 是 .NET／WebView 宿主，在进程内使用同一规则库。
+- `rebuild/runtime` 提供合法动作、保存重放与规则视图。
+
+打包时需明确完整运行资源清单，核对 Windows 与 Android 的资源字节及规则程序集一致，再核对版本身份、Android 签名与覆盖升级。
+
+`legacy:` 开头的 npm 命令只用于旧 JS 客户端，不生成当前 C# 客户端。

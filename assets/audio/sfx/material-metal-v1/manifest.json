@@ -1,0 +1,387 @@
+{
+  "id": "material-metal-v1",
+  "provider": "ElevenLabs",
+  "model": "eleven_text_to_sound_v2",
+  "createdDate": "2026-10-23",
+  "commercialBasis": "Active paid Creator plan observed during generation; provider terms retained. Embedded processed audio in this game only; not a standalone sound library.",
+  "termsURLs": [
+    "https://elevenlabs.io/creative-terms",
+    "https://elevenlabs.io/terms-of-use"
+  ],
+  "sourceManifests": [
+    "art/audio-elevenlabs/audition-20261023T015356Z-fc841d/manifest.json",
+    "art/audio-elevenlabs/audition-20261023T020035Z-e61308/manifest.json"
+  ],
+  "terms": [
+    {
+      "file": "licenses/creative-terms.html",
+      "sha256": "00e0c76abf81fc4191446371923de1d7401387a20c568c8938e819385df60578"
+    },
+    {
+      "file": "licenses/terms-of-use.html",
+      "sha256": "a6ecd41aa36c8db8cb4396c025e5b3c9385ccfc7c3f999efdf8cbf2e3ccbf99a"
+    }
+  ],
+  "assets": [
+    {
+      "id": "press",
+      "file": "assets/audio/sfx/material-metal-v1/press.wav",
+      "source": "art/audio-elevenlabs/audition-20261023T020035Z-e61308/prepared-v1/metal-latch.wav",
+      "sourceSha256": "94b6d463ee927d8c766878e2c7bfc93cb1b9faab26f1119e0b740d4d2ec1bbe3",
+      "sha256": "ab5896a8827ef3cc69afb4e1bf4610b4939facfecc44ecb707a8d0dd82334488",
+      "processing": {
+        "rate": 1.12,
+        "relativeGain": 0.55,
+        "lowpassHz": 4800,
+        "alignedAtMax8msEnergy": true,
+        "attackMs": 2,
+        "releaseMs": 20
+      },
+      "durationSeconds": 0.075,
+      "peakDbfs": -13.64,
+      "clippedSamples": 0
+    },
+    {
+      "id": "confirm",
+      "file": "assets/audio/sfx/material-metal-v1/confirm.wav",
+      "source": "art/audio-elevenlabs/audition-20261023T020035Z-e61308/prepared-v1/metal-latch.wav",
+      "sourceSha256": "94b6d463ee927d8c766878e2c7bfc93cb1b9faab26f1119e0b740d4d2ec1bbe3",
+      "sha256": "8ab905b8cd2692e910869da3ee99c220fb9a49a956b91d645d7f0ac7a7a41731",
+      "processing": {
+        "rate": 1,
+        "relativeGain": 1,
+        "lowpassHz": 4800,
+        "alignedAtMax8msEnergy": true,
+        "attackMs": 2,
+        "releaseMs": 20
+      },
+      "durationSeconds": 0.08579166666666667,
+      "peakDbfs": -8.14,
+      "clippedSamples": 0
+    },
+    {
+      "id": "return",
+      "file": "assets/audio/sfx/material-metal-v1/return.wav",
+      "source": "art/audio-elevenlabs/audition-20261023T020035Z-e61308/prepared-v1/metal-latch.wav",
+      "sourceSha256": "94b6d463ee927d8c766878e2c7bfc93cb1b9faab26f1119e0b740d4d2ec1bbe3",
+      "sha256": "636400608ca6f776d708cb90b120b39d1b13589b02fe01da485e1f435bd4c708",
+      "processing": {
+        "rate": 0.92,
+        "relativeGain": 0.65,
+        "lowpassHz": 4800,
+        "alignedAtMax8msEnergy": true,
+        "attackMs": 2,
+        "releaseMs": 20
+      },
+      "durationSeconds": 0.09220833333333334,
+      "peakDbfs": -11.64,
+      "clippedSamples": 0
+    },
+    {
+      "id": "target",
+      "file": "assets/audio/sfx/material-metal-v1/target.wav",
+      "source": "art/audio-elevenlabs/audition-20261023T020035Z-e61308/prepared-v1/metal-latch.wav",
+      "sourceSha256": "94b6d463ee927d8c766878e2c7bfc93cb1b9faab26f1119e0b740d4d2ec1bbe3",
+      "sha256": "f527f8e70a8d2e9e4a5aedf0578dc31acaa87493c2afc3df4248a4abfa3012ff",
+      "processing": {
+        "rate": 1.18,
+        "relativeGain": 0.38,
+        "lowpassHz": 4800,
+        "alignedAtMax8msEnergy": true,
+        "attackMs": 2,
+        "releaseMs": 20
+      },
+      "durationSeconds": 0.06,
+      "peakDbfs": -17.05,
+      "clippedSamples": 0
+    },
+    {
+      "id": "turn",
+      "file": "assets/audio/sfx/material-metal-v1/turn.wav",
+      "source": "art/audio-elevenlabs/audition-20261023T020035Z-e61308/prepared-v1/metal-latch.wav",
+      "sourceSha256": "94b6d463ee927d8c766878e2c7bfc93cb1b9faab26f1119e0b740d4d2ec1bbe3",
+      "sha256": "bbd319e89c54eb8377d4a219c88ce7704c6891c34862477c8dd5faa977fa1c1f",
+      "processing": {
+        "rate": 0.88,
+        "relativeGain": 0.9,
+        "lowpassHz": 4800,
+        "alignedAtMax8msEnergy": true,
+        "attackMs": 2,
+        "releaseMs": 20
+      },
+      "durationSeconds": 0.096375,
+      "peakDbfs": -8.72,
+      "clippedSamples": 0
+    },
+    {
+      "id": "select",
+      "file": "assets/audio/sfx/material-metal-v1/select.wav",
+      "source": "art/audio-elevenlabs/audition-20261023T020035Z-e61308/prepared-v1/card-stock.wav",
+      "sourceSha256": "833e9b1a9e1eb9ef88c2eaacff238307bbb9de8f404f54f030e55e4e0d75917d",
+      "sha256": "86921ee78b824654bf7fcde30399a6574093a15ae772e562a8751b89b259e618",
+      "processing": {
+        "rate": 1,
+        "relativeGain": 0.8,
+        "lowpassHz": 5800,
+        "alignedAtMax8msEnergy": true,
+        "attackMs": 2,
+        "releaseMs": 20
+      },
+      "durationSeconds": 0.080375,
+      "peakDbfs": -5.81,
+      "clippedSamples": 0
+    },
+    {
+      "id": "inspect",
+      "file": "assets/audio/sfx/material-metal-v1/inspect.wav",
+      "source": "art/audio-elevenlabs/audition-20261023T020035Z-e61308/prepared-v1/card-stock.wav",
+      "sourceSha256": "833e9b1a9e1eb9ef88c2eaacff238307bbb9de8f404f54f030e55e4e0d75917d",
+      "sha256": "160da99ff90c4a800c96f55a9b0276a1c0fc9ed267876f670e8c2dd09b255f5a",
+      "processing": {
+        "rate": 0.95,
+        "relativeGain": 0.8,
+        "lowpassHz": 5800,
+        "alignedAtMax8msEnergy": true,
+        "attackMs": 2,
+        "releaseMs": 20
+      },
+      "durationSeconds": 0.08441666666666667,
+      "peakDbfs": -5.74,
+      "clippedSamples": 0
+    },
+    {
+      "id": "draw",
+      "file": "assets/audio/sfx/material-metal-v1/draw.wav",
+      "source": "art/audio-elevenlabs/audition-20261023T020035Z-e61308/prepared-v1/card-stock.wav",
+      "sourceSha256": "833e9b1a9e1eb9ef88c2eaacff238307bbb9de8f404f54f030e55e4e0d75917d",
+      "sha256": "1914d01a03786df3ec1e318f6770298c9d0c139d252c15f14082ae15c00cacfb",
+      "processing": {
+        "rate": 1.08,
+        "relativeGain": 0.8,
+        "lowpassHz": 5800,
+        "alignedAtMax8msEnergy": true,
+        "attackMs": 2,
+        "releaseMs": 20
+      },
+      "durationSeconds": 0.07475,
+      "peakDbfs": -5.92,
+      "clippedSamples": 0
+    },
+    {
+      "id": "discard",
+      "file": "assets/audio/sfx/material-metal-v1/discard.wav",
+      "source": "art/audio-elevenlabs/audition-20261023T020035Z-e61308/prepared-v1/card-stock.wav",
+      "sourceSha256": "833e9b1a9e1eb9ef88c2eaacff238307bbb9de8f404f54f030e55e4e0d75917d",
+      "sha256": "8e5f413921dfdcb867888d80f017105224154fac40c86d3f2b492facc546afcb",
+      "processing": {
+        "rate": 0.9,
+        "relativeGain": 0.65,
+        "lowpassHz": 5800,
+        "alignedAtMax8msEnergy": true,
+        "attackMs": 2,
+        "releaseMs": 20
+      },
+      "durationSeconds": 0.08885416666666666,
+      "peakDbfs": -7.37,
+      "clippedSamples": 0
+    },
+    {
+      "id": "parry-1",
+      "file": "assets/audio/sfx/material-metal-v1/parry-1.wav",
+      "source": "art/audio-elevenlabs/audition-20261023T020035Z-e61308/prepared-v1/steel-contact.wav",
+      "sourceSha256": "2b3dcbec6c68048a5aad592750687c6c35858823b3bbe15cdf4e3c6d28a6adcb",
+      "sha256": "87cfbe65041e82b78f897dc4b01707bc2315c4f26821196b5992362a48396cfb",
+      "processing": {
+        "rate": 1,
+        "relativeGain": 1,
+        "lowpassHz": 6800,
+        "alignedAtMax8msEnergy": true,
+        "attackMs": 2,
+        "releaseMs": 20
+      },
+      "durationSeconds": 0.17166666666666666,
+      "peakDbfs": -10.27,
+      "clippedSamples": 0
+    },
+    {
+      "id": "contact-1",
+      "file": "assets/audio/sfx/material-metal-v1/contact-1.wav",
+      "source": "art/audio-elevenlabs/audition-20261023T020035Z-e61308/prepared-v1/body-contact.wav",
+      "sourceSha256": "655f824cc07eac01f36cb865cd21f798eaa3b6eb6e24562ef6679f66948bfc27",
+      "sha256": "0f61f0509c129db4e756478e4a56d8324dd7ba0b3be4fd5e29a4d22ca59479f8",
+      "processing": {
+        "rate": 1,
+        "relativeGain": 1.15,
+        "lowpassHz": 5200,
+        "alignedAtMax8msEnergy": true,
+        "attackMs": 2,
+        "releaseMs": 20
+      },
+      "durationSeconds": 0.099125,
+      "peakDbfs": -8.37,
+      "clippedSamples": 0
+    },
+    {
+      "id": "heavy-1",
+      "file": "assets/audio/sfx/material-metal-v1/heavy-1.wav",
+      "source": "art/audio-elevenlabs/audition-20261023T020035Z-e61308/prepared-v1/body-contact.wav",
+      "sourceSha256": "655f824cc07eac01f36cb865cd21f798eaa3b6eb6e24562ef6679f66948bfc27",
+      "sha256": "17d833be7d2cb6271d59984680821b63915c40b5833285e308c865ecbd931945",
+      "processing": {
+        "rate": 0.88,
+        "relativeGain": 1.25,
+        "lowpassHz": 4800,
+        "alignedAtMax8msEnergy": true,
+        "attackMs": 2,
+        "releaseMs": 20
+      },
+      "durationSeconds": 0.11204166666666666,
+      "peakDbfs": -7.63,
+      "clippedSamples": 0
+    },
+    {
+      "id": "parry-2",
+      "file": "assets/audio/sfx/material-metal-v1/parry-2.wav",
+      "source": "art/audio-elevenlabs/audition-20261023T020035Z-e61308/prepared-v1/steel-contact.wav",
+      "sourceSha256": "2b3dcbec6c68048a5aad592750687c6c35858823b3bbe15cdf4e3c6d28a6adcb",
+      "sha256": "dfaf52972eb1e8b7bb6231e4aaab0ccae44a989e5fc1ec6d6ab2913cebddf347",
+      "processing": {
+        "rate": 0.96,
+        "relativeGain": 1,
+        "lowpassHz": 6800,
+        "alignedAtMax8msEnergy": true,
+        "attackMs": 2,
+        "releaseMs": 20
+      },
+      "durationSeconds": 0.17791666666666667,
+      "peakDbfs": -9.54,
+      "clippedSamples": 0
+    },
+    {
+      "id": "contact-2",
+      "file": "assets/audio/sfx/material-metal-v1/contact-2.wav",
+      "source": "art/audio-elevenlabs/audition-20261023T020035Z-e61308/prepared-v1/body-contact.wav",
+      "sourceSha256": "655f824cc07eac01f36cb865cd21f798eaa3b6eb6e24562ef6679f66948bfc27",
+      "sha256": "fe5921fa5bce8794264ab26ec55782972a03aa9603485f357a1b3be1ef05fb14",
+      "processing": {
+        "rate": 0.96,
+        "relativeGain": 1.15,
+        "lowpassHz": 5200,
+        "alignedAtMax8msEnergy": true,
+        "attackMs": 2,
+        "releaseMs": 20
+      },
+      "durationSeconds": 0.1030625,
+      "peakDbfs": -8.35,
+      "clippedSamples": 0
+    },
+    {
+      "id": "heavy-2",
+      "file": "assets/audio/sfx/material-metal-v1/heavy-2.wav",
+      "source": "art/audio-elevenlabs/audition-20261023T020035Z-e61308/prepared-v1/body-contact.wav",
+      "sourceSha256": "655f824cc07eac01f36cb865cd21f798eaa3b6eb6e24562ef6679f66948bfc27",
+      "sha256": "921209ccc27240152e02f85bd55782c35a295d13bba0d69180d8dea0825559e8",
+      "processing": {
+        "rate": 0.8448,
+        "relativeGain": 1.25,
+        "lowpassHz": 4800,
+        "alignedAtMax8msEnergy": true,
+        "attackMs": 2,
+        "releaseMs": 20
+      },
+      "durationSeconds": 0.11654166666666667,
+      "peakDbfs": -7.62,
+      "clippedSamples": 0
+    },
+    {
+      "id": "parry-3",
+      "file": "assets/audio/sfx/material-metal-v1/parry-3.wav",
+      "source": "art/audio-elevenlabs/audition-20261023T020035Z-e61308/prepared-v1/steel-contact.wav",
+      "sourceSha256": "2b3dcbec6c68048a5aad592750687c6c35858823b3bbe15cdf4e3c6d28a6adcb",
+      "sha256": "ab7056bbb14b90e73758e1c6c99eeef36f72e4d98a67e87ccc65ff42a6056b73",
+      "processing": {
+        "rate": 1.04,
+        "relativeGain": 1,
+        "lowpassHz": 6800,
+        "alignedAtMax8msEnergy": true,
+        "attackMs": 2,
+        "releaseMs": 20
+      },
+      "durationSeconds": 0.16541666666666666,
+      "peakDbfs": -10.47,
+      "clippedSamples": 0
+    },
+    {
+      "id": "contact-3",
+      "file": "assets/audio/sfx/material-metal-v1/contact-3.wav",
+      "source": "art/audio-elevenlabs/audition-20261023T020035Z-e61308/prepared-v1/body-contact.wav",
+      "sourceSha256": "655f824cc07eac01f36cb865cd21f798eaa3b6eb6e24562ef6679f66948bfc27",
+      "sha256": "acae56020fe41e8a1538e4f25a5c3f2c76b97b5c9fef3644a52e19645ed333bf",
+      "processing": {
+        "rate": 1.04,
+        "relativeGain": 1.15,
+        "lowpassHz": 5200,
+        "alignedAtMax8msEnergy": true,
+        "attackMs": 2,
+        "releaseMs": 20
+      },
+      "durationSeconds": 0.0955,
+      "peakDbfs": -8.39,
+      "clippedSamples": 0
+    },
+    {
+      "id": "heavy-3",
+      "file": "assets/audio/sfx/material-metal-v1/heavy-3.wav",
+      "source": "art/audio-elevenlabs/audition-20261023T020035Z-e61308/prepared-v1/body-contact.wav",
+      "sourceSha256": "655f824cc07eac01f36cb865cd21f798eaa3b6eb6e24562ef6679f66948bfc27",
+      "sha256": "c256def8ad720566ef99f860f2022e76ec1b5625c2ea4044b26a57c5054684bd",
+      "processing": {
+        "rate": 0.9152,
+        "relativeGain": 1.25,
+        "lowpassHz": 4800,
+        "alignedAtMax8msEnergy": true,
+        "attackMs": 2,
+        "releaseMs": 20
+      },
+      "durationSeconds": 0.10795833333333334,
+      "peakDbfs": -7.65,
+      "clippedSamples": 0
+    },
+    {
+      "id": "hammer",
+      "file": "assets/audio/sfx/material-metal-v1/hammer.wav",
+      "source": "art/audio-elevenlabs/audition-20261023T020035Z-e61308/prepared-v1/hammer.wav",
+      "sourceSha256": "24202499e178418419d8a3f0d84ddfd2d5de0f7e85ccdb760bbe304ae1714699",
+      "sha256": "e21b9b09cb52f8f5e0327607fd6b86fc71c5e5b8c20e686269e990a8f03db554",
+      "processing": {
+        "rate": 1,
+        "relativeGain": 1,
+        "lowpassHz": 6800,
+        "alignedAtMax8msEnergy": true,
+        "attackMs": 2,
+        "releaseMs": 20
+      },
+      "durationSeconds": 0.086375,
+      "peakDbfs": -9.52,
+      "clippedSamples": 0
+    },
+    {
+      "id": "bolt",
+      "file": "assets/audio/sfx/material-metal-v1/bolt.wav",
+      "source": "art/audio-elevenlabs/audition-20261023T015356Z-fc841d/prepared-v1/steel-bolt.wav",
+      "sourceSha256": "4ef0137785b58fb5cbd6171188853564e8e376da5cc1ac648243d5bbdc2ded8e",
+      "sha256": "d00dae2520129526483ff1c7bea0ae5bb240244b9da08a0699331b20ee2be6b8",
+      "processing": {
+        "rate": 1,
+        "relativeGain": 1,
+        "lowpassHz": 5400,
+        "alignedAtMax8msEnergy": true,
+        "attackMs": 2,
+        "releaseMs": 20
+      },
+      "durationSeconds": 0.36,
+      "peakDbfs": -7.93,
+      "clippedSamples": 0
+    }
+  ]
+}

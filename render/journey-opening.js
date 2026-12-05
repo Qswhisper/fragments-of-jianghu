@@ -76,21 +76,23 @@
   const passageLayout=()=>{
     const phone=!!window.KGAME_MOBILE||document.getElementById('game-canvas').getBoundingClientRect().width<900;
     const x=phone?698:742,width=phone?510:466;
-    return {phone,heading:{x:x-2,y:142,width,height:74},body:{x,y:240,width,height:326},next:{x,y:586,width,height:88}};
+    const product=!!window.KGAME_PRODUCT_MODE;
+    return {phone,heading:{x:x-2,y:product?62:142,width,height:74},body:{x,y:product?158:240,width,height:product?408:326},next:{x,y:586,width,height:88}};
   };
-  const passageWaiting=s=>{const p=G.journeyPassage.describe(s);return !!p&&!G.render.assets.getImageEntry(p.art).loaded;};
+  const passageWaiting=s=>{const p=s.referencePassage||G.journeyPassage.describe(s);return !!p&&!G.render.assets.getImageEntry(p.art).loaded;};
   function renderPassage(s,ctx){
-    const p=G.journeyPassage.describe(s);if(!p)return;
+    const p=s.referencePassage||G.journeyPassage.describe(s);if(!p)return;
     const L=passageLayout();
     G.journeyShell?.syncUI(s);fit();
     ctx.fillStyle='#101618';ctx.fillRect(0,0,1280,720);
     if(passageWaiting(s)){ui.hidden=true;builtMode='';return;}
     G.render.assets.drawImageCover(ctx,p.art,0,0,1280,720);
-    const shade=ctx.createLinearGradient(620,0,1280,0);shade.addColorStop(0,'rgba(5,9,12,0)');shade.addColorStop(.30,'rgba(5,9,12,.34)');shade.addColorStop(1,'rgba(5,9,12,.58)');ctx.fillStyle=shade;ctx.fillRect(620,0,660,720);
+    const shadeX=p.readingShade?500:620,shade=ctx.createLinearGradient(shadeX,0,1280,0);shade.addColorStop(0,'rgba(5,9,12,0)');shade.addColorStop(.30,p.readingShade?'rgba(5,9,12,.74)':'rgba(5,9,12,.34)');shade.addColorStop(1,p.readingShade?'rgba(5,9,12,.80)':'rgba(5,9,12,.58)');ctx.fillStyle=shade;ctx.fillRect(shadeX,0,1280-shadeX,720);
     ui.hidden=false;
     const mode='passage:'+p.act+':'+(s.mission?.storyRevision||0)+':'+L.phone;
     if(builtMode===mode&&ui.classList.contains('cinematic-arrival'))return;
     ui.replaceChildren();ui.classList.add('cinematic-entry','cinematic-arrival','cinematic-passage');ui.classList.remove('cinematic-menu');
+    ui.classList.toggle('opening-passage',p.act===1&&p.title==='第 1 程');
     ui.style.setProperty('--story-body-size',L.phone?'2.03125cqw':'1.71875cqw');
     ui.style.setProperty('--story-action-size',L.phone?'2.8125cqw':'2.65625cqw');
     label(p.title,'cinematic-heading',L.heading);

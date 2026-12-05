@@ -1,4 +1,4 @@
-"""Restore exact runtime resources from the complete PC game Release, not a sound library."""
+"""Restore exact runtime resources for the complete game, not a sound library."""
 from pathlib import Path, PurePosixPath
 import argparse, hashlib, json, os, re, subprocess, tempfile, urllib.request, zipfile
 
@@ -87,8 +87,14 @@ def download(root,repo,manifest):
         if Path(temp).exists():Path(temp).unlink()
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--archive',type=Path);parser.add_argument('--repo');a=parser.parse_args()
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--archive',type=Path);parser.add_argument('--repo');parser.add_argument('--verify-only',action='store_true');a=parser.parse_args()
     root=Path(__file__).resolve().parents[1];manifest=json.loads((root/'runtime-assets.json').read_text('utf-8'))
+    if a.verify_only:
+        for row in manifest['files']:
+            target=checked_path(root,row['path'])
+            if not target.is_file() or target.stat().st_size!=row['bytes'] or digest(target)!=row['sha256']:
+                raise ValueError('Missing or modified resource: '+row['path'])
+        print(json.dumps({'passed':True,'verified':len(manifest['files']),'filesWritten':0}));return
     archive=a.archive.resolve() if a.archive else download(root,repository(root,a.repo),manifest)
     print(json.dumps(install(archive,root,manifest),ensure_ascii=False),flush=True)
 

@@ -1,0 +1,58 @@
+{
+  "id": "victory-gong-v2",
+  "sourceManifest": "art/audio-elevenlabs/audition-20261026T011155Z-225637/manifest.json",
+  "reportedNewCredits": 24,
+  "selectedSource": "reward-chang",
+  "selectionBasis": "A prompt targets immediate open bronze attack; one identity for normal/gate. Technical waveform/presence screen only; listening acceptance unverified. B retained as an alternate audition, not shipped as the victory cue.",
+  "processing": "60Hz highpass,10.5kHz lowpass; trim leading near-silence with3ms guard;0.5ms attack edge only;50ms tail fade;gentle late exponential decay;linear peak normalization to-3.5dBTP. No synth layer, pitch shift, multi-strike or changed combat timing.",
+  "assets": [
+    {
+      "id": "reward-chang",
+      "role": "ordinary",
+      "file": "assets/audio/sfx/victory-gong-v2/ordinary.wav",
+      "sha256": "31b1ad5acf2812d283fab4d3a392a0906081cf3e895fa0152a0108c31761d6f7",
+      "source": "art/audio-elevenlabs/audition-20261026T011155Z-225637/originals/reward-chang.mp3",
+      "sourceSHA256": "b2fc77ac7251356a216c947462d2e124b6307a31db3398eafadb5fb58a81845d",
+      "leadingTrimMs": 0.0,
+      "durationSeconds": 0.72,
+      "volume": 0.64,
+      "truePeakDb": -3.50037500896633,
+      "defaultPeakDb": -12.198537681329118,
+      "defaultMax40msRmsDb": -23.152834188936854,
+      "firstStrongWindowMs": 0.375,
+      "presenceEnergyRatio": 0.9975996292816721,
+      "clippedSamples": 0,
+      "prepared": "art/audio-elevenlabs/audition-20261026T011155Z-225637/prepared-reward/reward-chang-ordinary.wav"
+    },
+    {
+      "id": "reward-chang",
+      "role": "gate",
+      "file": "assets/audio/sfx/victory-gong-v2/gate.wav",
+      "sha256": "736961b299043c844b82f7c4f666bd99f52ee1eec5ab02660a64ecdba37618ee",
+      "source": "art/audio-elevenlabs/audition-20261026T011155Z-225637/originals/reward-chang.mp3",
+      "sourceSHA256": "b2fc77ac7251356a216c947462d2e124b6307a31db3398eafadb5fb58a81845d",
+      "leadingTrimMs": 0.0,
+      "durationSeconds": 1.0,
+      "volume": 0.7,
+      "truePeakDb": -3.50037500896633,
+      "defaultPeakDb": -11.420176360721726,
+      "defaultMax40msRmsDb": -22.374472868329462,
+      "firstStrongWindowMs": 0.375,
+      "presenceEnergyRatio": 0.9976785046636697,
+      "clippedSamples": 0,
+      "prepared": "art/audio-elevenlabs/audition-20261026T011155Z-225637/prepared-reward/reward-chang-gate.wav"
+    }
+  ],
+  "terms": [
+    {
+      "url": "https://elevenlabs.io/creative-terms",
+      "file": "licenses/creative-terms.html",
+      "sha256": "b12f78a781ed2ceb6bdd4d0e3600dddca9578b209edafe76d2a683758740e4d8"
+    },
+    {
+      "url": "https://elevenlabs.io/terms-of-use",
+      "file": "licenses/terms-of-use.html",
+      "sha256": "bd829d49ecdaa2fb7db41b21abcc53b7eea084c612cdf3b88df020752e94e5c4"
+    }
+  ]
+}

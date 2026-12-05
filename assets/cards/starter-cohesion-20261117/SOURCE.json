@@ -1,0 +1,37 @@
+{
+  "tool": "built-in image_gen",
+  "status": "HTML review working draft; human visual approval pending",
+  "references": [
+    "assets/cards/combo_chain_punch_technique_20260330_v5.png",
+    "assets/cards/combo_bone_hand_technique_20260331_v6.png"
+  ],
+  "images": [
+    {
+      "id": "130",
+      "name": "格挡",
+      "path": "assets/cards/starter-cohesion-20261117/130.png",
+      "source": "local-generation-source:exec-4ce11fbf-7819-49fe-a082-61868d63c173.png"
+    },
+    {
+      "id": "545",
+      "name": "起手快拳",
+      "path": "assets/cards/starter-cohesion-20261117/545.png",
+      "source": "local-generation-source:exec-df40000d-f7a7-4381-8bbd-793e246e42a1.png"
+    },
+    {
+      "id": "156",
+      "name": "双催招路",
+      "path": "assets/cards/starter-cohesion-20261117/156.png",
+      "source": "local-generation-source:exec-3a5a247b-8279-43a2-a65d-d8ca94b04481.png"
+    },
+    {
+      "id": "471",
+      "name": "打击",
+      "path": "assets/cards/starter-cohesion-20261117/471.png",
+      "source": "local-generation-source:exec-4ca0e00f-d3a9-4103-af76-bae887c3ef72.png"
+    }
+  ],
+  "promptSet": "local-production-source:image-prompts.json",
+  "originalsPreserved": true,
+  "provenanceRecordSha256": "5df91870ec408afa1f18242fc15bc1daf36085b8defdd1b34fda8f0649bc6b45"
+}

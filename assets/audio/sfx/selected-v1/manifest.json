@@ -1,0 +1,551 @@
+{
+  "id": "selected-combat-v1",
+  "selected": "2026-10-06",
+  "selection": {
+    "swing": "D",
+    "blade": "D",
+    "parry": "C",
+    "fist": "C",
+    "heavy": "C"
+  },
+  "processing": "Byte-identical to selected D/C auditions; no new DSP or level/rate changes.",
+  "sources": {
+    "swishes": {
+      "id": "swishes",
+      "title": "Swishes Sound Pack",
+      "author": "artisticdude",
+      "url": "https://opengameart.org/content/swishes-sound-pack",
+      "license": "CC0-1.0",
+      "archiveUrl": "https://opengameart.org/sites/default/files/swishes.zip",
+      "archiveSha256": "7980215241b739a787dcf26f660ce510bb237900968789395a86911619795693",
+      "archiveBytes": 385150,
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.en",
+      "checked": "2026-10-06",
+      "attributionRequired": false,
+      "sourceSnapshot": "licenses/swishes-source.html"
+    },
+    "fleshy": {
+      "id": "fleshy",
+      "title": "Fleshy Fight Sounds",
+      "author": "Will Leamon",
+      "url": "https://opengameart.org/content/fleshy-fight-sounds",
+      "license": "OGA-BY-3.0",
+      "archiveUrl": "https://opengameart.org/sites/default/files/fleshy_fight_sounds.zip",
+      "archiveSha256": "53fbfaafa489ee7991fdf53ffeee1ac796f9ef667a489d5e8de6c6c4ccf748da",
+      "archiveBytes": 3007816,
+      "licenseUrl": "https://static.opengameart.org/OGA-BY-3.0.txt",
+      "checked": "2026-10-06",
+      "attributionRequired": true,
+      "sourceSnapshot": "licenses/fleshy-source.html"
+    },
+    "sword": {
+      "author": "StarNinjas",
+      "title": "20 Sword Sound Effects (Attacks and Clashes)",
+      "url": "https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes",
+      "snapshot": "starninjas.html",
+      "downloadUrls": [
+        "https://opengameart.org/sites/default/files/sword_-_starninjas_1.zip",
+        "https://opengameart.org/sites/default/files/sword_clash_-_starninjas_0.zip"
+      ],
+      "license": "CC0 1.0",
+      "checked": "2026-09-30",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "attributionRequired": false
+    },
+    "hit": {
+      "author": "Independent.nu (submitted by qubodup)",
+      "title": "37 hits/punches",
+      "url": "https://opengameart.org/content/37-hitspunches",
+      "snapshot": "hits.html",
+      "downloadUrls": [
+        "https://opengameart.org/sites/default/files/independent_nu_ljudbank-hits_and_punches.7z"
+      ],
+      "license": "CC0 1.0",
+      "checked": "2026-09-30",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "attributionRequired": false
+    }
+  },
+  "inputs": {
+    "parry-1": {
+      "file": "assets/audio/candidates/combat-v1/parry-1.wav",
+      "sha256": "5adb55494b679af2a61160f87fa7bef5402378ffeceef5037a4622e680b4cc26",
+      "source": "sword",
+      "original": "assets/audio/candidates/combat-v1/originals/sword_clash.1.ogg",
+      "originalSha256": "5c5e78e466ba78fe2414f2b7a2a6eb674822ccfc8a8bc9fda32be22f5dde5e69"
+    },
+    "parry-2": {
+      "file": "assets/audio/candidates/combat-v1/parry-2.wav",
+      "sha256": "17cc32efed3c974251686145818aec3a32d25539367aca510e7d7e892a374977",
+      "source": "sword",
+      "original": "assets/audio/candidates/combat-v1/originals/sword_clash.2.ogg",
+      "originalSha256": "e09f222b70d53f2967514d076e2ae50c21526ac640fe4919965f964af043da1a"
+    },
+    "parry-3": {
+      "file": "assets/audio/candidates/combat-v1/parry-3.wav",
+      "sha256": "f6183c17e4c5673298d42cb9cc9371671c61111dbb2abbb3b61095b6b7d17a23",
+      "source": "sword",
+      "original": "assets/audio/candidates/combat-v1/originals/sword_clash.3.ogg",
+      "originalSha256": "6c588bc79b7e4fe202e3b65fa849954d684d2d2342f6ad04813540854c421663"
+    },
+    "contact-1": {
+      "file": "assets/audio/candidates/combat-v1/contact-1.wav",
+      "sha256": "5e5404b0da3f08099e42fe089d32de64ca20f9209d53f6ed85bd2f61ff8f18c6",
+      "source": "hit",
+      "original": "assets/audio/candidates/combat-v1/originals/hit09.mp3.flac",
+      "originalSha256": "97666669bdb698ee5a9061a8dbe78fa6cb873f3158899f3689d5e9efdde8cf0a"
+    },
+    "contact-2": {
+      "file": "assets/audio/candidates/combat-v1/contact-2.wav",
+      "sha256": "a9afae1bd9ac8ffd11e71ad33aa3eeb462fdaeac8df72a8ed7bc6fe9edc3451d",
+      "source": "hit",
+      "original": "assets/audio/candidates/combat-v1/originals/hit10.mp3.flac",
+      "originalSha256": "1a1f4bec8fed5a1b785b9d43b335fa1cf99efcb85cf37507482f32e75a052265"
+    },
+    "contact-3": {
+      "file": "assets/audio/candidates/combat-v1/contact-3.wav",
+      "sha256": "2ed8440aa8a8ec7082693df2eedfcdacb1cd2d0fb22565b66efa8759d23e0da5",
+      "source": "hit",
+      "original": "assets/audio/candidates/combat-v1/originals/hit20.mp3.flac",
+      "originalSha256": "661c38f1d5441ec0a24e191ba73af99d0a81db20fe2b528276a45e7e5d26f207"
+    }
+  },
+  "assets": [
+    {
+      "name": "swing-1",
+      "file": "assets/audio/sfx/selected-v1/swing-1.wav",
+      "sha256": "a8f4071bff1846720d758f492635c79b165d762920f19da5ac6fb1148a0ead8c",
+      "source": "swishes",
+      "sourceMember": "swishes/swish-5.wav",
+      "license": "CC0-1.0",
+      "original": "assets/audio/sfx/selected-v1/originals/swishes-swish-5.wav",
+      "originalSha256": "4db41f2d2f97caf94627be05ff2870217fecc86534cf30f2aab413b847a0d50a",
+      "originalDurationSeconds": 0.12708333333333333,
+      "sourceWindowSeconds": [
+        0.0050625,
+        0.12708333333333333
+      ],
+      "durationSeconds": 0.12202083333333333,
+      "gainDb": -3.138730617801075,
+      "oversampledPeakDbfs": -3.200164799233251,
+      "oneSecondEnergyDb": -26.043908523104307,
+      "referenceCue": "swing",
+      "energyDeltaFromCDb": -2.486596391187109,
+      "clippedSamples": 0,
+      "sampleRate": 48000,
+      "channels": 2,
+      "auditionFile": "art/audio-audition/media/free-v3/swing-1.wav",
+      "chosen": "D"
+    },
+    {
+      "name": "swing-2",
+      "file": "assets/audio/sfx/selected-v1/swing-2.wav",
+      "sha256": "57a1b42530c16c3a63c24957796d0d119cf540dbfa112c4bb3c72380aac1d9b7",
+      "source": "swishes",
+      "sourceMember": "swishes/swish-7.wav",
+      "license": "CC0-1.0",
+      "original": "assets/audio/sfx/selected-v1/originals/swishes-swish-7.wav",
+      "originalSha256": "e6de737a34de16afed094d6170d7679149022f149e0a8356d2f029b0e8f4a4d7",
+      "originalDurationSeconds": 0.1875,
+      "sourceWindowSeconds": [
+        0,
+        0.17995833333333333
+      ],
+      "durationSeconds": 0.17995833333333333,
+      "gainDb": -3.1248828044055443,
+      "oversampledPeakDbfs": -3.200189993859197,
+      "oneSecondEnergyDb": -23.68658550275952,
+      "referenceCue": "swing",
+      "energyDeltaFromCDb": -0.12927337084232157,
+      "clippedSamples": 0,
+      "sampleRate": 48000,
+      "channels": 2,
+      "auditionFile": "art/audio-audition/media/free-v3/swing-2.wav",
+      "chosen": "D"
+    },
+    {
+      "name": "swing-3",
+      "file": "assets/audio/sfx/selected-v1/swing-3.wav",
+      "sha256": "efc0e2cc9dd9c7491f8fe51aa8df6430911f51a9f865cff5346a7730d09dead2",
+      "source": "swishes",
+      "sourceMember": "swishes/swish-9.wav",
+      "license": "CC0-1.0",
+      "original": "assets/audio/sfx/selected-v1/originals/swishes-swish-9.wav",
+      "originalSha256": "123883f006ce55feecbff11eea5f87c4493df4399989983037144570a23723c1",
+      "originalDurationSeconds": 0.196875,
+      "sourceWindowSeconds": [
+        0.015583333333333333,
+        0.196875
+      ],
+      "durationSeconds": 0.18129166666666666,
+      "gainDb": -3.129174769189334,
+      "oversampledPeakDbfs": -3.2001456490898113,
+      "oneSecondEnergyDb": -25.472481895414884,
+      "referenceCue": "swing",
+      "energyDeltaFromCDb": -1.915169763497686,
+      "clippedSamples": 0,
+      "sampleRate": 48000,
+      "channels": 2,
+      "auditionFile": "art/audio-audition/media/free-v3/swing-3.wav",
+      "chosen": "D"
+    },
+    {
+      "name": "blade-1",
+      "file": "assets/audio/sfx/selected-v1/blade-1.wav",
+      "sha256": "a22d16140acdc48c7804f13c8bc22c41db5a852089b12f3a7b93efb8a1ccced1",
+      "source": "fleshy",
+      "sourceMember": "sword-1a.wav",
+      "license": "OGA-BY-3.0",
+      "original": "assets/audio/sfx/selected-v1/originals/fleshy-sword-1a.wav",
+      "originalSha256": "ab8880b3c22e37caba150663cf9c8cfe25926f20352de0e7db9ab4f2664fceff",
+      "originalDurationSeconds": 0.42404166666666665,
+      "sourceWindowSeconds": [
+        0,
+        0.42404166666666665
+      ],
+      "durationSeconds": 0.42404166666666665,
+      "gainDb": -1.0473567181966805,
+      "oversampledPeakDbfs": -3.200189993859197,
+      "oneSecondEnergyDb": -26.818669446502227,
+      "referenceCue": "contact",
+      "energyDeltaFromCDb": -6.477227586187176,
+      "clippedSamples": 0,
+      "sampleRate": 48000,
+      "channels": 2,
+      "auditionFile": "art/audio-audition/media/free-v3/blade-1.wav",
+      "chosen": "D"
+    },
+    {
+      "name": "blade-2",
+      "file": "assets/audio/sfx/selected-v1/blade-2.wav",
+      "sha256": "bc2ee81bc4129919c669ee2d4d61c8a140ecdd2bf63161735fbf5047a760f0de",
+      "source": "fleshy",
+      "sourceMember": "sword-1b.wav",
+      "license": "OGA-BY-3.0",
+      "original": "assets/audio/sfx/selected-v1/originals/fleshy-sword-1b.wav",
+      "originalSha256": "07a4f6c191c549945c683dee4aa7ac8df16f2e953fc74fa955b1c1b05d1eea09",
+      "originalDurationSeconds": 0.4433125,
+      "sourceWindowSeconds": [
+        0,
+        0.4394166666666667
+      ],
+      "durationSeconds": 0.4394166666666667,
+      "gainDb": 0.15012286151847828,
+      "oversampledPeakDbfs": -3.200189993859197,
+      "oneSecondEnergyDb": -24.41917750189549,
+      "referenceCue": "contact",
+      "energyDeltaFromCDb": -4.077735641580436,
+      "clippedSamples": 0,
+      "sampleRate": 48000,
+      "channels": 2,
+      "auditionFile": "art/audio-audition/media/free-v3/blade-2.wav",
+      "chosen": "D"
+    },
+    {
+      "name": "contact-1",
+      "file": "assets/audio/sfx/selected-v1/contact-1.wav",
+      "sha256": "ac372e963ac7f4cf426d7015e2784468baf9a7d844b88384a59eb5c07c16968d",
+      "baseline": "contact-1",
+      "inputs": [
+        "contact-1",
+        "contact-2"
+      ],
+      "recipe": "Dry aligned impact; organic pitched body + separate short crack + 110–740 Hz body; authored decaying mid-bass support; soft saturation; controlled tail.",
+      "sampleRate": 48000,
+      "channels": 2,
+      "requestedEmphasisDb": 0,
+      "ceilingGainDb": 0,
+      "energyRestoringSaturationGainDb": 2.733028116401721,
+      "baselineMeasurements": {
+        "durationSeconds": 0.28,
+        "samplePeakDbfs": -3.0982664075284743,
+        "oversampledPeakDbfs": -3.083306843321216,
+        "rmsDbfs": -14.812759211173269,
+        "oneSecondEnergyDb": -20.341178897751078,
+        "first70msEnergyFraction": 0.1003597966688293
+      },
+      "durationSeconds": 0.23,
+      "samplePeakDbfs": -3.9239618763892765,
+      "oversampledPeakDbfs": -3.918434501358208,
+      "rmsDbfs": -13.958720220490978,
+      "oneSecondEnergyDb": -20.34144186031505,
+      "first70msEnergyFraction": 0.932334579355243,
+      "energyDeltaDb": -0.0002629625639727351,
+      "clippedSamples": 0,
+      "auditionFile": "art/audio-audition/media/impact-v2/contact-1.wav",
+      "chosen": "C"
+    },
+    {
+      "name": "heavy-1",
+      "file": "assets/audio/sfx/selected-v1/heavy-1.wav",
+      "sha256": "24122c2cff67785e386787e707db4c84cca44a3528ef95298224178c189b6aea",
+      "baseline": "contact-1",
+      "inputs": [
+        "contact-1",
+        "contact-2"
+      ],
+      "recipe": "Dry aligned impact; organic pitched body + separate short crack + 110–740 Hz body; authored decaying mid-bass support; soft saturation; controlled tail.",
+      "sampleRate": 48000,
+      "channels": 2,
+      "requestedEmphasisDb": 1.5,
+      "ceilingGainDb": 0,
+      "energyRestoringSaturationGainDb": 2.605952566795724,
+      "baselineMeasurements": {
+        "durationSeconds": 0.28,
+        "samplePeakDbfs": -3.0982664075284743,
+        "oversampledPeakDbfs": -3.083306843321216,
+        "rmsDbfs": -14.812759211173269,
+        "oneSecondEnergyDb": -20.341178897751078,
+        "first70msEnergyFraction": 0.1003597966688293
+      },
+      "durationSeconds": 0.3,
+      "samplePeakDbfs": -3.9448093557667474,
+      "oversampledPeakDbfs": -3.939281980735678,
+      "rmsDbfs": -13.612658347446757,
+      "oneSecondEnergyDb": -18.841445800250135,
+      "first70msEnergyFraction": 0.7708304921406193,
+      "energyDeltaDb": 1.4997330975009433,
+      "clippedSamples": 0,
+      "auditionFile": "art/audio-audition/media/impact-v2/heavy-1.wav",
+      "chosen": "C"
+    },
+    {
+      "name": "parry-1",
+      "file": "assets/audio/sfx/selected-v1/parry-1.wav",
+      "sha256": "9d9112941fd0bbaa81cf4223c163fe2ee741165d8f45a75c2193c310508a182c",
+      "baseline": "parry-1",
+      "inputs": [
+        "parry-1",
+        "contact-1"
+      ],
+      "recipe": "Aligned steel attack; high crack separated from short metal ring; restrained organic low-mid collision; narrow early-reflection tail; no long reverb.",
+      "sampleRate": 48000,
+      "channels": 2,
+      "requestedEmphasisDb": 0,
+      "ceilingGainDb": 0,
+      "energyRestoringSaturationGainDb": 1.4427839315998279,
+      "baselineMeasurements": {
+        "durationSeconds": 0.48,
+        "samplePeakDbfs": -3.0982664075284743,
+        "oversampledPeakDbfs": -2.825604831000276,
+        "rmsDbfs": -21.57636899926989,
+        "oneSecondEnergyDb": -24.76395662551402,
+        "first70msEnergyFraction": 0.8390170195392106
+      },
+      "durationSeconds": 0.225,
+      "samplePeakDbfs": -4.764151243567192,
+      "oversampledPeakDbfs": -4.711600797956028,
+      "rmsDbfs": -18.28604882738762,
+      "oneSecondEnergyDb": -24.764223646273994,
+      "first70msEnergyFraction": 0.9853148023195694,
+      "energyDeltaDb": -0.0002670207599742014,
+      "clippedSamples": 0,
+      "auditionFile": "art/audio-audition/media/impact-v2/parry-1.wav",
+      "chosen": "C"
+    },
+    {
+      "name": "contact-2",
+      "file": "assets/audio/sfx/selected-v1/contact-2.wav",
+      "sha256": "4cabf10d7585f4260e0d4c5eb3db316a3a51aa8227d5bf0a90d78f2b161c3711",
+      "baseline": "contact-2",
+      "inputs": [
+        "contact-2",
+        "contact-3"
+      ],
+      "recipe": "Dry aligned impact; organic pitched body + separate short crack + 110–740 Hz body; authored decaying mid-bass support; soft saturation; controlled tail.",
+      "sampleRate": 48000,
+      "channels": 2,
+      "requestedEmphasisDb": 0,
+      "ceilingGainDb": 0,
+      "energyRestoringSaturationGainDb": 1.43089795143325,
+      "baselineMeasurements": {
+        "durationSeconds": 0.28,
+        "samplePeakDbfs": -3.0982664075284743,
+        "oversampledPeakDbfs": -3.0911364100638106,
+        "rmsDbfs": -18.73800699459511,
+        "oneSecondEnergyDb": -24.266426681172916,
+        "first70msEnergyFraction": 0.6774163570103441
+      },
+      "durationSeconds": 0.23,
+      "samplePeakDbfs": -4.44395803623786,
+      "oversampledPeakDbfs": -4.4337090830451436,
+      "rmsDbfs": -17.883968003387995,
+      "oneSecondEnergyDb": -24.266689643212068,
+      "first70msEnergyFraction": 0.9655116566876787,
+      "energyDeltaDb": -0.0002629620391516596,
+      "clippedSamples": 0,
+      "auditionFile": "art/audio-audition/media/impact-v2/contact-2.wav",
+      "chosen": "C"
+    },
+    {
+      "name": "heavy-2",
+      "file": "assets/audio/sfx/selected-v1/heavy-2.wav",
+      "sha256": "18ccb0a99895ffe5f82dc33a45037ce41511a1073cf671978ad80b26b4d14d3b",
+      "baseline": "contact-2",
+      "inputs": [
+        "contact-2",
+        "contact-3"
+      ],
+      "recipe": "Dry aligned impact; organic pitched body + separate short crack + 110–740 Hz body; authored decaying mid-bass support; soft saturation; controlled tail.",
+      "sampleRate": 48000,
+      "channels": 2,
+      "requestedEmphasisDb": 1.5,
+      "ceilingGainDb": 0,
+      "energyRestoringSaturationGainDb": 1.7139122477288034,
+      "baselineMeasurements": {
+        "durationSeconds": 0.28,
+        "samplePeakDbfs": -3.0982664075284743,
+        "oversampledPeakDbfs": -3.0911364100638106,
+        "rmsDbfs": -18.73800699459511,
+        "oneSecondEnergyDb": -24.266426681172916,
+        "first70msEnergyFraction": 0.6774163570103441
+      },
+      "durationSeconds": 0.3,
+      "samplePeakDbfs": -4.327137251960254,
+      "oversampledPeakDbfs": -4.3205080142719074,
+      "rmsDbfs": -17.537909678306598,
+      "oneSecondEnergyDb": -22.76669713110997,
+      "first70msEnergyFraction": 0.9331723253048358,
+      "energyDeltaDb": 1.4997295500629448,
+      "clippedSamples": 0,
+      "auditionFile": "art/audio-audition/media/impact-v2/heavy-2.wav",
+      "chosen": "C"
+    },
+    {
+      "name": "parry-2",
+      "file": "assets/audio/sfx/selected-v1/parry-2.wav",
+      "sha256": "93c612198f558b2179fe049eddaada0d1ca17a13e620b7ba03abdde39ca06155",
+      "baseline": "parry-2",
+      "inputs": [
+        "parry-2",
+        "contact-2"
+      ],
+      "recipe": "Aligned steel attack; high crack separated from short metal ring; restrained organic low-mid collision; narrow early-reflection tail; no long reverb.",
+      "sampleRate": 48000,
+      "channels": 2,
+      "requestedEmphasisDb": 0,
+      "ceilingGainDb": 0,
+      "energyRestoringSaturationGainDb": 1.7621198869979429,
+      "baselineMeasurements": {
+        "durationSeconds": 0.48,
+        "samplePeakDbfs": -3.0982664075284743,
+        "oversampledPeakDbfs": -2.551237559324217,
+        "rmsDbfs": -21.539599119444194,
+        "oneSecondEnergyDb": -24.72718674568832,
+        "first70msEnergyFraction": 0.7497894736943506
+      },
+      "durationSeconds": 0.225,
+      "samplePeakDbfs": -4.4117414536350115,
+      "oversampledPeakDbfs": -4.406214078603942,
+      "rmsDbfs": -18.249276772538426,
+      "oneSecondEnergyDb": -24.727451591424803,
+      "first70msEnergyFraction": 0.9954192892517826,
+      "energyDeltaDb": -0.0002648457364813339,
+      "clippedSamples": 0,
+      "auditionFile": "art/audio-audition/media/impact-v2/parry-2.wav",
+      "chosen": "C"
+    },
+    {
+      "name": "contact-3",
+      "file": "assets/audio/sfx/selected-v1/contact-3.wav",
+      "sha256": "8e5e54e341b63309ffa7abbf4e1fae69cfd6d38080ebf54871ce12536cb0b03d",
+      "baseline": "contact-3",
+      "inputs": [
+        "contact-3",
+        "contact-1"
+      ],
+      "recipe": "Dry aligned impact; organic pitched body + separate short crack + 110–740 Hz body; authored decaying mid-bass support; soft saturation; controlled tail.",
+      "sampleRate": 48000,
+      "channels": 2,
+      "requestedEmphasisDb": 0,
+      "ceilingGainDb": 0,
+      "energyRestoringSaturationGainDb": 4.763490009138485,
+      "baselineMeasurements": {
+        "durationSeconds": 0.28,
+        "samplePeakDbfs": -3.0982664075284743,
+        "oversampledPeakDbfs": -2.8082526543861936,
+        "rmsDbfs": -13.275679913079678,
+        "oneSecondEnergyDb": -18.804099599657487,
+        "first70msEnergyFraction": 0.00010250970412980297
+      },
+      "durationSeconds": 0.23,
+      "samplePeakDbfs": -3.8782727953246203,
+      "oversampledPeakDbfs": -3.872745420293552,
+      "rmsDbfs": -12.421644425278224,
+      "oneSecondEnergyDb": -18.804366065102297,
+      "first70msEnergyFraction": 0.9030839333607316,
+      "energyDeltaDb": -0.0002664654448096826,
+      "clippedSamples": 0,
+      "auditionFile": "art/audio-audition/media/impact-v2/contact-3.wav",
+      "chosen": "C"
+    },
+    {
+      "name": "heavy-3",
+      "file": "assets/audio/sfx/selected-v1/heavy-3.wav",
+      "sha256": "5f2b48fde57c36b2662f66e8ecf07db455dbd3fccdc64471bdb60870abd6223d",
+      "baseline": "contact-3",
+      "inputs": [
+        "contact-3",
+        "contact-1"
+      ],
+      "recipe": "Dry aligned impact; organic pitched body + separate short crack + 110–740 Hz body; authored decaying mid-bass support; soft saturation; controlled tail.",
+      "sampleRate": 48000,
+      "channels": 2,
+      "requestedEmphasisDb": 1.5,
+      "ceilingGainDb": 0,
+      "energyRestoringSaturationGainDb": 5.362900037281989,
+      "baselineMeasurements": {
+        "durationSeconds": 0.28,
+        "samplePeakDbfs": -3.0982664075284743,
+        "oversampledPeakDbfs": -2.8082526543861936,
+        "rmsDbfs": -13.275679913079678,
+        "oneSecondEnergyDb": -18.804099599657487,
+        "first70msEnergyFraction": 0.00010250970412980297
+      },
+      "durationSeconds": 0.3,
+      "samplePeakDbfs": -3.877444305278393,
+      "oversampledPeakDbfs": -3.8719169302473233,
+      "rmsDbfs": -12.075576030191602,
+      "oneSecondEnergyDb": -17.304363482994976,
+      "first70msEnergyFraction": 0.8195148958851366,
+      "energyDeltaDb": 1.4997361166625112,
+      "clippedSamples": 0,
+      "auditionFile": "art/audio-audition/media/impact-v2/heavy-3.wav",
+      "chosen": "C"
+    },
+    {
+      "name": "parry-3",
+      "file": "assets/audio/sfx/selected-v1/parry-3.wav",
+      "sha256": "de5c0bd30382646f7e62baac97d7220703bf65f55f61b83e849c0cafdccd0555",
+      "baseline": "parry-3",
+      "inputs": [
+        "parry-3",
+        "contact-3"
+      ],
+      "recipe": "Aligned steel attack; high crack separated from short metal ring; restrained organic low-mid collision; narrow early-reflection tail; no long reverb.",
+      "sampleRate": 48000,
+      "channels": 2,
+      "requestedEmphasisDb": 0,
+      "ceilingGainDb": 0,
+      "energyRestoringSaturationGainDb": 1.620564156379996,
+      "baselineMeasurements": {
+        "durationSeconds": 0.48,
+        "samplePeakDbfs": -3.0982664075284743,
+        "oversampledPeakDbfs": -2.892422277548139,
+        "rmsDbfs": -21.811223432804052,
+        "oneSecondEnergyDb": -24.99881105904818,
+        "first70msEnergyFraction": 0.7403090277154414
+      },
+      "durationSeconds": 0.225,
+      "samplePeakDbfs": -4.468309979299631,
+      "oversampledPeakDbfs": -4.430461684911608,
+      "rmsDbfs": -18.52090563799767,
+      "oneSecondEnergyDb": -24.999080456884045,
+      "first70msEnergyFraction": 0.9828768086201103,
+      "energyDeltaDb": -0.0002693978358649929,
+      "clippedSamples": 0,
+      "auditionFile": "art/audio-audition/media/impact-v2/parry-3.wav",
+      "chosen": "C"
+    }
+  ]
+}

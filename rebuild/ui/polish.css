@@ -1,0 +1,85 @@
+/* Only the isolated reference entry loads these illustrated compositions. */
+#reference-result-prose{position:absolute;left:49.84%;top:28.3%;width:42.3%;height:53.3%;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;pointer-events:auto;scrollbar-width:thin;scrollbar-color:#715b3e transparent;color:#3b3023;font:1.72cqw/1.65 'KGame Song',serif;padding-right:.7cqw;box-sizing:border-box}
+.result-choice{font:1.8cqw 'KGame Ink',serif;color:#7b3c2c;margin:.2cqw 0 1cqw;letter-spacing:.08em}
+.result-story{margin:0 0 1.5cqw}#reference-result-prose p{color:#3b3023}.result-facts{padding:.4cqw 0;border-top:1px solid #72583855}#reference-result-prose .result-facts p{margin:.4cqw 0;color:#6e3528}
+.result-good{display:grid;grid-template-columns:11cqw minmax(0,1fr);align-items:center;gap:1.7cqw;border-top:1px solid #72583855;padding:1.2cqw 0}.result-good img{width:11cqw;height:13cqw;object-fit:contain;filter:drop-shadow(2px 5px 4px #34271b55)}.result-good h3{font:2.1cqw 'KGame Ink',serif;margin:0 0 1cqw;color:#413021}.result-good p{margin:0;white-space:pre-line}
+#reference-scene-controls .ancient-effect{position:absolute;overflow:auto;pointer-events:auto;touch-action:pan-y;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#7e6848 transparent;font:1.72cqw/1.55 'KGame Song',serif;color:#3b2d20;white-space:pre-line;padding-right:.3cqw;box-sizing:border-box}
+.ancient-effect:focus-visible,#reference-result-prose:focus-visible{outline:1px solid #884434;outline-offset:3px}
+/* Terminal scene and its paper record share the original outcome illustration. */
+dialog#journey-dialog.reference-ledger{width:min(1240px,98vw);height:min(698px,97dvh);max-height:97dvh;box-sizing:border-box;padding:0;border:0;background:linear-gradient(90deg,#081011b8,#08101133 49%,#08101177),var(--outcome-art) center/cover;box-shadow:0 22px 90px #000d;overflow:hidden}
+dialog#journey-dialog.reference-ledger[open]{display:block}
+#journey-dialog.reference-ledger::before{display:none}
+#journey-dialog.reference-ledger header{position:absolute;z-index:2;left:49%;right:5%;top:31px;padding:0 0 12px;border-bottom:1px solid #75604766;display:flex;align-items:center;justify-content:space-between}
+#journey-dialog.reference-ledger header h1{font:25px 'KGame Ink',serif;color:#5b4430;letter-spacing:.23em;margin:0}
+#journey-dialog.reference-ledger #close-dialog{min-width:44px;min-height:38px;color:#56432d}
+#journey-dialog.reference-ledger #dialog-content{height:100%;max-height:none;padding:0;overflow:hidden}
+#journey-dialog.reference-ledger .illustrated-ledger{height:100%}
+#journey-dialog.reference-ledger .ledger-leaf{position:absolute;isolation:isolate;right:2.7%;top:18px;bottom:18px;width:53%;box-sizing:border-box;padding:67px 28px 24px 35px;display:flex;flex-direction:column;filter:drop-shadow(-7px 12px 13px #0008)}
+#journey-dialog.reference-ledger .ledger-leaf::before{content:'';position:absolute;z-index:-1;inset:0;background:linear-gradient(105deg,#b4a487e8,#d0c09ee0 45%,#bfad8dde),url('/assets/ui/combat_card_torn_rice_paper_gpt4ovip_transparent_01.png') center/132% 132%;background-color:#bba986;clip-path:polygon(1.2% 0,97.5% .5%,99% 4%,98.7% 30%,100% 57%,98.4% 81%,99.1% 99%,66% 99.6%,35% 99%,.3% 100%,1% 77%,0 44%,.5% 20%);box-shadow:inset 7px 0 15px #705a3640,inset -2px 0 8px #705a3640}
+#journey-dialog.reference-ledger .ledger-tabs{flex:none;position:static;gap:24px;padding:0;border-bottom:1px solid #75604766;background:none;backdrop-filter:none}
+#journey-dialog.reference-ledger .ledger-tabs button{font-size:20px;min-height:46px;padding:10px 2px 8px;white-space:nowrap}
+#journey-dialog.reference-ledger .ledger-pages{overflow:auto;min-height:0;scrollbar-width:thin;scrollbar-color:#796342 transparent;overscroll-behavior:contain;touch-action:pan-y;padding-right:8px}
+#journey-dialog.reference-ledger .ledger-spread{display:block;padding:23px 0 0}
+#journey-dialog.reference-ledger .ledger-outcome{position:absolute;left:5%;top:37%;bottom:100px;width:34%;border:0;padding:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#a68d66 transparent}
+#journey-dialog.reference-ledger .ledger-kicker{display:none}
+#journey-dialog.reference-ledger .ledger-verdict{font:48px/1.4 'KGame Ink',serif;color:#e1cea5;margin:0 0 18px;letter-spacing:.17em;text-shadow:0 3px 6px #000a}
+#journey-dialog.reference-ledger .ledger-style{font:20px/1.5 'KGame Song',serif;color:#c7b28b;letter-spacing:.1em}
+#journey-dialog.reference-ledger .ledger-outcome p{font:17px/1.7 'KGame Song',serif;color:#b5aa90;margin:12px 0 0;text-shadow:0 2px 4px #000}
+#journey-dialog.reference-ledger .ledger-outcome .ledger-ending-prose{font:20px/1.85 'KGame Song',serif;color:#d2c7ad;margin-top:20px;text-wrap:pretty}
+#journey-dialog.reference-ledger .ledger-recap>.ledger-ending-prose{font:20px/1.85 'KGame Song',serif;color:#44311f;margin:0 0 22px;text-wrap:pretty}
+#journey-dialog.reference-ledger .ledger-recap{padding:0;min-width:0}
+#journey-dialog.reference-ledger .ledger-recap p{font:17px/1.7 'KGame Song',serif;color:#604b33;margin:7px 0}
+#journey-dialog.reference-ledger .ledger-numbers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 30px;margin:0 0 24px;padding:0 0 24px;border-bottom:1px solid #75604766}
+#journey-dialog.reference-ledger .ledger-sectioned .ledger-numbers{grid-template-columns:repeat(4,minmax(0,1fr))}
+#journey-dialog.reference-ledger .ledger-numbers>div{display:flex;flex-direction:column}
+#journey-dialog.reference-ledger .ledger-numbers dt{font-size:15px;color:#71593c;margin-bottom:7px}
+#journey-dialog.reference-ledger .ledger-numbers dd{font:30px/1.3 'KGame Song',serif;color:#44311f;margin:0}
+#journey-dialog.reference-ledger .ledger-trophies{margin-top:20px;padding:20px 0 0;border-color:#75604766}
+#journey-dialog.reference-ledger .ledger-trophies h2{font:21px 'KGame Ink',serif;letter-spacing:.13em;margin:0 0 12px}
+#journey-dialog.reference-ledger .ledger-trophy-tray{display:flex;flex-wrap:wrap;gap:8px}
+#journey-dialog.reference-ledger .ledger-trophy-tray button{width:84px;padding:2px 0 5px}
+#journey-dialog.reference-ledger .ledger-trophy-tray img{height:65px;width:78px}
+#journey-dialog.reference-ledger .ledger-trophy-tray span{font-size:14px}
+#journey-dialog.reference-ledger .ledger-relic-catalog{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 32px;padding:18px 8px}
+#journey-dialog.reference-ledger .ledger-relic{grid-template-columns:98px minmax(0,1fr);padding:18px 0}
+#journey-dialog.reference-ledger .ledger-relic img{width:98px;height:115px}
+#journey-dialog.reference-ledger .ledger-relic p{font-size:17px;line-height:1.7}
+#journey-dialog.reference-ledger .ledger-deck{grid-template-columns:minmax(0,1fr) 220px;gap:28px}
+#journey-dialog.reference-ledger .ledger-deck .card-shelf{grid-template-columns:repeat(4,minmax(0,1fr))}
+#journey-dialog.reference-ledger .ledger-deck .card-detail{top:10px}
+#journey-dialog.reference-ledger .ledger-footer{position:absolute;left:5%;bottom:31px;border:0;padding:0;z-index:2}
+#journey-dialog.reference-ledger .ledger-footer button{font:24px 'KGame Ink',serif;letter-spacing:.12em;min-height:48px;padding:8px 30px;color:#e5d2b0;background:linear-gradient(#242c23c0,#151b17cc),url('/assets/ui/combat_end_turn_rosewood_block_gpt4ovip_01.png') center/cover;border:1px solid #81705688;box-shadow:0 5px 10px #0006}
+#journey-dialog.reference-ledger:has(#ledger-tab-0[aria-selected="false"]) .ledger-leaf{width:88%;bottom:80px}
+#journey-dialog.reference-ledger:has(#ledger-tab-0[aria-selected="false"]) header{left:12%}
+#journey-dialog.reference-ledger:has(#ledger-tab-0[aria-selected="false"]) .ledger-outcome{display:none}
+#journey-dialog.reference-ledger:has(#ledger-tab-0[aria-selected="false"]) .ledger-footer{left:auto;right:5%;bottom:17px}
+@media(max-height:550px),(max-width:800px){
+ dialog#journey-dialog.reference-ledger{height:98dvh;max-height:98dvh;width:99vw}
+ #journey-dialog.reference-ledger header{top:15px;left:48%;right:4%;padding-bottom:3px}#journey-dialog.reference-ledger header h1{font-size:20px}
+ #journey-dialog.reference-ledger .ledger-leaf{top:7px;bottom:7px;right:1.4%;width:55%;padding:48px 20px 10px 24px}
+ #journey-dialog.reference-ledger .ledger-tabs{gap:20px}#journey-dialog.reference-ledger .ledger-tabs button{font-size:17px;min-height:40px;padding:8px 2px}
+ #journey-dialog.reference-ledger .ledger-spread{padding-top:13px}
+ #journey-dialog.reference-ledger .ledger-outcome{left:4%;top:20%;bottom:73px;width:35.5%}
+ #journey-dialog.reference-ledger .ledger-verdict{font-size:34px;margin-bottom:11px}
+ #journey-dialog.reference-ledger .ledger-style{font-size:17px}#journey-dialog.reference-ledger .ledger-outcome p{font-size:15px;margin-top:7px}
+ #journey-dialog.reference-ledger .ledger-outcome .ledger-ending-prose{font-size:17px;line-height:1.7;margin-top:12px}
+ #journey-dialog.reference-ledger .ledger-recap>.ledger-ending-prose{font-size:17px;line-height:1.7;margin-bottom:14px}
+ #journey-dialog.reference-ledger .ledger-numbers{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px;padding-bottom:14px}
+ #journey-dialog.reference-ledger .ledger-numbers dt{font-size:12px;margin-bottom:6px}#journey-dialog.reference-ledger .ledger-numbers dd{font-size:22px}
+ #journey-dialog.reference-ledger .ledger-recap p{font-size:15px;margin:5px 0}
+ #journey-dialog.reference-ledger .ledger-trophies{margin-top:12px;padding-top:13px}#journey-dialog.reference-ledger .ledger-trophies h2{font-size:18px;margin-bottom:6px}
+ #journey-dialog.reference-ledger .ledger-trophy-tray{gap:4px 5px}#journey-dialog.reference-ledger .ledger-trophy-tray button{width:78px}#journey-dialog.reference-ledger .ledger-trophy-tray img{width:68px;height:54px}#journey-dialog.reference-ledger .ledger-trophy-tray span{font-size:13px}
+ #journey-dialog.reference-ledger .ledger-footer{left:4%;bottom:20px}#journey-dialog.reference-ledger .ledger-footer button{font-size:19px;min-height:42px;padding:7px 22px}
+ #journey-dialog.reference-ledger .ledger-deck{grid-template-columns:minmax(0,1fr) 175px;gap:22px}#journey-dialog.reference-ledger .ledger-deck .card-shelf{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #journey-dialog.reference-ledger .ledger-relic{grid-template-columns:72px minmax(0,1fr);gap:10px}#journey-dialog.reference-ledger .ledger-relic img{width:72px;height:86px}#journey-dialog.reference-ledger .ledger-relic p{font-size:16px}
+ #journey-dialog.reference-ledger:has(#ledger-tab-0[aria-selected="false"]) .ledger-leaf{width:94%;bottom:61px}
+ #journey-dialog.reference-ledger:has(#ledger-tab-0[aria-selected="false"]) header{left:8%}
+ #journey-dialog.reference-ledger:has(#ledger-tab-0[aria-selected="false"]) .ledger-footer{bottom:10px;right:4%}
+}
+
+/* First contact presents the three gifts without a premature inventory HUD. */
+#reference-scene-prose.reward-prose.contact-prose{left:4.2%;top:18.5%;width:24%;height:39%;font-size:1.85cqw;line-height:1.8;color:#ded0b4}
+
+/* 2026-12-01: a short result shows the chosen option's own line; the phone gets larger type on the result sheet. */
+#reference-result-prose .result-deed{margin:0 0 1.1cqw;color:#55432f}
+@media(max-height:500px){#reference-result-prose{font-size:2.3cqw}.result-choice{font-size:2.4cqw}}

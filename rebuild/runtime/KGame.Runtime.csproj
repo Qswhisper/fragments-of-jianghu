@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>KGame.Runtime</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup><ProjectReference Include="../../vendor/sts2-emulator/src/Sts2Emulator/Sts2Emulator.csproj" /></ItemGroup>
+</Project>

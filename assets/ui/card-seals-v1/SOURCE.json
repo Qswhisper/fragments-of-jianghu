@@ -1,0 +1,58 @@
+{
+  "library": "Phosphor Icons core",
+  "commit": "2b75f3ad12b420c9504ef05df8d2564a28f8500e",
+  "license": "MIT",
+  "licenseFile": "LICENSE.txt",
+  "copyright": "Copyright (c) 2023 Phosphor Icons",
+  "source": "https://github.com/phosphor-icons/core",
+  "assets": [
+    {
+      "upstream": "https://raw.githubusercontent.com/phosphor-icons/core/2b75f3ad12b420c9504ef05df8d2564a28f8500e/assets/fill/hand-fist-fill.svg",
+      "original": "upstream/hand-fist-fill.svg",
+      "originalSHA256": "e5ef1fff06f73ad84bb9d19ac7a9286dad07566366cec98be7a987757c44932e",
+      "runtime": "hand-fist-fill.svg",
+      "runtimeSHA256": "09800e9cffa8dac3354650486dea10630789c3a76a8382a041dc7186af69e635",
+      "adjustment": "Set inherited fill color to #efdfc0 only;paths/viewBox unchanged."
+    },
+    {
+      "upstream": "https://raw.githubusercontent.com/phosphor-icons/core/2b75f3ad12b420c9504ef05df8d2564a28f8500e/assets/bold/infinity-bold.svg",
+      "original": "upstream/infinity-bold.svg",
+      "originalSHA256": "9cf31f78f837cf734a4a05b73a5d9d3a252aed00401d7c26d3906c6a621f9d63",
+      "runtime": "infinity-bold.svg",
+      "runtimeSHA256": "4144ea01a44b6e4b2875a2dab9fc8229cddf3283b71992be43af306257411d90",
+      "adjustment": "Set inherited fill color to #efdfc0 only;paths/viewBox unchanged."
+    },
+    {
+      "upstream": "https://raw.githubusercontent.com/phosphor-icons/core/2b75f3ad12b420c9504ef05df8d2564a28f8500e/assets/fill/scroll-fill.svg",
+      "original": "upstream/scroll-fill.svg",
+      "originalSHA256": "a858518b53e8757e9cee94aa4cb806decbc2a77c78a349f8ae70ab7c68ca1dbc",
+      "runtime": "scroll-fill.svg",
+      "runtimeSHA256": "8116cc81f44c6d63238e5032f16b5bce3472cddbf9c7a62ff599f5834ee60980",
+      "adjustment": "Set inherited fill color to #efdfc0 only;paths/viewBox unchanged."
+    },
+    {
+      "upstream": "https://raw.githubusercontent.com/phosphor-icons/core/2b75f3ad12b420c9504ef05df8d2564a28f8500e/assets/fill/skull-fill.svg",
+      "original": "upstream/skull-fill.svg",
+      "originalSHA256": "1a1eab22a03268af2f34ab05aab19eee5b01e739e2df3fedca1ff683f3fcc3fd",
+      "runtime": "skull-fill.svg",
+      "runtimeSHA256": "a455b8a9afe07a393af48040267dbbd170e8521f1488cb766aabd2eff13a2776",
+      "adjustment": "Set inherited fill color to #efdfc0 only;paths/viewBox unchanged."
+    },
+    {
+      "upstream": "https://raw.githubusercontent.com/phosphor-icons/core/2b75f3ad12b420c9504ef05df8d2564a28f8500e/assets/fill/warning-circle-fill.svg",
+      "original": "upstream/warning-circle-fill.svg",
+      "originalSHA256": "29199dd3ff20a7fc36380dc366c9004fafa98d979649dc2311c5b1f8fd968dac",
+      "runtime": "warning-circle-fill.svg",
+      "runtimeSHA256": "6bc93d37d26032028eef62e77e9a83e1ba215887505c00608fbfb80862bd8413",
+      "adjustment": "Set inherited fill color to #efdfc0 only;paths/viewBox unchanged."
+    },
+    {
+      "upstream": "https://raw.githubusercontent.com/phosphor-icons/core/2b75f3ad12b420c9504ef05df8d2564a28f8500e/assets/fill/flag-fill.svg",
+      "original": "upstream/flag-fill.svg",
+      "originalSHA256": "fe8b8db7361da173e7c053c6854dafffe9f638d919e2b703e68b5bdf7accc66c",
+      "runtime": "flag-fill.svg",
+      "runtimeSHA256": "b123866879e98d8eff1d18ec5aa9ffeba50614d000efa34acfda01dd4c0e9bf0",
+      "adjustment": "Set inherited fill color to #efdfc0 only;paths/viewBox unchanged."
+    }
+  ]
+}

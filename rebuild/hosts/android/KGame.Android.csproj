@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-android</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <ApplicationId>com.kgame.jianghu</ApplicationId>
+    <ApplicationTitle>江湖残卷</ApplicationTitle>
+    <ApplicationVersion>110036</ApplicationVersion>
+    <ApplicationDisplayVersion>1.5.0</ApplicationDisplayVersion>
+    <SupportedOSPlatformVersion>26</SupportedOSPlatformVersion>
+    <RuntimeIdentifiers>android-x64;android-arm64</RuntimeIdentifiers>
+    <EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
+    <PublishTrimmed>false</PublishTrimmed>
+    <AndroidLinkMode>None</AndroidLinkMode>
+    <RunAOTCompilation>false</RunAOTCompilation>
+    <AndroidPackageFormats>apk</AndroidPackageFormats>
+    <AndroidKeyStore>false</AndroidKeyStore>
+    <AndroidIncludeDebugSymbols>false</AndroidIncludeDebugSymbols>
+    <AndroidNeedsInternetPermission>false</AndroidNeedsInternetPermission>
+    <AndroidManifest>AndroidManifest.xml</AndroidManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../runtime/KGame.Runtime.csproj" Condition="'$(KGamePackagedRules)' == ''" />
+    <Reference Include="KGame.Runtime" HintPath="$(KGamePackagedRules)/KGame.Runtime.dll" Condition="'$(KGamePackagedRules)' != ''" />
+    <Reference Include="Sts2Emulator" HintPath="$(KGamePackagedRules)/Sts2Emulator.dll" Condition="'$(KGamePackagedRules)' != ''" />
+    <Compile Include="../../engine/SceneSamples.cs" Link="SceneSamples.cs" />
+    <Using Include="KGame.Runtime" />
+    <AndroidAsset Include="$(KGameWebRoot)/**/*" Link="game/%(RecursiveDir)%(Filename)%(Extension)" Condition="'$(KGameWebRoot)' != ''" />
+    <AndroidResource Include="../../../android/res/drawable-nodpi/brand_icon.png" Link="Resources/drawable-nodpi/brand_icon.png" />
+    <AndroidResource Include="../../../android/res/drawable/brand_foreground.xml" Link="Resources/drawable/brand_foreground.xml" />
+    <AndroidResource Include="../../../android/res/mipmap-anydpi-v26/ic_launcher.xml" Link="Resources/mipmap-anydpi-v26/ic_launcher.xml" />
+  </ItemGroup>
+</Project>

@@ -17,13 +17,18 @@ G.render = G.render || {};
   const hovered = b => G.main && inside(G.main.getPointer(), b);
   function text(ctx, value, x, y, size = 16, color = colors.text, align = 'left', weight = 500, title = false, keywordColor = null) {
     if(G.render.sceneEntry?.active()&&G.render.sceneEntry.text(ctx,x,y,()=>text(ctx,value,x,y,size,color,align,weight,title,keywordColor)))return;
-    ctx.save(); ctx.font = weight + ' ' + size + 'px ' + (title ? serif : font);
-    ctx.fillStyle = color; ctx.textAlign = align; ctx.textBaseline = 'middle';
+ 
+    const face = title && G.type ? G.type.title(size, weight, serif) : [title ? serif : font, weight];
+    ctx.save(); ctx.font = face[1] + ' ' + size + 'px ' + face[0];
+    ctx.fillStyle = G.type ? G.type.ink(color) : color; ctx.textAlign = align; ctx.textBaseline = 'middle';
     if(keywordColor)G.render.ui.drawMechanicText(ctx,value,x,y,keywordColor);else ctx.fillText(String(value ?? ''), x, y);ctx.restore();
   }
   function wrap(ctx, value, x, y, width, size = 16, color = colors.text, maxLines = 8, keywordColor = null) {
     if(G.render.sceneEntry?.active()&&G.render.sceneEntry.text(ctx,x,y,()=>wrap(ctx,value,x,y,width,size,color,maxLines,keywordColor)))return;
-    ctx.save(); ctx.font = '500 ' + size + 'px ' + font; ctx.textBaseline = 'top'; ctx.fillStyle = color;
+ 
+    const face = G.type ? G.type.text('note', 500, font) : [font, 500];
+    if (G.type) size = G.type.size(size, 'note');
+    ctx.save(); ctx.font = face[1] + ' ' + size + 'px ' + face[0]; ctx.textBaseline = 'top'; ctx.fillStyle = G.type ? G.type.ink(color) : color;
     let lines;
     if(G.render.journeyTypesetting&&G.main?.getSceneName()!=='combat')lines=G.render.journeyTypesetting.lines(ctx,value,width);
     else {
@@ -83,8 +88,22 @@ G.render = G.render || {};
     const key=path.split('/').pop().replace(/\.png$/,''),original=G.render.portraitFrames?.[key];
     const frame=original?.dynamic&&b.slotRole?{...original,bottom:Math.min(original.bottom||1,{front:.94,mid:.97,rear:1}[b.slotRole]||1)}:original;
     const top=Math.round(entry.image.height*(frame?.top||0)),bottom=Math.round(entry.image.height*(frame?.bottom||1));
-    const scale=Math.min(b.width/entry.image.width,b.height/(bottom-top)),width=entry.image.width*scale,height=(bottom-top)*scale;
+    // Wide portraits (dynamic poses on a square canvas) keep the figure's height and may reach past the slot
+    // sideways, up to frame.maxOverflow times its width, so a reaching arm or weapon does not shrink the body.
+    const fit=b.height/(bottom-top),scale=frame?.wide?Math.min(fit,b.width*(frame.maxOverflow||1.7)/entry.image.width):Math.min(b.width/entry.image.width,fit),width=entry.image.width*scale,height=(bottom-top)*scale;
     return {path,entry,frame,top,bottom,scale,width,height,x:b.x+(b.width-width)/2,y:b.y,flip};
+  }
+  // A transient tint over the figure's own alpha (hit flash, ashen death). It is set only around one
+  // paint call and drawn through one shared scratch raster, so no tinted copy is kept per portrait.
+  let figureOverlay=null,tintScratch=null,lastFigure=null;
+  function withFigureOverlay(overlay,paint){const prior=figureOverlay;figureOverlay=overlay&&overlay.alpha>.004?overlay:null;try{return paint();}finally{figureOverlay=prior;}}
+  function tintRaster(raster,color){
+    tintScratch=tintScratch||document.createElement('canvas');
+    if(tintScratch.width<raster.width||tintScratch.height<raster.height){tintScratch.width=Math.max(tintScratch.width,raster.width);tintScratch.height=Math.max(tintScratch.height,raster.height);}
+    const c=tintScratch.getContext('2d');c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.filter='none';
+    c.globalCompositeOperation='source-over';c.clearRect(0,0,raster.width,raster.height);c.drawImage(raster,0,0);
+    c.globalCompositeOperation='source-in';c.fillStyle=color;c.fillRect(0,0,raster.width,raster.height);c.globalCompositeOperation='source-over';
+    return tintScratch;
   }
   function figure(ctx, name, b, flip = false) {
     const path = name.includes('/') ? name : root + name + '.png', entry = G.render.assets.getImageEntry(path);
@@ -100,12 +119,23 @@ G.render = G.render || {};
       const layer=G.render.canvasUtils.createLayer(rasterWidth,rasterHeight,G.render.canvasUtils.density(ctx));
       const matte=layer.getContext('2d');matte.drawImage(entry.image,0,top,entry.image.width,bottom-top,0,0,rasterWidth,rasterHeight);
       const fade = matte.createLinearGradient(0,0,0,rasterHeight);
-      fade.addColorStop(0,'rgba(0,0,0,1)'); fade.addColorStop(frame?.fadeStart||.78,'rgba(0,0,0,1)'); fade.addColorStop(1,'rgba(0,0,0,0)');
+      const fadeStart=frame?.fadeStart??.78;
+      fade.addColorStop(0,'rgba(0,0,0,1)');fade.addColorStop(fadeStart,'rgba(0,0,0,1)');
+      if(frame?.fadeCurve==='smoothstep'){
+        // Ease into the lower-edge matte without a visible horizontal seam.
+        // Keep source cropping, body scale and source-relative muzzle anchors.
+        for(let i=1;i<16;i++){const t=i/16,alpha=1-t*t*(3-2*t);fade.addColorStop(fadeStart+(1-fadeStart)*t,'rgba(0,0,0,'+alpha+')');}
+      }
+      fade.addColorStop(1,'rgba(0,0,0,0)');
       matte.globalCompositeOperation = 'destination-in'; matte.fillStyle = fade; matte.fillRect(0,0,rasterWidth,rasterHeight);
       brush.filter=filter;brush.drawImage(layer,0,0,rasterWidth,rasterHeight);
     });
+    // Where the last figure landed (local coordinates, image crop), for effects that follow its silhouette.
+    lastFigure={path,x:b.x+(b.width-width)/2,y:b.y,width,height,top:top/entry.image.height,bottom:bottom/entry.image.height,flip,fadeStart:frame?.fadeStart??.78};
     ctx.save(); if (flip) { ctx.translate(b.x * 2 + b.width,0); ctx.scale(-1,1); }
-    ctx.filter='none';ctx.drawImage(cached,b.x + (b.width - width) / 2,b.y,width,height); ctx.restore(); return true;
+    ctx.filter='none';ctx.drawImage(cached,b.x + (b.width - width) / 2,b.y,width,height);
+    if(figureOverlay){ctx.globalAlpha*=Math.min(1,figureOverlay.alpha);ctx.drawImage(tintRaster(cached,figureOverlay.color),0,0,cached.width,cached.height,b.x + (b.width - width) / 2,b.y,width,height);}
+    ctx.restore(); return true;
   }
   function background(ctx, kind = 'gate', dim = .38) {
     ctx.fillStyle = colors.ink; ctx.fillRect(0, 0, 1280, 720);
@@ -117,7 +147,7 @@ G.render = G.render || {};
   function header(ctx, title, subtitle, state) {
     text(ctx, title, 40, 43, 30, colors.text, 'left', 600, true);
     if (subtitle) text(ctx, subtitle, 40, 78, 14, colors.muted);
-    if (state?.player) {if(G.render.journeyMaterials)G.render.journeyMaterials.ledger(ctx,state,{x:690,y:15,width:500,compact:true});else text(ctx, '气血 ' + state.player.hp + '/' + state.player.maxHp + '    大洋 ' + state.player.gold, 1152, 43, 15, colors.paper, 'right');}
+    if (state?.player) {if(G.render.journeyMaterials)G.render.journeyMaterials.ledger(ctx,state,{x:690,y:15,width:500,compact:true});else text(ctx, '气血 ' + state.player.hp + '/' + state.player.maxHp + '    ' + (state.referenceCurrencyLabel||'大洋') + ' ' + state.player.gold, 1152, 43, 15, colors.paper, 'right');}
   }
   function footer(ctx, value) { wrap(ctx, value, 40, 686, 1180, 13, colors.muted, 1); }
   function bar(ctx, b, value, max, color = colors.red) {
@@ -157,16 +187,15 @@ G.render = G.render || {};
     // Touch the source even when the card's raster is reused, keeping visible art in the bounded media cache.
     if(artPath)G.render.assets.getImageEntry(artPath);
     const card = { ...def, ...config, artPath, sourceCard: { ...def, ...(config.sourceCard || {}), artPath }, showFooterTokens: false };
-    // Combat feedback keeps legacy per-operation fades. Scene entry explicitly
-    // fades a cached complete card so it does not repaint paper/text each frame.
+    // Card movement fades the complete raster as it crosses the stage.
     const fixedAlpha=card.cacheFixedAlpha===true;
     const entryGroup=ctx.canvas.id==='game-canvas'&&G.render.sceneEntry?.cacheGroups&&G.render.sceneEntry.inPart();
-    if (config.skipCache || (!fixedAlpha&&typeof card.alpha==='number'&&card.alpha!==1) || (!entryGroup&&ctx.globalAlpha!==1) || document.fonts?.status === 'loading' || (ctx.filter && ctx.filter !== 'none')) { readableCard(ctx,card); return; }
+    if (config.skipCache || (!fixedAlpha&&!card.cacheAnimatedAlpha&&typeof card.alpha==='number'&&card.alpha!==1) || (!entryGroup&&ctx.globalAlpha!==1) || document.fonts?.status === 'loading' || (ctx.filter && ctx.filter !== 'none')) { readableCard(ctx,card); return; }
     const utils=G.render.canvasUtils,density=utils.density(ctx),transformed=!!(card.rotation||card.scale);
     const originX=transformed?-card.width/2:card.x,originY=transformed?-card.height/2:card.y;
     const padding=Math.max(32,(card.shadowBlur||8)*2+Math.abs(card.shadowOffsetX||2)+Math.abs(card.shadowOffsetY||4),(card.glowBlur||12)*2+4);
     const local={...card,x:originX,y:originY,rotation:0,scale:1,alpha:fixedAlpha?card.alpha:1};
-    delete local.skipMotion; delete local.skipCache;
+    delete local.skipMotion; delete local.skipCache; delete local.cacheAnimatedAlpha;
     const identity={...local,sourceCard:cardSourceCacheIdentity(local.sourceCard)};
     const key='card:'+fontRevision+':'+JSON.stringify(Object.keys(identity).sort().map(field=>[field,identity[field]]));
     let painted=false;
@@ -195,6 +224,12 @@ G.render = G.render || {};
   }
   function enemyIntent(enemy) {
     const d = enemy.intentData || {}, title = enemy.intentLabel || '蓄势';
+    if(Number.isInteger(enemy.refIndex)){
+      const danger=enemy.intent==='attack';
+      const mark=danger?(d.firearm?'枪':'攻'):
+        ({defend:'守',buff:'蓄',debuff:'扰',summon:'援',heal:'疗',sleep:'眠'})[enemy.intent]||'势';
+      return {title,mark,note:enemy.intent==='summon'?'召援':'',danger};
+    }
     if(enemy.behavior==='nemesis'&&d.firearm){
       const threat=G.nemesis.getFirearmThreat(enemy),stepsUntilShot=Math.max(0,threat.steps.length-1-(enemy.ai?.cycleIndex||0));
       const defense=d.damage?(d.pierceRatio>=1?'无视架势':'架势抵挡减半'):(threat.pierceRatio>=1?'无视架势':'架势抵挡减半');
@@ -215,6 +250,10 @@ G.render = G.render || {};
     if (d.firearmPrep || gunPose(enemy) === 'reload') return { title: title + (d.block ? '  +' + d.block + ' 架势' : ''), note: '本回合不射击', danger: false };
     return { title: title + (enemy.intentValue ? '  ' + enemy.intentValue : ''), note: '', danger: enemy.intent === 'attack' };
   }
+  function referenceEnemyStatuses(tags){
+    if(!tags.length)return '';
+    return tags[0].text+(tags.length>1?' 等'+tags.length+'项':'');
+  }
   function enemyArt(enemy) {
     const key = [enemy.behavior, enemy.templateId, enemy.id, enemy.firearmStage, enemy.intentLabel].join(' ');
     if (/rifle|bayonet|mack|musket|gun|pistol|firearm|枪|射击|装填|瞄准/i.test(key)) {
@@ -224,8 +263,9 @@ G.render = G.render || {};
     if (/boxer|拳|monk|iron/i.test(key)) return 'enemy-boxer-front-v3';
     return 'enemy-blade-front-v3';
   }
-  G.render.woodcut = { colors, font, text, wrap, panel, button, image, figure, figureGeometry, background, header, footer, bar, card, cardArt, hovered, inside, enemyArt, enemyIntent, gunPose, materialRevision: 2 };
+  G.render.woodcut = { colors, font, text, wrap, panel, button, image, figure, figureGeometry, withFigureOverlay, background, header, footer, bar, card, cardArt, hovered, inside, enemyArt, enemyIntent, referenceEnemyStatuses, gunPose, materialRevision: 2 };
   G.render.woodcut.getCardCacheDebug = () => ({paints:cardPaints,hits:cardHits});
+  G.render.woodcut.lastFigure = () => lastFigure;
   G.render.woodcut.getFigureCacheDebug = () => ({sourceLayers:0,sourceBytes:0,rasterCache:G.render.canvasUtils.getLayerCacheDebug()});
   G.render.ui.drawCardSlot = card;
   G.render.ui.drawHandTray = function () {};

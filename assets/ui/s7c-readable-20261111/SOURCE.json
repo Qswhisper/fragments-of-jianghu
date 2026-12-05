@@ -1,0 +1,55 @@
+{
+  "schema": "asset-identity-v1",
+  "files": [
+    {
+      "file": "assets/ui/s7c-readable-20261111/wrist-wrap.png",
+      "bytes": 1858028,
+      "sha256": "d97697e80ce2389d2a41bf1d6892bc33d8cfe7831c65fe24b68a9c4045ec6dfb"
+    },
+    {
+      "file": "assets/ui/s7c-readable-20261111/tiger-seal.png",
+      "bytes": 1182624,
+      "sha256": "aab57bcd414f0b0e03102de50d9297088f146a6ca577848fdf71b72dac3a7bd7"
+    },
+    {
+      "file": "assets/ui/s7c-readable-20261111/wood-tablet.png",
+      "bytes": 1456672,
+      "sha256": "b70aaa27a9d8bc52a89c6312beea274c19bca3e3492c29af11ed67e00e00df6e"
+    },
+    {
+      "file": "assets/ui/s7c-readable-20261111/march-bread.png",
+      "bytes": 1617334,
+      "sha256": "598a4d435c4987567b938f6819ae6ad1d66fab0e77186952d44df5de1c56ed2b"
+    },
+    {
+      "file": "assets/ui/s7c-readable-20261111/bamboo-clapper.png",
+      "bytes": 1295430,
+      "sha256": "dd84964c394212fb05a747051daba8131f4472a969f371fa8151e59ed9b32a73"
+    },
+    {
+      "file": "assets/ui/s7c-readable-20261111/iron-weight.png",
+      "bytes": 1363244,
+      "sha256": "f126d87d16790ac01caae3dffb2e7f375a87672b6e14e64c54571eed27a81af8"
+    },
+    {
+      "file": "assets/ui/s7c-readable-20261111/chenpi-pill.png",
+      "bytes": 1631756,
+      "sha256": "fa3cc63342b40992550308324231ad30ed73c51e9a44ebb35078b6eba7aa6408"
+    },
+    {
+      "file": "assets/ui/s7c-readable-20261111/sandbag.png",
+      "bytes": 1835735,
+      "sha256": "2ee7641d0b0daed18199b67908c04d4aeb0c94d62d30aa31b60f85a99d57a4a0"
+    },
+    {
+      "file": "assets/ui/s7c-readable-20261111/lead-elbow.png",
+      "bytes": 1633935,
+      "sha256": "d79fbd00316fabca0682a68c8c35f8f1b076e4de1bc3a13a596b8b87b4740fe9"
+    },
+    {
+      "file": "assets/ui/s7c-readable-20261111/herbal-powder.png",
+      "bytes": 1547046,
+      "sha256": "09ccd8bc8e5acd63dc3be2f073e19bec1fd825b102036bc68f45402bdc297d53"
+    }
+  ]
+}

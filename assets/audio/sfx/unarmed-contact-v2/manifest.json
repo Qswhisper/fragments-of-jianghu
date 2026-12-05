@@ -1,0 +1,119 @@
+{
+  "id": "unarmed-contact-v2",
+  "createdDate": "2026-10-25",
+  "sourceManifest": "art/audio-elevenlabs/audition-20261025T020049Z-16e086/manifest.json",
+  "provider": "ElevenLabs",
+  "model": "eleven_text_to_sound_v2",
+  "commercialBasis": "Paid plan observed at generation. Embedded game use; not offered as standalone sounds. Current provider terms retained.",
+  "processing": "125/75Hz HP; light/heavy 220/330ms from the same heavy-contact original. The first fist original is too bass-dominant in the diagnostic phone band and is retained unused. 6.8kHz LP, gentle tanh crest control from source 97th percentile; 1ms attack and 25ms release; three small rate variants; -4.5dBTP ceiling. No generated oscillator or added noise.",
+  "terms": [
+    {
+      "url": "https://elevenlabs.io/creative-terms",
+      "file": "licenses/creative-terms.html",
+      "sha256": "f0f3784b69733e5e5380bf6b7e85c4254ad4b546cc23667b174adecd07eae1c5"
+    },
+    {
+      "url": "https://elevenlabs.io/terms-of-use",
+      "file": "licenses/terms-of-use.html",
+      "sha256": "97f4d69342ee1ae05a4c8c63f3debbca977cc41e89b1ce52b21d7e0b0c133651"
+    }
+  ],
+  "assets": [
+    {
+      "id": "contact-1",
+      "file": "assets/audio/sfx/unarmed-contact-v2/contact-1.wav",
+      "sha256": "31c01b76591c3cb54d41685344ed49e821a8fcba5803234983abff917b6bbb0f",
+      "source": "art/audio-elevenlabs/audition-20261025T020049Z-16e086/originals/heavy-contact.mp3",
+      "sourceSHA256": "e55406e80e472da2e4ac13182366b784f1704bb509aeca6ea410a603d8ecdffc",
+      "sourceDecodedTruePeakDb": 2.8824339721607393,
+      "onsetTrimMs": 27.979166666666668,
+      "durationSeconds": 0.22,
+      "rate": 1,
+      "linearGain": 0.8428698174342864,
+      "runtimeVolume": 0.74,
+      "defaultRuntimeRms40Db": -22.000011662700686,
+      "truePeakDb": -5.0805939701499465,
+      "clippedSamples": 0
+    },
+    {
+      "id": "contact-2",
+      "file": "assets/audio/sfx/unarmed-contact-v2/contact-2.wav",
+      "sha256": "0e2744a7c829ecb271b53f55ba5ce3381a5c9ac0a9bf232021a7f56754afd219",
+      "source": "art/audio-elevenlabs/audition-20261025T020049Z-16e086/originals/heavy-contact.mp3",
+      "sourceSHA256": "e55406e80e472da2e4ac13182366b784f1704bb509aeca6ea410a603d8ecdffc",
+      "sourceDecodedTruePeakDb": 2.8824339721607393,
+      "onsetTrimMs": 27.979166666666668,
+      "durationSeconds": 0.22564583333333332,
+      "rate": 0.975,
+      "linearGain": 0.8335411401898087,
+      "runtimeVolume": 0.74,
+      "defaultRuntimeRms40Db": -21.99999437372432,
+      "truePeakDb": -5.173641522827165,
+      "clippedSamples": 0
+    },
+    {
+      "id": "contact-3",
+      "file": "assets/audio/sfx/unarmed-contact-v2/contact-3.wav",
+      "sha256": "5d1bd996708861fae9ce9183177c36b3c07e705a6b08bd25effdb75008efe23d",
+      "source": "art/audio-elevenlabs/audition-20261025T020049Z-16e086/originals/heavy-contact.mp3",
+      "sourceSHA256": "e55406e80e472da2e4ac13182366b784f1704bb509aeca6ea410a603d8ecdffc",
+      "sourceDecodedTruePeakDb": 2.8824339721607393,
+      "onsetTrimMs": 27.979166666666668,
+      "durationSeconds": 0.21464583333333334,
+      "rate": 1.025,
+      "linearGain": 0.8523033626449225,
+      "runtimeVolume": 0.74,
+      "defaultRuntimeRms40Db": -22.000003286714914,
+      "truePeakDb": -4.978366878210271,
+      "clippedSamples": 0
+    },
+    {
+      "id": "heavy-1",
+      "file": "assets/audio/sfx/unarmed-contact-v2/heavy-1.wav",
+      "sha256": "b9ce935eb34a287ba2346e5a07995ab1cdd78a35e18edee2c82813a2af09d5e7",
+      "source": "art/audio-elevenlabs/audition-20261025T020049Z-16e086/originals/heavy-contact.mp3",
+      "sourceSHA256": "e55406e80e472da2e4ac13182366b784f1704bb509aeca6ea410a603d8ecdffc",
+      "sourceDecodedTruePeakDb": 2.8824339721607393,
+      "onsetTrimMs": 27.979166666666668,
+      "durationSeconds": 0.33,
+      "rate": 1,
+      "linearGain": 1.0694798576855766,
+      "runtimeVolume": 0.74,
+      "defaultRuntimeRms40Db": -19.919457000768276,
+      "truePeakDb": -4.499900523197243,
+      "clippedSamples": 0
+    },
+    {
+      "id": "heavy-2",
+      "file": "assets/audio/sfx/unarmed-contact-v2/heavy-2.wav",
+      "sha256": "35c1089922c199aee2f363b448f8ad6e7d11f6a1b3e44094a803e8a2a55c9f07",
+      "source": "art/audio-elevenlabs/audition-20261025T020049Z-16e086/originals/heavy-contact.mp3",
+      "sourceSHA256": "e55406e80e472da2e4ac13182366b784f1704bb509aeca6ea410a603d8ecdffc",
+      "sourceDecodedTruePeakDb": 2.8824339721607393,
+      "onsetTrimMs": 27.979166666666668,
+      "durationSeconds": 0.33847916666666666,
+      "rate": 0.975,
+      "linearGain": 1.068759925398815,
+      "runtimeVolume": 0.74,
+      "defaultRuntimeRms40Db": -19.872719365065798,
+      "truePeakDb": -4.500009918527056,
+      "clippedSamples": 0
+    },
+    {
+      "id": "heavy-3",
+      "file": "assets/audio/sfx/unarmed-contact-v2/heavy-3.wav",
+      "sha256": "323b4ac86f5542c240a9af2b3c8d081890dfa2fc8a5da959e45a45f629a1afd1",
+      "source": "art/audio-elevenlabs/audition-20261025T020049Z-16e086/originals/heavy-contact.mp3",
+      "sourceSHA256": "e55406e80e472da2e4ac13182366b784f1704bb509aeca6ea410a603d8ecdffc",
+      "sourceDecodedTruePeakDb": 2.8824339721607393,
+      "onsetTrimMs": 27.979166666666668,
+      "durationSeconds": 0.32195833333333335,
+      "rate": 1.025,
+      "linearGain": 1.0687415240162177,
+      "runtimeVolume": 0.74,
+      "defaultRuntimeRms40Db": -20.00237353787448,
+      "truePeakDb": -4.5000840001702365,
+      "clippedSamples": 0
+    }
+  ]
+}

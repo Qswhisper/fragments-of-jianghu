@@ -1,0 +1,15 @@
+{
+  "schema": "asset-identity-v1",
+  "assets": [
+    {
+      "path": "assets/journey/s7c-clarity-20261112/wongo.png",
+      "bytes": 11679904,
+      "sha256": "bd835b4ecbe9dc611294c42def0e3ad74ab3c9f027524296bb1f6fdae7df24b8",
+      "size": [
+        3840,
+        2160
+      ],
+      "mode": "RGB"
+    }
+  ]
+}

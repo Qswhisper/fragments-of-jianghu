@@ -1,0 +1,245 @@
+{
+  "schema": "asset-identity-v1",
+  "assets": [
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b3/aggression-builtin.png",
+      "bytes": 2346309,
+      "sha256": "611535c13eff860f03c31c92448cb12229792ed002a3e6f5a4a4e5aff8f2a3b6",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b3/anger-builtin.png",
+      "bytes": 2365053,
+      "sha256": "3c842297ae480a7601a4a166d36f7dbd0468271745173a64420d51015e4f5791",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b3/burning-pact-builtin.png",
+      "bytes": 2190499,
+      "sha256": "4e31cdd079ac1324b872e230f7f0fee83182495c0146bf670c7b1d6324c92fe0",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b3/feel-no-pain-builtin.png",
+      "bytes": 2067223,
+      "sha256": "2016316c5a0bf5919f88e8c5b4afb7e535bb56f0206c20c81bb9c7362dcce5e2",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b3/second-wind-builtin.png",
+      "bytes": 1528478,
+      "sha256": "02d4720600a82333cecaaff01ae6c6bf65d5105c7799a587b3191d56217b1da8",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b3/forgotten-ritual-builtin.png",
+      "bytes": 2038284,
+      "sha256": "8dcfc0d7e3e575278282d2fd81e691c6597c9c10ad2aa547f1962713ebd0cbeb",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b3/afterimage-builtin.png",
+      "bytes": 2048148,
+      "sha256": "24b1a6279a919a5abf7d0aab5b3b385e933930c08f247ee5cceb116526d7e802",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b3/anticipate-builtin.png",
+      "bytes": 2521227,
+      "sha256": "539ede8cc1d2a8daa3df21c1c43f02b7bd49bf6a766cf9600d0b61aa3943ed6c",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b3/backflip-builtin.png",
+      "bytes": 1399906,
+      "sha256": "3c320d7b869773e8a2d1046920c25b8bcab36b75c6bbcaeb7e67da1cb8afb724",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b3/blur-builtin.png",
+      "bytes": 2481831,
+      "sha256": "540a2defebc750bc247f70a8a1c2cb9592a9326161181ba56ea7fa53c21afbb8",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b3/deflect-builtin.png",
+      "bytes": 1787393,
+      "sha256": "94fae84112d97d38826a736fd1972f20c49348b2569a886db7831d38f8e5bd2c",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b3/leg-sweep-builtin.png",
+      "bytes": 2473346,
+      "sha256": "a12cb9af4e7a15c8312abc58cce9ad75cfb2e278a41c2d4eb04b27652fd352f0",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b3/alignment-builtin.png",
+      "bytes": 1671594,
+      "sha256": "a19180424d5708505a7c63f147455355c968fae3b39ebfa1db08e19799c192df",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b3/cloak-of-stars-builtin.png",
+      "bytes": 2373976,
+      "sha256": "9a2c4188949bfcd87380b1bc54b0c3a0da55a23c5186c903a8f864dbea7f8738",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b3/cosmic-indifference-builtin.png",
+      "bytes": 2537873,
+      "sha256": "0c38be4b6c28d4e9148169f52333288779c1ae3f6a61c23a29f2e74de6f968dc",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b3/guiding-star-builtin.png",
+      "bytes": 2257125,
+      "sha256": "c2e539a475dcc48563d83020d3a007776bdb521dcf44422782e9415718cf07ab",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b3/genesis-builtin.png",
+      "bytes": 2101184,
+      "sha256": "f715ef933a9986fb6be1e4e7daf672151800e9cb5e9a5e6c9d3df91f76ade93a",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b3/photon-cut-builtin.png",
+      "bytes": 1426382,
+      "sha256": "b04817e6d42ac27003cd6050b1cf887c3d87efc999633f2eaab77252b8512ffc",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b3/adaptive-strike-builtin.png",
+      "bytes": 1794041,
+      "sha256": "7b9de91b555cbd54618e944edd2eacfd876d2b035cae0ee2d35a72b5a8b61de4",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b3/go-for-the-eyes-builtin.png",
+      "bytes": 2280702,
+      "sha256": "b959dc31608cd57a87562d9174ea1d4254d51fb7306bc7b1289ecfd04c349b00",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b3/hotfix-builtin.png",
+      "bytes": 1853900,
+      "sha256": "4176824743b086654dfa4550da7888003cd535d3fc38fd4c8674f54d06673e0e",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b3/momentum-strike-r2-builtin.png",
+      "bytes": 1496054,
+      "sha256": "6198130c89d028a33b60d6b0dc206a9a18a56a351d890e00bc6bbf4b23655798",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b3/scavenge-builtin.png",
+      "bytes": 2282739,
+      "sha256": "1b43ae8ba3ecab49806a58dd8bc831dcfdbee2c4111916e096e248d4256faf31",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/cards/s7c-dedicated-20261112-b3/skim-builtin.png",
+      "bytes": 2383383,
+      "sha256": "f7bc65e07697ecbd506805eacce0206bcbba5e5cc41879d62104337707255583",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    }
+  ]
+}

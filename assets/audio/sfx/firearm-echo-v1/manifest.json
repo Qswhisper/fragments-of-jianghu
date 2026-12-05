@@ -1,0 +1,39 @@
+{
+  "file": "shot.wav",
+  "sha256": "ce40cbd2590ce021b81ea48228051b8e2cdc4064947a989a9cf0dcf8db646d02",
+  "selection": "C from combat-shot-echo-110019-27e40ad1",
+  "durationSeconds": 1.8,
+  "sampleRate": 48000,
+  "channels": 2,
+  "encoding": "PCM signed 16-bit",
+  "assetVolume": 0.95,
+  "defaultMixedPeakDbfs": -7.08,
+  "defaultMixMaximumSampleError": 7.726109574245077e-06,
+  "overlapVolumeCap": 0.51,
+  "shotOnly16OverlappingPeakDbfsAtMaxVolume": {
+    "normal": -3.33,
+    "reduced": -2.03
+  },
+  "sources": [
+    {
+      "name": "Rifle recording excerpt",
+      "author": "LeMudCrab",
+      "license": "CC0 1.0",
+      "url": "https://freesound.org/people/LeMudCrab/sounds/163460/",
+      "sha256": "d9477173e08e11ba392ca212a2af0ef2592e30c9b1b78fb8586c508c0e982cdc"
+    },
+    {
+      "name": "single-original.mp3",
+      "provider": "ElevenLabs",
+      "model": "eleven_text_to_sound_v3",
+      "sha256": "cd070ef0c920eb7440b41ed7452f1ec81573a2eae01d2993e2185506d51ce28f"
+    },
+    {
+      "name": "Stereo short reflections and echo",
+      "author": "KGame",
+      "recipeSha256": "fcc6ed32b0a5ac31abbcf8f6755bdabc9f5e84deafe44c2ff849cae94ab43090"
+    }
+  ],
+  "sourceMixSha256": "fb655a722af8f8669cdf0947bbdac7d997de35bf70ee80f638efc31e537233dd",
+  "processing": "Preserve audition C direct sound, stereo echo and default shot level. No music or other battle cues baked in."
+}

@@ -495,6 +495,7 @@ G.enemies = G.enemies || {};
   // damage threshold. Reviewed against all 39 current ready portraits.
   var meleeMaterials = {
     boxer:'fist',boxer_leader:'fist',act2_cinder_looter:'fist',act3_green_gang:'fist',
+    act5_water_knifer:'blade',
     foreign_scout:'bayonet',
     elite_mack:'heavy',act2_rifle_cart:'heavy',act2_elite_zhuo_san:'heavy',
     act3_dock_gunner:'heavy',act3_elite_barlow:'heavy',act3_boss_chief_inspector:'heavy',

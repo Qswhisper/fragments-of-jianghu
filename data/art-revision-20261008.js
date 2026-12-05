@@ -1839,7 +1839,8 @@ window.KGAME_ART_REVISION = {
     "act4-elite-luo-wu-carbine-aim-material-r3": {
       "top": 0.07,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "routed_qing_soldier-r2": {
       "top": 0.025,
@@ -1849,22 +1850,26 @@ window.KGAME_ART_REVISION = {
     "boxer": {
       "top": 0.025,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "boxer_leader": {
       "top": 0.025,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "foreign_scout-ready-r2": {
       "top": 0.025,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "foreign_scout-aim-r1": {
       "top": 0.025,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "city_tracker": {
       "top": 0.025,
@@ -1874,32 +1879,38 @@ window.KGAME_ART_REVISION = {
     "elite_mack_blade_r1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "elite_mack_revolver_ready_existing": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "elite_mack_revolver_aim_r1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "elite_mack_carbine_ready_r1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "elite_mack_carbine_aim_r1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "elite_mack_rifle_ready_r1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "elite_mack_rifle_aim_r2": {
       "top": 0.08,
@@ -1909,22 +1920,26 @@ window.KGAME_ART_REVISION = {
     "boss_guard_chief_blade_existing": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "boss_guard_chief_revolver_aim_r1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "boss_guard_chief_carbine_ready_r1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "boss_guard_chief_carbine_aim_r1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "boss_guard_chief_rifle_aim_r1": {
       "top": 0.08,
@@ -1934,17 +1949,20 @@ window.KGAME_ART_REVISION = {
     "boss_guard_chief_revolver_ready_r2": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "boss_guard_chief_rifle_ready_r2": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act2_road_blade_r2": {
       "top": 0.025,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act2_cinder_looter_r2": {
       "top": 0.025,
@@ -1954,17 +1972,20 @@ window.KGAME_ART_REVISION = {
     "act2_courier_scout": {
       "top": 0.025,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act2_rifle_cart": {
       "top": 0.025,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act2_rifle_cart_aim_r1": {
       "top": 0.025,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act2_imperial_tracker_r2": {
       "top": 0.025,
@@ -1974,32 +1995,38 @@ window.KGAME_ART_REVISION = {
     "act2_elite_zhuo_san_blade_existing": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act2_elite_zhuo_san_revolver_ready_r1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act2_elite_zhuo_san_revolver_aim_r1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act2_elite_zhuo_san_carbine_ready_r1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act2_elite_zhuo_san_carbine_aim_r1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act2_elite_zhuo_san_rifle_ready_r1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act2_elite_zhuo_san_rifle_aim_r1": {
       "top": 0.12,
@@ -2009,27 +2036,32 @@ window.KGAME_ART_REVISION = {
     "act2_elite_han_bao_blade_existing": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act2_elite_han_bao_revolver_aim_r1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act2_elite_han_bao_carbine_ready_r1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act2_elite_han_bao_carbine_aim_r1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act2_elite_han_bao_rifle_ready_r1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act2_elite_han_bao_rifle_aim_r1": {
       "top": 0.21,
@@ -2039,37 +2071,44 @@ window.KGAME_ART_REVISION = {
     "act2_elite_han_bao_revolver_ready_r2": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act2_boss_reaper_blade_existing": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act2_boss_reaper_revolver_aim_r1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act2_boss_reaper_carbine_aim_r1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act2_boss_reaper_rifle_ready_r1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act2_boss_reaper_revolver_ready_r2": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act2_boss_reaper_carbine_ready_r2": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act2_boss_reaper_rifle_aim_r2": {
       "top": 0.1,
@@ -2079,52 +2118,62 @@ window.KGAME_ART_REVISION = {
     "act3_settlement_patrol_r2": {
       "top": 0.025,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act3_green_gang": {
       "top": 0.025,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act3_dock_gunner": {
       "top": 0.025,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act3_dock_gunner_aim_r1": {
       "top": 0.025,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act3_red_turban_r2": {
       "top": 0.025,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act3_runner": {
       "top": 0.025,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act3_elite_barlow_blade_existing": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act3_elite_barlow_revolver_ready_existing": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act3_elite_barlow_revolver_aim_existing": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act3_elite_barlow_carbine_aim_r1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act3_elite_barlow_rifle_aim_r1": {
       "top": 0.08,
@@ -2134,32 +2183,38 @@ window.KGAME_ART_REVISION = {
     "act3_elite_barlow_carbine_ready_r2": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act3_elite_barlow_rifle_ready_r3": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act3_elite_shen_lie_blade_existing": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act3_elite_shen_lie_revolver_aim_r1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act3_elite_shen_lie_carbine_ready_r1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act3_elite_shen_lie_carbine_aim_r1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act3_elite_shen_lie_rifle_aim_r1": {
       "top": 0.09,
@@ -2169,42 +2224,50 @@ window.KGAME_ART_REVISION = {
     "act3_elite_shen_lie_revolver_ready_r2": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act3_elite_shen_lie_rifle_ready_r2": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act3_boss_chief_inspector_blade_existing": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act3_boss_chief_inspector_revolver_ready_existing": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act3_boss_chief_inspector_revolver_aim_existing": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act3_boss_chief_inspector_carbine_ready_r1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act3_boss_chief_inspector_carbine_aim_r1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act3_boss_chief_inspector_rifle_ready_r1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act3_boss_chief_inspector_rifle_aim_r1": {
       "top": 0.11,
@@ -2214,7 +2277,8 @@ window.KGAME_ART_REVISION = {
     "act4_beiyang_squad_r2": {
       "top": 0.025,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act4_rail_guard": {
       "top": 0.025,
@@ -2224,42 +2288,50 @@ window.KGAME_ART_REVISION = {
     "act4_quick_officer": {
       "top": 0.025,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act4_quick_officer_aim_r1": {
       "top": 0.025,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act4_supply_chopper": {
       "top": 0.025,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act4_machine_loader_aim_r1": {
       "top": 0.025,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act4_machine_loader_r2": {
       "top": 0.025,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act4_elite_luo_wu_blade_existing": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act4_elite_luo_wu_revolver_aim_r1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act4_elite_luo_wu_carbine_ready_r1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act4_elite_luo_wu_carbine_aim_r1": {
       "top": 0.07,
@@ -2274,37 +2346,44 @@ window.KGAME_ART_REVISION = {
     "act4_elite_luo_wu_revolver_ready_r2": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act4_elite_luo_wu_rifle_ready_r3": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act4_elite_qin_biao_blade_existing": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act4_elite_qin_biao_revolver_aim_r1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act4_elite_qin_biao_carbine_ready_r1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act4_elite_qin_biao_carbine_aim_r1": {
       "top": 0.14,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act4_elite_qin_biao_rifle_ready_existing": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act4_elite_qin_biao_rifle_aim_existing": {
       "top": 0,
@@ -2314,37 +2393,44 @@ window.KGAME_ART_REVISION = {
     "act4_elite_qin_biao_revolver_ready_r2": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act4_boss_warlord_blade_r1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act4_boss_warlord_revolver_ready_existing": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act4_boss_warlord_revolver_aim_existing": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act4_boss_warlord_carbine_ready_r1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act4_boss_warlord_carbine_aim_r1": {
       "top": 0.05,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act4_boss_warlord_rifle_ready_r1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act4_boss_warlord_rifle_aim_r1": {
       "top": 0.14,
@@ -2374,37 +2460,44 @@ window.KGAME_ART_REVISION = {
     "act5_water_knifer": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act5_incense_deadman": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act5_elite_meng_kui_blade_existing": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act5_elite_meng_kui_revolver_ready_existing": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act5_elite_meng_kui_revolver_aim_existing": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act5_elite_meng_kui_carbine_ready_r1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act5_elite_meng_kui_rifle_ready_r1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act5_elite_meng_kui_rifle_aim_r1": {
       "top": 0.16,
@@ -2414,37 +2507,44 @@ window.KGAME_ART_REVISION = {
     "act5_elite_meng_kui_carbine_aim_r2": {
       "top": 0.08,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act5_elite_xie_qi_blade_existing": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act5_elite_xie_qi_revolver_ready_r1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act5_elite_xie_qi_revolver_aim_r1": {
       "top": 0.02,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act5_elite_xie_qi_carbine_ready_r1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act5_elite_xie_qi_carbine_aim_r1": {
       "top": 0.02,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act5_elite_xie_qi_rifle_ready_r1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act5_elite_xie_qi_rifle_aim_r1": {
       "top": 0.15,
@@ -2454,27 +2554,32 @@ window.KGAME_ART_REVISION = {
     "act5_boss_final_blade_existing": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act5_boss_final_revolver_aim_r1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act5_boss_final_carbine_ready_r1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act5_boss_final_carbine_aim_r1": {
       "top": 0.015,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act5_boss_final_rifle_ready_r1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act5_boss_final_rifle_aim_r1": {
       "top": 0.15,
@@ -2484,22 +2589,26 @@ window.KGAME_ART_REVISION = {
     "act5_boss_final_revolver_ready_r3": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act5-loyal-blade-r3": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act5-river-gunner-ready-r1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act5-river-gunner-aim-r2": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.94
+      "fadeStart": 0.82,
+      "fadeCurve": "smoothstep"
     },
     "act5-tax-militia-r1": {
       "top": 0,
@@ -2654,122 +2763,142 @@ window.KGAME_ART_REVISION = {
     "routed_qing_soldier-normal-ready-v1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.96,
-      "dynamic": true
+      "fadeStart": 0.82,
+      "dynamic": true,
+      "fadeCurve": "smoothstep"
     },
     "boss_guard_chief-rifle-aim-v1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.96,
-      "dynamic": true
+      "fadeStart": 0.82,
+      "dynamic": true,
+      "fadeCurve": "smoothstep"
     },
     "act2_elite_zhuo_san-rifle-aim-v1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.96,
-      "dynamic": true
+      "fadeStart": 0.82,
+      "dynamic": true,
+      "fadeCurve": "smoothstep"
     },
     "act2_elite_han_bao-rifle-aim-v1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.96,
-      "dynamic": true
+      "fadeStart": 0.82,
+      "dynamic": true,
+      "fadeCurve": "smoothstep"
     },
     "act2_boss_reaper-rifle-aim-v1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.96,
-      "dynamic": true
+      "fadeStart": 0.82,
+      "dynamic": true,
+      "fadeCurve": "smoothstep"
     },
     "act3_elite_barlow-rifle-aim-v1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.96,
-      "dynamic": true
+      "fadeStart": 0.82,
+      "dynamic": true,
+      "fadeCurve": "smoothstep"
     },
     "act3_elite_shen_lie-rifle-aim-v1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.96,
-      "dynamic": true
+      "fadeStart": 0.82,
+      "dynamic": true,
+      "fadeCurve": "smoothstep"
     },
     "act3_boss_chief_inspector-rifle-aim-v1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.96,
-      "dynamic": true
+      "fadeStart": 0.82,
+      "dynamic": true,
+      "fadeCurve": "smoothstep"
     },
     "act4_elite_luo_wu-rifle-aim-v1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.96,
-      "dynamic": true
+      "fadeStart": 0.82,
+      "dynamic": true,
+      "fadeCurve": "smoothstep"
     },
     "act4_elite_qin_biao-rifle-aim-v1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.96,
-      "dynamic": true
+      "fadeStart": 0.82,
+      "dynamic": true,
+      "fadeCurve": "smoothstep"
     },
     "act4_boss_warlord-rifle-aim-v1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.96,
-      "dynamic": true
+      "fadeStart": 0.82,
+      "dynamic": true,
+      "fadeCurve": "smoothstep"
     },
     "act5_elite_meng_kui-rifle-aim-v1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.96,
-      "dynamic": true
+      "fadeStart": 0.82,
+      "dynamic": true,
+      "fadeCurve": "smoothstep"
     },
     "act5_elite_xie_qi-rifle-aim-v1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.96,
-      "dynamic": true
+      "fadeStart": 0.82,
+      "dynamic": true,
+      "fadeCurve": "smoothstep"
     },
     "act5_boss_final-rifle-aim-v1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.96,
-      "dynamic": true
+      "fadeStart": 0.82,
+      "dynamic": true,
+      "fadeCurve": "smoothstep"
     },
     "elite_mack-rifle-aim-v2": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.96,
-      "dynamic": true
+      "fadeStart": 0.82,
+      "dynamic": true,
+      "fadeCurve": "smoothstep"
     },
     "city_tracker-normal-ready-v1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.96,
-      "dynamic": true
+      "fadeStart": 0.82,
+      "dynamic": true,
+      "fadeCurve": "smoothstep"
     },
     "act2_imperial_tracker-normal-ready-v1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.96,
-      "dynamic": true
+      "fadeStart": 0.82,
+      "dynamic": true,
+      "fadeCurve": "smoothstep"
     },
     "act4_rail_guard-normal-ready-v1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.96,
-      "dynamic": true
+      "fadeStart": 0.82,
+      "dynamic": true,
+      "fadeCurve": "smoothstep"
     },
     "act5_tax_militia-normal-ready-v1": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.96,
-      "dynamic": true
+      "fadeStart": 0.82,
+      "dynamic": true,
+      "fadeCurve": "smoothstep"
     },
     "act2_cinder_looter-normal-ready-v2": {
       "top": 0,
       "bottom": 1,
-      "fadeStart": 0.96,
-      "dynamic": true
+      "fadeStart": 0.82,
+      "dynamic": true,
+      "fadeCurve": "smoothstep"
     }
   },
   "gunAnchors": {

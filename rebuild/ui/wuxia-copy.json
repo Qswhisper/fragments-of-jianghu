@@ -1,0 +1,6901 @@
+{
+  "buffs": {
+    "Burn": {
+      "id": "Burn",
+      "name": "灼伤",
+      "text": "灼伤状态。"
+    },
+    "InfernoSelfDamage": {
+      "id": "InfernoSelfDamage",
+      "name": "负创拼刀",
+      "text": "在你的回合开始时，失去{amount}点气血（不可被架势抵挡）。"
+    },
+    "Metallicize": {
+      "id": "Metallicize",
+      "name": "守御身法",
+      "text": "在你的回合结束时，获得{amount}点架势。"
+    },
+    "CrimsonMantleBlock": {
+      "id": "CrimsonMantleBlock",
+      "name": "披挂护身",
+      "text": "在你的回合开始时，获得{amount}点架势。"
+    },
+    "CrimsonMantleSelfDamage": {
+      "id": "CrimsonMantleSelfDamage",
+      "name": "负重伤身",
+      "text": "在你的回合开始时，失去{amount}点气血。"
+    },
+    "PanacheArmed": {
+      "id": "PanacheArmed",
+      "name": "锋芒初露",
+      "text": "打出此牌本身不计入五张牌的计数。"
+    },
+    "TheBombDamage": {
+      "id": "TheBombDamage",
+      "name": "火雷伤害",
+      "text": "倒计时结束时，造成{amount}点伤害。"
+    },
+    "ClawDamage": {
+      "id": "ClawDamage",
+      "name": "爪功精进",
+      "text": "本场战斗中，所有爪击类招式造成的伤害增加{amount}点。"
+    },
+    "SlowCount": {
+      "id": "SlowCount",
+      "name": "迟滞计数",
+      "text": "记录迟滞层数，在敌方回合开始时重置。"
+    },
+    "FeralUsed": {
+      "id": "FeralUsed",
+      "name": "野性已发",
+      "text": "记录本回合已触发的野性返还次数。"
+    },
+    "TemporaryFocus": {
+      "id": "TemporaryFocus",
+      "name": "暂失定力",
+      "text": "在你的回合结束时，失去{amount}点定力。"
+    },
+    "NextTurnEnergy": {
+      "id": "NextTurnEnergy",
+      "name": "蓄力待发",
+      "text": "下回合开始时，获得{amount}点体力。"
+    },
+    "NextTurnDraw": {
+      "id": "NextTurnDraw",
+      "name": "筹谋",
+      "text": "下回合开始时，额外抽{amount}张牌。"
+    },
+    "ShivDamage": {
+      "id": "ShivDamage",
+      "name": "暗器淬炼",
+      "text": "袖箭与飞刀类招式造成的伤害增加{amount}点。"
+    },
+    "FranticEscapePlayedCountUnused": {
+      "id": "FranticEscapePlayedCountUnused",
+      "name": "仓皇计数（弃用）",
+      "text": "已弃用的内部计数。"
+    },
+    "TemporaryStrength": {
+      "id": "TemporaryStrength",
+      "name": "暂失劲力",
+      "text": "在本方回合结束时，失去{amount}点劲力。"
+    },
+    "Stunned": {
+      "id": "Stunned",
+      "name": "晕眩",
+      "text": "跳过下一个行动意图。"
+    },
+    "SkittishSpent": {
+      "id": "SkittishSpent",
+      "name": "受惊已发",
+      "text": "本回合已因受惊获得过架势，在玩家回合结束时清除。"
+    },
+    "SummonCooldown": {
+      "id": "SummonCooldown",
+      "name": "传讯冷却",
+      "text": "距离再次呼唤援手还需{amount}回合。"
+    },
+    "TerrorQueued": {
+      "id": "TerrorQueued",
+      "name": "凶威蓄势",
+      "text": "已在尖啸后蓄势，将在晕眩回合后执行凶威行动。"
+    },
+    "BackupCount": {
+      "id": "BackupCount",
+      "name": "援手计数",
+      "text": "已成功呼唤援手{amount}次。"
+    },
+    "OutbreakCounter": {
+      "id": "OutbreakCounter",
+      "name": "毒发计数",
+      "text": "距离触发还需在三次施毒中累计（当前{amount}次）。"
+    },
+    "TemporaryDexterity": {
+      "id": "TemporaryDexterity",
+      "name": "暂失身法",
+      "text": "在你的回合结束时，失去{amount}点身法。"
+    },
+    "Ebb": {
+      "id": "Ebb",
+      "name": "气衰",
+      "text": "气衰状态。"
+    },
+    "Reviving": {
+      "id": "Reviving",
+      "name": "后备补位",
+      "text": "前人已退场，若未终战，替补将于{amount}个敌方回合后入列，入列当回合不执行其他行动。候补期间无法成为攻击目标。"
+    },
+    "MonologueApplied": {
+      "id": "MonologueApplied",
+      "name": "独白劲力",
+      "text": "本回合已借此获得{amount}点劲力，将在回合结束时失去。"
+    },
+    "WitherIntensity": {
+      "id": "WitherIntensity",
+      "name": "枯竭加深",
+      "text": "已强化{amount}次。本场战斗中所有在场及新生成的枯竭牌均提升至相同等级，每级使伤害增加3点。"
+    },
+    "AttackEvasion": {
+      "id": "AttackEvasion",
+      "name": "避锋",
+      "text": "受到来自对方的攻击时，每击至多失去1点气血（不减免主动失血、毒伤、持续伤损与环境危险）。敌方回合结束时减少1层（剩余{amount}层）。"
+    }
+  },
+  "cards": {
+    "ABRASIVE": {
+      "id": "ABRASIVE",
+      "name": "扣袖藏钉",
+      "text": "巧变。获得1点身法。获得4点迎击。",
+      "upgradeText": "巧变。获得1点身法。获得6点迎击。"
+    },
+    "ACCELERANT": {
+      "id": "ACCELERANT",
+      "name": "催毒散",
+      "text": "毒额外触发1次。",
+      "upgradeText": "毒额外触发2次。"
+    },
+    "ACCURACY": {
+      "id": "ACCURACY",
+      "name": "手法精纯",
+      "text": "飞刀额外造成4点伤害。",
+      "upgradeText": "飞刀额外造成6点伤害。"
+    },
+    "ACROBATICS": {
+      "id": "ACROBATICS",
+      "name": "鹞子翻身",
+      "text": "抽3张牌。弃1张牌。",
+      "upgradeText": "抽4张牌。弃1张牌。"
+    },
+    "ADRENALINE": {
+      "id": "ADRENALINE",
+      "name": "急提一口气",
+      "text": "获得1点体力。抽2张牌。消耗。",
+      "upgradeText": "获得2点体力。抽2张牌。消耗。"
+    },
+    "AFTERIMAGE": {
+      "id": "AFTERIMAGE",
+      "name": "残影步",
+      "text": "每当你打出一张牌，获得1点架势。",
+      "upgradeText": "每当你打出一张牌，获得1点架势。"
+    },
+    "AGGRESSION": {
+      "id": "AGGRESSION",
+      "name": "凶性毕露",
+      "text": "在你的回合开始时，从弃牌堆随机将一张攻击牌放入手牌并将其升级。",
+      "upgradeText": "在你的回合开始时，从弃牌堆随机将一张攻击牌放入手牌并将其升级。"
+    },
+    "ALCHEMIZE": {
+      "id": "ALCHEMIZE",
+      "name": "摸取备药",
+      "text": "若药栏有空位且备药额度大于0，消耗1点备药额度，随机获得1瓶汤药。消耗。",
+      "upgradeText": "若药栏有空位且备药额度大于0，消耗1点备药额度，随机获得1瓶汤药。消耗。"
+    },
+    "ANGER": {
+      "id": "ANGER",
+      "name": "怒火中烧",
+      "text": "造成6点伤害。将一张此牌的复制品放入弃牌堆。",
+      "upgradeText": "造成8点伤害。将一张此牌的复制品放入弃牌堆。"
+    },
+    "ANOINTED": {
+      "id": "ANOINTED",
+      "name": "压箱绝学",
+      "text": "将抽牌堆中的所有稀有牌放入手牌。消耗。",
+      "upgradeText": "将抽牌堆中的所有稀有牌放入手牌。消耗。"
+    },
+    "ANTICIPATE": {
+      "id": "ANTICIPATE",
+      "name": "听风辨位",
+      "text": "本回合获得2点身法。",
+      "upgradeText": "本回合获得3点身法。"
+    },
+    "ARMAMENTS": {
+      "id": "ARMAMENTS",
+      "name": "整备兵刃",
+      "text": "获得5点架势。升级手牌中的一张牌。",
+      "upgradeText": "获得5点架势。升级手牌中的所有牌。"
+    },
+    "ASCENDERS_BANE": {
+      "id": "ASCENDERS_BANE",
+      "name": "逃犯烙印",
+      "text": "不能被打出。虚无。永恒。",
+      "upgradeText": "不能被打出。虚无。永恒。"
+    },
+    "ASHEN_STRIKE": {
+      "id": "ASHEN_STRIKE",
+      "name": "弃招求胜",
+      "text": "造成6点伤害。消耗堆中每有一张牌，额外造成3点伤害。",
+      "upgradeText": "造成6点伤害。消耗堆中每有一张牌，额外造成4点伤害。"
+    },
+    "ASSASSINATE": {
+      "id": "ASSASSINATE",
+      "name": "暴起行刺",
+      "text": "固有。造成10点伤害。施加1层易伤。消耗。",
+      "upgradeText": "固有。造成13点伤害。施加2层易伤。消耗。"
+    },
+    "AUTOMATION": {
+      "id": "AUTOMATION",
+      "name": "连环机括",
+      "text": "你每抽10张牌，获得1点体力。",
+      "upgradeText": "你每抽10张牌，获得1点体力。"
+    },
+    "BACKFLIP": {
+      "id": "BACKFLIP",
+      "name": "向后翻跃",
+      "text": "获得5点架势。抽2张牌。",
+      "upgradeText": "获得8点架势。抽2张牌。"
+    },
+    "BACKSTAB": {
+      "id": "BACKSTAB",
+      "name": "暗箭伤人",
+      "text": "固有。造成11点伤害。消耗。",
+      "upgradeText": "固有。造成15点伤害。消耗。"
+    },
+    "BAD_LUCK": {
+      "id": "BAD_LUCK",
+      "name": "暗伤发作",
+      "text": "不能被打出。永恒。在你的回合结束时，若此牌在手牌中，失去13点气血。",
+      "upgradeText": "不能被打出。永恒。在你的回合结束时，若此牌在手牌中，失去13点气血。"
+    },
+    "BARRICADE": {
+      "id": "BARRICADE",
+      "name": "铁桶阵",
+      "text": "架势不会在你的回合开始时消失。",
+      "upgradeText": "架势不会在你的回合开始时消失。"
+    },
+    "BASH": {
+      "id": "BASH",
+      "name": "当头棒喝",
+      "text": "造成8点伤害。施加2层易伤。",
+      "upgradeText": "造成10点伤害。施加3层易伤。"
+    },
+    "BATTLE_TRANCE": {
+      "id": "BATTLE_TRANCE",
+      "name": "屏息凝神",
+      "text": "抽3张牌。本回合你不能再抽牌。",
+      "upgradeText": "抽4张牌。本回合你不能再抽牌。"
+    },
+    "BEACON_OF_HOPE": {
+      "id": "BEACON_OF_HOPE",
+      "name": "同舟共济",
+      "text": "每当你在自己的回合获得架势时，其他玩家获得一半数值的架势。",
+      "upgradeText": "每当你在自己的回合获得架势时，其他玩家获得一半数值的架势。"
+    },
+    "BEAT_DOWN": {
+      "id": "BEAT_DOWN",
+      "name": "乱拳痛击",
+      "text": "随机打出弃牌堆中的3张攻击牌。",
+      "upgradeText": "随机打出弃牌堆中的4张攻击牌。"
+    },
+    "BECKON": {
+      "id": "BECKON",
+      "name": "步步紧逼",
+      "text": "在你的回合结束时，若此牌在手牌中，失去6点气血。",
+      "upgradeText": "在你的回合结束时，若此牌在手牌中，失去6点气血。"
+    },
+    "BELIEVE_IN_YOU": {
+      "id": "BELIEVE_IN_YOU",
+      "name": "推掌助气",
+      "text": "另一名玩家获得2点体力。",
+      "upgradeText": "另一名玩家获得3点体力。"
+    },
+    "BLADE_DANCE": {
+      "id": "BLADE_DANCE",
+      "name": "袖里乾坤",
+      "text": "将3张飞刀放入手牌。消耗。",
+      "upgradeText": "将4张飞刀放入手牌。消耗。"
+    },
+    "BLADE_OF_INK": {
+      "id": "BLADE_OF_INK",
+      "name": "墨刃暗藏",
+      "text": "将2张染墨飞刀放入手牌。",
+      "upgradeText": "将3张染墨飞刀放入手牌。"
+    },
+    "BLOOD_WALL": {
+      "id": "BLOOD_WALL",
+      "name": "血肉作墙",
+      "text": "失去2点气血。获得16点架势。",
+      "upgradeText": "失去2点气血。获得20点架势。"
+    },
+    "BLOODLETTING": {
+      "id": "BLOODLETTING",
+      "name": "刺穴放血",
+      "text": "失去3点气血。获得2点体力。",
+      "upgradeText": "失去3点气血。获得3点体力。"
+    },
+    "BLUDGEON": {
+      "id": "BLUDGEON",
+      "name": "千斤重锤",
+      "text": "造成32点伤害。",
+      "upgradeText": "造成42点伤害。"
+    },
+    "BLUR": {
+      "id": "BLUR",
+      "name": "迷踪步",
+      "text": "获得5点架势。你的下一回合开始时，架势不会消失。",
+      "upgradeText": "获得8点架势。你的下一回合开始时，架势不会消失。"
+    },
+    "BODY_SLAM": {
+      "id": "BODY_SLAM",
+      "name": "铁山靠",
+      "text": "造成等同于你当前架势的伤害。",
+      "upgradeText": "造成等同于你当前架势的伤害。"
+    },
+    "BOLAS": {
+      "id": "BOLAS",
+      "name": "流星绊马索",
+      "text": "造成3点伤害。在你的下一回合开始时，将此牌移回手牌。",
+      "upgradeText": "造成4点伤害。在你的下一回合开始时，将此牌移回手牌。"
+    },
+    "BOUNCING_FLASK": {
+      "id": "BOUNCING_FLASK",
+      "name": "抛掷毒瓶",
+      "text": "随机对一名敌人施加3层毒，共3次。",
+      "upgradeText": "随机对一名敌人施加3层毒，共4次。"
+    },
+    "BRAND": {
+      "id": "BRAND",
+      "name": "火烙催劲",
+      "text": "失去1点气血。消耗1张牌。获得1点劲力。",
+      "upgradeText": "失去1点气血。消耗1张牌。获得2点劲力。"
+    },
+    "BREAK": {
+      "id": "BREAK",
+      "name": "破势斩",
+      "text": "造成20点伤害。施加5层易伤。",
+      "upgradeText": "造成30点伤害。施加7层易伤。"
+    },
+    "BREAKTHROUGH": {
+      "id": "BREAKTHROUGH",
+      "name": "舍命突围",
+      "text": "失去1点气血。对所有敌人造成9点伤害。",
+      "upgradeText": "失去1点气血。对所有敌人造成13点伤害。"
+    },
+    "BUBBLE_BUBBLE": {
+      "id": "BUBBLE_BUBBLE",
+      "name": "以毒攻毒",
+      "text": "若敌人有毒，施加9层毒。",
+      "upgradeText": "若敌人有毒，施加12层毒。"
+    },
+    "BULLET_TIME": {
+      "id": "BULLET_TIME",
+      "name": "生死一发",
+      "text": "本回合你不能再抽牌。本回合手牌中的所有牌耗费变为0。",
+      "upgradeText": "本回合你不能再抽牌。本回合手牌中的所有牌耗费变为0。"
+    },
+    "BULLY": {
+      "id": "BULLY",
+      "name": "乘人之危",
+      "text": "造成4点伤害。敌人每有1层易伤，额外造成2点伤害。",
+      "upgradeText": "造成4点伤害。敌人每有1层易伤，额外造成3点伤害。"
+    },
+    "BURN": {
+      "id": "BURN",
+      "name": "灼伤",
+      "text": "不能被打出。在你的回合结束时，若此牌在手牌中，受到2点伤害。",
+      "upgradeText": "不能被打出。在你的回合结束时，若此牌在手牌中，受到2点伤害。"
+    },
+    "BURNING_PACT": {
+      "id": "BURNING_PACT",
+      "name": "弃繁就简",
+      "text": "消耗1张牌。抽2张牌。",
+      "upgradeText": "消耗1张牌。抽3张牌。"
+    },
+    "BURST": {
+      "id": "BURST",
+      "name": "连环巧劲",
+      "text": "本回合你的下一张技能牌额外打出1次。",
+      "upgradeText": "本回合你的下2张技能牌额外打出1次。"
+    },
+    "CALAMITY": {
+      "id": "CALAMITY",
+      "name": "兵荒马乱",
+      "text": "每当你打出一张攻击牌，随机将一张攻击牌放入手牌。",
+      "upgradeText": "每当你打出一张攻击牌，随机将一张攻击牌放入手牌。"
+    },
+    "CALCULATED_GAMBLE": {
+      "id": "CALCULATED_GAMBLE",
+      "name": "推倒重来",
+      "text": "弃置你的全部手牌，然后抽等量的牌。消耗。",
+      "upgradeText": "保留。弃置你的全部手牌，然后抽等量的牌。消耗。"
+    },
+    "CASCADE": {
+      "id": "CASCADE",
+      "name": "连环套",
+      "text": "打出抽牌堆顶部的X张牌。",
+      "upgradeText": "打出抽牌堆顶部的X+1张牌。"
+    },
+    "CATASTROPHE": {
+      "id": "CATASTROPHE",
+      "name": "信手连发",
+      "text": "随机打出抽牌堆中的2张牌。",
+      "upgradeText": "随机打出抽牌堆中的3张牌。"
+    },
+    "CINDER": {
+      "id": "CINDER",
+      "name": "焚舟一击",
+      "text": "造成18点伤害。随机消耗1张牌。",
+      "upgradeText": "造成24点伤害。随机消耗1张牌。"
+    },
+    "CLOAK_AND_DAGGER": {
+      "id": "CLOAK_AND_DAGGER",
+      "name": "袖里藏刀",
+      "text": "获得6点架势。将1张寸刃加入手牌。",
+      "upgradeText": "获得6点架势。将2张寸刃加入手牌。"
+    },
+    "CLUMSY": {
+      "id": "CLUMSY",
+      "name": "笨拙",
+      "text": "不可打出。虚无。",
+      "upgradeText": null
+    },
+    "COLOSSUS": {
+      "id": "COLOSSUS",
+      "name": "千斤坠",
+      "text": "获得5点架势。本回合你受到易伤敌人的伤害减少50%。",
+      "upgradeText": "获得8点架势。本回合你受到易伤敌人的伤害减少50%。"
+    },
+    "CONFLAGRATION": {
+      "id": "CONFLAGRATION",
+      "name": "燎原击",
+      "text": "对所有敌人造成2点伤害4次。",
+      "upgradeText": "对所有敌人造成2点伤害5次。"
+    },
+    "COORDINATE": {
+      "id": "COORDINATE",
+      "name": "策应",
+      "text": "本回合给予另一名同伴5点劲力。",
+      "upgradeText": "本回合给予另一名同伴8点劲力。"
+    },
+    "CORROSIVE_WAVE": {
+      "id": "CORROSIVE_WAVE",
+      "name": "扬毒",
+      "text": "本回合每当你抽一张牌，对所有敌人施加2层毒。",
+      "upgradeText": "本回合每当你抽一张牌，对所有敌人施加3层毒。"
+    },
+    "CORRUPTION": {
+      "id": "CORRUPTION",
+      "name": "饮鸩止渴",
+      "text": "技能牌耗费0点体力。每当你打出一张技能牌，将其消耗。",
+      "upgradeText": "技能牌耗费0点体力。每当你打出一张技能牌，将其消耗。"
+    },
+    "CRIMSON_MANTLE": {
+      "id": "CRIMSON_MANTLE",
+      "name": "血衣功",
+      "text": "在你的回合开始时，失去1点气血并获得8点架势。",
+      "upgradeText": "在你的回合开始时，失去1点气血并获得10点架势。"
+    },
+    "CRUELTY": {
+      "id": "CRUELTY",
+      "name": "痛下杀手",
+      "text": "易伤的敌人额外受到25%伤害。",
+      "upgradeText": "易伤的敌人额外受到50%伤害。"
+    },
+    "CURSE_OF_THE_BELL": {
+      "id": "CURSE_OF_THE_BELL",
+      "name": "铁枷",
+      "text": "不可打出。常驻。",
+      "upgradeText": null
+    },
+    "DAGGER_SPRAY": {
+      "id": "DAGGER_SPRAY",
+      "name": "刀落如雨",
+      "text": "对所有敌人造成4点伤害2次。",
+      "upgradeText": "对所有敌人造成6点伤害2次。"
+    },
+    "DAGGER_THROW": {
+      "id": "DAGGER_THROW",
+      "name": "甩手镖",
+      "text": "造成9点伤害。抽1张牌。弃1张牌。",
+      "upgradeText": "造成12点伤害。抽1张牌。弃1张牌。"
+    },
+    "DARK_EMBRACE": {
+      "id": "DARK_EMBRACE",
+      "name": "以退为进",
+      "text": "每当一张牌被消耗时，抽1张牌。",
+      "upgradeText": "每当一张牌被消耗时，抽1张牌。"
+    },
+    "DARK_SHACKLES": {
+      "id": "DARK_SHACKLES",
+      "name": "锁喉扣",
+      "text": "敌人本回合失去9点劲力。消耗。",
+      "upgradeText": "敌人本回合失去15点劲力。消耗。"
+    },
+    "DASH": {
+      "id": "DASH",
+      "name": "抢步冲拳",
+      "text": "获得10点架势。造成10点伤害。",
+      "upgradeText": "获得13点架势。造成13点伤害。"
+    },
+    "DAZED": {
+      "id": "DAZED",
+      "name": "昏沉",
+      "text": "不可打出。虚无。",
+      "upgradeText": null
+    },
+    "DEADLY_POISON": {
+      "id": "DEADLY_POISON",
+      "name": "鹤顶红",
+      "text": "施加5层毒。",
+      "upgradeText": "施加7层毒。"
+    },
+    "DEBRIS": {
+      "id": "DEBRIS",
+      "name": "碎屑",
+      "text": "消耗。",
+      "upgradeText": null
+    },
+    "DEBT": {
+      "id": "DEBT",
+      "name": "印子钱",
+      "text": "在你的回合结束时，若此牌在手牌中，失去10两银钱。不可打出。",
+      "upgradeText": null
+    },
+    "DECAY": {
+      "id": "DECAY",
+      "name": "溃烂",
+      "text": "在你的回合结束时，若此牌在手牌中，受到2点伤害。不可打出。",
+      "upgradeText": null
+    },
+    "DEFEND_IRONCLAD": {
+      "id": "DEFEND_IRONCLAD",
+      "name": "格挡",
+      "text": "获得5点架势。",
+      "upgradeText": "获得8点架势。"
+    },
+    "DEFEND_SILENT": {
+      "id": "DEFEND_SILENT",
+      "name": "格挡",
+      "text": "获得5点架势。",
+      "upgradeText": "获得8点架势。"
+    },
+    "DEFLECT": {
+      "id": "DEFLECT",
+      "name": "卸力",
+      "text": "获得4点架势。",
+      "upgradeText": "获得7点架势。"
+    },
+    "DEMON_FORM": {
+      "id": "DEMON_FORM",
+      "name": "罗汉功",
+      "text": "在你的回合开始时，获得2点劲力。",
+      "upgradeText": "在你的回合开始时，获得3点劲力。"
+    },
+    "DEMONIC_SHIELD": {
+      "id": "DEMONIC_SHIELD",
+      "name": "舍身护卫",
+      "text": "失去1点气血。给予另一名同伴等同于你当前架势的架势。消耗。",
+      "upgradeText": "失去1点气血。给予另一名同伴等同于你当前架势的架势。"
+    },
+    "DISCOVERY": {
+      "id": "DISCOVERY",
+      "name": "临机应变",
+      "text": "从3张随机牌中选择1张加入手牌，其在本回合耗费为0。消耗。",
+      "upgradeText": "从3张随机牌中选择1张加入手牌，其在本回合耗费为0。"
+    },
+    "DISMANTLE": {
+      "id": "DISMANTLE",
+      "name": "卸骨法",
+      "text": "造成8点伤害。若敌人处于易伤状态，则命中两次。",
+      "upgradeText": "造成10点伤害。若敌人处于易伤状态，则命中两次。"
+    },
+    "DODGE_AND_ROLL": {
+      "id": "DODGE_AND_ROLL",
+      "name": "闪展腾挪",
+      "text": "获得4点架势。下一回合，获得4点架势。",
+      "upgradeText": "获得6点架势。下一回合，获得6点架势。"
+    },
+    "DOMINATE": {
+      "id": "DOMINATE",
+      "name": "乘胜追击",
+      "text": "施加1层易伤。敌人每有1层易伤，你获得1点劲力。消耗。",
+      "upgradeText": "施加2层易伤。敌人每有1层易伤，你获得1点劲力。消耗。"
+    },
+    "DOUBT": {
+      "id": "DOUBT",
+      "name": "生疑",
+      "text": "在你的回合结束时，若此牌在手牌中，获得1层虚弱。不可打出。",
+      "upgradeText": null
+    },
+    "DRAMATIC_ENTRANCE": {
+      "id": "DRAMATIC_ENTRANCE",
+      "name": "破门而入",
+      "text": "固有。对所有敌人造成11点伤害。消耗。",
+      "upgradeText": "固有。对所有敌人造成15点伤害。消耗。"
+    },
+    "DRUM_OF_BATTLE": {
+      "id": "DRUM_OF_BATTLE",
+      "name": "催阵步",
+      "text": "抽2张牌。当此牌被消耗时，获得2点体力。",
+      "upgradeText": "抽2张牌。当此牌被消耗时，获得3点体力。"
+    },
+    "ECHOING_SLASH": {
+      "id": "ECHOING_SLASH",
+      "name": "连斩",
+      "text": "对所有敌人造成10点伤害。每斩杀一名敌人，重复一次此效果。",
+      "upgradeText": "对所有敌人造成13点伤害。每斩杀一名敌人，重复一次此效果。"
+    },
+    "ENTHRALLED": {
+      "id": "ENTHRALLED",
+      "name": "受制",
+      "text": "常驻。若此牌在手牌中，必须在打出其他牌之前打出。",
+      "upgradeText": null
+    },
+    "ENTROPY": {
+      "id": "ENTROPY",
+      "name": "易势",
+      "text": "在你的回合开始时，变化手牌中的1张牌。",
+      "upgradeText": "固有。在你的回合开始时，变化手牌中的1张牌。"
+    },
+    "ENVENOM": {
+      "id": "ENVENOM",
+      "name": "淬毒",
+      "text": "每当攻击牌造成未被格挡的伤害时，施加1层毒。",
+      "upgradeText": "每当攻击牌造成未被格挡的伤害时，施加2层毒。"
+    },
+    "EQUILIBRIUM": {
+      "id": "EQUILIBRIUM",
+      "name": "以静制动",
+      "text": "获得13点架势。本回合保留你的手牌。",
+      "upgradeText": "获得16点架势。本回合保留你的手牌。"
+    },
+    "ESCAPE_PLAN": {
+      "id": "ESCAPE_PLAN",
+      "name": "抽身术",
+      "text": "抽1张牌。若抽到技能牌，获得3点架势。",
+      "upgradeText": "抽1张牌。若抽到技能牌，获得5点架势。"
+    },
+    "ETERNAL_ARMOR": {
+      "id": "ETERNAL_ARMOR",
+      "name": "护心铁甲",
+      "text": "获得9层护甲。",
+      "upgradeText": "获得12层护甲。"
+    },
+    "EVIL_EYE": {
+      "id": "EVIL_EYE",
+      "name": "凶煞",
+      "text": "获得8点架势。若你本回合消耗过牌，再获得8点架势。",
+      "upgradeText": "获得11点架势。若你本回合消耗过牌，再获得11点架势。"
+    },
+    "EXPECT_A_FIGHT": {
+      "id": "EXPECT_A_FIGHT",
+      "name": "严阵以待",
+      "text": "手牌中每有一张攻击牌，获得1点体力。本回合你无法再获得额外的体力。",
+      "upgradeText": "手牌中每有一张攻击牌，获得1点体力。本回合你无法再获得额外的体力。"
+    },
+    "EXPERTISE": {
+      "id": "EXPERTISE",
+      "name": "随手拈来",
+      "text": "抽牌，直到手牌达到6张。",
+      "upgradeText": "抽牌，直到手牌达到7张。"
+    },
+    "EXPOSE": {
+      "id": "EXPOSE",
+      "name": "寻隙破防",
+      "text": "移除目标所有辟邪与架势。\n施加2层易伤。\n消耗。",
+      "upgradeText": "移除目标所有辟邪与架势。\n施加3层易伤。\n消耗。"
+    },
+    "FAN_OF_KNIVES": {
+      "id": "FAN_OF_KNIVES",
+      "name": "漫天飞刃",
+      "text": "飞刀现在命中所有敌人。\n将4张飞刀置入手牌。",
+      "upgradeText": "飞刀现在命中所有敌人。\n将5张飞刀置入手牌。"
+    },
+    "FASTEN": {
+      "id": "FASTEN",
+      "name": "扎紧护腕",
+      "text": "从防身牌中额外获得4点架势。",
+      "upgradeText": "从防身牌中额外获得6点架势。"
+    },
+    "FEED": {
+      "id": "FEED",
+      "name": "斩敌砺骨",
+      "text": "造成10点伤害。\n若致死，最大气血提高3点，并恢复3点气血。\n消耗。",
+      "upgradeText": "造成12点伤害。\n若致死，最大气血提高4点，并恢复4点气血。\n消耗。"
+    },
+    "FEEL_NO_PAIN": {
+      "id": "FEEL_NO_PAIN",
+      "name": "筋骨麻木",
+      "text": "每当有牌被消耗时，获得3点架势。",
+      "upgradeText": "每当有牌被消耗时，获得4点架势。"
+    },
+    "FIEND_FIRE": {
+      "id": "FIEND_FIRE",
+      "name": "焚尽残招",
+      "text": "消耗所有手牌。\n每消耗一张牌，造成7点伤害。\n消耗。",
+      "upgradeText": "消耗所有手牌。\n每消耗一张牌，造成10点伤害。\n消耗。"
+    },
+    "FIGHT_ME": {
+      "id": "FIGHT_ME",
+      "name": "搦战",
+      "text": "造成5点伤害2次。\n获得3点劲力。\n目标获得1点劲力。",
+      "upgradeText": "造成6点伤害2次。\n获得4点劲力。\n目标获得1点劲力。"
+    },
+    "FINESSE": {
+      "id": "FINESSE",
+      "name": "借力卸劲",
+      "text": "获得4点架势。\n抽1张牌。",
+      "upgradeText": "获得7点架势。\n抽1张牌。"
+    },
+    "FINISHER": {
+      "id": "FINISHER",
+      "name": "收势绝杀",
+      "text": "本回合每打出过一张攻击牌，造成6点伤害。",
+      "upgradeText": "本回合每打出过一张攻击牌，造成8点伤害。"
+    },
+    "FISTICUFFS": {
+      "id": "FISTICUFFS",
+      "name": "近身肉搏",
+      "text": "造成7点伤害。\n获得等同于所造成伤害的架势。",
+      "upgradeText": "造成9点伤害。\n获得等同于所造成伤害的架势。"
+    },
+    "FLAME_BARRIER": {
+      "id": "FLAME_BARRIER",
+      "name": "封刃迎击",
+      "text": "获得12点架势。\n本回合每当你受到攻击时，迎击造成4点伤害。",
+      "upgradeText": "获得16点架势。\n本回合每当你受到攻击时，迎击造成6点伤害。"
+    },
+    "FLANKING": {
+      "id": "FLANKING",
+      "name": "包抄合击",
+      "text": "本回合目标受到其他同伴的攻击伤害翻倍。",
+      "upgradeText": null
+    },
+    "FLASH_OF_STEEL": {
+      "id": "FLASH_OF_STEEL",
+      "name": "寒光一闪",
+      "text": "造成5点伤害。\n抽1张牌。",
+      "upgradeText": "造成8点伤害。\n抽1张牌。"
+    },
+    "FLECHETTES": {
+      "id": "FLECHETTES",
+      "name": "脱手暗镖",
+      "text": "手牌中每有一张技能牌，造成5点伤害。",
+      "upgradeText": "手牌中每有一张技能牌，造成7点伤害。"
+    },
+    "FLICK_FLACK": {
+      "id": "FLICK_FLACK",
+      "name": "翻身甩刃",
+      "text": "巧变。\n对所有敌人造成6点伤害。",
+      "upgradeText": "巧变。\n对所有敌人造成8点伤害。"
+    },
+    "FOLLY": {
+      "id": "FOLLY",
+      "name": "妄念",
+      "text": "固有。虚无。不可打出。永固。",
+      "upgradeText": null
+    },
+    "FOOTWORK": {
+      "id": "FOOTWORK",
+      "name": "趟泥步",
+      "text": "获得2点身法。",
+      "upgradeText": "获得3点身法。"
+    },
+    "FORGOTTEN_RITUAL": {
+      "id": "FORGOTTEN_RITUAL",
+      "name": "吐纳旧法",
+      "text": "若本回合你消耗过牌，获得3点体力。\n消耗。",
+      "upgradeText": "若本回合你消耗过牌，获得4点体力。\n消耗。"
+    },
+    "FRANTIC_ESCAPE": {
+      "id": "FRANTIC_ESCAPE",
+      "name": "仓皇奔逃",
+      "text": "拉开距离。\n流沙层数增加1。\n此牌耗费的体力增加1。",
+      "upgradeText": null
+    },
+    "GANG_UP": {
+      "id": "GANG_UP",
+      "name": "群起攻之",
+      "text": "造成5点伤害。\n本回合其他同伴每攻击过该目标一次，额外造成5点伤害。",
+      "upgradeText": "造成5点伤害。\n本回合其他同伴每攻击过该目标一次，额外造成7点伤害。"
+    },
+    "GOLD_AXE": {
+      "id": "GOLD_AXE",
+      "name": "百炼金斧",
+      "text": "造成等同于本场战斗已打出牌数的伤害。",
+      "upgradeText": null
+    },
+    "GRAND_FINALE": {
+      "id": "GRAND_FINALE",
+      "name": "图穷匕见",
+      "text": "仅当抽牌堆没有牌时才可打出。对所有敌人造成60点伤害。",
+      "upgradeText": "仅当抽牌堆没有牌时才可打出。对所有敌人造成75点伤害。"
+    },
+    "GREED": {
+      "id": "GREED",
+      "name": "贪婪",
+      "text": "不可打出。永固。",
+      "upgradeText": null
+    },
+    "GUILTY": {
+      "id": "GUILTY",
+      "name": "负罪在身",
+      "text": "不可打出。\n经历5场战斗后从牌组中移除。",
+      "upgradeText": null
+    },
+    "HAND_TRICK": {
+      "id": "HAND_TRICK",
+      "name": "袖底障眼",
+      "text": "获得7点架势。\n本回合手牌中一张技能牌获得巧变。",
+      "upgradeText": "获得10点架势。\n本回合手牌中一张技能牌获得巧变。"
+    },
+    "HAND_OF_GREED": {
+      "id": "HAND_OF_GREED",
+      "name": "搜刮财帛",
+      "text": "造成20点伤害。\n若致死，获得20银钱。",
+      "upgradeText": "造成25点伤害。\n若致死，获得25银钱。"
+    },
+    "HAVOC": {
+      "id": "HAVOC",
+      "name": "盲打莽撞",
+      "text": "打出抽牌堆顶部的牌并将其消耗。",
+      "upgradeText": null
+    },
+    "HAZE": {
+      "id": "HAZE",
+      "name": "毒烟障目",
+      "text": "巧变。\n对所有敌人施加4层毒。",
+      "upgradeText": "巧变。\n对所有敌人施加6层毒。"
+    },
+    "HEADBUTT": {
+      "id": "HEADBUTT",
+      "name": "铁头迎撞",
+      "text": "造成9点伤害。\n将弃牌堆中的一张牌放到抽牌堆顶部。",
+      "upgradeText": "造成12点伤害。\n将弃牌堆中的一张牌放到抽牌堆顶部。"
+    },
+    "HELLRAISER": {
+      "id": "HELLRAISER",
+      "name": "逢招必杀",
+      "text": "每当你抽到带有「打击」标签的牌时，对随机敌人将其打出。",
+      "upgradeText": "每当你抽到带有「打击」标签的牌时，对随机敌人将其打出。"
+    },
+    "HEMOKINESIS": {
+      "id": "HEMOKINESIS",
+      "name": "呕血拼命",
+      "text": "失去2点气血。\n造成15点伤害。",
+      "upgradeText": "失去2点气血。\n造成20点伤害。"
+    },
+    "HIDDEN_DAGGERS": {
+      "id": "HIDDEN_DAGGERS",
+      "name": "袖藏短刃",
+      "text": "弃2张牌。\n将2张飞刀置入手牌。",
+      "upgradeText": "弃2张牌。\n将2张飞刀+置入手牌。"
+    },
+    "HIDDEN_GEM": {
+      "id": "HIDDEN_GEM",
+      "name": "秘传绝学",
+      "text": "抽牌堆中随机一张没有连发的牌获得连发2。",
+      "upgradeText": "抽牌堆中随机一张没有连发的牌获得连发3。"
+    },
+    "HOWL_FROM_BEYOND": {
+      "id": "HOWL_FROM_BEYOND",
+      "name": "收势回斩",
+      "text": "对所有敌人造成16点伤害。\n在你的回合结束时，若此牌在消耗堆中，将其打出。",
+      "upgradeText": "对所有敌人造成21点伤害。\n在你的回合结束时，若此牌在消耗堆中，将其打出。"
+    },
+    "HUDDLE_UP": {
+      "id": "HUDDLE_UP",
+      "name": "聚首商议",
+      "text": "所有同伴抽2张牌。\n消耗。",
+      "upgradeText": "所有同伴抽3张牌。\n消耗。"
+    },
+    "IMPATIENCE": {
+      "id": "IMPATIENCE",
+      "name": "焦躁",
+      "text": "若你手牌中没有攻击牌，抽2张牌。",
+      "upgradeText": "若你手牌中没有攻击牌，抽3张牌。"
+    },
+    "IMPERVIOUS": {
+      "id": "IMPERVIOUS",
+      "name": "滴水不漏",
+      "text": "获得30点架势。\n消耗。",
+      "upgradeText": "获得40点架势。\n消耗。"
+    },
+    "INFECTION": {
+      "id": "INFECTION",
+      "name": "创口溃烂",
+      "text": "不可打出。\n在你的回合结束时，若此牌在手牌中，受到3点伤害。",
+      "upgradeText": null
+    },
+    "INFERNAL_BLADE": {
+      "id": "INFERNAL_BLADE",
+      "name": "急抽凶刃",
+      "text": "将随机1张攻击牌置入手牌。本回合其打出耗费为0。\n消耗。",
+      "upgradeText": null
+    },
+    "INFERNO": {
+      "id": "INFERNO",
+      "name": "负创拼刀",
+      "text": "在你的回合开始时，失去1点气血。\n在你的回合内，你每实际失去一次气血，记1次；你在本回合下一次打出的攻击牌完整结算后，按所记次数每次对所有敌人造成6点伤害。回合结束时清空。",
+      "upgradeText": "在你的回合开始时，失去1点气血。\n在你的回合内，你每实际失去一次气血，记1次；你在本回合下一次打出的攻击牌完整结算后，按所记次数每次对所有敌人造成9点伤害。回合结束时清空。"
+    },
+    "INFINITE_BLADES": {
+      "id": "INFINITE_BLADES",
+      "name": "腰藏百刃",
+      "text": "在你的回合开始时，将1张飞刀置入手牌。",
+      "upgradeText": null
+    },
+    "INFLAME": {
+      "id": "INFLAME",
+      "name": "激起血性",
+      "text": "获得2点劲力。",
+      "upgradeText": "获得3点劲力。"
+    },
+    "INJURY": {
+      "id": "INJURY",
+      "name": "暗伤",
+      "text": "不可打出。",
+      "upgradeText": null
+    },
+    "INTERCEPT": {
+      "id": "INTERCEPT",
+      "name": "横身拦挡",
+      "text": "获得9点架势。\n本回合将一名其他同伴即将受到的所有攻击转移给你。",
+      "upgradeText": "获得13点架势。\n本回合将一名其他同伴即将受到的所有攻击转移给你。"
+    },
+    "IRON_WAVE": {
+      "id": "IRON_WAVE",
+      "name": "横档推掌",
+      "text": "获得5点架势。\n造成5点伤害。",
+      "upgradeText": "获得7点架势。\n造成7点伤害。"
+    },
+    "JACK_OF_ALL_TRADES": {
+      "id": "JACK_OF_ALL_TRADES",
+      "name": "杂学旁通",
+      "text": "将1张随机无色牌加入你的手牌。\n消耗。",
+      "upgradeText": "将2张随机无色牌加入你的手牌。\n消耗。"
+    },
+    "JACKPOT": {
+      "id": "JACKPOT",
+      "name": "满堂彩",
+      "text": "造成25点伤害。\n将3张随机0点体力牌加入你的手牌。",
+      "upgradeText": "造成30点伤害。\n将3张随机已升级的0点体力牌加入你的手牌。"
+    },
+    "JUGGERNAUT": {
+      "id": "JUGGERNAUT",
+      "name": "沉肩卸力",
+      "text": "每当你获得架势时，对一名随机敌人造成6点伤害。",
+      "upgradeText": "每当你获得架势时，对一名随机敌人造成8点伤害。"
+    },
+    "JUGGLING": {
+      "id": "JUGGLING",
+      "name": "换手连招",
+      "text": "将你每回合打出的第3张攻击牌的一张复制品加入你的手牌。",
+      "upgradeText": null
+    },
+    "KNIFE_TRAP": {
+      "id": "KNIFE_TRAP",
+      "name": "暗线飞刀",
+      "text": "对敌人打出你消耗堆中的所有飞刀。",
+      "upgradeText": "升级并对敌人打出你消耗堆中的所有飞刀。"
+    },
+    "KNOCKDOWN": {
+      "id": "KNOCKDOWN",
+      "name": "打落马下",
+      "text": "造成10点伤害。\n本回合该敌人受到其他玩家的伤害翻倍。",
+      "upgradeText": "造成14点伤害。\n本回合该敌人受到其他玩家的伤害变为三倍。"
+    },
+    "LEADING_STRIKE": {
+      "id": "LEADING_STRIKE",
+      "name": "探路打击",
+      "text": "造成3点伤害。\n将2张飞刀加入你的手牌。",
+      "upgradeText": "造成6点伤害。\n将2张飞刀加入你的手牌。"
+    },
+    "LEG_SWEEP": {
+      "id": "LEG_SWEEP",
+      "name": "铁扫帚",
+      "text": "施加2层虚弱。\n获得11点架势。",
+      "upgradeText": "施加3层虚弱。\n获得14点架势。"
+    },
+    "LIFT": {
+      "id": "LIFT",
+      "name": "搭手相护",
+      "text": "给予另一名玩家11点架势。",
+      "upgradeText": "给予另一名玩家16点架势。"
+    },
+    "MALAISE": {
+      "id": "MALAISE",
+      "name": "软筋散",
+      "text": "敌人失去X点劲力。施加X层虚弱。\n消耗。",
+      "upgradeText": "敌人失去X+1点劲力。施加X+1层虚弱。\n消耗。"
+    },
+    "MANGLE": {
+      "id": "MANGLE",
+      "name": "挫骨锤",
+      "text": "造成15点伤害。\n敌人在本回合失去10点劲力。",
+      "upgradeText": "造成20点伤害。\n敌人在本回合失去15点劲力。"
+    },
+    "MASTER_PLANNER": {
+      "id": "MASTER_PLANNER",
+      "name": "老谋深算",
+      "text": "每当你打出一张技能牌时，使其获得巧变。",
+      "upgradeText": null
+    },
+    "MASTER_OF_STRATEGY": {
+      "id": "MASTER_OF_STRATEGY",
+      "name": "暗度陈仓",
+      "text": "抽3张牌。\n消耗。",
+      "upgradeText": "抽4张牌。\n消耗。"
+    },
+    "MAYHEM": {
+      "id": "MAYHEM",
+      "name": "乱战",
+      "text": "在你的回合开始时，打出你抽牌堆顶部的牌。",
+      "upgradeText": null
+    },
+    "MEMENTO_MORI": {
+      "id": "MEMENTO_MORI",
+      "name": "弃子杀着",
+      "text": "造成9点伤害。\n本回合每弃掉一张牌，额外造成4点伤害。",
+      "upgradeText": "造成9点伤害。\n本回合每弃掉一张牌，额外造成5点伤害。"
+    },
+    "MIMIC": {
+      "id": "MIMIC",
+      "name": "依样画瓢",
+      "text": "获得等同于另一名玩家当前架势的架势。\n消耗。",
+      "upgradeText": null
+    },
+    "MIND_BLAST": {
+      "id": "MIND_BLAST",
+      "name": "先声夺人",
+      "text": "固有。\n造成等同于你抽牌堆中卡牌数量的伤害。",
+      "upgradeText": null
+    },
+    "MIRAGE": {
+      "id": "MIRAGE",
+      "name": "障眼毒雾",
+      "text": "获得等同于所有敌人身上毒层数的架势。\n消耗。",
+      "upgradeText": null
+    },
+    "MOLTEN_FIST": {
+      "id": "MOLTEN_FIST",
+      "name": "趁势追拳",
+      "text": "造成10点伤害。\n使敌人的易伤层数翻倍。\n消耗。",
+      "upgradeText": "造成14点伤害。\n使敌人的易伤层数翻倍。\n消耗。"
+    },
+    "MURDER": {
+      "id": "MURDER",
+      "name": "绝杀",
+      "text": "造成1点伤害。\n本场战斗中每抽过一张牌，额外造成1点伤害。",
+      "upgradeText": null
+    },
+    "NEUTRALIZE": {
+      "id": "NEUTRALIZE",
+      "name": "卸力指",
+      "text": "造成3点伤害。\n施加1层虚弱。",
+      "upgradeText": "造成4点伤害。\n施加2层虚弱。"
+    },
+    "NIGHTMARE": {
+      "id": "NIGHTMARE",
+      "name": "昼思夜想",
+      "text": "选择一张牌。\n下一回合，将该牌的3张复制品加入你的手牌。\n消耗。",
+      "upgradeText": null
+    },
+    "NORMALITY": {
+      "id": "NORMALITY",
+      "name": "官府宵禁",
+      "text": "无法打出。\n你在本回合内最多只能打出3张牌。",
+      "upgradeText": null
+    },
+    "NOSTALGIA": {
+      "id": "NOSTALGIA",
+      "name": "旧招重演",
+      "text": "你每回合打出的第一张攻击牌或技能牌会放到你的抽牌堆顶部。",
+      "upgradeText": null
+    },
+    "NOT_YET": {
+      "id": "NOT_YET",
+      "name": "吊命",
+      "text": "回复10点气血。\n消耗。",
+      "upgradeText": "回复13点气血。\n消耗。"
+    },
+    "NOXIOUS_FUMES": {
+      "id": "NOXIOUS_FUMES",
+      "name": "迷魂烟",
+      "text": "在你的回合开始时，对所有敌人施加2层毒。",
+      "upgradeText": "在你的回合开始时，对所有敌人施加3层毒。"
+    },
+    "OFFERING": {
+      "id": "OFFERING",
+      "name": "刺血提气",
+      "text": "失去6点气血。\n获得2点体力。\n抽3张牌。\n消耗。",
+      "upgradeText": "失去6点气血。\n获得2点体力。\n抽5张牌。\n消耗。"
+    },
+    "OMNISLICE": {
+      "id": "OMNISLICE",
+      "name": "所向披靡",
+      "text": "造成8点伤害。\n对所有其他敌人造成等同于所造伤害的伤害。",
+      "upgradeText": "造成11点伤害。\n对所有其他敌人造成等同于所造伤害的伤害。"
+    },
+    "ONE_TWO_PUNCH": {
+      "id": "ONE_TWO_PUNCH",
+      "name": "连环拳",
+      "text": "在本回合内，你的下一张攻击牌会额外打出一次。",
+      "upgradeText": "在本回合内，你的下2张攻击牌会额外打出一次。"
+    },
+    "OUTBREAK": {
+      "id": "OUTBREAK",
+      "name": "趁毒急袭",
+      "text": "你每施加3次毒，对所有敌人造成11点伤害。",
+      "upgradeText": "你每施加3次毒，对所有敌人造成15点伤害。"
+    },
+    "PACTS_END": {
+      "id": "PACTS_END",
+      "name": "弃招绝击",
+      "text": "如果你的消耗堆中有3张或更多牌，对所有敌人造成17点伤害。",
+      "upgradeText": "如果你的消耗堆中有3张或更多牌，对所有敌人造成23点伤害。"
+    },
+    "PANACHE": {
+      "id": "PANACHE",
+      "name": "行云流水",
+      "text": "每当你在同一回合内打出5张牌，对所有敌人造成10点伤害。",
+      "upgradeText": "每当你在同一回合内打出5张牌，对所有敌人造成14点伤害。"
+    },
+    "PANIC_BUTTON": {
+      "id": "PANIC_BUTTON",
+      "name": "闭门死守",
+      "text": "获得30点架势。\n你在2回合内无法从卡牌获得架势。\n消耗。",
+      "upgradeText": "获得40点架势。\n你在2回合内无法从卡牌获得架势。\n消耗。"
+    },
+    "PERFECTED_STRIKE": {
+      "id": "PERFECTED_STRIKE",
+      "name": "百炼击",
+      "text": "造成6点伤害。\n你每有一张带“打击”技法标签的牌，额外造成2点伤害。",
+      "upgradeText": "造成6点伤害。\n你每有一张带“打击”技法标签的牌，额外造成3点伤害。"
+    },
+    "PHANTOM_BLADES": {
+      "id": "PHANTOM_BLADES",
+      "name": "藏刃于袖",
+      "text": "飞刀获得保留。\n你每回合打出的第一张飞刀额外造成9点伤害。",
+      "upgradeText": "飞刀获得保留。\n你每回合打出的第一张飞刀额外造成12点伤害。"
+    },
+    "PIERCING_WAIL": {
+      "id": "PIERCING_WAIL",
+      "name": "破胆长啸",
+      "text": "所有敌人在本回合失去6点劲力。\n消耗。",
+      "upgradeText": "所有敌人在本回合失去8点劲力。\n消耗。"
+    },
+    "PILLAGE": {
+      "id": "PILLAGE",
+      "name": "劫掠",
+      "text": "造成6点伤害。\n抽牌，直到你抽到一张非攻击牌。",
+      "upgradeText": "造成9点伤害。\n抽牌，直到你抽到一张非攻击牌。"
+    },
+    "PINPOINT": {
+      "id": "PINPOINT",
+      "name": "寻隙刺穴",
+      "text": "造成15点伤害。\n本回合每打出过一张技能牌，耗费减少1点体力。",
+      "upgradeText": "造成19点伤害。\n本回合每打出过一张技能牌，耗费减少1点体力。"
+    },
+    "POISONED_STAB": {
+      "id": "POISONED_STAB",
+      "name": "淬毒短刺",
+      "text": "造成6点伤害。\n施加3层毒。",
+      "upgradeText": "造成8点伤害。\n施加4层毒。"
+    },
+    "POMMEL_STRIKE": {
+      "id": "POMMEL_STRIKE",
+      "name": "刀柄打击",
+      "text": "造成9点伤害。\n抽1张牌。",
+      "upgradeText": "造成10点伤害。\n抽2张牌。"
+    },
+    "POOR_SLEEP": {
+      "id": "POOR_SLEEP",
+      "name": "夜不能寐",
+      "text": "保留。无法打出。",
+      "upgradeText": null
+    },
+    "POUNCE": {
+      "id": "POUNCE",
+      "name": "恶虎扑食",
+      "text": "造成14点伤害。\n你打出的下一张技能牌耗费0点体力。",
+      "upgradeText": "造成20点伤害。\n你打出的下一张技能牌耗费0点体力。"
+    },
+    "PRECISE_CUT": {
+      "id": "PRECISE_CUT",
+      "name": "孤注一刀",
+      "text": "造成13点伤害。\n你的手牌中每有另一张牌，伤害减少2点。",
+      "upgradeText": "造成13点伤害。\n你的手牌中每有另一张牌，伤害减少2点。"
+    },
+    "PREDATOR": {
+      "id": "PREDATOR",
+      "name": "追猎",
+      "text": "造成15点伤害。\n下一回合，抽2张牌。",
+      "upgradeText": "造成20点伤害。\n下一回合，抽2张牌。"
+    },
+    "PREP_TIME": {
+      "id": "PREP_TIME",
+      "name": "蓄势",
+      "text": "你的回合开始时，获得 4 点蓄劲。",
+      "upgradeText": "你的回合开始时，获得 6 点蓄劲。"
+    },
+    "PREPARED": {
+      "id": "PREPARED",
+      "name": "戒备",
+      "text": "抽 1 张牌。\n弃 1 张牌。",
+      "upgradeText": "抽 2 张牌。\n弃 2 张牌。"
+    },
+    "PRIMAL_FORCE": {
+      "id": "PRIMAL_FORCE",
+      "name": "返璞归真",
+      "text": "将你手牌中的所有攻击牌转化为飞石。",
+      "upgradeText": "将你手牌中的所有攻击牌转化为飞石+。"
+    },
+    "PRODUCTION": {
+      "id": "PRODUCTION",
+      "name": "催气散",
+      "text": "获得 2 点体力。\n消耗。",
+      "upgradeText": "获得 3 点体力。\n消耗。"
+    },
+    "PROLONG": {
+      "id": "PROLONG",
+      "name": "绵延桩",
+      "text": "下一回合，获得等同于你当前架势的架势。\n消耗。",
+      "upgradeText": "下一回合，获得等同于你当前架势的架势。"
+    },
+    "PROWESS": {
+      "id": "PROWESS",
+      "name": "内外兼修",
+      "text": "获得 1 点劲力。\n获得 1 点身法。",
+      "upgradeText": "获得 2 点劲力。\n获得 2 点身法。"
+    },
+    "PURITY": {
+      "id": "PURITY",
+      "name": "弃杂守一",
+      "text": "保留。\n消耗你手牌中至多 3 张牌。\n消耗。",
+      "upgradeText": "保留。\n消耗你手牌中至多 5 张牌。\n消耗。"
+    },
+    "PYRE": {
+      "id": "PYRE",
+      "name": "丹田生火",
+      "text": "在每个回合开始时获得 1 点体力。",
+      "upgradeText": "在每个回合开始时获得 2 点体力。"
+    },
+    "RAGE": {
+      "id": "RAGE",
+      "name": "悍勇",
+      "text": "本回合每当你打出一张攻击牌时，获得 3 点架势。",
+      "upgradeText": "本回合每当你打出一张攻击牌时，获得 5 点架势。"
+    },
+    "RALLY": {
+      "id": "RALLY",
+      "name": "呼哨",
+      "text": "所有角色获得 12 点架势。",
+      "upgradeText": "所有角色获得 17 点架势。"
+    },
+    "RAMPAGE": {
+      "id": "RAMPAGE",
+      "name": "叠浪捶",
+      "text": "造成 9 点伤害。\n本场战斗中，这张牌的伤害增加 5 点。",
+      "upgradeText": "造成 9 点伤害。\n本场战斗中，这张牌的伤害增加 9 点。"
+    },
+    "REFLEX": {
+      "id": "REFLEX",
+      "name": "应声变",
+      "text": "巧变。\n抽 2 张牌。",
+      "upgradeText": "巧变。\n抽 3 张牌。"
+    },
+    "REGRET": {
+      "id": "REGRET",
+      "name": "悔恨",
+      "text": "不可打出。\n在你的回合结束时，若这张牌在你的手牌中，你手牌中每有一张牌，失去 1 点气血。",
+      "upgradeText": "不可打出。\n在你的回合结束时，若这张牌在你的手牌中，你手牌中每有一张牌，失去 1 点气血。"
+    },
+    "REND": {
+      "id": "REND",
+      "name": "破绽击",
+      "text": "造成 15 点伤害。\n目标每有一种不同的负面状态，额外造成 5 点伤害。",
+      "upgradeText": "造成 15 点伤害。\n目标每有一种不同的负面状态，额外造成 8 点伤害。"
+    },
+    "RESTLESSNESS": {
+      "id": "RESTLESSNESS",
+      "name": "孤注",
+      "text": "保留。\n若你的手牌为空，抽 2 张牌并获得 2 点体力。",
+      "upgradeText": "保留。\n若你的手牌为空，抽 3 张牌并获得 3 点体力。"
+    },
+    "RICOCHET": {
+      "id": "RICOCHET",
+      "name": "跳掷飞镖",
+      "text": "巧变。\n对随机敌人造成 3 点伤害 4 次。",
+      "upgradeText": "巧变。\n对随机敌人造成 3 点伤害 5 次。"
+    },
+    "ROLLING_BOULDER": {
+      "id": "ROLLING_BOULDER",
+      "name": "连环进逼",
+      "text": "你的回合开始时，对所有敌人造成 5 点伤害，且此伤害增加 5 点。",
+      "upgradeText": "你的回合开始时，对所有敌人造成 10 点伤害，且此伤害增加 5 点。"
+    },
+    "RUPTURE": {
+      "id": "RUPTURE",
+      "name": "血气方刚",
+      "text": "每当你在你的回合失去气血时，获得 1 点劲力。",
+      "upgradeText": "每当你在你的回合失去气血时，获得 2 点劲力。"
+    },
+    "SALVO": {
+      "id": "SALVO",
+      "name": "齐发",
+      "text": "造成 12 点伤害。\n本回合保留你的手牌。",
+      "upgradeText": "造成 16 点伤害。\n本回合保留你的手牌。"
+    },
+    "SCARE": {
+      "id": "SCARE",
+      "name": "惊吓",
+      "text": "对所有敌人施加 1 层虚弱。\n消耗。",
+      "upgradeText": "对所有敌人施加 1 层虚弱。"
+    },
+    "SCRAWL": {
+      "id": "SCRAWL",
+      "name": "急书",
+      "text": "抽牌直到你的手牌上限。\n消耗。",
+      "upgradeText": "保留。\n抽牌直到你的手牌上限。\n消耗。"
+    },
+    "SECOND_WIND": {
+      "id": "SECOND_WIND",
+      "name": "换气",
+      "text": "消耗你手牌中所有非攻击牌。每消耗一张牌，获得 5 点架势。",
+      "upgradeText": "消耗你手牌中所有非攻击牌。每消耗一张牌，获得 7 点架势。"
+    },
+    "SECRET_TECHNIQUE": {
+      "id": "SECRET_TECHNIQUE",
+      "name": "秘传心法",
+      "text": "从你的抽牌堆中将一张技能牌放入你的手牌。\n消耗。",
+      "upgradeText": "从你的抽牌堆中将一张技能牌放入你的手牌。"
+    },
+    "SECRET_WEAPON": {
+      "id": "SECRET_WEAPON",
+      "name": "袖里刀",
+      "text": "从你的抽牌堆中将一张攻击牌放入你的手牌。\n消耗。",
+      "upgradeText": "从你的抽牌堆中将一张攻击牌放入你的手牌。"
+    },
+    "SEEKER_STRIKE": {
+      "id": "SEEKER_STRIKE",
+      "name": "探路掌",
+      "text": "造成 9 点伤害。\n从你抽牌堆的 3 张牌中选择 1 张加入你的手牌。",
+      "upgradeText": "造成 12 点伤害。\n从你抽牌堆的 3 张牌中选择 1 张加入你的手牌。"
+    },
+    "SERPENT_FORM": {
+      "id": "SERPENT_FORM",
+      "name": "灵蛇形",
+      "text": "每当你打出一张牌时，对随机敌人造成 4 点伤害。",
+      "upgradeText": "每当你打出一张牌时，对随机敌人造成 6 点伤害。"
+    },
+    "SETUP_STRIKE": {
+      "id": "SETUP_STRIKE",
+      "name": "垫步冲拳",
+      "text": "造成 7 点伤害。\n本回合获得 2 点劲力。",
+      "upgradeText": "造成 9 点伤害。\n本回合获得 3 点劲力。"
+    },
+    "SHADOW_STEP": {
+      "id": "SHADOW_STEP",
+      "name": "匿影步",
+      "text": "弃掉你的所有手牌。\n下一回合，攻击造成双倍伤害。",
+      "upgradeText": "弃掉你的所有手牌。\n下一回合，攻击造成双倍伤害。"
+    },
+    "SHADOWMELD": {
+      "id": "SHADOWMELD",
+      "name": "敛迹守势",
+      "text": "本回合你获得的架势翻倍。",
+      "upgradeText": "本回合你获得的架势翻倍。"
+    },
+    "SHAME": {
+      "id": "SHAME",
+      "name": "屈辱",
+      "text": "不可打出。\n在你的回合结束时，若这张牌在你的手牌中，获得 1 层脆弱。",
+      "upgradeText": "不可打出。\n在你的回合结束时，若这张牌在你的手牌中，获得 1 层脆弱。"
+    },
+    "SHOCKWAVE": {
+      "id": "SHOCKWAVE",
+      "name": "震地雷",
+      "text": "对所有敌人施加 3 层虚弱与易伤。\n消耗。",
+      "upgradeText": "对所有敌人施加 5 层虚弱与易伤。\n消耗。"
+    },
+    "SHRUG_IT_OFF": {
+      "id": "SHRUG_IT_OFF",
+      "name": "卸肩势",
+      "text": "获得 8 点架势。\n抽 1 张牌。",
+      "upgradeText": "获得 11 点架势。\n抽 1 张牌。"
+    },
+    "SKEWER": {
+      "id": "SKEWER",
+      "name": "透骨刺",
+      "text": "造成 8 点伤害 X 次。",
+      "upgradeText": "造成 11 点伤害 X 次。"
+    },
+    "SLICE": {
+      "id": "SLICE",
+      "name": "抹刀",
+      "text": "造成 6 点伤害。",
+      "upgradeText": "造成 9 点伤害。"
+    },
+    "SLIMED": {
+      "id": "SLIMED",
+      "name": "泥淖",
+      "text": "抽 1 张牌。\n消耗。",
+      "upgradeText": "抽 1 张牌。\n消耗。"
+    },
+    "SNAKEBITE": {
+      "id": "SNAKEBITE",
+      "name": "蛇吻针",
+      "text": "保留。\n施加 7 层毒。",
+      "upgradeText": "保留。\n施加 10 层毒。"
+    },
+    "SNEAKY": {
+      "id": "SNEAKY",
+      "name": "借掩",
+      "text": "巧变。\n每当其他角色攻击敌人时，获得 1 点架势。",
+      "upgradeText": "巧变。\n每当其他角色攻击敌人时，获得 2 点架势。"
+    },
+    "SOOT": {
+      "id": "SOOT",
+      "name": "烟尘",
+      "text": "不可打出。",
+      "upgradeText": "不可打出。"
+    },
+    "SPEEDSTER": {
+      "id": "SPEEDSTER",
+      "name": "疾行",
+      "text": "每当你在你的回合内抽一张牌时，对所有敌人造成 2 点伤害。",
+      "upgradeText": "固有。\n每当你在你的回合内抽一张牌时，对所有敌人造成 2 点伤害。"
+    },
+    "SPITE": {
+      "id": "SPITE",
+      "name": "睚眦",
+      "text": "造成 5 点伤害。\n若你本回合失去过气血，连续命中的次数变为 2 次。",
+      "upgradeText": "造成 5 点伤害。\n若你本回合失去过气血，连续命中的次数变为 3 次。"
+    },
+    "SPLASH": {
+      "id": "SPLASH",
+      "name": "偷师",
+      "text": "从随机 3 张其他流派的攻击牌中选择 1 张加入你的手牌。这张牌本回合耗费为 0。",
+      "upgradeText": "从随机 3 张已升级的其他流派攻击牌中选择 1 张加入你的手牌。这张牌本回合耗费为 0。"
+    },
+    "SPORE_MIND": {
+      "id": "SPORE_MIND",
+      "name": "瘴迷心窍",
+      "text": "消耗。",
+      "upgradeText": "消耗。"
+    },
+    "STAMPEDE": {
+      "id": "STAMPEDE",
+      "name": "乱棒势",
+      "text": "在你的回合结束时，随机打出你手牌中的 1 张攻击牌，目标为随机敌人。",
+      "upgradeText": "在你的回合结束时，随机打出你手牌中的 1 张攻击牌，目标为随机敌人。"
+    },
+    "STOKE": {
+      "id": "STOKE",
+      "name": "推波",
+      "text": "消耗你的所有手牌。\n每消耗一张牌，向你的手牌中加入 1 张随机牌。",
+      "upgradeText": "消耗你的所有手牌。\n每消耗一张牌，向你的手牌中加入 1 张随机的已升级牌。"
+    },
+    "STOMP": {
+      "id": "STOMP",
+      "name": "震脚",
+      "text": "对所有敌人造成 12 点伤害。\n本回合每打出过一张攻击牌，耗费减少 1 点体力。",
+      "upgradeText": "对所有敌人造成 15 点伤害。\n本回合每打出过一张攻击牌，耗费减少 1 点体力。"
+    },
+    "STONE_ARMOR": {
+      "id": "STONE_ARMOR",
+      "name": "铁片护身",
+      "text": "获得4层铁片。",
+      "upgradeText": "获得6层铁片。"
+    },
+    "STORM_OF_STEEL": {
+      "id": "STORM_OF_STEEL",
+      "name": "满天花雨",
+      "text": "弃掉所有手牌。\n每弃掉1张牌，将1张袖箭加入手牌。",
+      "upgradeText": "弃掉所有手牌。\n每弃掉1张牌，将1张袖箭+加入手牌。"
+    },
+    "STRANGLE": {
+      "id": "STRANGLE",
+      "name": "锁喉功",
+      "text": "造成8点伤害。\n本回合你每打出1张牌，目标失去2点气血。",
+      "upgradeText": "造成10点伤害。\n本回合你每打出1张牌，目标失去3点气血。"
+    },
+    "STRATAGEM": {
+      "id": "STRATAGEM",
+      "name": "兵机",
+      "text": "每当你将抽牌堆洗牌时，从中选择1张牌放入手牌。",
+      "upgradeText": "每当你将抽牌堆洗牌时，从中选择1张牌放入手牌。"
+    },
+    "STRIKE_IRONCLAD": {
+      "id": "STRIKE_IRONCLAD",
+      "name": "劈砍",
+      "text": "造成6点伤害。",
+      "upgradeText": "造成9点伤害。"
+    },
+    "STRIKE_SILENT": {
+      "id": "STRIKE_SILENT",
+      "name": "刺击",
+      "text": "造成6点伤害。",
+      "upgradeText": "造成9点伤害。"
+    },
+    "SUCKER_PUNCH": {
+      "id": "SUCKER_PUNCH",
+      "name": "冷拳",
+      "text": "造成8点伤害。\n施加1层虚弱。",
+      "upgradeText": "造成10点伤害。\n施加2层虚弱。"
+    },
+    "SUPPRESS": {
+      "id": "SUPPRESS",
+      "name": "迎头威压",
+      "text": "固有。\n造成11点伤害。\n施加3层虚弱。",
+      "upgradeText": "固有。\n造成17点伤害。\n施加5层虚弱。"
+    },
+    "SURVIVOR": {
+      "id": "SURVIVOR",
+      "name": "求生术",
+      "text": "获得8点架势。\n弃1张牌。",
+      "upgradeText": "获得11点架势。\n弃1张牌。"
+    },
+    "SWORD_BOOMERANG": {
+      "id": "SWORD_BOOMERANG",
+      "name": "回旋飞刃",
+      "text": "随机对一名敌人造成3点伤害，共3次。",
+      "upgradeText": "随机对一名敌人造成3点伤害，共4次。"
+    },
+    "TACTICIAN": {
+      "id": "TACTICIAN",
+      "name": "暗算筹谋",
+      "text": "巧变。\n获得1点体力。",
+      "upgradeText": "巧变。\n获得2点体力。"
+    },
+    "TAG_TEAM": {
+      "id": "TAG_TEAM",
+      "name": "合击之术",
+      "text": "造成11点伤害。\n其他角色对该敌人打出的下一张攻击牌额外打出1次。",
+      "upgradeText": "造成15点伤害。\n其他角色对该敌人打出的下一张攻击牌额外打出1次。"
+    },
+    "TANK": {
+      "id": "TANK",
+      "name": "替死挡灾",
+      "text": "受到敌人的伤害翻倍。\n友方受到敌人的伤害减半。",
+      "upgradeText": "受到敌人的伤害翻倍。\n友方受到敌人的伤害减半。"
+    },
+    "TAUNT": {
+      "id": "TAUNT",
+      "name": "叫阵",
+      "text": "获得7点架势。\n施加1层易伤。",
+      "upgradeText": "获得8点架势。\n施加2层易伤。"
+    },
+    "TEAR_ASUNDER": {
+      "id": "TEAR_ASUNDER",
+      "name": "喋血狂劈",
+      "text": "造成5点伤害。\n本场战斗中你每失去过1次气血，便额外攻击1次。",
+      "upgradeText": "造成7点伤害。\n本场战斗中你每失去过1次气血，便额外攻击1次。"
+    },
+    "THE_BOMB": {
+      "id": "THE_BOMB",
+      "name": "火药瓮",
+      "text": "3个回合结束时，对所有敌人造成40点伤害。",
+      "upgradeText": "3个回合结束时，对所有敌人造成50点伤害。"
+    },
+    "THE_GAMBIT": {
+      "id": "THE_GAMBIT",
+      "name": "孤注一掷",
+      "text": "获得50点架势。\n本场战斗中若你受到未被格挡的攻击伤害，直接死亡。",
+      "upgradeText": "获得75点架势。\n本场战斗中若你受到未被格挡的攻击伤害，直接死亡。"
+    },
+    "THE_HUNT": {
+      "id": "THE_HUNT",
+      "name": "缉杀",
+      "text": "造成10点伤害。\n若斩杀，额外获得1次卡牌奖励。\n消耗。",
+      "upgradeText": "造成15点伤害。\n若斩杀，额外获得1次卡牌奖励。\n消耗。"
+    },
+    "THINKING_AHEAD": {
+      "id": "THINKING_AHEAD",
+      "name": "未雨绸缪",
+      "text": "抽2张牌。\n将手牌中的1张牌放到抽牌堆顶。\n消耗。",
+      "upgradeText": "抽2张牌。\n将手牌中的1张牌放到抽牌堆顶。"
+    },
+    "THRASH": {
+      "id": "THRASH",
+      "name": "乱砸",
+      "text": "造成4点伤害2次。\n随机消耗手牌中的1张攻击牌，将其伤害加到此牌上。",
+      "upgradeText": "造成6点伤害2次。\n随机消耗手牌中的1张攻击牌，将其伤害加到此牌上。"
+    },
+    "THRUMMING_HATCHET": {
+      "id": "THRUMMING_HATCHET",
+      "name": "顺手短斧",
+      "text": "造成11点伤害。\n下回合开始时，将此牌移回手牌。",
+      "upgradeText": "造成14点伤害。\n下回合开始时，将此牌移回手牌。"
+    },
+    "THUNDERCLAP": {
+      "id": "THUNDERCLAP",
+      "name": "惊雷掌",
+      "text": "对所有敌人造成4点伤害，并施加1层易伤。",
+      "upgradeText": "对所有敌人造成7点伤害，并施加1层易伤。"
+    },
+    "TOOLS_OF_THE_TRADE": {
+      "id": "TOOLS_OF_THE_TRADE",
+      "name": "随身行头",
+      "text": "你的回合开始时，抽1张牌并弃1张牌。",
+      "upgradeText": "你的回合开始时，抽1张牌并弃1张牌。"
+    },
+    "TOXIC": {
+      "id": "TOXIC",
+      "name": "瘴毒",
+      "text": "你的回合结束时，若此牌在手牌中，受到5点伤害。\n消耗。",
+      "upgradeText": "你的回合结束时，若此牌在手牌中，受到5点伤害。\n消耗。"
+    },
+    "TRACKING": {
+      "id": "TRACKING",
+      "name": "寻隙追击",
+      "text": "处于虚弱状态的敌人受到的攻击伤害翻倍。",
+      "upgradeText": "处于虚弱状态的敌人受到的攻击伤害翻倍。"
+    },
+    "TREMBLE": {
+      "id": "TREMBLE",
+      "name": "逼势",
+      "text": "施加3层易伤。\n消耗。",
+      "upgradeText": "施加4层易伤。\n消耗。"
+    },
+    "TRUE_GRIT": {
+      "id": "TRUE_GRIT",
+      "name": "咬牙硬撑",
+      "text": "获得7点架势。\n随机消耗1张牌。",
+      "upgradeText": "获得9点架势。\n消耗1张牌。"
+    },
+    "TWIN_STRIKE": {
+      "id": "TWIN_STRIKE",
+      "name": "双风贯耳",
+      "text": "造成5点伤害2次。",
+      "upgradeText": "造成7点伤害2次。"
+    },
+    "ULTIMATE_DEFEND": {
+      "id": "ULTIMATE_DEFEND",
+      "name": "固若金汤",
+      "text": "获得11点架势。",
+      "upgradeText": "获得15点架势。"
+    },
+    "ULTIMATE_STRIKE": {
+      "id": "ULTIMATE_STRIKE",
+      "name": "雷霆一击",
+      "text": "造成14点伤害。",
+      "upgradeText": "造成20点伤害。"
+    },
+    "UNMOVABLE": {
+      "id": "UNMOVABLE",
+      "name": "不动如山",
+      "text": "每回合你首次从卡牌获得架势时，获得的数值翻倍。",
+      "upgradeText": "每回合你首次从卡牌获得架势时，获得的数值翻倍。"
+    },
+    "UNRELENTING": {
+      "id": "UNRELENTING",
+      "name": "得寸进尺",
+      "text": "造成14点伤害。\n你打出的下一张攻击牌耗费变为0点体力。",
+      "upgradeText": "造成20点伤害。\n你打出的下一张攻击牌耗费变为0点体力。"
+    },
+    "UNTOUCHABLE": {
+      "id": "UNTOUCHABLE",
+      "name": "片叶不沾",
+      "text": "巧变。\n获得6点架势。",
+      "upgradeText": "巧变。\n获得9点架势。"
+    },
+    "UP_MY_SLEEVE": {
+      "id": "UP_MY_SLEEVE",
+      "name": "满袖机括",
+      "text": "将3张袖箭加入手牌。\n此牌耗费减少1。",
+      "upgradeText": "将4张袖箭加入手牌。\n此牌耗费减少1。"
+    },
+    "UPPERCUT": {
+      "id": "UPPERCUT",
+      "name": "冲天炮",
+      "text": "造成13点伤害。\n施加1层虚弱。\n施加1层易伤。",
+      "upgradeText": "造成13点伤害。\n施加2层虚弱。\n施加2层易伤。"
+    },
+    "VICIOUS": {
+      "id": "VICIOUS",
+      "name": "趁伤追索",
+      "text": "每当你施加易伤时，抽1张牌。",
+      "upgradeText": "每当你施加易伤时，抽2张牌。"
+    },
+    "VOID": {
+      "id": "VOID",
+      "name": "气促",
+      "text": "无法打出。\n虚无。\n每当你抽到此牌时，失去1点体力。",
+      "upgradeText": "无法打出。\n虚无。\n每当你抽到此牌时，失去1点体力。"
+    },
+    "VOLLEY": {
+      "id": "VOLLEY",
+      "name": "连射",
+      "text": "随机对一名敌人造成10点伤害X次。",
+      "upgradeText": "随机对一名敌人造成14点伤害X次。"
+    },
+    "WELL_LAID_PLANS": {
+      "id": "WELL_LAID_PLANS",
+      "name": "深谋远虑",
+      "text": "你的回合结束时，保留至多1张牌。",
+      "upgradeText": "你的回合结束时，保留至多2张牌。"
+    },
+    "WHIRLWIND": {
+      "id": "WHIRLWIND",
+      "name": "扫堂旋风",
+      "text": "对所有敌人造成5点伤害X次。",
+      "upgradeText": "对所有敌人造成8点伤害X次。"
+    },
+    "WITHER": {
+      "id": "WITHER",
+      "name": "血枯",
+      "text": "无法打出。\n你的回合结束时，若此牌在手牌中，受到3点伤害。",
+      "upgradeText": "无法打出。\n你的回合结束时，若此牌在手牌中，受到6点伤害。"
+    },
+    "WOUND": {
+      "id": "WOUND",
+      "name": "皮肉伤",
+      "text": "无法打出。",
+      "upgradeText": "无法打出。"
+    },
+    "WRAITH_FORM": {
+      "id": "WRAITH_FORM",
+      "name": "游身避锋",
+      "text": "获得2层避锋（受到的对方攻击伤害每次至多为1点，自损与毒伤不受减免）。\n你的回合开始时，失去1点身法。",
+      "upgradeText": "获得3层避锋（受到的对方攻击伤害每次至多为1点，自损与毒伤不受减免）。\n你的回合开始时，失去1点身法。"
+    },
+    "WRITHE": {
+      "id": "WRITHE",
+      "name": "绞痛",
+      "text": "固有。\n无法打出。",
+      "upgradeText": "固有。\n无法打出。"
+    },
+    "APOTHEOSIS": {
+      "id": "APOTHEOSIS",
+      "name": "融会贯通",
+      "text": "固有。升级你所有的牌。消耗。",
+      "upgradeText": "固有。升级你所有的牌。消耗。"
+    },
+    "APPARITION": {
+      "id": "APPARITION",
+      "name": "擦身步",
+      "text": "虚无。获得1层避锋（来自对方的攻击每击最多受到1点伤害）。消耗。",
+      "upgradeText": "获得1层避锋（来自对方的攻击每击最多受到1点伤害）。消耗。"
+    },
+    "BRIGHTEST_FLAME": {
+      "id": "BRIGHTEST_FLAME",
+      "name": "竭力猛药",
+      "text": "获得2点体力。抽2张牌。失去1点最大气血。",
+      "upgradeText": "获得3点体力。抽3张牌。失去1点最大气血。"
+    },
+    "BYRD_SWOOP": {
+      "id": "BYRD_SWOOP",
+      "name": "苍鹰扑击",
+      "text": "造成14点伤害。",
+      "upgradeText": "造成18点伤害。"
+    },
+    "BYRDONIS_EGG": {
+      "id": "BYRDONIS_EGG",
+      "name": "鹰扑拳谱",
+      "text": "不可打出。可在歇脚处修习。",
+      "upgradeText": "不可打出。可在歇脚处修习。"
+    },
+    "CALTROPS": {
+      "id": "CALTROPS",
+      "name": "迎击镖",
+      "text": "获得3点迎击。",
+      "upgradeText": "获得5点迎击。"
+    },
+    "CLASH": {
+      "id": "CLASH",
+      "name": "硬桥硬马",
+      "text": "仅在手牌全为攻击牌时可打出。造成14点伤害。",
+      "upgradeText": "仅在手牌全为攻击牌时可打出。造成18点伤害。"
+    },
+    "DISINTEGRATION": {
+      "id": "DISINTEGRATION",
+      "name": "经脉寸断",
+      "text": "在你的回合结束时，受到6点伤害。",
+      "upgradeText": "在你的回合结束时，受到6点伤害。"
+    },
+    "DISTRACTION": {
+      "id": "DISTRACTION",
+      "name": "声东击西",
+      "text": "将1张随机技能牌加入手牌，本回合其耗能变为0。消耗。",
+      "upgradeText": "将1张随机技能牌加入手牌，本回合其耗能变为0。消耗。"
+    },
+    "DUAL_WIELD": {
+      "id": "DUAL_WIELD",
+      "name": "左右开弓",
+      "text": "选择1张攻击牌或能力牌，将其1张复制品加入手牌。",
+      "upgradeText": "选择1张攻击牌或能力牌，将其2张复制品加入手牌。"
+    },
+    "ENLIGHTENMENT": {
+      "id": "ENLIGHTENMENT",
+      "name": "醍醐灌顶",
+      "text": "本回合你手牌中所有牌的耗能降为1。消耗。",
+      "upgradeText": "本场战斗你手牌中所有牌的耗能降为1。消耗。"
+    },
+    "ENTRENCH": {
+      "id": "ENTRENCH",
+      "name": "稳扎马步",
+      "text": "使你的架势翻倍。",
+      "upgradeText": "使你的架势翻倍。"
+    },
+    "EXTERMINATE": {
+      "id": "EXTERMINATE",
+      "name": "赶尽杀绝",
+      "text": "对所有敌人造成3点伤害4次。",
+      "upgradeText": "对所有敌人造成4点伤害4次。"
+    },
+    "FEEDING_FRENZY": {
+      "id": "FEEDING_FRENZY",
+      "name": "浴血狂战",
+      "text": "本回合获得5点劲力。",
+      "upgradeText": "本回合获得7点劲力。"
+    },
+    "FUEL": {
+      "id": "FUEL",
+      "name": "火药包",
+      "text": "获得1点体力。抽1张牌。消耗。",
+      "upgradeText": "获得1点体力。抽2张牌。消耗。"
+    },
+    "GIANT_ROCK": {
+      "id": "GIANT_ROCK",
+      "name": "擂石",
+      "text": "造成16点伤害。",
+      "upgradeText": "造成20点伤害。"
+    },
+    "HELLO_WORLD": {
+      "id": "HELLO_WORLD",
+      "name": "江湖把式",
+      "text": "在你的回合开始时，将1张随机普通牌加入手牌。",
+      "upgradeText": "固有。\n在你的回合开始时，将1张随机普通牌加入手牌。"
+    },
+    "LANTERN_KEY": {
+      "id": "LANTERN_KEY",
+      "name": "暗门铜钥",
+      "text": "无法打出。在下一幕开启一桩特殊事件。",
+      "upgradeText": "无法打出。在下一幕开启一桩特殊事件。"
+    },
+    "LUMINESCE": {
+      "id": "LUMINESCE",
+      "name": "醒神香",
+      "text": "保留。获得2点体力。消耗。",
+      "upgradeText": "保留。获得3点体力。消耗。"
+    },
+    "MAD_SCIENCE": {
+      "id": "MAD_SCIENCE",
+      "name": "奇门火器",
+      "text": "造成12点伤害。",
+      "upgradeText": "造成12点伤害。"
+    },
+    "MAUL": {
+      "id": "MAUL",
+      "name": "乱棒",
+      "text": "造成5点伤害2次。本场战斗所有“乱棒”的伤害增加1点。",
+      "upgradeText": "造成6点伤害2次。本场战斗所有“乱棒”的伤害增加2点。"
+    },
+    "METAMORPHOSIS": {
+      "id": "METAMORPHOSIS",
+      "name": "临阵换路",
+      "text": "将3张随机攻击牌洗入抽牌堆，本场战斗其耗费变为0。消耗。",
+      "upgradeText": "将5张随机攻击牌洗入抽牌堆，本场战斗其耗费变为0。消耗。"
+    },
+    "MIND_ROT": {
+      "id": "MIND_ROT",
+      "name": "神志昏乱",
+      "text": "每回合少抽1张牌。",
+      "upgradeText": "每回合少抽1张牌。"
+    },
+    "MINION_DIVE_BOMB": {
+      "id": "MINION_DIVE_BOMB",
+      "name": "死士扑杀",
+      "text": "造成13点伤害。消耗。",
+      "upgradeText": "造成16点伤害。消耗。"
+    },
+    "MINION_SACRIFICE": {
+      "id": "MINION_SACRIFICE",
+      "name": "随扈挡刃",
+      "text": "获得8点架势。消耗。",
+      "upgradeText": "获得11点架势。消耗。"
+    },
+    "MINION_STRIKE": {
+      "id": "MINION_STRIKE",
+      "name": "随扈出击",
+      "text": "造成6点伤害。抽1张牌。消耗。",
+      "upgradeText": "造成9点伤害。抽1张牌。消耗。"
+    },
+    "NEOWS_FURY": {
+      "id": "NEOWS_FURY",
+      "name": "遗孤血恨",
+      "text": "造成10点伤害。从弃牌堆将至多2张牌放入手牌。消耗。",
+      "upgradeText": "造成14点伤害。从弃牌堆将至多3张牌放入手牌。消耗。"
+    },
+    "OUTMANEUVER": {
+      "id": "OUTMANEUVER",
+      "name": "迂回蓄势",
+      "text": "下一回合，获得2点体力。",
+      "upgradeText": "下一回合，获得3点体力。"
+    },
+    "PECK": {
+      "id": "PECK",
+      "name": "点刺",
+      "text": "造成2点伤害3次。",
+      "upgradeText": "造成2点伤害4次。"
+    },
+    "REBOUND": {
+      "id": "REBOUND",
+      "name": "借力回抽",
+      "text": "造成9点伤害。将你本回合打出的下一张牌放到抽牌堆顶。",
+      "upgradeText": "造成12点伤害。将你本回合打出的下一张牌放到抽牌堆顶。"
+    },
+    "RELAX": {
+      "id": "RELAX",
+      "name": "调息敛气",
+      "text": "获得15点架势。下一回合，抽2张牌并获得2点体力。消耗。",
+      "upgradeText": "获得17点架势。下一回合，抽3张牌并获得3点体力。消耗。"
+    },
+    "RIP_AND_TEAR": {
+      "id": "RIP_AND_TEAR",
+      "name": "分筋错骨",
+      "text": "随机对一名敌人造成7点伤害2次。",
+      "upgradeText": "随机对一名敌人造成9点伤害2次。"
+    },
+    "SHIV": {
+      "id": "SHIV",
+      "name": "袖箭",
+      "text": "造成4点伤害。消耗。",
+      "upgradeText": "造成6点伤害。消耗。"
+    },
+    "SLOTH": {
+      "id": "SLOTH",
+      "name": "筋骨麻痹",
+      "text": "你每回合最多只能打出3张牌。",
+      "upgradeText": "你每回合最多只能打出3张牌。"
+    },
+    "SOUL": {
+      "id": "SOUL",
+      "name": "回神",
+      "text": "抽2张牌。消耗。",
+      "upgradeText": "抽3张牌。消耗。"
+    },
+    "SOVEREIGN_BLADE": {
+      "id": "SOVEREIGN_BLADE",
+      "name": "尚方宝剑",
+      "text": "保留。造成10点伤害。",
+      "upgradeText": "保留。造成10点伤害。"
+    },
+    "SPOILS_MAP": {
+      "id": "SPOILS_MAP",
+      "name": "赃银暗图",
+      "text": "无法打出。在下一幕标出一处藏有600额外银两的地点。",
+      "upgradeText": "无法打出。在下一幕标出一处藏有600额外银两的地点。"
+    },
+    "SQUASH": {
+      "id": "SQUASH",
+      "name": "势大力沉",
+      "text": "造成10点伤害。施加2层易伤。",
+      "upgradeText": "造成12点伤害。施加3层易伤。"
+    },
+    "STACK": {
+      "id": "STACK",
+      "name": "步步为营",
+      "text": "获得等同于弃牌堆牌数的架势。",
+      "upgradeText": "获得等同于弃牌堆牌数+3的架势。"
+    },
+    "SWEEPING_GAZE": {
+      "id": "SWEEPING_GAZE",
+      "name": "冷眼横扫",
+      "text": "虚无。骨傀对随机一名敌人造成10点伤害。消耗。",
+      "upgradeText": "虚无。骨傀对随机一名敌人造成15点伤害。消耗。"
+    },
+    "TORIC_TOUGHNESS": {
+      "id": "TORIC_TOUGHNESS",
+      "name": "盘根功",
+      "text": "获得5点架势。在接下来2个回合开始时，获得5点架势。",
+      "upgradeText": "获得7点架势。在接下来2个回合开始时，获得7点架势。"
+    },
+    "WASTE_AWAY": {
+      "id": "WASTE_AWAY",
+      "name": "气血亏空",
+      "text": "每回合少获得1点体力。",
+      "upgradeText": "每回合少获得1点体力。"
+    },
+    "WHISTLE": {
+      "id": "WHISTLE",
+      "name": "当头重击",
+      "text": "造成33点伤害。击晕敌人。消耗。",
+      "upgradeText": "造成44点伤害。击晕敌人。消耗。"
+    },
+    "WISH": {
+      "id": "WISH",
+      "name": "探囊取物",
+      "text": "从抽牌堆将1张牌放入手牌。消耗。",
+      "upgradeText": "保留。从抽牌堆将1张牌放入手牌。消耗。"
+    }
+  },
+  "enchantments": {
+    "ADROIT": {
+      "id": "ADROIT",
+      "name": "精熟",
+      "text": "获得{amount}点架势。"
+    },
+    "CLONE": {
+      "id": "CLONE",
+      "name": "复练",
+      "text": "此招可在歇脚处额外修习一份。"
+    },
+    "CORRUPTED": {
+      "id": "CORRUPTED",
+      "name": "走火",
+      "text": "造成的伤害提高50%，但失去2点气血。"
+    },
+    "GLAM": {
+      "id": "GLAM",
+      "name": "虚晃",
+      "text": "每场交手中，此招具有一次连发。"
+    },
+    "GOOPY": {
+      "id": "GOOPY",
+      "name": "厚茧",
+      "text": "此招获得消耗。打出时，此招的架势永久提高1点。"
+    },
+    "IMBUED": {
+      "id": "IMBUED",
+      "name": "起手",
+      "text": "每场交手开始时，此招自动打出。"
+    },
+    "INKY": {
+      "id": "INKY",
+      "name": "淬药",
+      "text": "此招额外造成1点伤害，并施加1层虚弱。"
+    },
+    "INSTINCT": {
+      "id": "INSTINCT",
+      "name": "本能",
+      "text": "此招的攻击伤害翻倍。"
+    },
+    "MOMENTUM": {
+      "id": "MOMENTUM",
+      "name": "借势",
+      "text": "打出时，本场交手中此招的攻击伤害提高{amount}点。"
+    },
+    "NIMBLE": {
+      "id": "NIMBLE",
+      "name": "轻灵",
+      "text": "此招提供的架势提高{amount}点。"
+    },
+    "PERFECT_FIT": {
+      "id": "PERFECT_FIT",
+      "name": "合手",
+      "text": "每当此招将被洗入抽牌堆时，改为将其置于抽牌堆顶。"
+    },
+    "ROYALLY_APPROVED": {
+      "id": "ROYALLY_APPROVED",
+      "name": "钦定",
+      "text": "此招具有固有与保留。"
+    },
+    "SHARP": {
+      "id": "SHARP",
+      "name": "开刃",
+      "text": "此招造成的伤害提高{amount}点。"
+    },
+    "SLITHER": {
+      "id": "SLITHER",
+      "name": "游移",
+      "text": "抽到此招时，其体力消耗随机变为0至3点。"
+    },
+    "SLUMBERING_ESSENCE": {
+      "id": "SLUMBERING_ESSENCE",
+      "name": "敛息",
+      "text": "回合结束时若此招仍在手中，其体力消耗减少1点，直至被打出。"
+    },
+    "SOULS_POWER": {
+      "id": "SOULS_POWER",
+      "name": "绵长",
+      "text": "此招失去消耗。"
+    },
+    "SOWN": {
+      "id": "SOWN",
+      "name": "蓄锐",
+      "text": "每场交手首次打出此招时，获得{amount}点体力。"
+    },
+    "SPIRAL": {
+      "id": "SPIRAL",
+      "name": "回旋",
+      "text": "此招获得连发1。"
+    },
+    "STEADY": {
+      "id": "STEADY",
+      "name": "沉稳",
+      "text": "此招获得保留。"
+    },
+    "SWIFT": {
+      "id": "SWIFT",
+      "name": "疾行",
+      "text": "首次打出此招时，抽{amount}张牌。"
+    },
+    "TEZCATARAS_EMBER": {
+      "id": "TEZCATARAS_EMBER",
+      "name": "死练",
+      "text": "体力消耗变为0，额外造成3点伤害，并获得常驻。"
+    },
+    "VIGOROUS": {
+      "id": "VIGOROUS",
+      "name": "刚猛",
+      "text": "此招首次被打出时，额外造成{amount}点伤害。"
+    }
+  },
+  "events": {
+    "ABYSSAL_BATHS": {
+      "id": "ABYSSAL_BATHS",
+      "name": "石锁桩场",
+      "body": "废窑深处辟有一处秘密桩场，场中排满灌铅石锁与滚烫沙袋。逃犯常借这酷烈器械强练筋骨耐受，只是桩功凶险，强撑太久便会震伤脏腑。你立在场边，听着火盆噼啪作响。",
+      "options": [
+        {
+          "id": "IMMERSE",
+          "name": "上桩苦练",
+          "text": "扛起石锁锤炼体魄，先增长气血根基，随后会受伤。",
+          "risk": "继续强撑时根基会增长，伤势也会加重，贪功不退会有性命危险。"
+        },
+        {
+          "id": "ABSTAIN",
+          "name": "场畔调息",
+          "text": "不作强行熬练，只借场边炉火暖身歇息。",
+          "risk": null
+        }
+      ]
+    },
+    "AMALGAMATOR": {
+      "id": "AMALGAMATOR",
+      "name": "并招老匠",
+      "body": "破庙廊下坐着个断指老武师，面前摆着两副磨得发亮的铁护腕。他眯眼打量你的步态，直言你手底的基础招式太过散乱，若肯舍弃两门旧路数，他便教你如何将散劲合为一击。",
+      "options": [
+        {
+          "id": "COMBINE_STRIKES",
+          "name": "并合攻招",
+          "text": "移除牌组中的2张基础攻招，将其融贯为1门高阶杀招。",
+          "risk": null
+        },
+        {
+          "id": "COMBINE_DEFENDS",
+          "name": "并合守势",
+          "text": "移除牌组中的2张基础守招，将其融贯为1门周密守势。",
+          "risk": null
+        }
+      ]
+    },
+    "AROMA_OF_CHAOS": {
+      "id": "AROMA_OF_CHAOS",
+      "name": "迷魂旧香",
+      "body": "荒宅佛堂的铜炉里还燃着半截残香，灰白烟气带着曼陀罗与陈年火药的异味。吸入几口后，你只觉气血翻涌，平素练熟的拳脚路数在脑中忽明忽暗，似要走火，又似要破境。",
+      "options": [
+        {
+          "id": "LET_GO",
+          "name": "任其散乱",
+          "text": "顺着迷烟放开拳意，将牌组中的1张牌改换为全新路数。",
+          "risk": null
+        },
+        {
+          "id": "MAINTAIN_CONTROL",
+          "name": "抱元守一",
+          "text": "强压心头躁意，借药劲将牌组中的1张牌锤炼精进。",
+          "risk": null
+        }
+      ]
+    },
+    "BATTLEWORN_DUMMY": {
+      "id": "BATTLEWORN_DUMMY",
+      "name": "包铁木人",
+      "body": "荒废的绿营校场角落，立着一具缠满牛皮与铁片的机关木人。木桩底座设有三道插销，分别对应轻、重、死三档机括。木人胸腹间还卡着前人遗落的兵刃与药囊，只看你敢拔哪根铁销。",
+      "options": [
+        {
+          "id": "SETTING_1",
+          "name": "拔开轻销",
+          "text": "与75点气血的木人交手拆招。",
+          "risk": "需进入战斗。"
+        },
+        {
+          "id": "SETTING_2",
+          "name": "拔开重销",
+          "text": "与150点气血的木人交手拆招。",
+          "risk": "需进入战斗。"
+        },
+        {
+          "id": "SETTING_3",
+          "name": "拔开死销",
+          "text": "与300点气血的木人交手拆招。",
+          "risk": "需进入战斗。"
+        }
+      ]
+    },
+    "BRAIN_LEECH": {
+      "id": "BRAIN_LEECH",
+      "name": "密道武痴",
+      "body": "芦苇暗渠下的避风处，一名满身刀疤的落魄武人正借着微光抄录拳谱。见你路过，他提出可与你平心探讨几路罕见招法；他怀中还揣着另一卷旁门秘要，若要强夺，免不了挨他临死反扑。",
+      "options": [
+        {
+          "id": "SHARE_KNOWLEDGE",
+          "name": "切磋换招",
+          "text": "与他印证武学，从数门招式中择一习得。",
+          "risk": null
+        },
+        {
+          "id": "RIP",
+          "name": "硬夺秘卷",
+          "text": "强行出手夺取会受伤，习得一门旁门路数。",
+          "risk": null
+        }
+      ]
+    },
+    "BUGSLAYER": {
+      "id": "BUGSLAYER",
+      "name": "捉虫老卒",
+      "body": "官道旁的驿铺早已断粮，一个瞎了一只眼的退伍老卒正蹲在墙根，用短刃挑杀砖缝里的毒蜈蚣。见你走近，他嘿然一笑，说乱世里人命如虫草，问你想学他一刀断根的狠劲，还是借靴底碾碎的巧力。",
+      "options": [
+        {
+          "id": "EXTERMINATION",
+          "name": "讨教断根法",
+          "text": "向老卒请教赶尽杀绝的刀路，习得一门专事清剿的招式。",
+          "risk": null
+        },
+        {
+          "id": "SQUASH",
+          "name": "讨教重碾法",
+          "text": "向老卒请教以力压人的步法，习得一门借势重踏的招式。",
+          "risk": null
+        }
+      ]
+    },
+    "BYRDONIS_NEST": {
+      "id": "BYRDONIS_NEST",
+      "name": "崖顶武师",
+      "body": "避开官兵巡哨翻上断崖，偶遇一名正收拾行囊准备下山的游方武师。他见你脚下稳健，愿在临行前留下一份干粮汤药助你调养气力，或将一卷绘有猛禽扑击步法的鹰扑拳谱交予你日后慢慢参详。",
+      "options": [
+        {
+          "id": "EAT",
+          "name": "服食汤药",
+          "text": "收下汤药干粮当场服食，调养体魄，夯实根基。",
+          "risk": null
+        },
+        {
+          "id": "TAKE",
+          "name": "收起拳谱",
+          "text": "接过鹰扑拳谱收入行囊，留待日后歇息时习练。",
+          "risk": null
+        }
+      ]
+    },
+    "COLORFUL_PHILOSOPHERS": {
+      "id": "COLORFUL_PHILOSOPHERS",
+      "name": "五方讲席",
+      "body": "破败的会馆戏台下，围坐着五名衣饰各异的江湖客。他们各自代表一门偏锋绝学，正就着一壶冷酒争论乱世求生之道。见你按刃入内，五人停下话头，示意你可择一人坐下听讲。",
+      "options": [
+        {
+          "id": "DEFECT",
+          "name": "请教青衫客",
+          "text": "坐到青衫匠人席前，修习其一脉的机巧路数。",
+          "risk": null
+        },
+        {
+          "id": "IRONCLAD",
+          "name": "请教赤衣客",
+          "text": "坐到赤衣刀客席前，修习其一脉的悍勇路数。",
+          "risk": null
+        },
+        {
+          "id": "NECROBINDER",
+          "name": "请教绛袍客",
+          "text": "坐到绛袍药师席前，修习其一脉的阴诡路数。",
+          "risk": null
+        },
+        {
+          "id": "REGENT",
+          "name": "请教黄马褂",
+          "text": "坐到落魄宗室席前，修习其一脉的威仪路数。",
+          "risk": null
+        },
+        {
+          "id": "SILENT",
+          "name": "请教绿林客",
+          "text": "坐到蒙面夜行人席前，修习其一脉的毒刺路数。",
+          "risk": null
+        }
+      ]
+    },
+    "COLOSSAL_FLOWER": {
+      "id": "COLOSSAL_FLOWER",
+      "name": "刺笼藏金",
+      "body": "坍塌的富户库房里，数道崩落的铁蒺藜网与倒刺木栅将一只樟木箱死死封在中心。外围砖缝散落着几枚银钱，越往里探，箱笼里的成色越足，但皮肉也免不了被铁刺刮去几层。",
+      "options": [
+        {
+          "id": "EXTRACT_CURRENT_PRIZE_1",
+          "name": "拾取外围散钱",
+          "text": "只伸手捡取铁网外围的银钱，见好就收。",
+          "risk": null
+        },
+        {
+          "id": "REACH_DEEPER_1",
+          "name": "强探废墟深处",
+          "text": "硬顶着铁刺往里摸索，会被刺伤。",
+          "risk": "继续深入还会受伤，伤势会逐次加重。"
+        }
+      ]
+    },
+    "CRYSTAL_SPHERE": {
+      "id": "CRYSTAL_SPHERE",
+      "name": "暗渠探物",
+      "body": "暗巷深处的废墟下掩着大片坍塌货栈，熟悉地形的脚夫守在入口。他听出你急需补给，低声道只需付些辛苦钱，或是立下日后偿还的字据，便带你掀开瓦砾油布搜检底下埋着的物资。",
+      "options": [
+        {
+          "id": "UNCOVER_FUTURE",
+          "name": "现银雇人",
+          "text": "支付51至99枚银钱，掀开数处遮蔽搜检物资。",
+          "risk": null
+        },
+        {
+          "id": "PAYMENT_PLAN",
+          "name": "立契赊账",
+          "text": "不付现钱，背负一笔日后需偿还的债务，彻底搜检多处遮蔽。",
+          "risk": "将背负债务。"
+        }
+      ]
+    },
+    "DARV": {
+      "id": "DARV",
+      "name": "旧识行商",
+      "body": "你在断壁下撞见了那名常在黑市出没的倒爷。他正蹲在地上清点从死人身上扒来的零碎物件，见你过来，只抬了抬眼皮，拍拍身旁的空木箱。",
+      "options": [],
+      "risk": null
+    },
+    "DENSE_VEGETATION": {
+      "id": "DENSE_VEGETATION",
+      "name": "密林荆瘴",
+      "body": "为甩开缇骑的猎犬，你一头扎进年久失修的封禁老林。腐叶下偶尔能踢到前朝逃犯遗落的钱袋，但带刺的毒藤直往衣领里钻；若是停下砍光周围藤蔓生火歇脚，火光又势必引来林中潜伏的亡命徒。",
+      "options": [
+        {
+          "id": "TRUDGE_ON",
+          "name": "闷头硬闯",
+          "text": "强行穿林会被毒刺划伤，沿途可拾取遗物。",
+          "risk": null
+        },
+        {
+          "id": "REST",
+          "name": "辟地歇脚",
+          "text": "停下包扎伤口恢复气力，但会惊动林中强人。",
+          "risk": "休整后需立即与敌人交战。"
+        }
+      ]
+    },
+    "DOLL_ROOM": {
+      "id": "DOLL_ROOM",
+      "name": "暗器木偶房",
+      "body": "误入一间前朝留下的演武暗室，架上排满了形态各异的樟木人偶。每个人偶腹中都藏着一件精巧旧物，但木架下连着淬毒的翻板机括。摸黑抓一个就走最稳妥，若要挑挑拣拣，便得硬挨暗器。",
+      "options": [
+        {
+          "id": "RANDOM",
+          "name": "摸黑顺走一个",
+          "text": "不作停留，随手抓起一具木偶便退出暗室。",
+          "risk": null
+        },
+        {
+          "id": "TAKE_SOME_TIME",
+          "name": "略作挑拣",
+          "text": "硬挨机括擦伤，从两具木偶中择一取走。",
+          "risk": null
+        },
+        {
+          "id": "EXAMINE",
+          "name": "逐一细查",
+          "text": "深入细查会遭毒针刺伤，伤势更重。可从三具木偶中挑出一件。",
+          "risk": null
+        }
+      ]
+    },
+    "DOORS_OF_LIGHT_AND_DARK": {
+      "id": "DOORS_OF_LIGHT_AND_DARK",
+      "name": "明暗两厢",
+      "body": "废宅尽头并排立着两间厢房。左首亮着灯火，一名老拳师正督促徒弟反复演练熟招；右首幽暗静僻，几名刀客正围坐检视行止，删繁就简，裁去多余花架子。",
+      "options": [
+        {
+          "id": "LIGHT",
+          "name": "步入明厢",
+          "text": "随老拳师苦练，将现有两门招式锤炼纯熟。",
+          "risk": null
+        },
+        {
+          "id": "DARK",
+          "name": "步入暗厢",
+          "text": "静心检视自身路数，舍弃一门繁冗旧招。",
+          "risk": null
+        }
+      ]
+    },
+    "DROWNING_BEACON": {
+      "id": "DROWNING_BEACON",
+      "name": "沉江灯塔",
+      "body": "江水暴涨，淹没了半座洋人修建的引航石塔。浑浊的水面上漂着几只密封的荧光药瓶，唾手可得；而塔顶那面贵重的聚光琉璃镜虽未被淹，但塔身湿滑欲塌，强行攀爬定会重伤元气。",
+      "options": [
+        {
+          "id": "BOTTLE",
+          "name": "捞取水中药瓶",
+          "text": "站在浅滩处，顺手将漂浮的药瓶捞入怀中。",
+          "risk": null
+        },
+        {
+          "id": "CLIMB",
+          "name": "强攀危塔顶端",
+          "text": "爬上塔顶拆卸镜片十分凶险，会伤及根基，降低气血上限。",
+          "risk": null
+        }
+      ]
+    },
+    "ENDLESS_CONVEYOR": {
+      "id": "ENDLESS_CONVEYOR",
+      "name": "转轮食肆",
+      "body": "地下鬼市里有一家奇巧食肆，掌勺的厨子刀工如电，各色荤素吃食顺着木制水轮源源不断转到客官面前。囊中羞涩者可在灶旁偷师刀法，若兜里有几文闲钱，不妨伸手取食，每碟俱是四十文。",
+      "options": [
+        {
+          "id": "OBSERVE_CHEF",
+          "name": "灶旁观刀",
+          "text": "不花分文，只盯着厨子运刀的手腕参悟发力之法。",
+          "risk": "若选择入席取食，每取一碟需支付40枚银钱，直至囊空或离席。"
+        }
+      ]
+    },
+    "FAKE_MERCHANT": {
+      "id": "FAKE_MERCHANT",
+      "name": "鬼市假贩",
+      "body": "荒祠角落支着一方油布摊，摊主戴着半截竹笠，袖中隐隐露出提督衙门的铁尺。他面前的旧货看着眼熟，却都透着股诱人深入的邪气，分明是官家布下的暗桩。",
+      "options": []
+    },
+    "FIELD_OF_MAN_SIZED_HOLES": {
+      "id": "FIELD_OF_MAN_SIZED_HOLES",
+      "name": "人形土坑",
+      "body": "乱葬岗下的黄土崖壁上，密密麻麻凿着数十个直立的人形深坑，传闻是前朝军中用来锤炼死士缩骨功与定力的刑穴。其中一处坑洞的轮廓，竟与你的身形分毫不差。",
+      "options": [
+        {
+          "id": "RESIST",
+          "name": "自废险招",
+          "text": "强行克制入坑试功的念头，散去两门繁杂招式，但求中正平和。",
+          "risk": "向牌组中加入一张“凡庸”。"
+        },
+        {
+          "id": "ENTER_YOUR_HOLE",
+          "name": "入穴合身",
+          "text": "侧身嵌入土穴之中，借四壁挤压之势打磨一门最趁手的武学。",
+          "risk": "无"
+        }
+      ]
+    },
+    "GRAVE_OF_THE_FORGOTTEN": {
+      "id": "GRAVE_OF_THE_FORGOTTEN",
+      "name": "无名义冢",
+      "body": "荒草深处立着一块无字断碑，埋着当年抗清死难的江湖同道。碑前泥土微陷，残留着前人未曾散尽的刚猛拳意与遗物，唯有懂得舍身一击的人方能引动。",
+      "options": [
+        {
+          "id": "CONFRONT_LOCKED",
+          "name": "无法印证",
+          "text": "你未习得任何可精研的“消耗”招式，难以引动墓中残留的决死劲力。",
+          "risk": "需要拥有可附魔的“消耗”牌。"
+        },
+        {
+          "id": "CONFRONT",
+          "name": "直面死志",
+          "text": "以自身气血引动碑下残劲，将一门决死招式淬炼得更为霸道。",
+          "risk": "向牌组中加入一张“衰败”。"
+        },
+        {
+          "id": "ACCEPT",
+          "name": "拾取遗物",
+          "text": "默然俯首，收起碑前那枚浸透了前人汗血的旧物。",
+          "risk": "无"
+        }
+      ]
+    },
+    "HUNGRY_FOR_MUSHROOMS": {
+      "id": "HUNGRY_FOR_MUSHROOMS",
+      "name": "古洞异蕈",
+      "body": "避雨的山洞深处湿气极重，腐木上生着两簇罕见的山蕈。一簇肥厚硕大，食之可固本培元却难免气血滞涩；另一簇异香扑鼻，药性霸道，能借剧痛打通经脉。",
+      "options": [
+        {
+          "id": "BIG_MUSHROOM",
+          "name": "吞服巨蕈",
+          "text": "生嚼那株肥厚山蕈以增进气血上限，但药力沉滞会令你临敌时起手迟缓。",
+          "risk": "每场战斗开始时少抽2张牌。"
+        },
+        {
+          "id": "FRAGRANT_MUSHROOM",
+          "name": "吞服香蕈",
+          "text": "服下剧毒香蕈，任由脏腑绞痛，借药力冲关以精进武艺。",
+          "risk": "服下会伤及气血。"
+        }
+      ]
+    },
+    "INFESTED_AUTOMATON": {
+      "id": "INFESTED_AUTOMATON",
+      "name": "朽坏木人",
+      "body": "废弃的少林下院里，立着一具早已停转的练功木人。藤蔓与毒虫盘踞在它的胸腹桩柱间，木壁上仍留着前人演练长久架势的刻痕，桩身暗格里还夹着一页记录快招的残谱。",
+      "options": [
+        {
+          "id": "STUDY",
+          "name": "揣摩架势",
+          "text": "细看木桩与壁上残留的招路刻痕，从中参悟一门长久护身的功法。",
+          "risk": "无"
+        },
+        {
+          "id": "TOUCH_CORE",
+          "name": "探取残谱",
+          "text": "伸手入虫巢摸索木桩暗格，取出一页不耗体力的精妙快招。",
+          "risk": "无"
+        }
+      ]
+    },
+    "JUNGLE_MAZE_ADVENTURE": {
+      "id": "JUNGLE_MAZE_ADVENTURE",
+      "name": "密林劫饷",
+      "body": "官道旁的瘴气密林中，一队押送库银的清兵正被山匪诱入死胡同。林中地形复杂、暗箭难防，几名江湖散客正聚在林外商议是合伙分肥，还是各自硬闯。",
+      "options": [
+        {
+          "id": "SOLO_QUEST",
+          "name": "孤身劫掠",
+          "text": "甩开众人独自闯入箭阵，强夺重金，但必会受些皮肉之苦。",
+          "risk": "孤身闯阵很危险，会受伤。"
+        },
+        {
+          "id": "JOIN_FORCES",
+          "name": "结伴分赃",
+          "text": "与林外散客联手进退，稳妥行事，只取自己应得的那份银两。",
+          "risk": "无"
+        }
+      ]
+    },
+    "LOST_WISP": {
+      "id": "LOST_WISP",
+      "name": "林间奇物",
+      "body": "夜宿荒野，腐叶间隐约露出一截前人遗落的暗藏飞镖匣。走近细看，这具暗器匣虽便于临敌时借机簧顺势连发，但铁匣内外已浸满令人经脉滞涩的陈年瘴毒；四周荒草间还散落着几枚碎银。",
+      "options": [
+        {
+          "id": "CLAIM",
+          "name": "强行收起",
+          "text": "不顾指尖侵蚀的寒毒，将这具染毒的飞镖匣收入怀中。",
+          "risk": "向牌组中加入一张“衰败”。"
+        },
+        {
+          "id": "SEARCH",
+          "name": "搜寻四周",
+          "text": "避开毒物，在附近的枯骨衣袋里摸索散碎银两。",
+          "risk": "无"
+        }
+      ]
+    },
+    "LUMINOUS_CHOIR": {
+      "id": "LUMINOUS_CHOIR",
+      "name": "白莲秘坛",
+      "body": "地窖深处烛火幽微，几名白莲教徒正围着一口生满荧光菌丝的药缸低声诵经。见你闯入，主持长老示意你或奉上香油钱换取坛上旧物，或在菌雾弥漫的偏殿中由教众喂招拆改旧习。",
+      "options": [
+        {
+          "id": "REACH_INTO_THE_FLESH",
+          "name": "入殿拆招",
+          "text": "在毒菌弥漫的偏殿中强练拆招，舍弃两门旧招，却也难免吸入菌毒、滞塞心神。",
+          "risk": "向牌组中加入一张“菌障”。"
+        },
+        {
+          "id": "OFFER_TRIBUTE",
+          "name": "奉上香油",
+          "text": "交出一笔不菲的银钱，换取坛上供奉的一件江湖旧物。",
+          "risk": "失去100至149金币。"
+        },
+        {
+          "id": "OFFER_TRIBUTE_LOCKED",
+          "name": "囊中羞涩",
+          "text": "你身上的银两不足，入不了教中长老的眼。",
+          "risk": "需要100至149金币。"
+        }
+      ]
+    },
+    "MORPHIC_GROVE": {
+      "id": "MORPHIC_GROVE",
+      "name": "易形竹林",
+      "body": "山谷竹林中云雾缭绕，隐居着一伙专替钦犯改换门庭的异人。只要散尽家财，他们便能帮你重塑两门武学路数；若不愿破财，独自在林中吐纳亦可强健体魄。",
+      "options": [
+        {
+          "id": "GROUP",
+          "name": "散财改招",
+          "text": "交出身上所有盘缠，请林中异人指点，将两门招式彻底改头换面。",
+          "risk": "失去全部金币。"
+        },
+        {
+          "id": "LONER",
+          "name": "独坐吐纳",
+          "text": "远离众人，独自在竹林清气中打坐调息，固本培元。",
+          "risk": "无"
+        }
+      ]
+    },
+    "NEOW": {
+      "id": "NEOW",
+      "name": "守陵老卒",
+      "body": "残破的明陵石道旁，一名须发皆白的独眼老卒正靠着石兽打盹。他守着前朝遗留的暗桩与旧藏，每当有亡命客踏上险路，他便会嘶哑着嗓子，按规矩递上一份接应的资用。",
+      "options": []
+    },
+    "NONUPEIPE": {
+      "id": "NONUPEIPE",
+      "name": "苗疆蛊婆",
+      "body": "吊脚楼下，满头银饰的蛊婆正用木杵捣着花花绿绿的毒草。她抬起浑浊的眼皮打量着你的伤势，嘴角扯出一丝难明意味的笑。",
+      "options": []
+    },
+    "OROBAS": {
+      "id": "OROBAS",
+      "name": "西洋拳师",
+      "body": "租界码头的货栈外，一个身材魁梧的西洋老拳师正裹着厚重的大衣抽雪茄。他曾见过无数高手流血倒下，如今只对以物易物的买卖感兴趣。",
+      "options": []
+    },
+    "PAEL": {
+      "id": "PAEL",
+      "name": "铸剑遗老",
+      "body": "炉火早已熄灭的铁匠铺里，断臂的铸剑师正用独手摩挲着一块寒铁。他眼里没有官府的通缉令，只有兵器与武人之间那点求存的门道。",
+      "options": []
+    },
+    "POTION_COURIER": {
+      "id": "POTION_COURIER",
+      "name": "翻覆药车",
+      "body": "山道旁翻倒着一辆太医院押送的木轮车，押车官兵已不知去向。泥水里散落着几瓶气味刺鼻的劣质汤药，而破碎的暗格深处似乎还藏着一瓶封泥完好的上品。",
+      "options": [
+        {
+          "id": "GRAB_POTIONS",
+          "name": "尽数揽入",
+          "text": "顾不得药性驳杂，将泥地里那三瓶气味古怪的汤药一并揣入怀中。",
+          "risk": "无"
+        },
+        {
+          "id": "RANSACK",
+          "name": "细翻暗格",
+          "text": "撬开车板暗格，仔细搜寻那瓶未曾受损的精制秘药。",
+          "risk": "无"
+        }
+      ]
+    },
+    "PUNCH_OFF": {
+      "id": "PUNCH_OFF",
+      "name": "擂台争雄",
+      "body": "闹市口的野擂台上，两名赤膊武夫正打得难解难分，台角的锦盒里放着彩头。你可趁乱硬挨一记冷拳将宝物抢走，亦可直接跃上擂台，凭真本事把他们全打趴下。",
+      "options": [
+        {
+          "id": "NAB",
+          "name": "趁乱强夺",
+          "text": "硬受台上一记余波暗劲，一把抄走锦盒中的彩头转身便走。",
+          "risk": "向牌组中加入一张“内伤”。"
+        },
+        {
+          "id": "I_CAN_TAKE_THEM",
+          "name": "登台打擂",
+          "text": "纵身跃入场中，以一对二，将两人的身家与彩头一并赢下。",
+          "risk": "触发一场强敌战斗。"
+        }
+      ]
+    },
+    "RANWID_THE_ELDER": {
+      "id": "RANWID_THE_ELDER",
+      "name": "拾荒老叟",
+      "body": "破庙火堆旁坐着个古怪的拾荒老头，身边堆满了从死人身上扒下来的零碎物件。他贪婪地盯着你的行囊，表示无论丹药、银钱还是旧物，都可与他交换。",
+      "options": [
+        {
+          "id": "POTION",
+          "name": "赠予丹药",
+          "text": "取出一瓶随身携带的汤药递给老叟，换取他怀里的一件旧物。",
+          "risk": "失去1瓶药水。"
+        },
+        {
+          "id": "POTION_LOCKED",
+          "name": "无药可赠",
+          "text": "你身上没有老叟看得上的汤药。",
+          "risk": "需要拥有可赠予的药水。"
+        },
+        {
+          "id": "GOLD",
+          "name": "付百两银",
+          "text": "点出整整一百两银子塞进老叟手里，买下他脚边的一件旧物。",
+          "risk": "失去100金币。"
+        },
+        {
+          "id": "RELIC",
+          "name": "以物易物",
+          "text": "交出一件随身旧物，换取老叟从包裹里翻出的两件压箱底物件。",
+          "risk": "失去1件遗物。"
+        },
+        {
+          "id": "RELIC_LOCKED",
+          "name": "无物可换",
+          "text": "你身上没有可以拿出来交换的旧物。",
+          "risk": "需要拥有可赠予的遗物。"
+        }
+      ]
+    },
+    "REFLECTIONS": {
+      "id": "REFLECTIONS",
+      "name": "西洋玻璃堂",
+      "body": "荒废的买办宅邸里立着几面落地水银镜。镜面受潮斑驳，映出的架势与你平日所学隐隐相反。你在镜前演练半晌，只觉新旧招路在脑中互相冲撞，心神不宁。",
+      "options": [
+        {
+          "id": "TOUCH_A_MIRROR",
+          "name": "对镜改拳",
+          "text": "借受潮镜面校改发力与步位，几门招法愈发老辣，另几路旧招却因改手生疏。",
+          "risk": "随机降级2张牌"
+        },
+        {
+          "id": "SHATTER",
+          "name": "强练全套",
+          "text": "趁一股狠劲将全身所学从头到尾强练一遍，一挥砸碎水银镜面，心神与筋骨俱受重累。",
+          "risk": "获得厄运"
+        }
+      ]
+    },
+    "RELIC_TRADER": {
+      "id": "RELIC_TRADER",
+      "name": "鬼市换物人",
+      "body": "五更天未亮，城墙根下的鬼市只剩一个蒙面老汉。他面前铺着黑布，上下摆着三件沾泥带锈的旧物，不收银钱，只指了指你腰间悬挂的随身器物。",
+      "options": [
+        {
+          "id": "TOP",
+          "name": "取上首之物",
+          "text": "解下身上一件旧物，换取黑布上方的物件。",
+          "risk": "失去一件现有旧物"
+        },
+        {
+          "id": "MIDDLE",
+          "name": "取居中之物",
+          "text": "解下身上一件旧物，换取黑布中间的物件。",
+          "risk": "失去一件现有旧物"
+        },
+        {
+          "id": "BOTTOM",
+          "name": "取下首之物",
+          "text": "解下身上一件旧物，换取黑布下方的物件。",
+          "risk": "失去一件现有旧物"
+        }
+      ]
+    },
+    "ROOM_FULL_OF_CHEESE": {
+      "id": "ROOM_FULL_OF_CHEESE",
+      "name": "塞外奶豆腐窖",
+      "body": "这处荒僻马店的地下窖藏着满屋风干的蒙古奶豆腐，气味浓烈刺鼻。守店的马贼早已不知去向，架子深处散落着几页走镖人留下的粗浅拳脚图谱，最里头的坛子却爬满毒虫。",
+      "options": [
+        {
+          "id": "GORGE",
+          "name": "饱餐翻检",
+          "text": "就着干粮填饱肚子，顺手翻看架上散落的寻常武学残页。",
+          "risk": null
+        },
+        {
+          "id": "SEARCH",
+          "name": "探手深处",
+          "text": "忍受毒虫噬咬的剧痛，伸手去掏窖藏最深处的陈年秘制干粮。",
+          "risk": "搜寻时会受伤"
+        }
+      ]
+    },
+    "ROUND_TEA_PARTY": {
+      "id": "ROUND_TEA_PARTY",
+      "name": "八仙桌茶会",
+      "body": "破庙里几名缇骑密探正围着八仙桌饮茶。见你闯入，为首之人竟未拔刀，只冷笑着推过一盏热茶。茶香浓郁，底下却沉淀着一层暗红药渣，显然是朝廷拷问犯人用的慢毒。",
+      "options": [
+        {
+          "id": "ENJOY_TEA",
+          "name": "仰脖饮茶",
+          "text": "当面喝干这盏加了官制慢毒的参茶，借浓烈药力稳住周身气力。",
+          "risk": "获得御赐慢毒"
+        },
+        {
+          "id": "PICK_FIGHT",
+          "name": "掀桌动手",
+          "text": "不理会他们的试探，硬挨一记暗器掀翻茶桌，趁乱夺走桌上信物突围。",
+          "risk": "动手会受伤"
+        }
+      ]
+    },
+    "SAPPHIRE_SEED": {
+      "id": "SAPPHIRE_SEED",
+      "name": "靛蓝药籽",
+      "body": "一名逃亡的苗疆药师死在芦苇荡里，紧攥的掌心中留着一枚靛蓝色的奇异坚果，衣袋里还揣着半页调息手札。你既可当场嚼服药籽温养气力，也可按手札所载预先演练一门招法。",
+      "options": [
+        {
+          "id": "EAT",
+          "name": "嚼碎吞服",
+          "text": "当场吞下药籽，借药力调理体魄并打磨一门招式。",
+          "risk": null
+        },
+        {
+          "id": "PLANT",
+          "name": "按图预练",
+          "text": "收起药籽，依手札法门将一门招式预先演练纯熟，留待临敌首用时回气。",
+          "risk": null
+        }
+      ]
+    },
+    "SELF_HELP_BOOK": {
+      "id": "SELF_HELP_BOOK",
+      "name": "拳经手抄本",
+      "body": "旧书摊的角落里压着一册前朝武师留下的手抄拳经，纸页脆黄，一翻即碎。你只能趁着微弱天光，根据自己现有的武学底子，挑其中一处要旨匆匆记下。",
+      "options": [
+        {
+          "id": "READ_THE_BACK",
+          "name": "翻看封底批注",
+          "text": "研读封底关于杀招发力的批注，将狠辣劲道融入一门攻击招式。",
+          "risk": null
+        },
+        {
+          "id": "READ_THE_BACK_LOCKED",
+          "name": "无从印证",
+          "text": "你手头没有可以改良的攻击招式。",
+          "risk": null
+        },
+        {
+          "id": "READ_PASSAGE",
+          "name": "挑读内页数行",
+          "text": "默记内页关于腾挪卸力的口诀，将轻灵要旨融入一门身法技艺。",
+          "risk": null
+        },
+        {
+          "id": "READ_PASSAGE_LOCKED",
+          "name": "无从印证",
+          "text": "你手头没有可以改良的技艺招式。",
+          "risk": null
+        },
+        {
+          "id": "READ_ENTIRE_BOOK",
+          "name": "通读全册总纲",
+          "text": "耐着性子读完内功总纲，将行气提速的法门融入一门心法。",
+          "risk": null
+        },
+        {
+          "id": "READ_ENTIRE_BOOK_LOCKED",
+          "name": "无从印证",
+          "text": "你手头没有可以改良的心法。",
+          "risk": null
+        },
+        {
+          "id": "NO_OPTIONS",
+          "name": "弃书离去",
+          "text": "这册残卷与你路数不合，径直离开。",
+          "risk": null
+        }
+      ]
+    },
+    "SLIPPERY_BRIDGE": {
+      "id": "SLIPPERY_BRIDGE",
+      "name": "冻雨铁索桥",
+      "body": "涧水之上只有几根裹满寒冰的铁索。身后追兵的火把已在山道上连成一片，你踏上铁索，脚下打滑，怀中紧揣的秘籍残页被狂风吹得摇摇欲坠。",
+      "options": [
+        {
+          "id": "OVERCOME",
+          "name": "弃卷强渡",
+          "text": "任由狂风吹走一页招式图谱，腾出手抓稳铁索冲过对岸。",
+          "risk": "随机失去1张牌"
+        },
+        {
+          "id": "HOLD_ON_0",
+          "name": "死抓铁索",
+          "text": "任由冰棱割破手掌，死死护住怀中残页，在寒风中勉强换个姿势支撑。",
+          "risk": "会受伤，继续坚持时伤势将逐次加重"
+        }
+      ]
+    },
+    "SPIRALING_WHIRLPOOL": {
+      "id": "SPIRALING_WHIRLPOOL",
+      "name": "回水急漩",
+      "body": "峡谷窄处江水倒灌，拧成一个丈许宽的深水漩涡。岸边水雾弥漫，江底涌上的暗流带着一股奇异的螺旋劲力，水中还泛着上游矿物冲刷出的清冽甘泉味。",
+      "options": [
+        {
+          "id": "OBSERVE",
+          "name": "临流观势",
+          "text": "立于岸边揣摩水流回旋的卸力之道，将其化入最基础的攻防招式中。",
+          "risk": null
+        },
+        {
+          "id": "DRINK",
+          "name": "掬水痛饮",
+          "text": "俯身饮下富含矿物的冷冽江水，平复体内翻涌的暗伤。",
+          "risk": null
+        }
+      ]
+    },
+    "SPIRIT_GRAFTER": {
+      "id": "SPIRIT_GRAFTER",
+      "name": "接脉游医",
+      "body": "破窑洞里住着个被官府割了舌头的老郎中，手里捏着几根浸过毒药的银针。他比划着示意，可以用奇门针法替你换血续命，但这股驳杂外力也会彻底打乱你的出招套路。",
+      "options": [
+        {
+          "id": "LET_IT_IN",
+          "name": "任其施针",
+          "text": "受他几针以大补气血，同时将那套诡谲多变的换脉法门留在体内。",
+          "risk": null
+        },
+        {
+          "id": "REJECTION",
+          "name": "震断银针",
+          "text": "运劲逼出刚入体的毒针，虽震伤自身经脉，却也在激荡中纯化了一门武学。",
+          "risk": "拒绝时会受伤"
+        }
+      ]
+    },
+    "STONE_OF_ALL_TIME": {
+      "id": "STONE_OF_ALL_TIME",
+      "name": "武场镇山石",
+      "body": "废弃的绿营校场中央立着一块千斤重石，石面刻满历代武官试力留下的掌印。这石头沉重无比，寻常人若无汤药催力或是抱定损己拼命的狠劲，休想撼动分毫。",
+      "options": [
+        {
+          "id": "LIFT",
+          "name": "饮药举石",
+          "text": "仰脖灌下一瓶随身汤药，借药劲将巨石生生抱起，彻底拓宽周身筋骨。",
+          "risk": "随机失去1瓶药水"
+        },
+        {
+          "id": "LIFT_LOCKED",
+          "name": "气力不济",
+          "text": "身上没有汤药助阵，难以强行举起此石。",
+          "risk": null
+        },
+        {
+          "id": "PUSH_LOCKED",
+          "name": "无招可试",
+          "text": "你手头没有可用于试力的攻击招式。",
+          "risk": null
+        },
+        {
+          "id": "PUSH",
+          "name": "硬撼巨石",
+          "text": "不借外物，拼着双掌淌血全力猛推巨石，将这股开山猛劲烙入一门攻击招式。",
+          "risk": "推挪时会受伤"
+        }
+      ]
+    },
+    "SUNKEN_STATUE": {
+      "id": "SUNKEN_STATUE",
+      "name": "沉江铁像",
+      "body": "枯水期的河床露出一尊前朝镇水铁人，半截身子陷在淤泥里。铁人手中紧握一柄石胎重剑，而它底座四周的泥水深处，隐约露出几锭当年沉船遗落的官银。",
+      "options": [
+        {
+          "id": "GRAB_SWORD",
+          "name": "拔取重剑",
+          "text": "踩住铁人肩膀，用力拔出那柄沉重异常的石胎兵器。",
+          "risk": null
+        },
+        {
+          "id": "DIVE_INTO_WATER",
+          "name": "潜泥摸银",
+          "text": "扎入刺骨的浑浊泥水中摸索沉银，任由水底暗桩碎石划破皮肉。",
+          "risk": "下潜时会受伤"
+        }
+      ]
+    },
+    "SUNKEN_TREASURY": {
+      "id": "SUNKEN_TREASURY",
+      "name": "沉船镖箱",
+      "body": "运河浅滩上横着一艘被凿沉的官银船，水面上浮着一只轻便的木匣。而在幽暗的船舱底端，还锁着一口贴满官府封条的沉重铁箱，一旦动了它，只怕再难脱身。",
+      "options": [
+        {
+          "id": "FIRST_CHEST",
+          "name": "捞取木匣",
+          "text": "撬开浮在浅水处的轻便木匣，取走里面的散碎盘缠。",
+          "risk": null
+        },
+        {
+          "id": "SECOND_CHEST",
+          "name": "撬开铁箱",
+          "text": "冒险潜入舱底搬走整箱官银，但箱中夹带的官府追魂印记也将自此缠身。",
+          "risk": "获得诅咒：贪欲"
+        }
+      ]
+    },
+    "SYMBIOTE": {
+      "id": "SYMBIOTE",
+      "name": "阴毒偏门",
+      "body": "乱葬岗的破棚下摆着一口熬煮剧毒药汁的铁锅，锅边插着几柄刃口发黑的旧刀。旁边的残谱上记着一门狠辣路数：将兵刃浸入毒汁，出招时虽能借毒烟催发狠劲，执刃者自己也会被毒气熏伤。",
+      "options": [
+        {
+          "id": "APPROACH_LOCKED",
+          "name": "无可淬毒",
+          "text": "你手头没有可以浸染毒汁的攻击招式。",
+          "risk": null
+        },
+        {
+          "id": "APPROACH",
+          "name": "浸刃入锅",
+          "text": "按残谱所载将药毒浸入兵刃，把这股伤人亦伤己的狠劲化入一门攻击招式。",
+          "risk": "被改造的招式每次打出时将损耗自身气血"
+        },
+        {
+          "id": "KILL_WITH_FIRE",
+          "name": "踢翻毒锅",
+          "text": "引火烧掉毒锅与残谱，静下心来另行推演一门旧招。",
+          "risk": "选定的一张牌将变化为随机新牌"
+        }
+      ]
+    },
+    "TABLET_OF_TRUTH": {
+      "id": "TABLET_OF_TRUTH",
+      "name": "前朝残碑",
+      "body": "荒山古刹后立着一块前朝异人留下的石碑，字迹刀劈斧凿，透着一股逼人的煞气。细看之下，碑文记载着直指武学化境的奥义，但每读一行，心头气血便如油尽灯枯般亏损一分。",
+      "options": [
+        {
+          "id": "DECIPHER_1",
+          "name": "凝神辨认",
+          "text": "耗损自身一点本源精血，强行参透碑文首段的武学精义。",
+          "risk": "失去3点气血上限，若继续参透代价将成倍递增直至气血上限归1"
+        },
+        {
+          "id": "SMASH",
+          "name": "挥掌震碎",
+          "text": "不被碑上邪门奥义所惑，一掌拍碎石碑，吐故纳新以调养伤势。",
+          "risk": null
+        }
+      ]
+    },
+    "TANX": {
+      "id": "TANX",
+      "name": "荒驿残迹",
+      "body": "风雨交加的官道旁只剩一座坍塌了一半的驿站。断壁上留着几道深浅不一的刀痕，交手之人早已远去，只余檐角铁马在冷风中叮当作响。",
+      "options": []
+    },
+    "TEA_MASTER": {
+      "id": "TEA_MASTER",
+      "name": "古道茶博士",
+      "body": "入山古道的凉亭里，一名独眼茶博士守着红泥小炉。他卖的不是寻常粗茶，而是混了虎骨或烈性火药的江湖汤头。若囊中羞涩还敢讨水喝，他也有的是暗算人的手段。",
+      "options": [
+        {
+          "id": "BONE_TEA",
+          "name": "虎骨壮筋茶",
+          "text": "付50文钱饮下热茶，令筋骨活络，在下一场厮杀初交手时招式更为精熟。",
+          "risk": "失去50文钱"
+        },
+        {
+          "id": "BONE_TEA_LOCKED",
+          "name": "囊中羞涩",
+          "text": "需要50文钱。",
+          "risk": null
+        },
+        {
+          "id": "EMBER_TEA",
+          "name": "烈火焚心茶",
+          "text": "付150文钱饮下猛药，在接下来数场恶战中催发全身刚猛劲力。",
+          "risk": "失去150文钱"
+        },
+        {
+          "id": "EMBER_TEA_LOCKED",
+          "name": "囊中羞涩",
+          "text": "需要150文钱。",
+          "risk": null
+        },
+        {
+          "id": "TEA_OF_DISCOURTESY",
+          "name": "白讨粗茶",
+          "text": "分文不付硬讨一碗隔夜冷茶，茶中暗藏的蒙汗药将在下场交手时发作。",
+          "risk": "下一场战斗开始时抽牌堆混入2张眩晕"
+        }
+      ]
+    },
+    "TEZCATARA": {
+      "id": "TEZCATARA",
+      "name": "火药残局",
+      "body": "废弃官办洋药局的后院里，一尊铜铸丹炉仍在微弱冒烟。几名逃亡的会党教头曾在此试演火器与拳脚，地上只剩灰烬与半截焦黑的桩木，四周静得只闻风声。",
+      "options": [],
+      "risk": null
+    },
+    "THE_ARCHITECT": {
+      "id": "THE_ARCHITECT",
+      "name": "营造司遗稿",
+      "body": "破败的工部督造棚屋中，图纸散落一地。一位白发老匠人枯坐案前，手中紧握鲁班尺，正对着城防机关与人体经络的合流图谱默然出神，似乎早已忘却外间的追捕。",
+      "options": [],
+      "risk": null
+    },
+    "THE_FUTURE_OF_POTIONS": {
+      "id": "THE_FUTURE_OF_POTIONS",
+      "name": "药局老教习",
+      "body": "荒僻的义庄偏房内，一名避祸的拳勇老教习正守着空药篓清点伤药。他急需随身成药与暗器补给，愿意按你所交药物的品级，亲自拆解演练一门熟稔的武学路数作为交换。",
+      "options": [
+        {
+          "id": "POTION_COMMON",
+          "name": "交出寻常药物",
+          "text": "交出一份寻常药物，换取老教习指点一门纯熟招式。"
+        },
+        {
+          "id": "POTION_UNCOMMON",
+          "name": "交出罕见药物",
+          "text": "交出一份罕见药物，换取老教习指点一门纯熟招式。"
+        },
+        {
+          "id": "POTION_RARE",
+          "name": "交出秘传药物",
+          "text": "交出一份秘传药物，换取老教习指点一门纯熟招式。"
+        },
+        {
+          "id": "POTION_EVENT",
+          "name": "交出奇遇药物",
+          "text": "交出一份奇遇所得药物，换取老教习指点一门纯熟招式。"
+        },
+        {
+          "id": "POTION_TOKEN",
+          "name": "交出杂配药物",
+          "text": "交出一份杂配药物，换取老教习指点一门纯熟招式。"
+        }
+      ],
+      "risk": null
+    },
+    "THE_LANTERN_KEY": {
+      "id": "THE_LANTERN_KEY",
+      "name": "提灯暗锁",
+      "body": "夜雾弥漫的渡口旁，一名身穿号衣的暗探提着气死风灯拦住去路。他死死盯着你腰间偶然拾得的黄铜暗锁钥匙，手已按在腰刀刀柄上，低声喝令你将东西交出。",
+      "options": [
+        {
+          "id": "RETURN_THE_KEY",
+          "name": "掷还钥匙",
+          "text": "交出钥匙，收下对方抛来的封口银两。"
+        },
+        {
+          "id": "KEEP_THE_KEY",
+          "name": "留存钥匙",
+          "text": "拒不交出，拔刃迎敌。"
+        }
+      ],
+      "risk": "强留钥匙将立即引发一场恶战。"
+    },
+    "THE_LEGENDS_WERE_TRUE": {
+      "id": "THE_LEGENDS_WERE_TRUE",
+      "name": "乱葬岗秘图",
+      "body": "传言中绿营溃兵藏匿饷银的荒冢果真存在。墓道内布满铁蒺藜与腐臭的瘴气，一具枯骨怀中正揣着羊皮舆图，而四周的支撑木梁已发出不堪重负的断裂声。",
+      "options": [
+        {
+          "id": "NAB_THE_MAP",
+          "name": "探手夺图",
+          "text": "趁墓道未塌，径直取走枯骨怀中的舆图。"
+        },
+        {
+          "id": "SLOWLY_FIND_AN_EXIT",
+          "name": "摸索退路",
+          "text": "忍受8点皮肉擦伤，在暗处摸索药瓶后缓缓退走。"
+        }
+      ],
+      "risk": "摸索退路很危险，会受伤。"
+    },
+    "THIS_OR_THAT": {
+      "id": "THIS_OR_THAT",
+      "name": "两匣之间",
+      "body": "被官兵抄没的镖局旧址里，暗格中残留着两只木匣。一只粗木匣上插着淬毒的暗针，里头隐约有碎银声响；另一只雕花匣机关繁复，若强行取物，必会震伤手腕经脉。",
+      "options": [
+        {
+          "id": "PLAIN",
+          "name": "取粗木匣",
+          "text": "开匣很危险，会被暗针刺伤。匣中有一笔铜钱。"
+        },
+        {
+          "id": "ORNATE",
+          "name": "取雕花匣",
+          "text": "取走匣中旧物，但手脚滞涩，牌组中将混入一张【笨拙】。"
+        }
+      ],
+      "risk": "取粗木匣会受伤；取雕花匣会令牌组混入负面牌。"
+    },
+    "TINKER_TIME": {
+      "id": "TINKER_TIME",
+      "name": "私坊改械",
+      "body": "躲在暗巷地窖里的老铁匠曾是江南制造局的工头。他看着你身上的家什，推过一盏油灯与满桌的铁片、牛筋与火药，示意你可亲手拼凑一件趁手的护身技艺。",
+      "options": [
+        {
+          "id": "CHOOSE_CARD_TYPE",
+          "name": "动手拼凑",
+          "text": "借用工匠台案，按心意自制一门技艺收入牌组。"
+        }
+      ],
+      "risk": null
+    },
+    "TRASH_HEAP": {
+      "id": "TRASH_HEAP",
+      "name": "抄家废冢",
+      "body": "知府衙门后墙外堆满了抄家焚毁后的残渣。断刀、碎瓷与烧焦的账册混杂在泥水与碎玻璃中，几只野狗正在外围徘徊。若不惧利器割伤，或许能从深处刨出前朝遗物。",
+      "options": [
+        {
+          "id": "DIVE_IN",
+          "name": "徒手深刨",
+          "text": "承受8点割伤，向废堆深处摸索旧物。"
+        },
+        {
+          "id": "GRAB",
+          "name": "捡拾表层",
+          "text": "在表层翻找散落的银钱与旧日残页。"
+        }
+      ],
+      "risk": "徒手深刨很危险，会受伤。"
+    },
+    "TRIAL": {
+      "id": "TRIAL",
+      "name": "堂下私刑",
+      "body": "荒祠内烛火通明，几名蒙面会党将一名五花大绑的嫌犯押在堂下。为首者将一枚染血的令签塞入你手中，冷冷道今日由你断人生死，若敢推脱，休想活着走出祠堂。",
+      "options": [
+        {
+          "id": "ACCEPT",
+          "name": "接过令签",
+          "text": "应下差事，坐上主位裁断嫌犯生死。"
+        },
+        {
+          "id": "REJECT",
+          "name": "推辞不受",
+          "text": "试图将令签掷回，抗拒会党胁迫。"
+        }
+      ],
+      "risk": "在后续裁断中可能背负悔恨、羞耻或疑虑；若执意抗命拒断，将招致杀身之祸。"
+    },
+    "UNREST_SITE": {
+      "id": "UNREST_SITE",
+      "name": "啼鸦诡林",
+      "body": "这片老林子的枯枝上落满了寒鸦，风吹过树洞时发出宛如冤魂哭嚎的怪响。林间虽有一处背风的破庙可供歇脚，但四周盘根错节的老树透着邪气，令人心神难安。",
+      "options": [
+        {
+          "id": "REST",
+          "name": "强行歇宿",
+          "text": "在庙中将伤势养满，但整夜惊梦，染上睡眠不宁之症。"
+        },
+        {
+          "id": "KILL",
+          "name": "劈树毁林",
+          "text": "耗损气血根本，永久失去8点气血上限，从树根下掘出旧物。"
+        }
+      ],
+      "risk": "歇宿将染上负面状态；劈树将永久削减8点气血上限。"
+    },
+    "VAKUU": {
+      "id": "VAKUU",
+      "name": "盲眼拳师",
+      "body": "城隍庙的戏台下蹲着一个双目失明的落魄拳师。他耳廓微动，仅凭脚步声便听出你的内息深浅，干瘪的嘴角扯出一丝冷笑，手中竹杖在青石板上轻轻一点。",
+      "options": [],
+      "risk": null
+    },
+    "WAR_HISTORIAN_REPY": {
+      "id": "WAR_HISTORIAN_REPY",
+      "name": "修志老儒",
+      "body": "地牢深处关着一名曾随军记录湘军战事的老幕僚。铁笼旁还摆着一只贴有封条的樟木箱，两处锁孔皆与你手中的提灯暗锁钥匙吻合，而钥匙转动一次便会拧断。",
+      "options": [
+        {
+          "id": "UNLOCK_CAGE",
+          "name": "开启铁笼",
+          "text": "损耗提灯钥匙放出老儒，听其口授战阵旧闻。"
+        },
+        {
+          "id": "UNLOCK_CHEST",
+          "name": "开启木箱",
+          "text": "损耗提灯钥匙打开樟木箱，取走封存的物资。"
+        }
+      ],
+      "risk": "钥匙仅能使用一次，择一开启后即会损毁。"
+    },
+    "WATERLOGGED_SCRIPTORIUM": {
+      "id": "WATERLOGGED_SCRIPTORIUM",
+      "name": "浸水书房",
+      "body": "江水倒灌进这座前朝藏书楼的底层，一名落魄的老拳师正守着半淹的书案整理残卷。见你到来，老拳师愿将手头仅存的一盒固本药丸相赠，或收受束脩，亲自指点你将招式练得稳扎稳打。",
+      "options": [
+        {
+          "id": "BLOODY_INK",
+          "name": "受赠药丸",
+          "text": "接过老拳师赠予的固本药丸服下，调养气血，强健体魄。"
+        },
+        {
+          "id": "TENTACLE_QUILL",
+          "name": "奉银求指",
+          "text": "奉上55两束脩，请老拳师指点，将一门招式练至稳扎稳打。"
+        },
+        {
+          "id": "TENTACLE_QUILL_LOCKED",
+          "name": "银两不足",
+          "text": "需备妥55两银子方可请老拳师指点一门招式。"
+        },
+        {
+          "id": "PRICKLY_SPONGE",
+          "name": "重金求教",
+          "text": "奉上99两束脩，请老拳师倾囊拆解，将两门招式练至稳扎稳打。"
+        },
+        {
+          "id": "PRICKLY_SPONGE_LOCKED",
+          "name": "银两不足",
+          "text": "需备妥99两银子方可请老拳师指点两门招式。"
+        }
+      ],
+      "risk": null
+    },
+    "WELCOME_TO_WONGOS": {
+      "id": "WELCOME_TO_WONGOS",
+      "name": "汪记洋行",
+      "body": "租界边缘的偏僻弄堂里，挂着“汪记”招牌的地下铺面正敞着门。掌柜是个满脸堆笑的买办，柜台上摆着几样标价高昂的封存货匣，几个打手抱着胳膊守在门口。",
+      "options": [
+        {
+          "id": "BARGAIN_BIN",
+          "name": "挑拣廉价货筐",
+          "text": "支付100两银子，从杂货筐里摸取一件寻常旧物。"
+        },
+        {
+          "id": "BARGAIN_BIN_LOCKED",
+          "name": "银两不足",
+          "text": "需100两银子。"
+        },
+        {
+          "id": "FEATURED_ITEM",
+          "name": "买下柜台主货",
+          "text": "支付200两银子，取走掌柜推崇的旧物。"
+        },
+        {
+          "id": "FEATURED_ITEM_LOCKED",
+          "name": "银两不足",
+          "text": "需200两银子。"
+        },
+        {
+          "id": "MYSTERY_BOX",
+          "name": "订购远洋暗匣",
+          "text": "支付300两银子立下字据，待经历数场厮杀后交付一批旧物。"
+        },
+        {
+          "id": "MYSTERY_BOX_LOCKED",
+          "name": "银两不足",
+          "text": "需300两银子。"
+        },
+        {
+          "id": "LEAVE",
+          "name": "空手离去",
+          "text": "不买分毫转身出门，在打手的推搡威逼下荒废一门招式。"
+        }
+      ],
+      "risk": "若空手离开，牌组中将有一张牌被强行降级。"
+    },
+    "WELLSPRING": {
+      "id": "WELLSPRING",
+      "name": "荒山冷泉",
+      "body": "逃亡山道旁有一眼清冽冷泉，残碑上刻着乡规：此乃山民救命饮水，严禁污损。你满身血污，瞥见泉眼石缝间塞着个油布暗袋，多半是猎户或过客留下的应急之物。四下寂静，不见人影。",
+      "options": [
+        {
+          "id": "BOTTLE",
+          "name": "饮水翻找",
+          "text": "掬水润喉，并取出石缝间的油布暗袋，看看里面留着什么随身备品。"
+        },
+        {
+          "id": "BATHE",
+          "name": "下水擦洗",
+          "text": "踏入泉中洗净血污，借机摒弃一路累赘的旧招路数，但污损水源会令你心生【负罪在身】。"
+        }
+      ],
+      "risk": "下水擦洗可自选移除一张牌，但牌组中会混入一张【负罪在身】。",
+      "results": {
+        "BOTTLE": "你捧起冷水匆匆饮下，随后探手入石缝，将那只油布包裹拉了出来，解开系绳查看里面的遗留之物。",
+        "BATHE": "你踏入泉眼洗去凝结的血痂，借片刻喘息理清思绪，决意舍弃一门繁冗路数；只是清泉尽染污血，终究亏心。"
+      }
+    },
+    "WHISPERING_HOLLOW": {
+      "id": "WHISPERING_HOLLOW",
+      "name": "藏风古樟",
+      "body": "村口一棵数人合抱的枯死古樟树腹中空，树洞内设有隐秘的转轮暗格，似乎是江湖游医与山贼私下交易的死信箱。树皮上长满毒刺，凑近时能听见洞内机括的轻响。",
+      "options": [
+        {
+          "id": "GOLD",
+          "name": "投入碎银",
+          "text": "向树洞暗格投入26至44两银子，换取里头存放的汤药。"
+        },
+        {
+          "id": "HUG",
+          "name": "探身入洞",
+          "text": "忍受9点毒刺划伤，伸手进树洞深处改换一门招式。"
+        }
+      ],
+      "risk": "探身入洞会被毒刺划伤。"
+    },
+    "WOOD_CARVINGS": {
+      "id": "WOOD_CARVINGS",
+      "name": "破庙木刻",
+      "body": "荒郊歇脚的土神祠里，泥胎早已坍塌，供桌上却摆着三件落满香灰的旧木雕。刀口深峻，走势暗合外家拳脚的发力门道，似是前朝避祸武人留下的练功参照。",
+      "options": [
+        {
+          "id": "BIRD",
+          "name": "雀啄木桩",
+          "text": "参详木雀寸劲，将1张初始招式改换路数。",
+          "risk": ""
+        },
+        {
+          "id": "SNAKE",
+          "name": "盘蛇木雕",
+          "text": "摹刻游身步法，为1张招式添上缠滑变数。",
+          "risk": ""
+        },
+        {
+          "id": "SNAKE_LOCKED",
+          "name": "无从摹刻",
+          "text": "身负招式皆不合盘蛇路数，无法添改。",
+          "risk": ""
+        },
+        {
+          "id": "TORUS",
+          "name": "铁木圆环",
+          "text": "揣摩箍环守势，将1张初始招式改换路数。",
+          "risk": ""
+        }
+      ]
+    },
+    "ZEN_WEAVER": {
+      "id": "ZEN_WEAVER",
+      "name": "盲眼织席匠",
+      "body": "官道旁的窝棚里坐着个瞎眼老匠人，手指翻飞编着芦席，呼吸绵长如丝。他听出你内息驳杂、步履带伤，便停下手里的篾刀，开出替你理气拔除沉疴的价码。",
+      "options": [
+        {
+          "id": "BREATHING_TECHNIQUES",
+          "name": "请教吐纳",
+          "text": "交付50钱，向老匠人讨教两手通达心气的法门。",
+          "risk": ""
+        },
+        {
+          "id": "EMOTIONAL_AWARENESS",
+          "name": "推宫理气",
+          "text": "交付125钱，请他按揉经络，化去1式芜杂旧招。",
+          "risk": ""
+        },
+        {
+          "id": "ARACHNID_ACUPUNCTURE",
+          "name": "金针刺穴",
+          "text": "交付250钱，请他施展排针秘术，尽数拔除2式沉疴旧招。",
+          "risk": ""
+        },
+        {
+          "id": "LOCKED",
+          "name": "囊中羞涩",
+          "text": "随身银钱不足，付不起这笔诊金。",
+          "risk": ""
+        }
+      ]
+    }
+  },
+  "potions": {
+    "ASHWATER": {
+      "id": "ASHWATER",
+      "name": "化烬汤",
+      "text": "消耗你手牌中的任意张牌。"
+    },
+    "ATTACK_POTION": {
+      "id": "ATTACK_POTION",
+      "name": "催锋散",
+      "text": "从3张随机攻击牌中选择1张加入你的手牌。本回合该牌耗能变为0。"
+    },
+    "BEETLE_JUICE": {
+      "id": "BEETLE_JUICE",
+      "name": "卸力膏",
+      "text": "在接下来的4个回合内，敌人的攻击造成的伤害降低30%。"
+    },
+    "BLESSING_OF_THE_FORGE": {
+      "id": "BLESSING_OF_THE_FORGE",
+      "name": "淬刃汤",
+      "text": "在本场战斗中，升级你手牌中的所有牌。"
+    },
+    "BLOCK_POTION": {
+      "id": "BLOCK_POTION",
+      "name": "护体散",
+      "text": "获得12点架势。"
+    },
+    "BLOOD_POTION": {
+      "id": "BLOOD_POTION",
+      "name": "益血汤",
+      "text": "回复你最大气血20%的气血。"
+    },
+    "BONE_BREW": {
+      "id": "BONE_BREW",
+      "name": "聚义饮",
+      "text": "召募15。"
+    },
+    "BOTTLED_POTENTIAL": {
+      "id": "BOTTLED_POTENTIAL",
+      "name": "破釜酿",
+      "text": "将你所有的牌洗入抽牌堆。抽5张牌。"
+    },
+    "CLARITY": {
+      "id": "CLARITY",
+      "name": "明目露",
+      "text": "抽1张牌。在接下来的3个回合开始时，额外抽1张牌。"
+    },
+    "COLORLESS_POTION": {
+      "id": "COLORLESS_POTION",
+      "name": "通脉散",
+      "text": "从3张随机无色牌中选择1张加入你的手牌。本回合该牌耗能变为0。"
+    },
+    "COSMIC_CONCOCTION": {
+      "id": "COSMIC_CONCOCTION",
+      "name": "乾坤饮",
+      "text": "将3张已升级的随机无色牌加入你的手牌。"
+    },
+    "CUNNING_POTION": {
+      "id": "CUNNING_POTION",
+      "name": "藏刃散",
+      "text": "将3张已升级的飞刀加入你的手牌。"
+    },
+    "CURE_ALL": {
+      "id": "CURE_ALL",
+      "name": "百草汤",
+      "text": "获得1点体力。抽2张牌。"
+    },
+    "DEXTERITY_POTION": {
+      "id": "DEXTERITY_POTION",
+      "name": "轻身汤",
+      "text": "获得2点身法。"
+    },
+    "DISTILLED_CHAOS": {
+      "id": "DISTILLED_CHAOS",
+      "name": "乱拳酒",
+      "text": "打出你抽牌堆顶部的3张牌。"
+    },
+    "DROPLET_OF_PRECOGNITION": {
+      "id": "DROPLET_OF_PRECOGNITION",
+      "name": "料敌露",
+      "text": "从你的抽牌堆中选择1张牌加入你的手牌。"
+    },
+    "DUPLICATOR": {
+      "id": "DUPLICATOR",
+      "name": "连环散",
+      "text": "本回合，你打出的下一张牌将额外打出一次。"
+    },
+    "ENERGY_POTION": {
+      "id": "ENERGY_POTION",
+      "name": "回气散",
+      "text": "获得2点体力。"
+    },
+    "ENTROPIC_BREW": {
+      "id": "ENTROPIC_BREW",
+      "name": "备用行囊",
+      "text": "消耗本场战斗剩余的备药额度，在空余的药栏中随机补充汤药，直至药栏填满或备药额度耗尽（每补充1瓶消耗1点备药额度）。"
+    },
+    "ESSENCE_OF_DARKNESS": {
+      "id": "ESSENCE_OF_DARKNESS",
+      "name": "阴煞髓",
+      "text": "你每有一个阵眼栏位，便凝练一个暗阵眼。"
+    },
+    "EXPLOSIVE_AMPOULE": {
+      "id": "EXPLOSIVE_AMPOULE",
+      "name": "霹雳雷火",
+      "text": "对所有敌人造成10点伤害。"
+    },
+    "FAIRY_IN_A_BOTTLE": {
+      "id": "FAIRY_IN_A_BOTTLE",
+      "name": "吊命金丹",
+      "text": "当你的气血即将降至0时，丢弃此药水并将气血回复至最大气血的30%。"
+    },
+    "FIRE_POTION": {
+      "id": "FIRE_POTION",
+      "name": "猛火油",
+      "text": "造成20点伤害。"
+    },
+    "FLEX_POTION": {
+      "id": "FLEX_POTION",
+      "name": "暴劲散",
+      "text": "获得5点劲力。在你的回合结束时，失去5点劲力。"
+    },
+    "FOCUS_POTION": {
+      "id": "FOCUS_POTION",
+      "name": "凝神汤",
+      "text": "获得2点专注。"
+    },
+    "FORTIFIER": {
+      "id": "FORTIFIER",
+      "name": "固本汤",
+      "text": "使你的架势变为三倍。"
+    },
+    "FOUL_POTION": {
+      "id": "FOUL_POTION",
+      "name": "樟脑毒烟",
+      "text": "对所有玩家和敌人造成12点伤害。也可在掌柜处掷出以夺取100金。"
+    },
+    "FRUIT_JUICE": {
+      "id": "FRUIT_JUICE",
+      "name": "山楂饮",
+      "text": "获得5点最大气血。"
+    },
+    "FYSH_OIL": {
+      "id": "FYSH_OIL",
+      "name": "黑鱼油",
+      "text": "获得1点劲力和1点身法。"
+    },
+    "GAMBLERS_BREW": {
+      "id": "GAMBLERS_BREW",
+      "name": "赌坊烈酒",
+      "text": "弃掉任意张牌，然后抽等量的牌。"
+    },
+    "GHOST_IN_A_JAR": {
+      "id": "GHOST_IN_A_JAR",
+      "name": "避锋散",
+      "text": "获得1层避锋（来自对方的攻击每次最多造成1点伤害）。"
+    },
+    "GIGANTIFICATION_POTION": {
+      "id": "GIGANTIFICATION_POTION",
+      "name": "霸王酒",
+      "text": "你打出的下一张攻击牌造成三倍伤害。"
+    },
+    "GLOWWATER_POTION": {
+      "id": "GLOWWATER_POTION",
+      "name": "焚心露",
+      "text": "消耗你的手牌。抽10张牌。"
+    },
+    "HEART_OF_IRON": {
+      "id": "HEART_OF_IRON",
+      "name": "铁布衫散",
+      "text": "获得7层护甲。"
+    },
+    "KINGS_COURAGE": {
+      "id": "KINGS_COURAGE",
+      "name": "百炼饮",
+      "text": "锻造15。"
+    },
+    "LIQUID_BRONZE": {
+      "id": "LIQUID_BRONZE",
+      "name": "警神散",
+      "text": "获得3点迎击。"
+    },
+    "LIQUID_MEMORIES": {
+      "id": "LIQUID_MEMORIES",
+      "name": "回溯汤",
+      "text": "从你的弃牌堆中选择1张牌放入你的手牌。本回合该牌耗能变为0。"
+    },
+    "LUCKY_TONIC": {
+      "id": "LUCKY_TONIC",
+      "name": "护身药酒",
+      "text": "获得1层护身（抵消下一次受到的来自对方攻击的未格挡伤害）。"
+    },
+    "MAZALETHS_GIFT": {
+      "id": "MAZALETHS_GIFT",
+      "name": "邪派秘药",
+      "text": "获得1层仪式。"
+    },
+    "OROBIC_ACID": {
+      "id": "OROBIC_ACID",
+      "name": "三才散",
+      "text": "将随机攻击牌、技能牌和能力牌各1张加入你的手牌。本回合这些牌耗能变为0。"
+    },
+    "POISON_POTION": {
+      "id": "POISON_POTION",
+      "name": "断肠散",
+      "text": "施加6层毒。"
+    },
+    "POT_OF_GHOULS": {
+      "id": "POT_OF_GHOULS",
+      "name": "摄魂瓮",
+      "text": "将2张残魂加入你的手牌。"
+    },
+    "POTION_OF_BINDING": {
+      "id": "POTION_OF_BINDING",
+      "name": "困龙散",
+      "text": "对所有敌人施加1层虚弱和1层易伤。"
+    },
+    "POTION_OF_CAPACITY": {
+      "id": "POTION_OF_CAPACITY",
+      "name": "扩脉丹",
+      "text": "获得2个阵眼栏位。"
+    },
+    "POTION_OF_DOOM": {
+      "id": "POTION_OF_DOOM",
+      "name": "催命散",
+      "text": "施加33层死劫。"
+    },
+    "POTION_SHAPED_ROCK": {
+      "id": "POTION_SHAPED_ROCK",
+      "name": "药瓶石",
+      "text": "造成15点伤害。"
+    },
+    "POWDERED_DEMISE": {
+      "id": "POWDERED_DEMISE",
+      "name": "蚀骨粉",
+      "text": "敌人在其每个回合结束时失去9点气血。"
+    },
+    "POWER_POTION": {
+      "id": "POWER_POTION",
+      "name": "内功散",
+      "text": "从3张随机能力牌中选择1张加入你的手牌。本回合该牌耗能变为0。"
+    },
+    "RADIANT_TINCTURE": {
+      "id": "RADIANT_TINCTURE",
+      "name": "培元酿",
+      "text": "获得1点体力。在接下来的3个回合开始时，额外获得1点体力。"
+    },
+    "REGEN_POTION": {
+      "id": "REGEN_POTION",
+      "name": "调息散",
+      "text": "获得5层调息。"
+    },
+    "SHACKLING_POTION": {
+      "id": "SHACKLING_POTION",
+      "name": "锁劲散",
+      "text": "所有敌人在本回合失去7点劲力。"
+    },
+    "SHIP_IN_A_BOTTLE": {
+      "id": "SHIP_IN_A_BOTTLE",
+      "name": "守御酿",
+      "text": "获得10点架势。下一回合，获得10点架势。"
+    },
+    "SKILL_POTION": {
+      "id": "SKILL_POTION",
+      "name": "巧技散",
+      "text": "从3张随机技能牌中选择1张加入你的手牌。本回合该牌耗能变为0。"
+    },
+    "SNECKO_OIL": {
+      "id": "SNECKO_OIL",
+      "name": "异蛇油",
+      "text": "抽7张牌。本回合随机改变你手牌的耗能。"
+    },
+    "SOLDIERS_STEW": {
+      "id": "SOLDIERS_STEW",
+      "name": "营盘肉汤",
+      "text": "在本场战斗中，所有名字带有“打击”的牌获得1次重演。"
+    },
+    "SPEED_POTION": {
+      "id": "SPEED_POTION",
+      "name": "神行散",
+      "text": "获得5点身法。在你的回合结束时，失去5点身法。"
+    },
+    "STABLE_SERUM": {
+      "id": "STABLE_SERUM",
+      "name": "定神汤",
+      "text": "在2个回合内保留你的手牌。"
+    },
+    "STAR_POTION": {
+      "id": "STAR_POTION",
+      "name": "观星露",
+      "text": "获得3点星能。"
+    },
+    "STRENGTH_POTION": {
+      "id": "STRENGTH_POTION",
+      "name": "虎力散",
+      "text": "获得2点劲力。"
+    },
+    "SWIFT_POTION": {
+      "id": "SWIFT_POTION",
+      "name": "急行散",
+      "text": "抽3张牌。"
+    },
+    "TOUCH_OF_INSANITY": {
+      "id": "TOUCH_OF_INSANITY",
+      "name": "疯魔散",
+      "text": "选择你手牌中的一张牌，其在本场战斗中可不耗体力打出。"
+    },
+    "VULNERABLE_POTION": {
+      "id": "VULNERABLE_POTION",
+      "name": "破绽散",
+      "text": "施加3层易伤。"
+    },
+    "WEAK_POTION": {
+      "id": "WEAK_POTION",
+      "name": "软筋散",
+      "text": "施加3层虚弱。"
+    }
+  },
+  "powers": {
+    "ACCELERANT": {
+      "id": "ACCELERANT",
+      "name": "催毒散",
+      "text": "[gold]毒[/gold]额外触发[blue]{amount}[/blue]次。"
+    },
+    "ACCURACY": {
+      "id": "ACCURACY",
+      "name": "准星",
+      "text": "[gold]袖箭[/gold]额外造成[blue]{amount}[/blue]点伤害。"
+    },
+    "ADAPTABLE": {
+      "id": "ADAPTABLE",
+      "name": "死士递补",
+      "text": "当[gold]该目标[/gold]倒下时，由下一名更强的同伙接替应战。"
+    },
+    "AFTERIMAGE": {
+      "id": "AFTERIMAGE",
+      "name": "残影",
+      "text": "每当你打出一张牌，获得[blue]{amount}[/blue]点[gold]架势[/gold]。"
+    },
+    "AGGRESSION": {
+      "id": "AGGRESSION",
+      "name": "猛攻",
+      "text": "在你的回合开始时，从[gold]弃牌堆[/gold]随机将[blue]{amount}[/blue]张攻击牌放入[gold]手牌[/gold]，并在本场战斗中将其[gold]升级[/gold]。"
+    },
+    "ANTICIPATE": {
+      "id": "ANTICIPATE",
+      "name": "临时身法",
+      "text": "在本回合结束前，获得[blue]{amount}[/blue]点[gold]身法[/gold]。"
+    },
+    "ARSENAL": {
+      "id": "ARSENAL",
+      "name": "兵匣",
+      "text": "每当你生成一张牌，获得[blue]{amount}[/blue]点[gold]劲力[/gold]。"
+    },
+    "ARTIFACT": {
+      "id": "ARTIFACT",
+      "name": "避毒丹",
+      "text": "抵消[blue]{amount}[/blue]次负面状态。"
+    },
+    "ASLEEP": {
+      "id": "ASLEEP",
+      "name": "昏睡",
+      "text": "失去气血或经过[blue]{amount}[/blue]回合后惊醒。"
+    },
+    "AUTOMATION": {
+      "id": "AUTOMATION",
+      "name": "熟能生巧",
+      "text": "你每抽[blue]10[/blue]张牌，获得[blue]{amount}[/blue]点[energy:1]。"
+    },
+    "BACK_ATTACK_LEFT": {
+      "id": "BACK_ATTACK_LEFT",
+      "name": "背袭",
+      "text": "从你身后发起攻击时，造成的伤害提高[blue]50%[/blue]。"
+    },
+    "BACK_ATTACK_RIGHT": {
+      "id": "BACK_ATTACK_RIGHT",
+      "name": "背袭",
+      "text": "从你身后发起攻击时，造成的伤害提高[blue]50%[/blue]。"
+    },
+    "BARRICADE": {
+      "id": "BARRICADE",
+      "name": "铁壁",
+      "text": "在你的回合开始时，不会移除[gold]架势[/gold]。"
+    },
+    "BATTLEWORN_DUMMY_TIME_LIMIT": {
+      "id": "BATTLEWORN_DUMMY_TIME_LIMIT",
+      "name": "时限",
+      "text": "你还剩[blue]{amount}[/blue]回合来击毁残破木人。"
+    },
+    "BEACON_OF_HOPE": {
+      "id": "BEACON_OF_HOPE",
+      "name": "守望相助",
+      "text": "每当你在自己的回合获得[gold]架势[/gold]，其他同伴获得等量一半的[gold]架势[/gold]。"
+    },
+    "BIASED_COGNITION": {
+      "id": "BIASED_COGNITION",
+      "name": "走火",
+      "text": "在你的回合开始时，失去[blue]{amount}[/blue]点[gold]定力[/gold]。"
+    },
+    "BLACK_HOLE": {
+      "id": "BLACK_HOLE",
+      "name": "归墟",
+      "text": "每当你消耗或获得[star:1]，对所有敌人造成[blue]{amount}[/blue]点伤害。"
+    },
+    "BLOCK_NEXT_TURN": {
+      "id": "BLOCK_NEXT_TURN",
+      "name": "预备架势",
+      "text": "在你的下回合开始时，获得[blue]{amount}[/blue]点[gold]架势[/gold]。"
+    },
+    "BLUR": {
+      "id": "BLUR",
+      "name": "迷踪",
+      "text": "在你的下[blue]{amount}[/blue]个回合开始时，不会移除[gold]架势[/gold]。"
+    },
+    "BORROWED_TIME": {
+      "id": "BORROWED_TIME",
+      "name": "透支",
+      "text": "本回合所有牌额外消耗[blue]{amount}[/blue]点[energy:1]。"
+    },
+    "BUFFER": {
+      "id": "BUFFER",
+      "name": "护身",
+      "text": "抵消下[blue]{amount}[/blue]次你将受到的来自对方攻击的未格挡伤害。"
+    },
+    "BURROWED": {
+      "id": "BURROWED",
+      "name": "伏地",
+      "text": "在[gold]该目标[/gold]的回合开始时，不会移除[gold]架势[/gold]。若所有[gold]架势[/gold]被移除，则陷入[gold]晕眩[/gold]。"
+    },
+    "BURST": {
+      "id": "BURST",
+      "name": "连环技",
+      "text": "本回合你打出的下[blue]{amount}[/blue]张技能牌额外结算一次。"
+    },
+    "CALAMITY": {
+      "id": "CALAMITY",
+      "name": "兵祸",
+      "text": "每当你打出一张攻击牌，随机将[blue]{amount}[/blue]张攻击牌加入[gold]手牌[/gold]。"
+    },
+    "CALCIFY": {
+      "id": "CALCIFY",
+      "name": "淬骨",
+      "text": "[gold]骨傀[/gold]的攻击额外造成[blue]{amount}[/blue]点伤害。"
+    },
+    "CALL_OF_THE_VOID": {
+      "id": "CALL_OF_THE_VOID",
+      "name": "妄念",
+      "text": "在你的回合开始时，随机将[blue]{amount}[/blue]张牌加入[gold]手牌[/gold]，并使其带有[gold]虚无[/gold]。"
+    },
+    "CHAINS_OF_BINDING": {
+      "id": "CHAINS_OF_BINDING",
+      "name": "铁索缚",
+      "text": "每回合抽到的前[blue]{amount}[/blue]张牌受[gold]束缚[/gold]影响。"
+    },
+    "CHILD_OF_THE_STARS": {
+      "id": "CHILD_OF_THE_STARS",
+      "name": "借星力",
+      "text": "每消耗一点[star:1]，获得[blue]{amount}[/blue]点[gold]架势[/gold]。"
+    },
+    "CLARITY": {
+      "id": "CLARITY",
+      "name": "清明",
+      "text": "在你的下[blue]{amount}[/blue]个回合开始时，额外抽[blue]1[/blue]张牌。"
+    },
+    "COLOSSUS": {
+      "id": "COLOSSUS",
+      "name": "镇岳",
+      "text": "在[blue]{amount}[/blue]回合内，你受到处于[gold]易伤[/gold]状态的敌人的伤害降低[blue]50%[/blue]。"
+    },
+    "CONFUSED": {
+      "id": "CONFUSED",
+      "name": "心乱",
+      "text": "抽牌时，卡牌的消耗在[blue]0[/blue]至[blue]3[/blue]之间随机变化。"
+    },
+    "CONQUEROR": {
+      "id": "CONQUEROR",
+      "name": "破军",
+      "text": "在接下来的[blue]{amount}[/blue]回合内，[gold]御赐宝刀[/gold]对[gold]该目标[/gold]造成双倍伤害。"
+    },
+    "CONSTRICT": {
+      "id": "CONSTRICT",
+      "name": "绞缠",
+      "text": "当绞杀蛇客存活时，在你的回合结束时受到[blue]{amount}[/blue]点伤害。"
+    },
+    "CONSUMING_SHADOW": {
+      "id": "CONSUMING_SHADOW",
+      "name": "吞影",
+      "text": "在你的回合结束时，[gold]催动[/gold]你最左侧的[blue]{amount}[/blue]个机关。"
+    },
+    "COOLANT": {
+      "id": "COOLANT",
+      "name": "寒水石",
+      "text": "在你的回合开始时，你每拥有一种不同的机关，获得[blue]{amount}[/blue]点[gold]架势[/gold]。"
+    },
+    "COORDINATE": {
+      "id": "COORDINATE",
+      "name": "临时劲力",
+      "text": "在本回合结束前，获得[blue]{amount}[/blue]点[gold]劲力[/gold]。"
+    },
+    "CORROSIVE_WAVE": {
+      "id": "CORROSIVE_WAVE",
+      "name": "毒浪",
+      "text": "本回合每当你抽一张牌，对所有敌人施加[blue]{amount}[/blue]层[gold]毒[/gold]。"
+    },
+    "CORRUPTION": {
+      "id": "CORRUPTION",
+      "name": "燃命功",
+      "text": "技能牌消耗变为[blue]0[/blue]。\n每当你打出一张技能牌，将其[gold]消耗[/gold]。"
+    },
+    "COUNTDOWN": {
+      "id": "COUNTDOWN",
+      "name": "催命",
+      "text": "在你的回合开始时，对一名随机敌人施加[blue]{amount}[/blue]层[gold]死兆[/gold]。"
+    },
+    "COVERED": {
+      "id": "COVERED",
+      "name": "掩护",
+      "text": "一名同伴正在掩护你。所有针对你的攻击改为由其承受。"
+    },
+    "CRAB_RAGE": {
+      "id": "CRAB_RAGE",
+      "name": "死战",
+      "text": "当一名同伙倒下时，[gold]该目标[/gold]获得[blue]{amount}[/blue]点[gold]劲力[/gold]与[blue]99[/blue]点[gold]架势[/gold]。"
+    },
+    "CREATIVE_AI": {
+      "id": "CREATIVE_AI",
+      "name": "推演",
+      "text": "在你的回合开始时，随机将[blue]{amount}[/blue]张能力牌加入[gold]手牌[/gold]。"
+    },
+    "CRIMSON_MANTLE": {
+      "id": "CRIMSON_MANTLE",
+      "name": "重甲负担",
+      "text": "在你的回合开始时，失去[blue]1[/blue]点气血并获得[blue]{amount}[/blue]点[gold]架势[/gold]。"
+    },
+    "CRUELTY": {
+      "id": "CRUELTY",
+      "name": "狠辣",
+      "text": "处于[gold]易伤[/gold]状态的敌人受到的伤害额外提高[blue]{amount}%[/blue]。"
+    },
+    "CRUSH_UNDER": {
+      "id": "CRUSH_UNDER",
+      "name": "临时失力",
+      "text": "在本回合结束前，失去[blue]{amount}[/blue]点[gold]劲力[/gold]。"
+    },
+    "CURIOUS": {
+      "id": "CURIOUS",
+      "name": "钻研",
+      "text": "能力牌消耗减少[blue]{amount}[/blue]点[energy:1]。"
+    },
+    "CURL_UP": {
+      "id": "CURL_UP",
+      "name": "缩身",
+      "text": "受到伤害时，蜷缩并获得[blue]{amount}[/blue]点[gold]架势[/gold]。（每场战斗限一次）"
+    },
+    "DAMPEN": {
+      "id": "DAMPEN",
+      "name": "压制",
+      "text": "当压阵重甲存活时，你的所有牌被[gold]降级[/gold]。"
+    },
+    "DANSE_MACABRE": {
+      "id": "DANSE_MACABRE",
+      "name": "险中求",
+      "text": "每当你打出消耗为[energy:2]或更高的牌，获得[blue]{amount}[/blue]点[gold]架势[/gold]。"
+    },
+    "DARK_EMBRACE": {
+      "id": "DARK_EMBRACE",
+      "name": "枯木逢春",
+      "text": "每当一张牌被[gold]消耗[/gold]，抽[blue]{amount}[/blue]张牌。"
+    },
+    "DARK_SHACKLES": {
+      "id": "DARK_SHACKLES",
+      "name": "临时失力",
+      "text": "在本回合结束前，失去[blue]{amount}[/blue]点[gold]劲力[/gold]。"
+    },
+    "DEBILITATE": {
+      "id": "DEBILITATE",
+      "name": "摧折",
+      "text": "在接下来的[blue]{amount}[/blue]回合内，[gold]易伤[/gold]与[gold]虚弱[/gold]的效果翻倍。"
+    },
+    "DEMESNE": {
+      "id": "DEMESNE",
+      "name": "坐镇",
+      "text": "在你的回合开始时，获得[blue]{amount}[/blue]点[gold]体力[/gold]并额外抽[blue]{amount}[/blue]张牌。"
+    },
+    "DEMISE": {
+      "id": "DEMISE",
+      "name": "气绝",
+      "text": "在[gold]该目标[/gold]的回合结束时，其失去[blue]{amount}[/blue]点气血。"
+    },
+    "DEMON_FORM": {
+      "id": "DEMON_FORM",
+      "name": "修罗势",
+      "text": "在你的回合开始时，获得[blue]{amount}[/blue]点[gold]劲力[/gold]。"
+    },
+    "DEVOUR_LIFE": {
+      "id": "DEVOUR_LIFE",
+      "name": "急调",
+      "text": "每当你打出一张[gold]急令[/gold]，[gold]传唤[/gold][blue]{amount}[/blue]。"
+    },
+    "DEXTERITY": {
+      "id": "DEXTERITY",
+      "name": "身法",
+      "text": "使从卡牌获得的[gold]架势[/gold]提高[blue]{amount}[/blue]点。"
+    },
+    "DIAMOND_DIADEM": {
+      "id": "DIAMOND_DIADEM",
+      "name": "威慑",
+      "text": "本回合敌人造成的伤害降低[blue]50%[/blue]。"
+    },
+    "DIE_FOR_YOU": {
+      "id": "DIE_FOR_YOU",
+      "name": "挡刀",
+      "text": "[gold]护卫[/gold]承受所有未被格挡的攻击伤害。"
+    },
+    "DISINTEGRATION": {
+      "id": "DISINTEGRATION",
+      "name": "溃败",
+      "text": "在你的回合结束时，受到[blue]{amount}[/blue]点伤害。"
+    },
+    "DOOM": {
+      "id": "DOOM",
+      "name": "死兆",
+      "text": "在敌人回合结束时，若[gold]该目标[/gold]的气血小于或等于[blue]{amount}[/blue]点，则直接力竭倒地。"
+    },
+    "DOUBLE_DAMAGE": {
+      "id": "DOUBLE_DAMAGE",
+      "name": "双倍伤害",
+      "text": "在接下来的[blue]{amount}[/blue]回合内，攻击牌造成双倍伤害。"
+    },
+    "DRAW_CARDS_NEXT_TURN": {
+      "id": "DRAW_CARDS_NEXT_TURN",
+      "name": "下回合抽牌",
+      "text": "在你的下回合开始时，额外抽[blue]{amount}[/blue]张牌。"
+    },
+    "DUPLICATION": {
+      "id": "DUPLICATION",
+      "name": "双发",
+      "text": "你打出的下[blue]{amount}[/blue]张牌额外结算一次。"
+    },
+    "DYING_STAR": {
+      "id": "DYING_STAR",
+      "name": "临时失力",
+      "text": "在本回合结束前，失去[blue]{amount}[/blue]点[gold]劲力[/gold]。"
+    },
+    "ECHO_FORM": {
+      "id": "ECHO_FORM",
+      "name": "连环套路",
+      "text": "每回合你打出的前[blue]{amount}[/blue]张牌会额外打出一次。"
+    },
+    "ENERGY_NEXT_TURN": {
+      "id": "ENERGY_NEXT_TURN",
+      "name": "回气待发",
+      "text": "下回合获得[blue]{amount}[/blue]点额外[gold]体力[/gold]。"
+    },
+    "ENFEEBLING_TOUCH": {
+      "id": "ENFEEBLING_TOUCH",
+      "name": "暂失劲力",
+      "text": "在本回合结束前失去[blue]{amount}[/blue]点[gold]劲力[/gold]。"
+    },
+    "ENRAGE": {
+      "id": "ENRAGE",
+      "name": "见招起意",
+      "text": "每当你打出一张技能牌时，其获得[blue]{amount}[/blue]点[gold]劲力[/gold]。"
+    },
+    "ENTROPY": {
+      "id": "ENTROPY",
+      "name": "变招无常",
+      "text": "在你的回合开始时，[gold]变化[/gold]你[gold]手牌[/gold]中的[blue]{amount}[/blue]张牌。"
+    },
+    "ENVENOM": {
+      "id": "ENVENOM",
+      "name": "刃口喂毒",
+      "text": "每当你造成未被格挡的攻击伤害时，施加[blue]{amount}[/blue]层[gold]毒[/gold]。"
+    },
+    "ESCAPE_ARTIST": {
+      "id": "ESCAPE_ARTIST",
+      "name": "抽身撤步",
+      "text": "在[blue]{amount}[/blue]回合后试图脱离战斗。"
+    },
+    "FAN_OF_KNIVES": {
+      "id": "FAN_OF_KNIVES",
+      "name": "撒手飞镖",
+      "text": "[gold]寸刃[/gold]会击中所有敌人。"
+    },
+    "FASTEN": {
+      "id": "FASTEN",
+      "name": "扎稳马步",
+      "text": "从带有「[gold]防御[/gold]」标签的牌中额外获得[blue]{amount}[/blue]点[gold]架势[/gold]。"
+    },
+    "FEEDING_FRENZY": {
+      "id": "FEEDING_FRENZY",
+      "name": "暂提劲力",
+      "text": "在本回合结束前获得[blue]{amount}[/blue]点[gold]劲力[/gold]。"
+    },
+    "FEEL_NO_PAIN": {
+      "id": "FEEL_NO_PAIN",
+      "name": "横练死忍",
+      "text": "每当有一张牌被[gold]消耗[/gold]时，获得[blue]{amount}[/blue]点[gold]架势[/gold]。"
+    },
+    "FERAL": {
+      "id": "FERAL",
+      "name": "缠斗不休",
+      "text": "每回合你前[blue]{amount}[/blue]次打出耗费0[energy:1]的攻击牌时，将其返回你的[gold]手牌[/gold]。"
+    },
+    "FLAME_BARRIER": {
+      "id": "FLAME_BARRIER",
+      "name": "借势反击",
+      "text": "本回合每当你受到攻击时，回击[blue]{amount}[/blue]点伤害。"
+    },
+    "FLANKING": {
+      "id": "FLANKING",
+      "name": "左右夹击",
+      "text": "本回合其他同伴对该名敌人造成[blue]{amount}倍[/blue]的攻击伤害。"
+    },
+    "FLEX_POTION": {
+      "id": "FLEX_POTION",
+      "name": "暂提劲力",
+      "text": "在本回合结束前获得[blue]{amount}[/blue]点[gold]劲力[/gold]。"
+    },
+    "FLUTTER": {
+      "id": "FLUTTER",
+      "name": "腾挪躲闪",
+      "text": "受到的攻击伤害减少[blue]50%[/blue]。对其造成[blue]{amount}[/blue]次攻击伤害即可将其[gold]击晕[/gold]。"
+    },
+    "FOCUS": {
+      "id": "FOCUS",
+      "name": "机括",
+      "text": "使机关的效果提高[blue]{amount}[/blue]点。"
+    },
+    "FOCUSED_STRIKE": {
+      "id": "FOCUSED_STRIKE",
+      "name": "暂提机括",
+      "text": "在本回合结束前获得[blue]{amount}[/blue]点[gold]机括[/gold]。"
+    },
+    "FORBIDDEN_GRIMOIRE": {
+      "id": "FORBIDDEN_GRIMOIRE",
+      "name": "违禁残谱",
+      "text": "在战斗结束时，从你的[gold]牌组[/gold]中移除[blue]{amount}[/blue]张牌。"
+    },
+    "FOREGONE_CONCLUSION": {
+      "id": "FOREGONE_CONCLUSION",
+      "name": "算无遗策",
+      "text": "下一回合，将你[gold]抽牌堆[/gold]中的[blue]{amount}[/blue]张牌放入你的[gold]手牌[/gold]。"
+    },
+    "FRAIL": {
+      "id": "FRAIL",
+      "name": "脆弱",
+      "text": "处于脆弱时，从牌中获得的[gold]架势[/gold]减少[blue]25%[/blue]。"
+    },
+    "FREE_ATTACK": {
+      "id": "FREE_ATTACK",
+      "name": "顺势出击",
+      "text": "你的下[blue]{amount}[/blue]张攻击牌耗费[blue]0[/blue][energy:1]。"
+    },
+    "FREE_POWER": {
+      "id": "FREE_POWER",
+      "name": "心法自如",
+      "text": "你打出的下[blue]{amount}[/blue]张能力牌耗费[blue]0[/blue][energy:1]。"
+    },
+    "FREE_SKILL": {
+      "id": "FREE_SKILL",
+      "name": "信手拈来",
+      "text": "你打出的下[blue]{amount}[/blue]张技能牌耗费[blue]0[/blue][energy:1]。"
+    },
+    "FRIENDSHIP": {
+      "id": "FRIENDSHIP",
+      "name": "江湖义气",
+      "text": "在每个回合开始时获得[blue]{amount}[/blue]点[energy:1]。"
+    },
+    "FURNACE": {
+      "id": "FURNACE",
+      "name": "随身烘炉",
+      "text": "在你的回合开始时，[gold]锻打[/gold][blue]{amount}[/blue]。"
+    },
+    "GALVANIC": {
+      "id": "GALVANIC",
+      "name": "药引催迫",
+      "text": "能力牌会受到[gold]催发[/gold]影响。"
+    },
+    "GENESIS": {
+      "id": "GENESIS",
+      "name": "吐故纳新",
+      "text": "在你的回合开始时，获得[blue]{amount}[/blue]点[star:1]。"
+    },
+    "GIGANTIFICATION": {
+      "id": "GIGANTIFICATION",
+      "name": "千钧重手",
+      "text": "你打出的下[blue]{amount}[/blue]张攻击牌造成三倍伤害。"
+    },
+    "GRAVITY": {
+      "id": "GRAVITY",
+      "name": "步步重压",
+      "text": "本回合每当你打出一张牌时，对所有敌人造成[blue]{amount}[/blue]点伤害。"
+    },
+    "GUARDED": {
+      "id": "GUARDED",
+      "name": "严密守御",
+      "text": "受到来自敌人的伤害减半。"
+    },
+    "HAILSTORM": {
+      "id": "HAILSTORM",
+      "name": "寒砂漫天",
+      "text": "在你的回合结束时，如果你拥有[gold]寒铁[/gold]，对所有敌人造成[blue]{amount}[/blue]点伤害。"
+    },
+    "HAMMER_TIME": {
+      "id": "HAMMER_TIME",
+      "name": "齐力锻铁",
+      "text": "每当你[gold]锻打[/gold]时，所有同伴也进行[gold]锻打[/gold]。"
+    },
+    "HANG": {
+      "id": "HANG",
+      "name": "套索锁喉",
+      "text": "所有[gold]绞杀[/gold]对该名敌人造成[blue]{amount}[/blue]倍伤害。"
+    },
+    "HARD_TO_KILL": {
+      "id": "HARD_TO_KILL",
+      "name": "卸力重甲",
+      "text": "将[gold]该目标[/gold]每次受到来自对方攻击的未格挡伤害降低至最多[blue]{amount}[/blue]点。"
+    },
+    "HARDENED_SHELL": {
+      "id": "HARDENED_SHELL",
+      "name": "护心重甲",
+      "text": "[gold]该目标[/gold]每个玩家回合受到来自对方攻击的未格挡伤害总计不超过[blue]20[/blue]点（本回合剩余可承受[blue]{amount}[/blue]点；毒伤、持续伤损与环境危险不计入）。"
+    },
+    "HATCH": {
+      "id": "HATCH",
+      "name": "整备待发",
+      "text": "在[blue]{amount}[/blue]回合后上阵接替。"
+    },
+    "HAUNT": {
+      "id": "HAUNT",
+      "name": "旧恨难消",
+      "text": "每当你打出一张[gold]残念[/gold]时，一名随机敌人失去[blue]{amount}[/blue]点气血。"
+    },
+    "HEIST": {
+      "id": "HEIST",
+      "name": "追缴赃银",
+      "text": "被击杀时，归还所有被盗走的[gold]银两[/gold]。"
+    },
+    "HELICAL_DART": {
+      "id": "HELICAL_DART",
+      "name": "暂提身法",
+      "text": "在本回合结束前获得[blue]{amount}[/blue]点[gold]身法[/gold]。"
+    },
+    "HELLO_WORLD": {
+      "id": "HELLO_WORLD",
+      "name": "粗通拳脚",
+      "text": "在你的回合开始时，将[blue]{amount}[/blue]张随机普通牌加入你的[gold]手牌[/gold]。"
+    },
+    "HELLRAISER": {
+      "id": "HELLRAISER",
+      "name": "见敌必劈",
+      "text": "每当你抽到名字含有「打击」的牌时，对其一名随机敌人打出。"
+    },
+    "HEX": {
+      "id": "HEX",
+      "name": "阴风蚀骨",
+      "text": "当鬼面铁卫存活时，你的所有牌均具有[gold]虚无[/gold]。"
+    },
+    "HIGH_VOLTAGE": {
+      "id": "HIGH_VOLTAGE",
+      "name": "蓄势催劲",
+      "text": "在[gold]该目标[/gold]的回合结束时，其获得[blue]{amount}[/blue]点[gold]劲力[/gold]。"
+    },
+    "HOTFIX": {
+      "id": "HOTFIX",
+      "name": "暂提机括",
+      "text": "在本回合结束前获得[blue]{amount}[/blue]点[gold]机括[/gold]。"
+    },
+    "ILLUSION": {
+      "id": "ILLUSION",
+      "name": "轮番替战",
+      "text": "若头目仍在场，该成员倒下后，下一回合会由一名满气血的新手下接替上阵。"
+    },
+    "IMBALANCED": {
+      "id": "IMBALANCED",
+      "name": "下盘虚浮",
+      "text": "如果[gold]该目标[/gold]的攻击被完全格挡，其将被[gold]击晕[/gold]。"
+    },
+    "IMPROVEMENT": {
+      "id": "IMPROVEMENT",
+      "name": "战后揣摩",
+      "text": "在战斗结束时，随机[gold]升级[/gold][blue]{amount}[/blue]张牌。"
+    },
+    "INFERNO": {
+      "id": "INFERNO",
+      "name": "负创拼刀",
+      "text": "在你的回合内，每当你实际失去气血时，积累[blue]1[/blue]次拼击；你打出的下一张攻击牌结算后，每有[blue]1[/blue]次积累便对所有敌人造成[blue]{amount}[/blue]点伤害。回合结束时清空未兑现的积累。"
+    },
+    "INFESTED": {
+      "id": "INFESTED",
+      "name": "呼哨召援",
+      "text": "倒下时，会引来潜伏的后援。"
+    },
+    "INFINITE_BLADES": {
+      "id": "INFINITE_BLADES",
+      "name": "袖里藏刃",
+      "text": "在你的回合开始时，将[blue]{amount}[/blue]张[gold]袖箭[/gold]加入你的[gold]手牌[/gold]。"
+    },
+    "INTANGIBLE": {
+      "id": "INTANGIBLE",
+      "name": "避锋",
+      "text": "受到来自对方的攻击时，每击至多失去[blue]1[/blue]点气血（不减免主动失血、毒伤、持续伤损与环境危险）。敌方回合结束时减少[blue]1[/blue]层（剩余[blue]{amount}[/blue]层）。"
+    },
+    "INTERCEPT": {
+      "id": "INTERCEPT",
+      "name": "挺身挡刃",
+      "text": "你正在掩护另一名同伴。所有原本指向他们的攻击都会转移向你。"
+    },
+    "ITERATION": {
+      "id": "ITERATION",
+      "name": "绝处生变",
+      "text": "每回合你第一次抽到状态牌时，抽[blue]{amount}[/blue]张牌。"
+    },
+    "JUGGERNAUT": {
+      "id": "JUGGERNAUT",
+      "name": "贴身硬靠",
+      "text": "每当你获得[gold]架势[/gold]时，对一名随机敌人造成[blue]{amount}[/blue]点伤害。"
+    },
+    "JUGGLING": {
+      "id": "JUGGLING",
+      "name": "换手连击",
+      "text": "每回合将你打出的第三张攻击牌的一张复制品加入你的[gold]手牌[/gold]。"
+    },
+    "KNOCKDOWN": {
+      "id": "KNOCKDOWN",
+      "name": "打落尘埃",
+      "text": "该目标本回合受到来自其他同伴的伤害变为[blue]{amount}[/blue]倍。"
+    },
+    "LEADERSHIP": {
+      "id": "LEADERSHIP",
+      "name": "号令群雄",
+      "text": "所有其他同伴额外造成[blue]{amount}[/blue]点伤害。"
+    },
+    "LETHALITY": {
+      "id": "LETHALITY",
+      "name": "迎头杀招",
+      "text": "每回合第一张攻击牌额外造成[blue]{amount}%[/blue]伤害。"
+    },
+    "LIGHTNING_ROD": {
+      "id": "LIGHTNING_ROD",
+      "name": "引雷铜桩",
+      "text": "在下[blue]{amount}[/blue]个回合开始时，[gold]布设[/gold][blue]1[/blue]个[gold]轰雷[/gold]。"
+    },
+    "LOOP": {
+      "id": "LOOP",
+      "name": "周天运转",
+      "text": "在你的回合开始时，触发你下一个机关的被动效果[blue]{amount}[/blue]次。"
+    },
+    "MACHINE_LEARNING": {
+      "id": "MACHINE_LEARNING",
+      "name": "熟能生巧",
+      "text": "在你的回合开始时，额外抽[blue]{amount}[/blue]张牌。"
+    },
+    "MAGIC_BOMB": {
+      "id": "MAGIC_BOMB",
+      "name": "附身火药",
+      "text": "在你的回合结束时受到[blue]{amount}[/blue]点伤害。若玄甲铳卫死去则此效果解除。"
+    },
+    "MANGLE": {
+      "id": "MANGLE",
+      "name": "暂失劲力",
+      "text": "在本回合结束前失去[blue]{amount}[/blue]点[gold]劲力[/gold]。"
+    },
+    "MASTER_PLANNER": {
+      "id": "MASTER_PLANNER",
+      "name": "老谋深算",
+      "text": "当你打出一张技能牌时，其获得[gold]巧变[/gold]。"
+    },
+    "MAYHEM": {
+      "id": "MAYHEM",
+      "name": "乱打",
+      "text": "在你的回合开始时，打出你[gold]抽牌堆[/gold]顶部的[blue]{amount}[/blue]张牌。"
+    },
+    "MIND_ROT": {
+      "id": "MIND_ROT",
+      "name": "神思枯竭",
+      "text": "每回合少抽[blue]{amount}[/blue]张牌。"
+    },
+    "MINION": {
+      "id": "MINION",
+      "name": "爪牙",
+      "text": "失去头目后，爪牙会放弃战斗并溃逃。"
+    },
+    "MONARCHS_GAZE": {
+      "id": "MONARCHS_GAZE",
+      "name": "上位威压",
+      "text": "每当你攻击一名敌人时，使其在本回合失去[blue]{amount}[/blue]点[gold]劲力[/gold]。"
+    },
+    "MONARCHS_GAZE_STRENGTH_DOWN": {
+      "id": "MONARCHS_GAZE_STRENGTH_DOWN",
+      "name": "暂失劲力",
+      "text": "失去[blue]{amount}[/blue]点[gold]劲力[/gold]，直到本回合结束。"
+    },
+    "MONOLOGUE": {
+      "id": "MONOLOGUE",
+      "name": "默诵心法",
+      "text": "本回合每当你打出一张牌，在本回合获得[blue]1[/blue]点[gold]劲力[/gold]。\n当前提供[blue]{amount}[/blue]点[gold]劲力[/gold]。"
+    },
+    "NECRO_MASTERY": {
+      "id": "NECRO_MASTERY",
+      "name": "连命死契",
+      "text": "每当[gold]义骸[/gold]失去气血，所有敌人也失去等量的气血。"
+    },
+    "NEMESIS": {
+      "id": "NEMESIS",
+      "name": "虚实交错",
+      "text": "每隔一回合的回合结束时，获得[blue]{amount}[/blue]层[gold]避锋[/gold]。"
+    },
+    "NEUROSURGE": {
+      "id": "NEUROSURGE",
+      "name": "逆脉催气",
+      "text": "在你的回合开始时，对你自己施加[blue]{amount}[/blue]层[gold]死劫[/gold]。"
+    },
+    "NIGHTMARE": {
+      "id": "NIGHTMARE",
+      "name": "熟记于心",
+      "text": "下一回合将[blue]{amount}[/blue]张所选招式加入你的[gold]手牌[/gold]。"
+    },
+    "NO_BLOCK": {
+      "id": "NO_BLOCK",
+      "name": "破防",
+      "text": "你在[blue]{amount}[/blue]回合内无法从牌中获得[gold]架势[/gold]。"
+    },
+    "NO_DRAW": {
+      "id": "NO_DRAW",
+      "name": "断续",
+      "text": "本回合你不能再抽牌。"
+    },
+    "NO_ENERGY_GAIN": {
+      "id": "NO_ENERGY_GAIN",
+      "name": "闭气",
+      "text": "本回合你无法获得额外的[energy:1]。"
+    },
+    "NOSTALGIA": {
+      "id": "NOSTALGIA",
+      "name": "旧招重演",
+      "text": "你每回合打出的前[blue]{amount}[/blue]张攻击牌或技能牌会放到你的[gold]抽牌堆[/gold]顶部。"
+    },
+    "NOXIOUS_FUMES": {
+      "id": "NOXIOUS_FUMES",
+      "name": "瘴气散",
+      "text": "在你的回合开始时，对所有敌人施加[blue]{amount}[/blue]层[gold]毒[/gold]。"
+    },
+    "OBLIVION": {
+      "id": "OBLIVION",
+      "name": "催命",
+      "text": "每当你打出一张牌，该敌人获得[blue]{amount}[/blue]层[gold]死劫[/gold]。"
+    },
+    "ONE_TWO_PUNCH": {
+      "id": "ONE_TWO_PUNCH",
+      "name": "连环拳",
+      "text": "本回合你的下[blue]{amount}[/blue]张攻击牌会额外打出一次。"
+    },
+    "ORBIT": {
+      "id": "ORBIT",
+      "name": "周天流转",
+      "text": "你每消耗[energy:4]，获得[energy:1]。"
+    },
+    "OUTBREAK": {
+      "id": "OUTBREAK",
+      "name": "毒发",
+      "text": "你每施加[blue]3[/blue]次[gold]毒[/gold]，对所有敌人造成[blue]{amount}[/blue]点伤害。"
+    },
+    "PAGESTORM": {
+      "id": "PAGESTORM",
+      "name": "残页飞旋",
+      "text": "每当你抽到一张[gold]虚无[/gold]牌时，抽[blue]{amount}[/blue]张牌。"
+    },
+    "PAINFUL_STABS": {
+      "id": "PAINFUL_STABS",
+      "name": "透骨刺",
+      "text": "每当你受到未被格挡的攻击伤害时，将[blue]{amount}[/blue]张[gold]外伤[/gold]洗入你的[gold]弃牌堆[/gold]。"
+    },
+    "PALE_BLUE_DOT": {
+      "id": "PALE_BLUE_DOT",
+      "name": "微尘",
+      "text": "如果你在一回合内打出[blue]5[/blue]张或更多牌，在你的下一回合开始时额外抽[blue]{amount}[/blue]张牌。"
+    },
+    "PANACHE": {
+      "id": "PANACHE",
+      "name": "锋芒毕露",
+      "text": "本回合如果你再打出[blue]5[/blue]张牌，对所有敌人造成[blue]{amount}[/blue]点伤害。"
+    },
+    "PAPER_CUTS": {
+      "id": "PAPER_CUTS",
+      "name": "挫骨伤元",
+      "text": "每当[gold]该目标[/gold]对你造成未被格挡的攻击伤害时，你失去[blue]{amount}[/blue]点[gold]气血上限[/gold]。"
+    },
+    "PARRY": {
+      "id": "PARRY",
+      "name": "格挡",
+      "text": "[gold]御赐长刀[/gold]现在会获得[gold]架势[/gold]。"
+    },
+    "PERSONAL_HIVE": {
+      "id": "PERSONAL_HIVE",
+      "name": "暗藏毒蜂",
+      "text": "每当该敌人受到攻击命中时，将[blue]{amount}[/blue]张[gold]晕眩[/gold]加入你的[gold]抽牌堆[/gold]。"
+    },
+    "PHANTOM_BLADES": {
+      "id": "PHANTOM_BLADES",
+      "name": "藏刃",
+      "text": "[gold]袖箭[/gold]获得[gold]保留[/gold]。\n你每回合打出的第一张[gold]袖箭[/gold]额外造成[blue]{amount}[/blue]点伤害。"
+    },
+    "PIERCING_WAIL": {
+      "id": "PIERCING_WAIL",
+      "name": "暂失劲力",
+      "text": "本回合失去[blue]{amount}[/blue]点[gold]劲力[/gold]。"
+    },
+    "PILLAR_OF_CREATION": {
+      "id": "PILLAR_OF_CREATION",
+      "name": "临阵应变",
+      "text": "每当你生成一张牌时，获得[blue]{amount}[/blue]点[gold]架势[/gold]。"
+    },
+    "PLATING": {
+      "id": "PLATING",
+      "name": "护心铁甲",
+      "text": "在你的回合结束时，获得[blue]{amount}[/blue]点[gold]架势[/gold]。在你的回合开始时，[gold]护心铁甲[/gold]减少[blue]1[/blue]层。"
+    },
+    "PLOW": {
+      "id": "PLOW",
+      "name": "力竭",
+      "text": "[gold]该目标[/gold]的气血首次达到[blue]{amount}[/blue]或以下时，进入[gold]晕厥[/gold]并失去其所有[gold]劲力[/gold]。"
+    },
+    "POISON": {
+      "id": "POISON",
+      "name": "毒",
+      "text": "中毒的目标在其回合开始时失去[blue]{amount}[/blue]点气血。每回合，[gold]毒[/gold]减少[blue]1[/blue]层。"
+    },
+    "POSSESS_SPEED": {
+      "id": "POSSESS_SPEED",
+      "name": "夺步",
+      "text": "被击杀时，将所有夺取的[gold]身法[/gold]归还给玩家。"
+    },
+    "POSSESS_STRENGTH": {
+      "id": "POSSESS_STRENGTH",
+      "name": "夺力",
+      "text": "被击杀时，将所有夺取的[gold]劲力[/gold]归还给玩家。"
+    },
+    "PREP_TIME": {
+      "id": "PREP_TIME",
+      "name": "蓄势待发",
+      "text": "在你的回合开始时，获得[blue]{amount}[/blue]层[gold]蓄力[/gold]。"
+    },
+    "PYRE": {
+      "id": "PYRE",
+      "name": "薪火",
+      "text": "在每回合开始时获得[energy:1]。"
+    },
+    "RADIANCE": {
+      "id": "RADIANCE",
+      "name": "气血旺盛",
+      "text": "在接下来的[blue]{amount}[/blue]回合内，获得额外的[energy:1]。"
+    },
+    "RAGE": {
+      "id": "RAGE",
+      "name": "怒火",
+      "text": "本回合每当你打出一张攻击牌，获得[blue]{amount}[/blue]点[gold]架势[/gold]。"
+    },
+    "RAMPART": {
+      "id": "RAMPART",
+      "name": "铁壁工事",
+      "text": "在玩家的回合开始时，铳台炮手获得[blue]{amount}[/blue]点[gold]架势[/gold]。"
+    },
+    "RAVENOUS": {
+      "id": "RAVENOUS",
+      "name": "趁乱搜掠",
+      "text": "当一名同伴倒下时，搜刮者会立刻上前翻找，进入[gold]晕厥[/gold]并获得[blue]{amount}[/blue]点[gold]劲力[/gold]。"
+    },
+    "REAPER_FORM": {
+      "id": "REAPER_FORM",
+      "name": "索命架势",
+      "text": "每当攻击牌造成伤害时，施加相当于该伤害[blue]{amount}[/blue]倍的[gold]死劫[/gold]。"
+    },
+    "REATTACH": {
+      "id": "REATTACH",
+      "name": "掩护补位",
+      "text": "如果仍有其他同伙在场，[blue]2[/blue]回合后将有[blue]{amount}[/blue]点气血的替补接替此位。"
+    },
+    "REBOUND": {
+      "id": "REBOUND",
+      "name": "回风",
+      "text": "本回合你接下来打出的[blue]{amount}[/blue]张牌会放到你的[gold]抽牌堆[/gold]顶部。"
+    },
+    "REFLECT": {
+      "id": "REFLECT",
+      "name": "借力打力",
+      "text": "被格挡的伤害会由你借势回击给攻击者。"
+    },
+    "REGEN": {
+      "id": "REGEN",
+      "name": "调息",
+      "text": "在你的回合结束时恢复[blue]{amount}[/blue]点气血。每回合，[gold]调息[/gold]减少[blue]1[/blue]层。"
+    },
+    "REPTILE_TRINKET": {
+      "id": "REPTILE_TRINKET",
+      "name": "暂得劲力",
+      "text": "本回合获得[blue]{amount}[/blue]点[gold]劲力[/gold]。"
+    },
+    "RETAIN_HAND": {
+      "id": "RETAIN_HAND",
+      "name": "留手",
+      "text": "在接下来的[blue]{amount}[/blue]回合内，[gold]保留[/gold]你的[gold]手牌[/gold]。"
+    },
+    "RINGING": {
+      "id": "RINGING",
+      "name": "耳鸣",
+      "text": "本回合你只能打出[blue]1[/blue]张牌。"
+    },
+    "RITUAL": {
+      "id": "RITUAL",
+      "name": "运气蓄劲",
+      "text": "在你的回合结束时获得[blue]{amount}[/blue]点[gold]劲力[/gold]。"
+    },
+    "ROLLING_BOULDER": {
+      "id": "ROLLING_BOULDER",
+      "name": "连环进逼",
+      "text": "在你的回合开始时，对所有敌人造成[blue]{amount}[/blue]点伤害，并将此伤害提高[blue]5[/blue]点。"
+    },
+    "ROYALTIES": {
+      "id": "ROYALTIES",
+      "name": "抽成",
+      "text": "在战斗结束时，获得[blue]{amount}[/blue][gold]银钱[/gold]。"
+    },
+    "RUPTURE": {
+      "id": "RUPTURE",
+      "name": "喋血",
+      "text": "每当你在自己的回合失去气血时，获得[blue]{amount}[/blue]点[gold]劲力[/gold]。"
+    },
+    "SANDPIT": {
+      "id": "SANDPIT",
+      "name": "流沙陷坑",
+      "text": "[blue]{amount}[/blue]回合后，你将被流沙吞没而亡。"
+    },
+    "SEEKING_EDGE": {
+      "id": "SEEKING_EDGE",
+      "name": "追魂锋刃",
+      "text": "[gold]御赐长刀[/gold]现在会命中所有敌人。"
+    },
+    "SELF_FORMING_CLAY": {
+      "id": "SELF_FORMING_CLAY",
+      "name": "借势敛步",
+      "text": "下一回合获得[blue]{amount}[/blue]点[gold]架势[/gold]。"
+    },
+    "SENTRY_MODE": {
+      "id": "SENTRY_MODE",
+      "name": "警戒哨位",
+      "text": "在你的回合开始时，将[blue]{amount}[/blue]张[gold]巡视[/gold]加入你的[gold]手牌[/gold]。"
+    },
+    "SERPENT_FORM": {
+      "id": "SERPENT_FORM",
+      "name": "灵蛇式",
+      "text": "每当你打出一张牌，对一名随机敌人造成[blue]{amount}[/blue]点伤害。"
+    },
+    "SETUP_STRIKE": {
+      "id": "SETUP_STRIKE",
+      "name": "暂得劲力",
+      "text": "本回合内获得[blue]{amount}[/blue]点[gold]劲力[/gold]。"
+    },
+    "SHACKLING_POTION": {
+      "id": "SHACKLING_POTION",
+      "name": "暂失劲力",
+      "text": "本回合内失去[blue]{amount}[/blue]点[gold]劲力[/gold]。"
+    },
+    "SHADOW_STEP": {
+      "id": "SHADOW_STEP",
+      "name": "暗步",
+      "text": "在本回合之后的接下来[blue]{amount}[/blue]回合内，攻击牌造成双倍伤害。"
+    },
+    "SHADOWMELD": {
+      "id": "SHADOWMELD",
+      "name": "匿影",
+      "text": "本回合你获得的[gold]架势[/gold]翻倍[blue]{amount}[/blue]次。"
+    },
+    "SHRIEK": {
+      "id": "SHRIEK",
+      "name": "惊惧失神",
+      "text": "[gold]该目标[/gold]的气血首次达到[blue]{amount}[/blue]或以下时，进入[gold]晕厥[/gold]。"
+    },
+    "SHRINK": {
+      "id": "SHRINK",
+      "name": "畏缩",
+      "text": "[gold]该目标[/gold]的攻击造成的伤害减少[blue]30%[/blue]。"
+    },
+    "SHROUD": {
+      "id": "SHROUD",
+      "name": "敛气",
+      "text": "每当你施加[gold]死劫[/gold]时，获得[blue]{amount}[/blue]点[gold]架势[/gold]。"
+    },
+    "SIC_EM": {
+      "id": "SIC_EM",
+      "name": "号令追击",
+      "text": "本回合每当随从命中该敌人时，[gold]征召[/gold][blue]{amount}[/blue]。"
+    },
+    "SIGNAL_BOOST": {
+      "id": "SIGNAL_BOOST",
+      "name": "催发劲力",
+      "text": "你打出的下[blue]{amount}[/blue]张能力牌额外生效一次。"
+    },
+    "SKITTISH": {
+      "id": "SKITTISH",
+      "name": "惊弓",
+      "text": "每回合[gold]该目标[/gold]首次受击时，获得[blue]{amount}[/blue]点[gold]架势[/gold]。"
+    },
+    "SLEIGHT_OF_FLESH": {
+      "id": "SLEIGHT_OF_FLESH",
+      "name": "乘隙重创",
+      "text": "每当你对一名敌人施加负面状态时，其受到[blue]{amount}[/blue]点伤害。"
+    },
+    "SLIPPERY": {
+      "id": "SLIPPERY",
+      "name": "卸力油",
+      "text": "[gold]该目标[/gold]下[blue]{amount}[/blue]次受到来自对方攻击的未格挡伤害时，改为仅受到[blue]1[/blue]点伤害（毒伤、自损、持续伤损与环境危险不触发且不消耗层数）。"
+    },
+    "SLOTH": {
+      "id": "SLOTH",
+      "name": "筋脉迟滞",
+      "text": "每回合你最多只能打出[blue]{amount}[/blue]张牌。"
+    },
+    "SLOW": {
+      "id": "SLOW",
+      "name": "步履沉重",
+      "text": "每当你打出一张牌，该敌人本回合受到的攻击伤害增加[blue]10%[/blue]。"
+    },
+    "SLUMBER": {
+      "id": "SLUMBER",
+      "name": "假寐",
+      "text": "每当受到一次未格挡伤害，或每个敌方回合结束时，减少[blue]1[/blue]层。层数归零时惊醒（剩余[blue]{amount}[/blue]层）。"
+    },
+    "SMOGGY": {
+      "id": "SMOGGY",
+      "name": "瘴气入肺",
+      "text": "每回合你只能打出[blue]{amount}[/blue]张技能牌。"
+    },
+    "SMOKESTACK": {
+      "id": "SMOKESTACK",
+      "name": "狼烟障",
+      "text": "每当你生成一张状态牌时，对所有敌人造成[blue]{amount}[/blue]点伤害。"
+    },
+    "SNEAKY": {
+      "id": "SNEAKY",
+      "name": "借掩护",
+      "text": "每当其他同伴攻击一名敌人时，获得[blue]{amount}[/blue]点[gold]架势[/gold]。"
+    },
+    "SOAR": {
+      "id": "SOAR",
+      "name": "纵跃腾空",
+      "text": "落地前受到的攻击伤害减少 [blue]50%[/blue]。"
+    },
+    "SPECTRUM_SHIFT": {
+      "id": "SPECTRUM_SHIFT",
+      "name": "变招无常",
+      "text": "在你的回合开始时，随机将[blue]{amount}[/blue]张无色牌加入你的[gold]手牌[/gold]。"
+    },
+    "SPEED_POTION": {
+      "id": "SPEED_POTION",
+      "name": "暂得身法",
+      "text": "本回合内获得[blue]{amount}[/blue]点[gold]身法[/gold]。"
+    },
+    "SPEEDSTER": {
+      "id": "SPEEDSTER",
+      "name": "急行闪击",
+      "text": "每当你在你的回合内抽一张牌时，对所有敌人造成[blue]{amount}[/blue]点伤害。"
+    },
+    "SPINNER": {
+      "id": "SPINNER",
+      "name": "旋刃匣",
+      "text": "在你的回合开始时，[gold]装填[/gold][blue]{amount}[/blue]枚[gold]飞刃[/gold]。"
+    },
+    "SPIRIT_OF_ASH": {
+      "id": "SPIRIT_OF_ASH",
+      "name": "残烬功",
+      "text": "每当你打出一张[gold]虚无[/gold]牌时，获得[blue]{amount}[/blue]点[gold]架势[/gold]。"
+    },
+    "STAMPEDE": {
+      "id": "STAMPEDE",
+      "name": "乱刃奔袭",
+      "text": "在你的回合结束时，随机打出你[gold]手牌[/gold]中的[blue]{amount}[/blue]张攻击牌，目标为随机敌人。"
+    },
+    "STAR_NEXT_TURN": {
+      "id": "STAR_NEXT_TURN",
+      "name": "蓄锐",
+      "text": "下回合获得[blue]{amount}[/blue][star:1]。"
+    },
+    "STEAM_ERUPTION": {
+      "id": "STEAM_ERUPTION",
+      "name": "引信待发",
+      "text": "在你的下回合结束时引爆，造成[blue]{amount}[/blue]点伤害。"
+    },
+    "STOCK": {
+      "id": "STOCK",
+      "name": "后备替补",
+      "text": "退场时，由一名新的铁斧手替补上阵（剩余后备[blue]{amount}[/blue]人）。"
+    },
+    "STORM": {
+      "id": "STORM",
+      "name": "引火诀",
+      "text": "每当你打出一张能力牌时，[gold]装填[/gold][blue]{amount}[/blue]枚[gold]雷火[/gold]。"
+    },
+    "STRANGLE": {
+      "id": "STRANGLE",
+      "name": "锁喉",
+      "text": "本回合每当你打出一张牌时，该敌人失去[blue]{amount}[/blue]点气血。"
+    },
+    "STRATAGEM": {
+      "id": "STRATAGEM",
+      "name": "机谋",
+      "text": "每当你洗切你的[gold]抽牌堆[/gold]时，从中选择[blue]{amount}[/blue]张牌放入你的[gold]手牌[/gold]。"
+    },
+    "STRENGTH": {
+      "id": "STRENGTH",
+      "name": "劲力",
+      "text": "使攻击伤害提高[blue]{amount}[/blue]点。"
+    },
+    "SUBROUTINE": {
+      "id": "SUBROUTINE",
+      "name": "换气法门",
+      "text": "每当你打出一张能力牌时，获得[blue]{amount}[/blue][energy:1]。"
+    },
+    "SUCK": {
+      "id": "SUCK",
+      "name": "得势逞凶",
+      "text": "每当[gold]该目标[/gold]造成未被格挡的攻击伤害时，获得[blue]{amount}[/blue]点[gold]劲力[/gold]。"
+    },
+    "SUMMON_NEXT_TURN": {
+      "id": "SUMMON_NEXT_TURN",
+      "name": "暗哨传讯",
+      "text": "在你的下回合开始时，[gold]征召[/gold][blue]{amount}[/blue]。"
+    },
+    "SURPRISE": {
+      "id": "SURPRISE",
+      "name": "异状",
+      "text": "此人似有蹊跷……"
+    },
+    "SURROUNDED": {
+      "id": "SURROUNDED",
+      "name": "腹背受敌",
+      "text": "若从背后受击，受到的伤害增加 [blue]50%[/blue]。打出指定目标的牌或使用汤药以改变朝向。"
+    },
+    "SWIPE": {
+      "id": "SWIPE",
+      "name": "顺手牵羊",
+      "text": "击毙该敌人后，取回被盗走的牌。"
+    },
+    "SWORD_SAGE": {
+      "id": "SWORD_SAGE",
+      "name": "剑宗宿老",
+      "text": "[gold]霸王刀[/gold]获得[gold]重演[/gold] [blue]{amount}[/blue]。"
+    },
+    "SYNCHRONIZE": {
+      "id": "SYNCHRONIZE",
+      "name": "暂得专注",
+      "text": "获得[gold]专注[/gold]，持续至本回合结束。"
+    },
+    "TAG_TEAM": {
+      "id": "TAG_TEAM",
+      "name": "合击之势",
+      "text": "其他同伴对该敌人打出的下一张攻击牌额外生效一次。"
+    },
+    "TAINTED": {
+      "id": "TAINTED",
+      "name": "破绽染身",
+      "text": "本回合受到的攻击伤害额外增加 [blue]{amount}[/blue] 点。"
+    },
+    "TANGLED": {
+      "id": "TANGLED",
+      "name": "绊索缠足",
+      "text": "在 [blue]{amount}[/blue] 个回合内，攻击牌的消耗额外增加 [energy:1]。"
+    },
+    "TANK": {
+      "id": "TANK",
+      "name": "肉盾",
+      "text": "受到敌人的伤害翻倍。同伴受到敌人的伤害减半。"
+    },
+    "TENDER": {
+      "id": "TENDER",
+      "name": "筋骨酸软",
+      "text": "每当你打出一张牌时，本回合失去 [blue]{amount}[/blue] 点[gold]劲力[/gold]和 [blue]{amount}[/blue] 点[gold]身法[/gold]。"
+    },
+    "TERRITORIAL": {
+      "id": "TERRITORIAL",
+      "name": "盘踞之势",
+      "text": "在[gold]该目标[/gold]的回合结束时，其获得 [blue]{amount}[/blue] 点[gold]劲力[/gold]。"
+    },
+    "THE_BOMB": {
+      "id": "THE_BOMB",
+      "name": "引线火雷",
+      "text": "在[blue]{amount}[/blue]个回合结束时，对所有敌人造成等同于对应[gold]火雷伤害[/gold]状态的伤害。"
+    },
+    "THE_GAMBIT": {
+      "id": "THE_GAMBIT",
+      "name": "死战之局",
+      "text": "本场战斗中，若你受到未被化解的攻击伤害，则当场毙命。"
+    },
+    "THE_HUNT": {
+      "id": "THE_HUNT",
+      "name": "悬赏追缉",
+      "text": "战斗结束时，额外获得 [blue]{amount}[/blue] 项卡牌奖励。"
+    },
+    "THE_SEALED_THRONE": {
+      "id": "THE_SEALED_THRONE",
+      "name": "尘封将台",
+      "text": "每当你打出一张牌时，获得 [star:1]。"
+    },
+    "THIEVERY": {
+      "id": "THIEVERY",
+      "name": "劫掠",
+      "text": "攻击时盗取 [blue]{amount}[/blue] [gold]银两[/gold]。"
+    },
+    "THORNS": {
+      "id": "THORNS",
+      "name": "迎击",
+      "text": "受到攻击时，还击 [blue]{amount}[/blue] 点伤害。"
+    },
+    "THUNDER": {
+      "id": "THUNDER",
+      "name": "惊雷震",
+      "text": "每当你[gold]引爆雷火[/gold]时，对每个被命中的敌人造成 [blue]{amount}[/blue] 点伤害。"
+    },
+    "TOOLS_OF_THE_TRADE": {
+      "id": "TOOLS_OF_THE_TRADE",
+      "name": "行囊利器",
+      "text": "在你的回合开始时，抽 [blue]{amount}[/blue] 张牌并弃掉 [blue]{amount}[/blue] 张牌。"
+    },
+    "TORIC_TOUGHNESS": {
+      "id": "TORIC_TOUGHNESS",
+      "name": "护体余劲",
+      "text": "在下 [blue]{amount}[/blue] 个回合开始时，获得 [blue]5[/blue] 点[gold]架势[/gold]。"
+    },
+    "TRACKING": {
+      "id": "TRACKING",
+      "name": "乘虚追击",
+      "text": "处于[gold]虚弱[/gold]状态的敌人受到的攻击伤害变为 [blue]{amount}[/blue] 倍。"
+    },
+    "TRASH_TO_TREASURE": {
+      "id": "TRASH_TO_TREASURE",
+      "name": "化腐为奇",
+      "text": "每当你生成一张状态牌时，随机[gold]凝练[/gold] [blue]{amount}[/blue] 枚机关球。"
+    },
+    "TYRANNY": {
+      "id": "TYRANNY",
+      "name": "苛政猛虎",
+      "text": "在你的回合开始时，抽 [blue]{amount}[/blue] 张牌，并从你的[gold]手牌[/gold]中[gold]消耗[/gold] [blue]{amount}[/blue] 张牌。"
+    },
+    "UNMOVABLE": {
+      "id": "UNMOVABLE",
+      "name": "稳如泰山",
+      "text": "每回合你前 [blue]{amount}[/blue] 次从牌中获得[gold]架势[/gold]时，获得的数值翻倍。"
+    },
+    "VEILPIERCER": {
+      "id": "VEILPIERCER",
+      "name": "破妄刺",
+      "text": "你打出的下 [blue]{amount}[/blue] 张[gold]虚无牌[/gold]消耗变为 [blue]0[/blue]。"
+    },
+    "VICIOUS": {
+      "id": "VICIOUS",
+      "name": "狠辣",
+      "text": "每当你施加[gold]易伤[/gold]时，抽 [blue]{amount}[/blue] 张牌。"
+    },
+    "VIGOR": {
+      "id": "VIGOR",
+      "name": "蓄劲",
+      "text": "[gold]该目标[/gold]的下一张攻击牌额外造成 [blue]{amount}[/blue] 点伤害。"
+    },
+    "VITAL_SPARK": {
+      "id": "VITAL_SPARK",
+      "name": "命门火",
+      "text": "所有[gold]技能牌[/gold]均带有[gold]破绽染身[/gold] [blue]{amount}[/blue]。"
+    },
+    "VOID_FORM": {
+      "id": "VOID_FORM",
+      "name": "无相功",
+      "text": "每回合你打出的前 [blue]{amount}[/blue] 张牌不耗费体力。"
+    },
+    "VULNERABLE": {
+      "id": "VULNERABLE",
+      "name": "易伤",
+      "text": "在 [blue]{amount}[/blue] 个回合内，受到的攻击伤害增加 [blue]50%[/blue]。"
+    },
+    "WASTE_AWAY": {
+      "id": "WASTE_AWAY",
+      "name": "气血亏空",
+      "text": "每回合少获得 [blue]{amount}[/blue] 点[gold]体力[/gold]。"
+    },
+    "WEAK": {
+      "id": "WEAK",
+      "name": "虚弱",
+      "text": "在 [blue]{amount}[/blue] 个回合内，攻击造成的伤害减少 [blue]25%[/blue]。"
+    },
+    "WELL_LAID_PLANS": {
+      "id": "WELL_LAID_PLANS",
+      "name": "绸缪",
+      "text": "在你的回合结束时，至多[gold]保留[/gold] [blue]{amount}[/blue] 张牌。"
+    },
+    "WITHERING_PRESENCE": {
+      "id": "WITHERING_PRESENCE",
+      "name": "肃杀之气",
+      "text": "你每打出 [blue]6[/blue] 张牌，将一张[gold]枯竭[/gold]加入你的[gold]手牌[/gold]。"
+    },
+    "WRAITH_FORM": {
+      "id": "WRAITH_FORM",
+      "name": "残影步",
+      "text": "在你的回合开始时，失去 [blue]{amount}[/blue] 点[gold]身法[/gold]。"
+    }
+  },
+  "relics": {
+    "AKABEKO": {
+      "id": "AKABEKO",
+      "name": "红木牛",
+      "text": "每场战斗开始时，获得 [blue]8[/blue] 点[gold]刚猛[/gold]。"
+    },
+    "ALCHEMICAL_COFFER": {
+      "id": "ALCHEMICAL_COFFER",
+      "name": "百宝药匣",
+      "text": "拾取时，获得 [blue]4[/blue] 个装有随机丹药的药槽。"
+    },
+    "AMETHYST_AUBERGINE": {
+      "id": "AMETHYST_AUBERGINE",
+      "name": "紫晶玉茄",
+      "text": "敌人额外掉落 [blue]15[/blue] [gold]银钱[/gold]。"
+    },
+    "ANCHOR": {
+      "id": "ANCHOR",
+      "name": "压舱铁锚",
+      "text": "每场战斗开始时，获得 [blue]10[/blue] 点[gold]架势[/gold]。"
+    },
+    "FAKE_ANCHOR": {
+      "id": "FAKE_ANCHOR",
+      "name": "锈铁锚",
+      "text": "每场战斗开始时，获得 [blue]4[/blue] 点[gold]架势[/gold]。"
+    },
+    "ARCANE_SCROLL": {
+      "id": "ARCANE_SCROLL",
+      "name": "秘传残卷",
+      "text": "拾取时，随机获得一张[gold]罕见牌[/gold]并加入[gold]牌组[/gold]。"
+    },
+    "ARCHAIC_TOOTH": {
+      "id": "ARCHAIC_TOOTH",
+      "name": "古兽牙",
+      "text": "拾取时，将一张初始牌[gold]变化[/gold]为古旧版本。"
+    },
+    "ART_OF_WAR": {
+      "id": "ART_OF_WAR",
+      "name": "孙子残篇",
+      "text": "若你在本回合未打出任何攻击牌，下回合额外获得 [energy:1]。"
+    },
+    "ASTROLABE": {
+      "id": "ASTROLABE",
+      "name": "浑天铜仪",
+      "text": "拾取时，[gold]变化[/gold] [blue]3[/blue] 张牌并将其[gold]升级[/gold]。"
+    },
+    "BAG_OF_MARBLES": {
+      "id": "BAG_OF_MARBLES",
+      "name": "铁蒺藜袋",
+      "text": "每场战斗开始时，对所有敌人施加 [blue]1[/blue] 层[gold]易伤[/gold]。"
+    },
+    "BAG_OF_PREPARATION": {
+      "id": "BAG_OF_PREPARATION",
+      "name": "行军革囊",
+      "text": "每场战斗开始时，额外抽 [blue]2[/blue] 张牌。"
+    },
+    "BEATING_REMNANT": {
+      "id": "BEATING_REMNANT",
+      "name": "护心软甲",
+      "text": "你在单个回合内因对方攻击失去的气血不会超过 [blue]20[/blue] 点。"
+    },
+    "BEAUTIFUL_BRACELET": {
+      "id": "BEAUTIFUL_BRACELET",
+      "name": "缠丝玉镯",
+      "text": "拾取时，选择[gold]牌组[/gold]中的 [blue]3[/blue] 张牌，为其[gold]赋能[/gold][purple]迅捷[/purple] [blue]3[/blue]。"
+    },
+    "BELLOWS": {
+      "id": "BELLOWS",
+      "name": "牛皮风箱",
+      "text": "每场战斗首次抽取的[gold]手牌[/gold]将被[gold]升级[/gold]。"
+    },
+    "BELT_BUCKLE": {
+      "id": "BELT_BUCKLE",
+      "name": "铜铸带扣",
+      "text": "当你没有丹药时，额外拥有 [blue]2[/blue] 点[gold]身法[/gold]。"
+    },
+    "BIG_HAT": {
+      "id": "BIG_HAT",
+      "name": "宽檐竹笠",
+      "text": "每场战斗开始时，随机将 [blue]2[/blue] 张[gold]虚无[/gold]牌加入[gold]手牌[/gold]。"
+    },
+    "BIG_MUSHROOM": {
+      "id": "BIG_MUSHROOM",
+      "name": "千年肉芝",
+      "text": "拾取时，最大气血提升 [blue]20[/blue] 点。每场战斗开始时，少抽 [blue]2[/blue] 张牌。"
+    },
+    "BIIIG_HUG": {
+      "id": "BIIIG_HUG",
+      "name": "焚衣旧钵",
+      "text": "拾取时，从[gold]牌组[/gold]中移除 [blue]4[/blue] 张牌。每当你洗切[gold]抽牌堆[/gold]时，将一张[gold]烟尘[/gold]加入[gold]抽牌堆[/gold]。"
+    },
+    "BING_BONG": {
+      "id": "BING_BONG",
+      "name": "双音铜铃",
+      "text": "每当你将一张牌加入[gold]牌组[/gold]时，额外加入一张同名牌。"
+    },
+    "BLACK_BLOOD": {
+      "id": "BLACK_BLOOD",
+      "name": "乌金丸",
+      "text": "战斗结束时，恢复 [green]12[/green] 点气血。"
+    },
+    "BLACK_STAR": {
+      "id": "BLACK_STAR",
+      "name": "玄铁暗星",
+      "text": "击败[gold]强敌[/gold]时，额外掉落一件旧物。"
+    },
+    "BLESSED_ANTLER": {
+      "id": "BLESSED_ANTLER",
+      "name": "祭祀鹿角",
+      "text": "每回合开始时获得 [energy:1]。每场战斗开始时，将 [blue]3[/blue] 张[gold]晕眩[/gold]洗入[gold]抽牌堆[/gold]。"
+    },
+    "BLOOD_VIAL": {
+      "id": "BLOOD_VIAL",
+      "name": "血竭小瓶",
+      "text": "每场战斗开始时，恢复 [green]2[/green] 点气血。"
+    },
+    "FAKE_BLOOD_VIAL": {
+      "id": "FAKE_BLOOD_VIAL",
+      "name": "掺水药瓶",
+      "text": "每场战斗开始时，恢复 [green]1[/green] 点气血。"
+    },
+    "BLOOD_SOAKED_ROSE": {
+      "id": "BLOOD_SOAKED_ROSE",
+      "name": "泣血干花",
+      "text": "拾取时，将 [blue]1[/blue] 张[red]迷魂[/red]加入[gold]牌组[/gold]。每回合开始时获得 [energy:1]。"
+    },
+    "BONE_FLUTE": {
+      "id": "BONE_FLUTE",
+      "name": "白骨哨",
+      "text": "每当[gold]骨傀[/gold]攻击时，获得 [blue]2[/blue] 点[gold]架势[/gold]。"
+    },
+    "BONE_TEA": {
+      "id": "BONE_TEA",
+      "name": "虎骨煎茶",
+      "text": "下一场战斗开始时，[gold]升级[/gold]你的起始手牌。"
+    },
+    "BOOK_REPAIR_KNIFE": {
+      "id": "BOOK_REPAIR_KNIFE",
+      "name": "修书裁刀",
+      "text": "每当非爪牙敌人死于[gold]绝命[/gold]时，恢复 [green]3[/green] 点气血。"
+    },
+    "BOOK_OF_FIVE_RINGS": {
+      "id": "BOOK_OF_FIVE_RINGS",
+      "name": "五轮武经",
+      "text": "每当你向[gold]牌组[/gold]加入 [blue]5[/blue] 张牌，恢复 [green]20[/green] 点气血。"
+    },
+    "BOOKMARK": {
+      "id": "BOOKMARK",
+      "name": "竹片书签",
+      "text": "每回合结束时，随机使一张[gold]保留[/gold]牌的费用减少 [blue]1[/blue]，直至打出。"
+    },
+    "BOOMING_CONCH": {
+      "id": "BOOMING_CONCH",
+      "name": "开山号角",
+      "text": "[gold]强敌[/gold]战斗开始时，额外抽 [blue]2[/blue] 张牌并获得 [energy:1]。"
+    },
+    "BOUND_PHYLACTERY": {
+      "id": "BOUND_PHYLACTERY",
+      "name": "缚魂木匣",
+      "text": "你的回合开始时，[gold]唤起[/gold] [blue]1[/blue]。"
+    },
+    "BOWLER_HAT": {
+      "id": "BOWLER_HAT",
+      "name": "西洋礼帽",
+      "text": "额外获得 [blue]25%[/blue] 的[gold]银钱[/gold]。"
+    },
+    "BREAD": {
+      "id": "BREAD",
+      "name": "发面干粮",
+      "text": "第一回合开始时，失去 [energy:2]。其余所有回合开始时，获得 [energy:1]。"
+    },
+    "BRILLIANT_SCARF": {
+      "id": "BRILLIANT_SCARF",
+      "name": "云锦长巾",
+      "text": "每回合你从手牌打出的第 [blue]5[/blue] 张牌耗费为0。"
+    },
+    "BRIMSTONE": {
+      "id": "BRIMSTONE",
+      "name": "生硫磺",
+      "text": "你的回合开始时，获得 [blue]2[/blue] 点[gold]劲力[/gold]，所有敌人获得 [blue]1[/blue] 点[gold]劲力[/gold]。"
+    },
+    "BRONZE_SCALES": {
+      "id": "BRONZE_SCALES",
+      "name": "青铜护鳞",
+      "text": "每场战斗开始时，拥有 [blue]3[/blue] 点[gold]反刺[/gold]。"
+    },
+    "BURNING_BLOOD": {
+      "id": "BURNING_BLOOD",
+      "name": "沸血丹",
+      "text": "战斗结束时，恢复 [green]6[/green] 点气血。"
+    },
+    "BURNING_STICKS": {
+      "id": "BURNING_STICKS",
+      "name": "燃香残枝",
+      "text": "每场战斗你首次[gold]消耗[/gold]技能牌时，将一张同名牌加入[gold]手牌[/gold]。"
+    },
+    "BYRDPIP": {
+      "id": "BYRDPIP",
+      "name": "扑击竹简",
+      "text": "记录你已修成扑击身法。拾取时，将牌组中所有[gold]鹰扑拳谱[/gold]转化为[gold]苍鹰扑击[/gold]。"
+    },
+    "CALLING_BELL": {
+      "id": "CALLING_BELL",
+      "name": "悬赏铜铃",
+      "text": "拾取时，获得一张专属[red]恶疾[/red]与 [blue]3[/blue] 件[gold]旧物[/gold]。"
+    },
+    "CANDELABRA": {
+      "id": "CANDELABRA",
+      "name": "三枝烛台",
+      "text": "第 [blue]2[/blue] 回合开始时，获得 [energy:2]。"
+    },
+    "CAPTAINS_WHEEL": {
+      "id": "CAPTAINS_WHEEL",
+      "name": "破损舵轮",
+      "text": "第 [blue]3[/blue] 回合开始时，获得 [blue]18[/blue] 点[gold]架势[/gold]。"
+    },
+    "CAULDRON": {
+      "id": "CAULDRON",
+      "name": "熬药铁釜",
+      "text": "拾取时，熬制 [blue]5[/blue] 份随机丹药。"
+    },
+    "CENTENNIAL_PUZZLE": {
+      "id": "CENTENNIAL_PUZZLE",
+      "name": "九连铜环",
+      "text": "每场战斗你首次失去气血时，抽 [blue]3[/blue] 张牌。"
+    },
+    "CHANDELIER": {
+      "id": "CHANDELIER",
+      "name": "八角宫灯",
+      "text": "第 [blue]3[/blue] 回合开始时，获得 [energy:3]。"
+    },
+    "CHARONS_ASHES": {
+      "id": "CHARONS_ASHES",
+      "name": "淬毒铁砂",
+      "text": "每当你[gold]消耗[/gold]一张牌时，对所有敌人造成 [blue]3[/blue] 点伤害。"
+    },
+    "CHEMICAL_X": {
+      "id": "CHEMICAL_X",
+      "name": "秘制散药",
+      "text": "耗费为 [blue]X[/blue] 的卡牌效果增加 [blue]2[/blue] 次。"
+    },
+    "CHOICES_PARADOX": {
+      "id": "CHOICES_PARADOX",
+      "name": "五岐竹签",
+      "text": "每场战斗开始时，从 [blue]5[/blue] 张随机牌中选 [blue]1[/blue] 张加入[gold]手牌[/gold]，并使其获得[gold]保留[/gold]。"
+    },
+    "CIRCLET": {
+      "id": "CIRCLET",
+      "name": "素铜箍",
+      "text": "只是一枚素铜箍。"
+    },
+    "CLAWS": {
+      "id": "CLAWS",
+      "name": "玄铁指套",
+      "text": "拾取时，将最多 [blue]6[/blue] 张牌[gold]变化[/gold]为[gold]撕扯[/gold]。"
+    },
+    "CLOAK_CLASP": {
+      "id": "CLOAK_CLASP",
+      "name": "披风铜扣",
+      "text": "你的回合结束时，[gold]手牌[/gold]中每有一张牌，获得 [blue]1[/blue] 点[gold]架势[/gold]。"
+    },
+    "CRACKED_CORE": {
+      "id": "CRACKED_CORE",
+      "name": "碎裂铜枢",
+      "text": "每场战斗开始时，[gold]凝练[/gold] [blue]1[/blue] 个[gold]雷霆[/gold]。"
+    },
+    "CROSSBOW": {
+      "id": "CROSSBOW",
+      "name": "袖里手弩",
+      "text": "你的回合开始时，随机将一张[gold]攻击牌[/gold]加入[gold]手牌[/gold]，本回合打出耗费为0。"
+    },
+    "CURSED_PEARL": {
+      "id": "CURSED_PEARL",
+      "name": "凶煞东珠",
+      "text": "拾取时，获得[red]贪念[/red]。获得 [blue]333[/blue] [gold]银钱[/gold]。"
+    },
+    "DARKSTONE_PERIAPT": {
+      "id": "DARKSTONE_PERIAPT",
+      "name": "镇邪黑石",
+      "text": "每当你获得一张[red]恶疾[/red]，最大气血提升 [blue]6[/blue] 点。"
+    },
+    "DATA_DISK": {
+      "id": "DATA_DISK",
+      "name": "刻纹铜盘",
+      "text": "每场战斗开始时，拥有 [blue]1[/blue] 点[gold]专精[/gold]。"
+    },
+    "DAUGHTER_OF_THE_WIND": {
+      "id": "DAUGHTER_OF_THE_WIND",
+      "name": "御风玉佩",
+      "text": "每当你打出攻击牌时，获得 [blue]1[/blue] 点[gold]架势[/gold]。"
+    },
+    "DELICATE_FROND": {
+      "id": "DELICATE_FROND",
+      "name": "幽谷灵草",
+      "text": "每场战斗开始时，用随机丹药填满所有空药槽。"
+    },
+    "DEMON_TONGUE": {
+      "id": "DEMON_TONGUE",
+      "name": "止血药布",
+      "text": "每回合你在自己回合内首次失去气血时，恢复等量的气血。"
+    },
+    "DIAMOND_DIADEM": {
+      "id": "DIAMOND_DIADEM",
+      "name": "嵌钻额饰",
+      "text": "每当你在单回合内打出不超过 [blue]2[/blue] 张牌时，受到的敌人伤害减半。"
+    },
+    "DINGY_RUG": {
+      "id": "DINGY_RUG",
+      "name": "灰扑毡毯",
+      "text": "卡牌奖励现在可能包含无色牌。"
+    },
+    "DISTINGUISHED_CAPE": {
+      "id": "DISTINGUISHED_CAPE",
+      "name": "鸦羽大氅",
+      "text": "拾取时，失去 [blue]9[/blue] 点最大气血。将 [blue]3[/blue] 张[gold]残影[/gold]加入[gold]牌组[/gold]。"
+    },
+    "DIVINE_DESTINY": {
+      "id": "DIVINE_DESTINY",
+      "name": "钦天玉玺",
+      "text": "每场战斗开始时，获得 [star:6]。"
+    },
+    "DIVINE_RIGHT": {
+      "id": "DIVINE_RIGHT",
+      "name": "尚方宝剑",
+      "text": "每场战斗开始时，获得 [star:3]。"
+    },
+    "DOLLYS_MIRROR": {
+      "id": "DOLLYS_MIRROR",
+      "name": "旧铜镜",
+      "text": "拾取时，选择你[gold]牌组[/gold]中的1张牌，额外获得1张其复制品。"
+    },
+    "DRAGON_FRUIT": {
+      "id": "DRAGON_FRUIT",
+      "name": "血竭果",
+      "text": "每当你获得[gold]银两[/gold]时，最大气血提升[blue]1[/blue]点。"
+    },
+    "DREAM_CATCHER": {
+      "id": "DREAM_CATCHER",
+      "name": "安神香囊",
+      "text": "每当你[gold]休整[/gold]时，可向你的[gold]牌组[/gold]中添加1张牌。"
+    },
+    "DRIFTWOOD": {
+      "id": "DRIFTWOOD",
+      "name": "浮木签",
+      "text": "每次卡牌奖励可重掷1次。"
+    },
+    "DUSTY_TOME": {
+      "id": "DUSTY_TOME",
+      "name": "蒙尘残卷",
+      "text": "拾取时，获得1张[gold]古传牌[/gold]。"
+    },
+    "ECTOPLASM": {
+      "id": "ECTOPLASM",
+      "name": "封脉膏",
+      "text": "你无法再获得[gold]银两[/gold]。每回合开始时，获得[energy:1]。"
+    },
+    "ELECTRIC_SHRYMP": {
+      "id": "ELECTRIC_SHRYMP",
+      "name": "蛰伏水蛭",
+      "text": "拾取时，为1张技法牌[gold]淬炼[/gold][purple]贯注[/purple]。"
+    },
+    "EMBER_TEA": {
+      "id": "EMBER_TEA",
+      "name": "烈火茶",
+      "text": "在接下来的[blue]5[/blue]场战斗开始时，获得[blue]2[/blue]点[gold]劲力[/gold]。"
+    },
+    "EMOTION_CHIP": {
+      "id": "EMOTION_CHIP",
+      "name": "悲愤玉佩",
+      "text": "若你在上一回合失去过气血，则在你的回合开始时，触发所有阵眼的被动效果。"
+    },
+    "EMPTY_CAGE": {
+      "id": "EMPTY_CAGE",
+      "name": "空木笼",
+      "text": "拾取时，从你的[gold]牌组[/gold]中移除[blue]2[/blue]张牌。"
+    },
+    "ETERNAL_FEATHER": {
+      "id": "ETERNAL_FEATHER",
+      "name": "苍鹰羽",
+      "text": "你[gold]牌组[/gold]中每有[blue]5[/blue]张牌，每当进入[gold]歇脚处[/gold]时便恢复[green]3[/green]点气血。"
+    },
+    "FENCING_MANUAL": {
+      "id": "FENCING_MANUAL",
+      "name": "剑术图谱",
+      "text": "每场战斗开始时，[gold]锻打[/gold][blue]10[/blue]。"
+    },
+    "FESTIVE_POPPER": {
+      "id": "FESTIVE_POPPER",
+      "name": "响雷炮",
+      "text": "每场战斗开始时，对所有敌人造成[blue]9[/blue]点伤害。"
+    },
+    "FIDDLE": {
+      "id": "FIDDLE",
+      "name": "胡琴",
+      "text": "每回合开始时，额外抽[blue]2[/blue]张牌。在你的回合内，你无法再抽牌。"
+    },
+    "FISHING_ROD": {
+      "id": "FISHING_ROD",
+      "name": "竹钓竿",
+      "text": "每经过[blue]3[/blue]场普通战斗，随机[gold]升级[/gold]你[gold]牌组[/gold]中的1张牌。"
+    },
+    "FORGOTTEN_SOUL": {
+      "id": "FORGOTTEN_SOUL",
+      "name": "旧木牌",
+      "text": "每当你[gold]消耗[/gold]1张牌时，随机对1名敌人造成[blue]1[/blue]点伤害。"
+    },
+    "FRAGRANT_MUSHROOM": {
+      "id": "FRAGRANT_MUSHROOM",
+      "name": "异香菌",
+      "text": "拾取时，失去[blue]15[/blue]点气血，并随机[gold]升级[/gold][blue]2[/blue]张牌。"
+    },
+    "FRESNEL_LENS": {
+      "id": "FRESNEL_LENS",
+      "name": "西洋凸镜",
+      "text": "每当你将1张能获得[gold]架势[/gold]的牌加入[gold]牌组[/gold]时，为其[gold]淬炼[/gold][purple]轻灵[/purple][blue]2[/blue]。"
+    },
+    "FROZEN_EGG": {
+      "id": "FROZEN_EGG",
+      "name": "寒玉髓",
+      "text": "每当你将1张心法牌加入[gold]牌组[/gold]时，将其[gold]升级[/gold]。"
+    },
+    "FUNERARY_MASK": {
+      "id": "FUNERARY_MASK",
+      "name": "殓面布",
+      "text": "每场战斗开始时，将[blue]3[/blue]张[gold]残魂[/gold]洗入你的[gold]抽牌堆[/gold]。"
+    },
+    "FUR_COAT": {
+      "id": "FUR_COAT",
+      "name": "狼皮袄",
+      "text": "拾取时，随机标记[blue]7[/blue]场战斗。这些房间中的敌人只有[blue]1[/blue]点气血。"
+    },
+    "GALACTIC_DUST": {
+      "id": "GALACTIC_DUST",
+      "name": "星砂",
+      "text": "每消耗[blue]10[/blue]点[star:1]，获得[blue]10[/blue]点[gold]架势[/gold]。"
+    },
+    "GAMBLING_CHIP": {
+      "id": "GAMBLING_CHIP",
+      "name": "老千骨牌",
+      "text": "每场战斗开始时，弃置任意数量的牌，随后抽等量的牌。"
+    },
+    "GAME_PIECE": {
+      "id": "GAME_PIECE",
+      "name": "残局棋子",
+      "text": "每当你打出1张心法牌时，抽[blue]1[/blue]张牌。"
+    },
+    "GHOST_SEED": {
+      "id": "GHOST_SEED",
+      "name": "空心莲子",
+      "text": "所有带有「[gold]打击[/gold]」或「[gold]防御[/gold]」标签的基础牌获得[gold]虚无[/gold]。"
+    },
+    "GIRYA": {
+      "id": "GIRYA",
+      "name": "石锁",
+      "text": "你现在可以在[gold]歇脚处[/gold]获得[gold]劲力[/gold]。（最多[blue]3[/blue]次）"
+    },
+    "GLASS_EYE": {
+      "id": "GLASS_EYE",
+      "name": "琉璃义眼",
+      "text": "拾取时，获得[blue]2[/blue]张[gold]普通[/gold]牌、[blue]2[/blue]张[gold]罕见[/gold]牌和[blue]1[/blue]张[gold]稀有[/gold]牌。"
+    },
+    "GLITTER": {
+      "id": "GLITTER",
+      "name": "金粉",
+      "text": "为所有卡牌奖励[gold]淬炼[/gold][purple]炫目[/purple]。"
+    },
+    "GNARLED_HAMMER": {
+      "id": "GNARLED_HAMMER",
+      "name": "盘根铁锤",
+      "text": "拾取时，为至多[blue]3[/blue]张攻击牌[gold]淬炼[/gold][purple]锋锐[/purple][blue]3[/blue]。"
+    },
+    "GOLD_PLATED_CABLES": {
+      "id": "GOLD_PLATED_CABLES",
+      "name": "鎏金铜线",
+      "text": "你最右侧的阵眼额外触发1次被动效果。"
+    },
+    "GOLDEN_COMPASS": {
+      "id": "GOLDEN_COMPASS",
+      "name": "鎏金罗盘",
+      "text": "拾取时，将第[blue]2[/blue][gold]幕[/gold]的地图替换为一条特殊单行路径。"
+    },
+    "GOLDEN_PEARL": {
+      "id": "GOLDEN_PEARL",
+      "name": "金珠",
+      "text": "拾取时，获得[blue]150[/blue][gold]银两[/gold]。"
+    },
+    "GORGET": {
+      "id": "GORGET",
+      "name": "护喉铁甲",
+      "text": "每场战斗开始时，获得[blue]4[/blue]层[gold]铁甲[/gold]。"
+    },
+    "GREMLIN_HORN": {
+      "id": "GREMLIN_HORN",
+      "name": "哨匪号角",
+      "text": "每当有敌人死亡时，获得[energy:1]并抽[blue]1[/blue]张牌。"
+    },
+    "HAND_DRILL": {
+      "id": "HAND_DRILL",
+      "name": "穿甲手钻",
+      "text": "每当你击破敌人的[gold]架势[/gold]时，施加[blue]2[/blue]层[gold]易伤[/gold]。"
+    },
+    "HAPPY_FLOWER": {
+      "id": "HAPPY_FLOWER",
+      "name": "向阳花",
+      "text": "每[blue]3[/blue]个回合，获得[energy:1]。"
+    },
+    "FAKE_HAPPY_FLOWER": {
+      "id": "FAKE_HAPPY_FLOWER",
+      "name": "向阳花？？？",
+      "text": "每[blue]5[/blue]个回合，获得[energy:1]。"
+    },
+    "HEFTY_TABLET": {
+      "id": "HEFTY_TABLET",
+      "name": "沉重石碑",
+      "text": "拾取时，从[blue]3[/blue]张稀有牌中选择[blue]1[/blue]张加入你的[gold]牌组[/gold]，并将[blue]1[/blue]张[red]暗伤[/red]加入你的[gold]牌组[/gold]。"
+    },
+    "HELICAL_DART": {
+      "id": "HELICAL_DART",
+      "name": "螺旋镖",
+      "text": "每当你打出1张[gold]暗器[/gold]时，本回合获得[blue]1[/blue]点[gold]身法[/gold]。"
+    },
+    "HISTORY_COURSE": {
+      "id": "HISTORY_COURSE",
+      "name": "旧档录",
+      "text": "在你的回合开始时，打出你上一张打出的攻击牌或技法牌的复制品。"
+    },
+    "HORN_CLEAT": {
+      "id": "HORN_CLEAT",
+      "name": "牛角栓",
+      "text": "在你的第[blue]2[/blue]回合开始时，获得[blue]14[/blue]点[gold]架势[/gold]。"
+    },
+    "ICE_CREAM": {
+      "id": "ICE_CREAM",
+      "name": "凝气丸",
+      "text": "体力在回合之间不再清空。"
+    },
+    "INFUSED_CORE": {
+      "id": "INFUSED_CORE",
+      "name": "蓄雷枢",
+      "text": "每场战斗开始时，[gold]布设[/gold][blue]3[/blue]个[gold]惊雷[/gold]。[gold]惊雷[/gold]额外造成[blue]1[/blue]点伤害。"
+    },
+    "INTIMIDATING_HELMET": {
+      "id": "INTIMIDATING_HELMET",
+      "name": "狰狞铁盔",
+      "text": "每当你打出耗费[energy:2]或以上的牌时，获得[blue]4[/blue]点[gold]架势[/gold]。"
+    },
+    "IRON_CLUB": {
+      "id": "IRON_CLUB",
+      "name": "铁骨朵",
+      "text": "你每打出[blue]4[/blue]张牌，抽[blue]1[/blue]张牌。"
+    },
+    "IVORY_TILE": {
+      "id": "IVORY_TILE",
+      "name": "牙牌",
+      "text": "每当你打出耗费[energy:3]或以上的牌时，获得[energy:1]。"
+    },
+    "JEWELED_MASK": {
+      "id": "JEWELED_MASK",
+      "name": "嵌宝面具",
+      "text": "每场战斗开始时，从你的[gold]抽牌堆[/gold]中随机将1张心法牌置入[gold]手牌[/gold]。本场战斗中该牌打出不耗体力。"
+    },
+    "JEWELRY_BOX": {
+      "id": "JEWELRY_BOX",
+      "name": "首饰匣",
+      "text": "拾取时，将[blue]1[/blue]张[gold]脱胎换骨[/gold]加入你的[gold]牌组[/gold]。"
+    },
+    "JOSS_PAPER": {
+      "id": "JOSS_PAPER",
+      "name": "冥纸",
+      "text": "你每[gold]消耗[/gold][blue]5[/blue]张牌，抽[blue]1[/blue]张牌。"
+    },
+    "JUZU_BRACELET": {
+      "id": "JUZU_BRACELET",
+      "name": "念珠手串",
+      "text": "在[gold]？[/gold]房间中不再遭遇普通敌人战斗。"
+    },
+    "KALEIDOSCOPE": {
+      "id": "KALEIDOSCOPE",
+      "name": "西洋万花筒",
+      "text": "拾取时，获得[blue]2[/blue]次来自其他流派的卡牌奖励。"
+    },
+    "KIFUDA": {
+      "id": "KIFUDA",
+      "name": "木牌",
+      "text": "拾取时，为至多[blue]3[/blue]张牌[gold]淬炼[/gold][purple]娴熟[/purple]。"
+    },
+    "KUNAI": {
+      "id": "KUNAI",
+      "name": "苦无",
+      "text": "单回合内你每打出[blue]3[/blue]张攻击牌，获得[blue]1[/blue]点[gold]身法[/gold]。"
+    },
+    "KUSARIGAMA": {
+      "id": "KUSARIGAMA",
+      "name": "锁镰",
+      "text": "单回合内你每打出[blue]3[/blue]张攻击牌，随机对1名敌人造成[blue]6[/blue]点伤害。"
+    },
+    "LANTERN": {
+      "id": "LANTERN",
+      "name": "气死风灯",
+      "text": "每场战斗开始时，额外获得[energy:1]。"
+    },
+    "LARGE_CAPSULE": {
+      "id": "LARGE_CAPSULE",
+      "name": "大蜡丸",
+      "text": "拾取时，随机获得[blue]2[/blue]件[gold]旧物[/gold]。向你的[gold]牌组[/gold]中额外添加1张[gold]打击[/gold]和1张[gold]防备[/gold]。"
+    },
+    "LASTING_CANDY": {
+      "id": "LASTING_CANDY",
+      "name": "耐嚼麦芽糖",
+      "text": "每隔一场战斗，你的卡牌奖励中额外增加1张心法牌。"
+    },
+    "LAVA_LAMP": {
+      "id": "LAVA_LAMP",
+      "name": "琉璃火灯",
+      "text": "战斗结束时，若你未受伤害，[gold]升级[/gold]所有卡牌奖励。"
+    },
+    "LAVA_ROCK": {
+      "id": "LAVA_ROCK",
+      "name": "火成岩",
+      "text": "第1幕首领掉落[blue]2[/blue]件[gold]旧物[/gold]。"
+    },
+    "LEAD_PAPERWEIGHT": {
+      "id": "LEAD_PAPERWEIGHT",
+      "name": "铅镇纸",
+      "text": "拾取时，从[blue]2[/blue]张无色牌中选择[blue]1[/blue]张加入你的[gold]牌组[/gold]。"
+    },
+    "LEAFY_POULTICE": {
+      "id": "LEAFY_POULTICE",
+      "name": "草药敷贴",
+      "text": "拾取时，[gold]拆解[/gold]你的[blue]1[/blue]张[gold]打击[/gold]与[blue]1[/blue]张[gold]防备[/gold]，并失去[blue]12[/blue]点最大气血。"
+    },
+    "LEES_WAFFLE": {
+      "id": "LEES_WAFFLE",
+      "name": "李记烘饼",
+      "text": "拾取时，最大气血提升[blue]7[/blue]点，并回满所有气血。"
+    },
+    "FAKE_LEES_WAFFLE": {
+      "id": "FAKE_LEES_WAFFLE",
+      "name": "李记烘饼？？？",
+      "text": "拾取时，恢复[green]10%[/green]的气血。"
+    },
+    "LETTER_OPENER": {
+      "id": "LETTER_OPENER",
+      "name": "裁纸刀",
+      "text": "单回合内你每打出[blue]3[/blue]张技法牌，对所有敌人造成[blue]5[/blue]点伤害。"
+    },
+    "LIZARD_TAIL": {
+      "id": "LIZARD_TAIL",
+      "name": "壁虎断尾",
+      "text": "当你的气血即将降至[blue]0[/blue]时，改为恢复至最大气血的[green]50%[/green]（仅生效一次）。"
+    },
+    "LOOMING_FRUIT": {
+      "id": "LOOMING_FRUIT",
+      "name": "百年老参",
+      "text": "拾取时，将你的最大气血提升31点。"
+    },
+    "LORDS_PARASOL": {
+      "id": "LORDS_PARASOL",
+      "name": "万民伞",
+      "text": "遇到行商时，立即免费获得他出售的所有物品。"
+    },
+    "LOST_COFFER": {
+      "id": "LOST_COFFER",
+      "name": "遗落铁匣",
+      "text": "拾取时，获得1次招式奖励，并获得1瓶随机汤药。"
+    },
+    "LOST_WISP": {
+      "id": "LOST_WISP",
+      "name": "暗藏飞镖",
+      "text": "每当你打出1张心法牌时，对所有敌人造成[blue]8[/blue]点伤害。"
+    },
+    "LUCKY_FYSH": {
+      "id": "LUCKY_FYSH",
+      "name": "招财木鱼",
+      "text": "每当你将一张牌加入牌组，获得15两银子。"
+    },
+    "LUNAR_PASTRY": {
+      "id": "LUNAR_PASTRY",
+      "name": "桂花定胜糕",
+      "text": "在你的回合结束时，获得1点星数。"
+    },
+    "MANGO": {
+      "id": "MANGO",
+      "name": "南疆蜜芒",
+      "text": "拾取时，将你的最大气血提升14点。"
+    },
+    "FAKE_MANGO": {
+      "id": "FAKE_MANGO",
+      "name": "干瘪野芒",
+      "text": "拾取时，将你的最大气血提升3点。"
+    },
+    "MASSIVE_SCROLL": {
+      "id": "MASSIVE_SCROLL",
+      "name": "合击总谱",
+      "text": "拾取时，从3张联手牌中选择1张加入你的牌组。"
+    },
+    "MAW_BANK": {
+      "id": "MAW_BANK",
+      "name": "泥塑扑满",
+      "text": "每当你攀升一层，获得12两银子。在商铺花费任何银子后即失效。"
+    },
+    "MEAL_TICKET": {
+      "id": "MEAL_TICKET",
+      "name": "饭庄竹筹",
+      "text": "每当你进入商铺房间，恢复15点气血。"
+    },
+    "MEAT_CLEAVER": {
+      "id": "MEAT_CLEAVER",
+      "name": "厚背砍刀",
+      "text": "你可以在落脚处生火做饭。"
+    },
+    "MEAT_ON_THE_BONE": {
+      "id": "MEAT_ON_THE_BONE",
+      "name": "带骨熟肉",
+      "text": "战斗结束时，若你的气血等于或低于50%，恢复12点气血。"
+    },
+    "MEMBERSHIP_CARD": {
+      "id": "MEMBERSHIP_CARD",
+      "name": "老字号腰牌",
+      "text": "所有商品价格减免50%。"
+    },
+    "MERCURY_HOURGLASS": {
+      "id": "MERCURY_HOURGLASS",
+      "name": "水银漏壶",
+      "text": "在你的回合开始时，对所有敌人造成3点伤害。"
+    },
+    "METRONOME": {
+      "id": "METRONOME",
+      "name": "打更梆子",
+      "text": "每场战斗中，当你首次凝聚满7个气劲时，对所有敌人造成30点伤害。"
+    },
+    "MINI_REGENT": {
+      "id": "MINI_REGENT",
+      "name": "微缩铁印",
+      "text": "每回合你首次消耗1点星数时，获得1点劲力。"
+    },
+    "MINIATURE_CANNON": {
+      "id": "MINIATURE_CANNON",
+      "name": "袖珍火铳",
+      "text": "已精进的进攻牌额外造成3点伤害。"
+    },
+    "MINIATURE_TENT": {
+      "id": "MINIATURE_TENT",
+      "name": "行军小帐",
+      "text": "在落脚处时，你可以选择任意数量的行动选项。"
+    },
+    "MOLTEN_EGG": {
+      "id": "MOLTEN_EGG",
+      "name": "淬火铁丸",
+      "text": "每当你将一张进攻牌加入牌组，将其精进。"
+    },
+    "MR_STRUGGLES": {
+      "id": "MR_STRUGGLES",
+      "name": "练功木偶",
+      "text": "在你的回合开始时，对所有敌人造成等同于当前回合数的伤害。"
+    },
+    "MUMMIFIED_HAND": {
+      "id": "MUMMIFIED_HAND",
+      "name": "机关铜手",
+      "text": "每当你打出1张心法牌，你[gold]手牌[/gold]中随机1张牌在本回合打出不耗体力。"
+    },
+    "MUSIC_BOX": {
+      "id": "MUSIC_BOX",
+      "name": "西洋八音盒",
+      "text": "每回合你打出的第一张进攻牌，生成一张带有虚无的复制品。"
+    },
+    "MYSTIC_LIGHTER": {
+      "id": "MYSTIC_LIGHTER",
+      "name": "洋火铜匣",
+      "text": "附有加成的进攻牌额外造成9点伤害。"
+    },
+    "NEOWS_BONES": {
+      "id": "NEOWS_BONES",
+      "name": "前朝遗骨",
+      "text": "拾取时，随机获得2件遗老旧物。将1张随机祸患牌加入你的牌组。"
+    },
+    "NEOWS_TALISMAN": {
+      "id": "NEOWS_TALISMAN",
+      "name": "旧朝护符",
+      "text": "拾取时，随机[gold]升级[/gold]你的[blue]1[/blue]张带有「[gold]打击[/gold]」标签的基础牌与[blue]1[/blue]张带有「[gold]防御[/gold]」标签的基础牌。"
+    },
+    "NEOWS_TORMENT": {
+      "id": "NEOWS_TORMENT",
+      "name": "旧朝执念",
+      "text": "拾取时，将1张《悲愤斩》加入你的牌组。"
+    },
+    "NEW_LEAF": {
+      "id": "NEW_LEAF",
+      "name": "新发嫩叶",
+      "text": "拾取时，变化1张牌。"
+    },
+    "NINJA_SCROLL": {
+      "id": "NINJA_SCROLL",
+      "name": "袖箭秘谱",
+      "text": "每场战斗开始时，将3张袖箭加入你的手牌。"
+    },
+    "NUNCHAKU": {
+      "id": "NUNCHAKU",
+      "name": "双节铁棍",
+      "text": "每当你打出10张进攻牌，获得1点体力。"
+    },
+    "NUTRITIOUS_OYSTER": {
+      "id": "NUTRITIOUS_OYSTER",
+      "name": "沿海干蛎",
+      "text": "拾取时，将你的最大气血提升11点。"
+    },
+    "NUTRITIOUS_SOUP": {
+      "id": "NUTRITIOUS_SOUP",
+      "name": "老火药膳",
+      "text": "拾取时，为你牌组中的所有出击附上余烬加成。"
+    },
+    "ODDLY_SMOOTH_STONE": {
+      "id": "ODDLY_SMOOTH_STONE",
+      "name": "圆润鹅卵石",
+      "text": "每场战斗开始时，获得1点身法。"
+    },
+    "OLD_COIN": {
+      "id": "OLD_COIN",
+      "name": "前朝古钱",
+      "text": "拾取时，获得300两银子。"
+    },
+    "ORANGE_DOUGH": {
+      "id": "ORANGE_DOUGH",
+      "name": "陈皮药团",
+      "text": "每场战斗开始时，将2张随机无色牌加入你的手牌。"
+    },
+    "ORICHALCUM": {
+      "id": "ORICHALCUM",
+      "name": "乌金护心镜",
+      "text": "若你在回合结束时没有任何架势，获得6点架势。"
+    },
+    "FAKE_ORICHALCUM": {
+      "id": "FAKE_ORICHALCUM",
+      "name": "生锈护心镜",
+      "text": "若你在回合结束时没有任何架势，获得3点架势。"
+    },
+    "ORNAMENTAL_FAN": {
+      "id": "ORNAMENTAL_FAN",
+      "name": "铁骨折扇",
+      "text": "每当你在同一回合内打出3张进攻牌，获得4点架势。"
+    },
+    "ORRERY": {
+      "id": "ORRERY",
+      "name": "铜铸浑仪",
+      "text": "拾取时，获得5次招式奖励。"
+    },
+    "PAELS_BLOOD": {
+      "id": "PAELS_BLOOD",
+      "name": "邪派余血",
+      "text": "在你的回合开始时，额外抽1张牌。"
+    },
+    "PAELS_CLAW": {
+      "id": "PAELS_CLAW",
+      "name": "铁鹰利爪",
+      "text": "拾取时，为你所有的招架附上粘滞加成。"
+    },
+    "PAELS_EYE": {
+      "id": "PAELS_EYE",
+      "name": "盲眼铜珠",
+      "text": "每场战斗中，当你首次未打出任何牌便结束回合时，消耗你的全部手牌，并额外获得一个回合。"
+    },
+    "PAELS_FLESH": {
+      "id": "PAELS_FLESH",
+      "name": "浸药皮护",
+      "text": "在你的第3回合开始时，以及之后的每个回合开始时，额外获得1点体力。"
+    },
+    "PAELS_GROWTH": {
+      "id": "PAELS_GROWTH",
+      "name": "树瘤印章",
+      "text": "拾取时，为一张牌附上拓印加成。"
+    },
+    "PAELS_HORN": {
+      "id": "PAELS_HORN",
+      "name": "残缺号角",
+      "text": "拾取时，将2张《调息》加入你的牌组。"
+    },
+    "PAELS_LEGION": {
+      "id": "PAELS_LEGION",
+      "name": "护法木牌",
+      "text": "使一张牌获得的架势翻倍，随后沉寂2回合。"
+    },
+    "PAELS_TEARS": {
+      "id": "PAELS_TEARS",
+      "name": "苦胆浊泪",
+      "text": "若你在回合结束时仍有未消耗的体力，下一回合额外获得2点体力。"
+    },
+    "PAELS_TOOTH": {
+      "id": "PAELS_TOOTH",
+      "name": "牙雕骨签",
+      "text": "拾取时，从你的牌组中移除5张牌。每场战斗结束后，随机将其中1张精进后加回牌组。"
+    },
+    "PAELS_WING": {
+      "id": "PAELS_WING",
+      "name": "折羽铜牌",
+      "text": "你可以放弃招式奖励来交接联络。每放弃2次，获得一件旧物。"
+    },
+    "PANDORAS_BOX": {
+      "id": "PANDORAS_BOX",
+      "name": "千机暗匣",
+      "text": "变化你所有的出击与招架。"
+    },
+    "PANTOGRAPH": {
+      "id": "PANTOGRAPH",
+      "name": "铁木画尺",
+      "text": "每场首领战斗开始时，恢复25点气血。"
+    },
+    "PAPER_KRANE": {
+      "id": "PAPER_KRANE",
+      "name": "折纸白鹤",
+      "text": "处于虚弱状态的敌人对你造成的伤害降低40%，而非25%。"
+    },
+    "PAPER_PHROG": {
+      "id": "PAPER_PHROG",
+      "name": "折纸青蛙",
+      "text": "处于易伤状态的敌人受到的伤害提高75%，而非50%。"
+    },
+    "PARRYING_SHIELD": {
+      "id": "PARRYING_SHIELD",
+      "name": "铁钉格盾",
+      "text": "若你在回合结束时至少有10点架势，对一名随机敌人造成6点伤害。"
+    },
+    "PEAR": {
+      "id": "PEAR",
+      "name": "北方秋梨",
+      "text": "拾取时，将你的最大气血提升10点。"
+    },
+    "PEN_NIB": {
+      "id": "PEN_NIB",
+      "name": "狼毫笔尖",
+      "text": "你每打出的第10张进攻牌造成双倍伤害。"
+    },
+    "PENDULUM": {
+      "id": "PENDULUM",
+      "name": "西洋钟摆",
+      "text": "每3个回合，抽1张牌。"
+    },
+    "PERMAFROST": {
+      "id": "PERMAFROST",
+      "name": "千年寒冰",
+      "text": "每场战斗中你首次打出内功牌时，获得7点架势。"
+    },
+    "PETRIFIED_TOAD": {
+      "id": "PETRIFIED_TOAD",
+      "name": "石雕蟾蜍",
+      "text": "每场战斗开始时，获得一块药瓶状石块。"
+    },
+    "PHIAL_HOLSTER": {
+      "id": "PHIAL_HOLSTER",
+      "name": "挂药皮囊",
+      "text": "拾取时，获得1个汤药栏位，并获得2瓶随机汤药。"
+    },
+    "PHILOSOPHERS_STONE": {
+      "id": "PHILOSOPHERS_STONE",
+      "name": "炼丹红石",
+      "text": "每个回合开始时获得1点体力。所有敌人在战斗开始时获得1点劲力。"
+    },
+    "PHYLACTERY_UNBOUND": {
+      "id": "PHYLACTERY_UNBOUND",
+      "name": "解封腰匣",
+      "text": "每场战斗开始时，号令5。在你的回合开始时，号令2。"
+    },
+    "PLANISPHERE": {
+      "id": "PLANISPHERE",
+      "name": "堪舆罗盘",
+      "text": "每当你进入未知房间，恢复5点气血。"
+    },
+    "POCKETWATCH": {
+      "id": "POCKETWATCH",
+      "name": "西洋怀表",
+      "text": "每当你在你的回合中打出3张或更少的牌，在下一回合开始时额外抽3张牌。"
+    },
+    "POLLINOUS_CORE": {
+      "id": "POLLINOUS_CORE",
+      "name": "药粉囊核",
+      "text": "每4个回合，额外抽2张牌。"
+    },
+    "POMANDER": {
+      "id": "POMANDER",
+      "name": "醒神香球",
+      "text": "拾取时，[gold]升级[/gold]一张牌。"
+    },
+    "POTION_BELT": {
+      "id": "POTION_BELT",
+      "name": "药囊腰带",
+      "text": "拾取时，获得[blue]2[/blue]个药水栏位。"
+    },
+    "POWER_CELL": {
+      "id": "POWER_CELL",
+      "name": "机簧匣",
+      "text": "每场战斗开始时，从[gold]抽牌堆[/gold]将[blue]2[/blue]张0费牌放入[gold]手牌[/gold]。"
+    },
+    "PRAYER_WHEEL": {
+      "id": "PRAYER_WHEEL",
+      "name": "转经筒",
+      "text": "普通敌人额外掉落一次卡牌奖励。"
+    },
+    "PRECARIOUS_SHEARS": {
+      "id": "PRECARIOUS_SHEARS",
+      "name": "锈铁铰剪",
+      "text": "拾取时，从[gold]牌组[/gold]中移除[blue]2[/blue]张牌，并失去[blue]16[/blue]点气血。"
+    },
+    "PRECISE_SCISSORS": {
+      "id": "PRECISE_SCISSORS",
+      "name": "精工细剪",
+      "text": "拾取时，从[gold]牌组[/gold]中移除[blue]1[/blue]张牌。"
+    },
+    "PRESERVED_FOG": {
+      "id": "PRESERVED_FOG",
+      "name": "封烟瓷瓶",
+      "text": "拾取时，从[gold]牌组[/gold]中移除[blue]3[/blue]张牌。将[red]妄念[/red]加入[gold]牌组[/gold]。"
+    },
+    "PRISMATIC_GEM": {
+      "id": "PRISMATIC_GEM",
+      "name": "五色琉璃",
+      "text": "每回合开始时获得[energy:1]。卡牌奖励现在包含其他流派的牌。"
+    },
+    "PUMPKIN_CANDLE": {
+      "id": "PUMPKIN_CANDLE",
+      "name": "风灯残烛",
+      "text": "每回合开始时获得[energy:1]。[blue]5[/blue]场战斗后熄灭。可在[gold]歇脚处[/gold][gold]续火[/gold]。"
+    },
+    "PUNCH_DAGGER": {
+      "id": "PUNCH_DAGGER",
+      "name": "手刺",
+      "text": "拾取时，为一张攻击牌[gold]淬炼[/gold][purple]借势[/purple][blue]5[/blue]。"
+    },
+    "RADIANT_PEARL": {
+      "id": "RADIANT_PEARL",
+      "name": "夜明珠",
+      "text": "每场战斗开始时，将[blue]1[/blue]张[gold]微光[/gold]加入[gold]手牌[/gold]。"
+    },
+    "RAINBOW_RING": {
+      "id": "RAINBOW_RING",
+      "name": "七宝指环",
+      "text": "每回合首次打出攻击牌、技法牌和内功牌时，获得[blue]1[/blue]点[gold]劲力[/gold]和[blue]1[/blue]点[gold]身法[/gold]。"
+    },
+    "RAZOR_TOOTH": {
+      "id": "RAZOR_TOOTH",
+      "name": "磨刃狼牙",
+      "text": "每当你打出一张攻击牌或技法牌时，在本场战斗剩余时间内将其[gold]升级[/gold]。"
+    },
+    "RED_MASK": {
+      "id": "RED_MASK",
+      "name": "朱漆面具",
+      "text": "每场战斗开始时，对所有敌人施加[blue]1[/blue]层[gold]虚弱[/gold]。"
+    },
+    "RED_SKULL": {
+      "id": "RED_SKULL",
+      "name": "血沁骨雕",
+      "text": "当你的气血不高于[blue]50%[/blue]时，额外拥有[blue]3[/blue]点[gold]劲力[/gold]。"
+    },
+    "REGAL_PILLOW": {
+      "id": "REGAL_PILLOW",
+      "name": "织锦软枕",
+      "text": "每当你[gold]休整[/gold]时，额外恢复[blue]15[/blue]点气血。"
+    },
+    "REGALITE": {
+      "id": "REGALITE",
+      "name": "官窑瓷片",
+      "text": "每当你衍生一张牌时，获得[blue]2[/blue]点[gold]架势[/gold]。"
+    },
+    "REPTILE_TRINKET": {
+      "id": "REPTILE_TRINKET",
+      "name": "盘蛇佩",
+      "text": "每当你使用一瓶药水时，本回合获得[blue]3[/blue]点[gold]劲力[/gold]。"
+    },
+    "RING_OF_THE_DRAKE": {
+      "id": "RING_OF_THE_DRAKE",
+      "name": "蟠龙扳指",
+      "text": "在前[blue]3[/blue]个回合开始时，额外抽[blue]2[/blue]张牌。"
+    },
+    "RING_OF_THE_SNAKE": {
+      "id": "RING_OF_THE_SNAKE",
+      "name": "灵蛇扳指",
+      "text": "每场战斗开始时，额外抽[blue]2[/blue]张牌。"
+    },
+    "RINGING_TRIANGLE": {
+      "id": "RINGING_TRIANGLE",
+      "name": "清音铜磬",
+      "text": "在战斗的第一回合[gold]保留[/gold]你的[gold]手牌[/gold]。"
+    },
+    "RIPPLE_BASIN": {
+      "id": "RIPPLE_BASIN",
+      "name": "止水铜盆",
+      "text": "如果你在自己的回合内未打出任何攻击牌，获得[blue]4[/blue]点[gold]架势[/gold]。"
+    },
+    "ROYAL_POISON": {
+      "id": "ROYAL_POISON",
+      "name": "宫廷鸩酒",
+      "text": "每场战斗开始时，失去[blue]4[/blue]点气血。"
+    },
+    "ROYAL_STAMP": {
+      "id": "ROYAL_STAMP",
+      "name": "御用宝印",
+      "text": "拾取时，选择[gold]牌组[/gold]中的一张攻击牌或技法牌，为其[gold]淬炼[/gold][purple]钦定[/purple]。"
+    },
+    "RUINED_HELMET": {
+      "id": "RUINED_HELMET",
+      "name": "残破铁盔",
+      "text": "每场战斗你首次获得[gold]劲力[/gold]时，获得量翻倍。"
+    },
+    "RUNIC_CAPACITOR": {
+      "id": "RUNIC_CAPACITOR",
+      "name": "九窍铜炉",
+      "text": "每场战斗开始时，额外获得[blue]3[/blue]个[gold]气旋栏位[/gold]。"
+    },
+    "RUNIC_PYRAMID": {
+      "id": "RUNIC_PYRAMID",
+      "name": "定心方印",
+      "text": "你的回合结束时，不再弃掉[gold]手牌[/gold]。"
+    },
+    "SAI": {
+      "id": "SAI",
+      "name": "铁尺",
+      "text": "你的回合开始时，获得[blue]7[/blue]点[gold]架势[/gold]。"
+    },
+    "SAND_CASTLE": {
+      "id": "SAND_CASTLE",
+      "name": "聚沙盘",
+      "text": "拾取时，随机[gold]升级[/gold][blue]6[/blue]张牌。"
+    },
+    "SCREAMING_FLAGON": {
+      "id": "SCREAMING_FLAGON",
+      "name": "响簧酒壶",
+      "text": "如果你在回合结束时[gold]手牌[/gold]中没有牌，对所有敌人造成[blue]20[/blue]点伤害。"
+    },
+    "SCROLL_BOXES": {
+      "id": "SCROLL_BOXES",
+      "name": "秘籍木匣",
+      "text": "拾取时，从[blue]2[/blue]套牌包中选择[blue]1[/blue]套加入你的[gold]牌组[/gold]。"
+    },
+    "SEA_GLASS": {
+      "id": "SEA_GLASS",
+      "name": "磨水琉璃",
+      "text": "检视另一名角色的[blue]15[/blue]张牌。选择其中任意数量的牌加入你的[gold]牌组[/gold]。"
+    },
+    "SEAL_OF_GOLD": {
+      "id": "SEAL_OF_GOLD",
+      "name": "赤金印",
+      "text": "你的回合开始时，消耗[blue]5[/blue]枚[gold]铜钱[/gold]以获得[energy:1]。"
+    },
+    "SELF_FORMING_CLAY": {
+      "id": "SELF_FORMING_CLAY",
+      "name": "绵里护衬",
+      "text": "每当你在战斗中失去气血时，下一回合获得[blue]3[/blue]点[gold]架势[/gold]。"
+    },
+    "SERE_TALON": {
+      "id": "SERE_TALON",
+      "name": "枯鹰爪",
+      "text": "拾取时，将[blue]2[/blue]张随机[red]灾殃[/red]和[blue]3[/blue]张[purple]祈愿[/purple]加入你的[gold]牌组[/gold]。"
+    },
+    "SHOVEL": {
+      "id": "SHOVEL",
+      "name": "掘土铁铲",
+      "text": "你现在可以在[gold]歇脚处[/gold]挖掘，以获得一件随机[gold]旧物[/gold]。"
+    },
+    "SHURIKEN": {
+      "id": "SHURIKEN",
+      "name": "飞镖",
+      "text": "每当你在单回合内打出[blue]3[/blue]张攻击牌时，获得[blue]1[/blue]点[gold]劲力[/gold]。"
+    },
+    "SIGNET_RING": {
+      "id": "SIGNET_RING",
+      "name": "掌柜印戒",
+      "text": "拾取时，获得[blue]999[/blue]枚[gold]铜钱[/gold]。"
+    },
+    "SILKEN_TRESS": {
+      "id": "SILKEN_TRESS",
+      "name": "青丝结",
+      "text": "拾取时，失去所有[gold]铜钱[/gold]。为下一次卡牌奖励中的所有牌[gold]淬炼[/gold][purple]锦绣[/purple]。"
+    },
+    "SILVER_CRUCIBLE": {
+      "id": "SILVER_CRUCIBLE",
+      "name": "炼银坩埚",
+      "text": "你接下来见到的前[blue]3[/blue]次卡牌奖励均为已[gold]升级[/gold]。你打开的第一个木箱是[red]空的[/red]。"
+    },
+    "SLING_OF_COURAGE": {
+      "id": "SLING_OF_COURAGE",
+      "name": "破阵飞石",
+      "text": "每场[gold]强敌[/gold]战斗开始时，获得[blue]2[/blue]点[gold]劲力[/gold]。"
+    },
+    "SMALL_CAPSULE": {
+      "id": "SMALL_CAPSULE",
+      "name": "蜡丸",
+      "text": "拾取时，获得一件随机[gold]旧物[/gold]。"
+    },
+    "SNECKO_EYE": {
+      "id": "SNECKO_EYE",
+      "name": "异蛇瞳",
+      "text": "你的回合开始时，额外抽[blue]2[/blue]张牌。每场战斗开始时处于[red]错乱[/red]状态。"
+    },
+    "FAKE_SNECKO_EYE": {
+      "id": "FAKE_SNECKO_EYE",
+      "name": "异蛇瞳？？？",
+      "text": "每场战斗开始时处于[red]错乱[/red]状态。"
+    },
+    "SNECKO_SKULL": {
+      "id": "SNECKO_SKULL",
+      "name": "蝮蛇骨",
+      "text": "每当你施加[gold]毒[/gold]时，额外施加[blue]1[/blue]层[gold]毒[/gold]。"
+    },
+    "SOZU": {
+      "id": "SOZU",
+      "name": "添水竹筒",
+      "text": "每回合开始时获得[energy:1]。你不再能获得药水。"
+    },
+    "SPARKLING_ROUGE": {
+      "id": "SPARKLING_ROUGE",
+      "name": "金粉胭脂",
+      "text": "在你的第[blue]3[/blue]回合开始时，获得[blue]1[/blue]点[gold]劲力[/gold]和[blue]1[/blue]点[gold]身法[/gold]。"
+    },
+    "SPIKED_GAUNTLETS": {
+      "id": "SPIKED_GAUNTLETS",
+      "name": "狼牙护手",
+      "text": "每回合开始时获得[energy:1]。内功牌的消耗增加[blue]1[/blue]点[energy:1]。"
+    },
+    "STONE_CALENDAR": {
+      "id": "STONE_CALENDAR",
+      "name": "延时火雷",
+      "text": "在第[blue]7[/blue]回合结束时，对所有敌人造成[blue]52[/blue]点伤害。"
+    },
+    "STONE_CRACKER": {
+      "id": "STONE_CRACKER",
+      "name": "开山铁锤",
+      "text": "每场战斗开始时，在本场战斗剩余时间内随机[gold]升级[/gold][gold]抽牌堆[/gold]中的[blue]2[/blue]张牌。"
+    },
+    "STONE_HUMIDIFIER": {
+      "id": "STONE_HUMIDIFIER",
+      "name": "石制香炉",
+      "text": "每当你在[gold]歇脚处[/gold][gold]休整[/gold]时，最大气血提高[blue]5[/blue]点。"
+    },
+    "STORYBOOK": {
+      "id": "STORYBOOK",
+      "name": "旧话本",
+      "text": "拾取时，将[blue]1[/blue]张[gold]燎原之火[/gold]加入你的[gold]牌组[/gold]。"
+    },
+    "STRAWBERRY": {
+      "id": "STRAWBERRY",
+      "name": "山莓",
+      "text": "拾取时，最大气血提高[blue]7[/blue]点。"
+    },
+    "STRIKE_DUMMY": {
+      "id": "STRIKE_DUMMY",
+      "name": "练功木人",
+      "text": "名称包含“击”的牌额外造成[blue]3[/blue]点伤害。"
+    },
+    "FAKE_STRIKE_DUMMY": {
+      "id": "FAKE_STRIKE_DUMMY",
+      "name": "练功木人？？？",
+      "text": "名称包含“击”的牌额外造成[blue]1[/blue]点伤害。"
+    },
+    "STURDY_CLAMP": {
+      "id": "STURDY_CLAMP",
+      "name": "铁木夹具",
+      "text": "最多有[blue]10[/blue]点[gold]架势[/gold]会在回合间保留。"
+    },
+    "SWORD_OF_JADE": {
+      "id": "SWORD_OF_JADE",
+      "name": "翠玉剑",
+      "text": "每场战斗开始时拥有[blue]3[/blue]点[gold]劲力[/gold]。"
+    },
+    "SWORD_OF_STONE": {
+      "id": "SWORD_OF_STONE",
+      "name": "未开刃剑",
+      "text": "击败[blue]5[/blue]名[gold]强敌[/gold]后，改换为一件强力[gold]旧物[/gold]。"
+    },
+    "SYMBIOTIC_VIRUS": {
+      "id": "SYMBIOTIC_VIRUS",
+      "name": "同心蛊",
+      "text": "每场战斗开始时，[gold]凝聚[/gold][blue]1[/blue]个[gold]阴煞[/gold]。"
+    },
+    "TANXS_WHISTLE": {
+      "id": "TANXS_WHISTLE",
+      "name": "响哨",
+      "text": "拾取时，将[blue]1[/blue]张[gold]呼哨[/gold]加入你的[gold]牌组[/gold]。"
+    },
+    "TEA_OF_DISCOURTESY": {
+      "id": "TEA_OF_DISCOURTESY",
+      "name": "蒙汗粗茶",
+      "text": "下一场战斗开始时，将[blue]2[/blue]张[gold]晕眩[/gold]洗入你的[gold]抽牌堆[/gold]。"
+    },
+    "THE_ABACUS": {
+      "id": "THE_ABACUS",
+      "name": "铁算盘",
+      "text": "每当你洗切[gold]抽牌堆[/gold]时，获得[blue]6[/blue]点[gold]架势[/gold]。"
+    },
+    "THE_BOOT": {
+      "id": "THE_BOOT",
+      "name": "铁头快靴",
+      "text": "每当你将要造成[blue]4[/blue]点或更少未被格挡的攻击伤害时，将其提升至[blue]5[/blue]点。"
+    },
+    "CHOSEN_CHEESE": {
+      "id": "CHOSEN_CHEESE",
+      "name": "陈年奶干",
+      "text": "战斗结束时，获得[blue]1[/blue]点最大气血。"
+    },
+    "THE_COURIER": {
+      "id": "THE_COURIER",
+      "name": "跑街脚夫",
+      "text": "行商的卡牌、旧物或药水不再售罄，且所有售价降低[blue]20%[/blue]。"
+    },
+    "FAKE_MERCHANTS_RUG": {
+      "id": "FAKE_MERCHANTS_RUG",
+      "name": "破旧摊布",
+      "text": "拙劣的仿品。没有任何效果。"
+    },
+    "THROWING_AXE": {
+      "id": "THROWING_AXE",
+      "name": "脱手飞斧",
+      "text": "每场战斗你打出的第一张牌会额外打出一次。"
+    },
+    "TINGSHA": {
+      "id": "TINGSHA",
+      "name": "铜碰铃",
+      "text": "在你的回合内，每当你弃牌时，每弃掉一张牌就对一名随机敌人造成3点伤害。"
+    },
+    "TINY_MAILBOX": {
+      "id": "TINY_MAILBOX",
+      "name": "暗桩木匣",
+      "text": "每当你休整时，获得2瓶随机药剂。"
+    },
+    "TOASTY_MITTENS": {
+      "id": "TOASTY_MITTENS",
+      "name": "炭火棉套",
+      "text": "在你的回合开始时，消耗抽牌堆顶的牌，获得1点劲力。"
+    },
+    "TOOLBOX": {
+      "id": "TOOLBOX",
+      "name": "百宝木箱",
+      "text": "每场战斗开始时，从3张随机无色牌中选择1张加入手牌。"
+    },
+    "TOUCH_OF_OROBAS": {
+      "id": "TOUCH_OF_OROBAS",
+      "name": "秘传改易",
+      "text": "拾起时，将你的初始旧物替换为远古版本。"
+    },
+    "TOUGH_BANDAGES": {
+      "id": "TOUGH_BANDAGES",
+      "name": "粗麻绷带",
+      "text": "在你的回合内，每当你弃掉一张牌时，获得3点架势。"
+    },
+    "TOXIC_EGG": {
+      "id": "TOXIC_EGG",
+      "name": "浸药石胆",
+      "text": "每当你将一张技能牌加入牌组时，将其升级。"
+    },
+    "TOY_BOX": {
+      "id": "TOY_BOX",
+      "name": "封蜡木匣",
+      "text": "拾起时，获得4件封蜡旧物。每经过3场战斗，你最左侧的封蜡旧物会到期失落。"
+    },
+    "TRI_BOOMERANG": {
+      "id": "TRI_BOOMERANG",
+      "name": "三刃飞镰",
+      "text": "选择你牌组中的3张攻击牌，为其附加本能。"
+    },
+    "TUNGSTEN_ROD": {
+      "id": "TUNGSTEN_ROD",
+      "name": "护心铁条",
+      "text": "每当你受到来自对方攻击的未格挡伤害时，每次少受1点。"
+    },
+    "TUNING_FORK": {
+      "id": "TUNING_FORK",
+      "name": "定音铁叉",
+      "text": "每当你打出10张技能牌时，获得7点架势。"
+    },
+    "TWISTED_FUNNEL": {
+      "id": "TWISTED_FUNNEL",
+      "name": "曲颈漏斗",
+      "text": "每场战斗开始时，对所有敌人施加4层毒。"
+    },
+    "UNCEASING_TOP": {
+      "id": "UNCEASING_TOP",
+      "name": "不息铁陀",
+      "text": "在你的回合内，每当你手牌中没有牌时，抽一张牌。"
+    },
+    "UNDYING_SIGIL": {
+      "id": "UNDYING_SIGIL",
+      "name": "镇命铜牌",
+      "text": "死劫层数不低于其气血的敌人造成的伤害减少50%。"
+    },
+    "UNSETTLING_LAMP": {
+      "id": "UNSETTLING_LAMP",
+      "name": "惨绿风灯",
+      "text": "每场战斗中，你第一次打出对敌人施加负面状态的牌时，其效果翻倍。"
+    },
+    "VAJRA": {
+      "id": "VAJRA",
+      "name": "金刚杵",
+      "text": "每场战斗开始时具有1点劲力。"
+    },
+    "VAMBRACE": {
+      "id": "VAMBRACE",
+      "name": "铁护臂",
+      "text": "每场战斗中，你第一次从卡牌中获得架势时，获得的数值翻倍。"
+    },
+    "VELVET_CHOKER": {
+      "id": "VELVET_CHOKER",
+      "name": "束颈丝带",
+      "text": "每个回合开始时获得1点体力。你每回合最多只能打出6张牌。"
+    },
+    "VENERABLE_TEA_SET": {
+      "id": "VENERABLE_TEA_SET",
+      "name": "陈年茶具",
+      "text": "每当你进入歇脚处时，下一场战斗开始时额外获得2点体力。"
+    },
+    "FAKE_VENERABLE_TEA_SET": {
+      "id": "FAKE_VENERABLE_TEA_SET",
+      "name": "粗劣茶具",
+      "text": "每当你进入歇脚处时，下一场战斗开始时额外获得1点体力。"
+    },
+    "VERY_HOT_COCOA": {
+      "id": "VERY_HOT_COCOA",
+      "name": "滚烫浓茶",
+      "text": "每场战斗开始时额外获得4点体力。"
+    },
+    "VEXING_PUZZLEBOX": {
+      "id": "VEXING_PUZZLEBOX",
+      "name": "机巧鲁班锁",
+      "text": "每场战斗开始时，将一张随机牌加入手牌。该牌在本回合打出不消耗体力。"
+    },
+    "VITRUVIAN_MINION": {
+      "id": "VITRUVIAN_MINION",
+      "name": "随从图谱",
+      "text": "名称或效果中含有“随从”的牌造成双倍伤害并获得双倍架势。"
+    },
+    "WAR_HAMMER": {
+      "id": "WAR_HAMMER",
+      "name": "八棱重锤",
+      "text": "每当你击杀一名头目时，随机升级4张牌。"
+    },
+    "WAR_PAINT": {
+      "id": "WAR_PAINT",
+      "name": "演武油彩",
+      "text": "拾起时，随机升级2张技能牌。"
+    },
+    "WHETSTONE": {
+      "id": "WHETSTONE",
+      "name": "磨刀石",
+      "text": "拾起时，随机升级2张攻击牌。"
+    },
+    "WHISPERING_EARRING": {
+      "id": "WHISPERING_EARRING",
+      "name": "暗记耳坠",
+      "text": "每个回合开始时获得1点体力。你的第一个回合将按既定路数自动出牌。"
+    },
+    "WHITE_BEAST_STATUE": {
+      "id": "WHITE_BEAST_STATUE",
+      "name": "白兽石雕",
+      "text": "战斗奖励中必定出现药剂。"
+    },
+    "WHITE_STAR": {
+      "id": "WHITE_STAR",
+      "name": "白铁暗星",
+      "text": "头目额外掉落一次罕见卡牌奖励。"
+    },
+    "WING_CHARM": {
+      "id": "WING_CHARM",
+      "name": "雁翎挂坠",
+      "text": "每次卡牌奖励中都有一张随机牌附加迅捷1。"
+    },
+    "WINGED_BOOTS": {
+      "id": "WINGED_BOOTS",
+      "name": "飞毛快靴",
+      "text": "选择下一处前往的地点时，你可以无视路线限制，共可使用3次。"
+    },
+    "WONGO_CUSTOMER_APPRECIATION_BADGE": {
+      "id": "WONGO_CUSTOMER_APPRECIATION_BADGE",
+      "name": "万国商行腰牌",
+      "text": "没有任何效果。"
+    },
+    "WONGOS_MYSTERY_TICKET": {
+      "id": "WONGOS_MYSTERY_TICKET",
+      "name": "万国商行暗票",
+      "text": "经过5场战斗后，获得3件随机旧物。"
+    },
+    "YUMMY_COOKIE": {
+      "id": "YUMMY_COOKIE",
+      "name": "演武札记",
+      "text": "拾起时，升级4张牌。"
+    }
+  },
+  "ui": {
+    "title": "江湖残卷",
+    "subtitle": "自城门缉捕始，历驿道围堵，至总署官衙。刀客硬闯与短兵潜行共赴三程，各凭本事挣命突围。",
+    "ancientTitle": "暗桩接应",
+    "ancientIntro": "前路未明，旧识在暗桩备下了三种接应手段。你只能择一取用，若涉凶险代价皆已在侧列明。",
+    "ancientDone": "接应已毕，暗桩掩上木门，不留痕迹。",
+    "rewardTitle": "搜检缴获",
+    "cardRewardTitle": "临阵所得",
+    "mapLead": "前路岔道与相连据点已标于舆图。强敌坐镇处虽有重利，亦伴随死伤之险；择路而行，生机全凭临阵决断，步步皆无胜算把握。",
+    "eventFallback": "此处暂未见异动，前路尚可通行。",
+    "resultTitle": "卷宗结案",
+    "defeatTitle": "缉拿归案",
+    "styles": [
+      {
+        "id": "ironclad",
+        "name": "吹命刀",
+        "description": "曾为北地镖师，习外门硬功，持重刃正面对敌。初始80点气血、10张基础牌，随身携一件起始旧物，每场恶战得胜后可调息恢复6点气血。"
+      },
+      {
+        "id": "silent",
+        "name": "下三滥",
+        "description": "出身市井暗巷，擅寸铁与药粉，借取舍周旋换取先机。初始70点气血、12张基础牌，随身携一件起始旧物，每场交手首回合可额外摸取2张牌。"
+      }
+    ],
+    "branches": [
+      {
+        "id": "ironclad",
+        "acts": [
+          "城门贴出海捕公文，昔日镖局走水留下的旧案终被翻出，门洞内外已有兵丁拉网查验。你裹紧包袱，握紧沉重单刀借夜色逼近城门。耳畔偶闻零星枪声，巡防营的步勇正在合围，唯有劈开城门哨卡，方能挣出第一道防线。",
+          "踏上官驿大道，沿途急递铺皆已戒严，快马传递着你这旧年镖师的形貌特征。官府调集了悍勇与洋枪手在险要茶亭设伏，拉栓装填之声隐约可闻。你无处藏身，只能仗着一口硬气与厚背刀正面迎击。",
+          "前方便是统管缉捕的总署官衙。高处望楼有枪手借火光瞄准，衙门前刀盾手列阵死守，整个官府缉捕体系的幕后主使便在堂内。要想活命，唯有硬闯官署辕门，将这盘死局彻底劈碎。"
+        ]
+      },
+      {
+        "id": "silent",
+        "acts": [
+          "县衙快班倾巢而出，暗巷旧账被彻底清算，城门内外与护城河畔皆被火把照亮。你摸出袖中短刃与药囊，借城墙阴影贴地潜行。不远处传来兵丁拉栓装填的脆响，必须赶在城门合围彻底收紧前，用冷刃划开一道无声的缺口。",
+          "官道沿线驿站悬起红灯，熟悉市井路数的捕快带着善使洋枪的教习一路尾随，借着泥泞痕迹步步紧逼。你不断丢弃带血的杂物混淆视听，在荒废马店与驿道林木间折返，伺机用淬毒寸铁料理落单的追兵。",
+          "道路尽头便是统管缉捕的总署官衙，拒马重重，枪手在院墙垛口后屏息瞄准。一切搜捕公文皆自此地发出，避无可避。你扣紧最后几包药粉，贴着官署墙根死角潜入内堂，准备与掌印官做最后清算。"
+        ]
+      }
+    ],
+    "nemesisLead": "原本驻守要冲的头目已被撤换，取而代之的是与你结怨已久的宿敌。此人同样听命于官署缉捕体系，如今亲自率众在此设伏拦截，誓要将你就地格杀。",
+    "victory": "三程跋涉终破重围，强敌败下阵来，官府缉拿的铁网总算撕开一道缺口。散落的协缉公文随风翻卷，衙门的规制虽未消散，今夜却已留你不住。你略作喘息，趁夜再度踏上逃亡之路。",
+    "defeat": "沿途折损终至极限，残存心力已然耗尽。风尘漫过旧日行迹，这番苦苦周旋，终究在此断了去路。",
+    "eventPages": {
+      "ABYSSAL_BATHS:later": {
+        "body": "几轮石锁提举、木桩硬闯下来，筋骨虽愈发强健，气血却已翻涌吃紧，再练下去难免暗伤加身。",
+        "options": {
+          "0": {
+            "name": "继续加练",
+            "text": "继续苦练；气血上限+2（当前气血也+2），随后会受伤。继续加练时伤势会加重。"
+          },
+          "1": {
+            "name": "收势离开",
+            "text": "退出；不会治疗。"
+          }
+        }
+      },
+      "TABLET_OF_TRUTH:later": {
+        "body": "残碑上的拳谱图解已辨出几分，每一页皆需耗费心血方能参透；若要继续强行揣摩，代价将愈发沉重。",
+        "options": {
+          "0": {
+            "name": "继续钻研",
+            "text": "继续；失去{cost}气血上限，随机精进1张牌。全程至多钻研4次，第4次后只能结束；成本大于等于上限会死亡。"
+          },
+          "1": {
+            "name": "就此作罢",
+            "text": "放弃；不再治疗。"
+          }
+        }
+      },
+      "DENSE_VEGETATION:later": {
+        "body": "刚在密林中歇过一口气，四周枯枝忽响，埋伏多时的追兵已围拢过来。",
+        "options": {
+          "0": {
+            "name": "拔刃迎敌",
+            "text": "进入战斗"
+          }
+        }
+      },
+      "PUNCH_OFF:later": {
+        "body": "既然当众应下了这场比试，对方便已拉开架势，今日唯有一战。",
+        "options": {
+          "0": {
+            "name": "上前交手",
+            "text": "进入战斗"
+          }
+        }
+      },
+      "THE_LANTERN_KEY:later": {
+        "body": "你执意将这把铜钥留在身上，暗处的护卫立刻横刃拦住了去路。",
+        "options": {
+          "0": {
+            "name": "夺路迎战",
+            "text": "进入战斗；获胜后才可得钥匙牌。"
+          }
+        }
+      },
+      "ROUND_TEA_PARTY:later": {
+        "body": "方才茶席上翻脸动武，虽趁乱摸走了一件器物，自己也在混战中挂了彩。",
+        "options": {
+          "0": {
+            "name": "裹伤取物",
+            "text": "动手会受伤，获得1件旧物。"
+          }
+        }
+      },
+      "DOLL_ROOM:later": {
+        "body": "苦候良久并付出了代价，暗格终于开启，几件旧物陈列在前，可择一取用。",
+        "options": {}
+      },
+      "WAR_HISTORIAN_REPY:later": {
+        "body": "第一道门锁已开，你手中尚存一把备用钥匙，正好能开启余下的木箱。",
+        "options": {
+          "1": {
+            "name": "再开余箱",
+            "text": "消耗另一把钥匙，打开余下箱子；结算获得物品。"
+          }
+        }
+      },
+      "ENDLESS_CONVEYOR:later": {
+        "body": "伙计撤去残羹，又在木案上端来了一道新菜。",
+        "options": {
+          "0": {
+            "name": "买下此菜",
+            "text": "支付40铜钱，取当前一份。效果另由界面列出。"
+          },
+          "1": {
+            "name": "起身离席",
+            "text": "离开，不再精进牌。"
+          }
+        }
+      },
+      "TRIAL:1": {
+        "body": "堂下被铁链押上来一名行商，正战战兢兢地等候发落。",
+        "options": {
+          "0": {
+            "name": "断其有罪",
+            "text": "判有罪：获得“懊悔”负担牌和2件旧物。"
+          },
+          "1": {
+            "name": "赦其无罪",
+            "text": "判无罪：获得“羞惭”负担牌，选择精进2张牌。"
+          }
+        }
+      },
+      "TRIAL:2": {
+        "body": "这次被押上堂的是一名衣饰华贵的当地权贵，仍自强装镇定。",
+        "options": {
+          "0": {
+            "name": "断其有罪",
+            "text": "判有罪：恢复10气血。"
+          },
+          "1": {
+            "name": "赦其无罪",
+            "text": "判无罪：获得“懊悔”负担牌和300铜钱。"
+          }
+        }
+      },
+      "TRIAL:3": {
+        "body": "差役推上来一名衣衫褴褛的无名百姓，浑身发抖，连话也说不利索。",
+        "options": {
+          "0": {
+            "name": "断其有罪",
+            "text": "判有罪：获得“疑虑”负担牌，连续两次选取招式奖励。"
+          },
+          "1": {
+            "name": "赦其无罪",
+            "text": "判无罪：获得“疑虑”负担牌，选择将2张牌替换为随机牌。"
+          }
+        }
+      },
+      "TRIAL:4": {
+        "body": "你拒绝代人断案，堂侧的刀斧手顿时逼上前来，作势作最后威逼。",
+        "options": {
+          "0": {
+            "name": "勉强接下",
+            "text": "接受审问职责，继续。"
+          },
+          "1": {
+            "name": "抗拒到底",
+            "text": "坚持拒绝：会立即结束本局并判负。"
+          }
+        }
+      },
+      "TINKER_TIME:1": {
+        "body": "桌案上摆着两类机关构件，先择定一类，以立新招式的根基。",
+        "options": {}
+      },
+      "TINKER_TIME:2": {
+        "body": "根基已定，再从两项改造手法中择一加装，即可制成这张组合牌。",
+        "options": {}
+      }
+    },
+    "restTraining": "演练鹰扑",
+    "restClone": "复修招式",
+    "reserveLabel": "备药额度",
+    "reserveDetails": "每场战斗开战准备完毕后，初始额度等于当时的药栏容量。战中通过招式或药剂额外获取药剂时共用此额度，每成功获得1件扣减1点，耗尽后本战不再以此法获得；弃置药剂、本战扩充药栏或重复出牌均不补充额度。所得药剂战后正常保留；若受禁止获得药剂的效果限制，该禁令优先。",
+    "infernoPendingLabel": "待发次数",
+    "memberLabel": "成员编号",
+    "strikeTag": "打击",
+    "defendTag": "防御",
+    "waitLabel": "候补：{amount}回合",
+    "selections": {
+      "DiscardToDrawPileTop": {
+        "title": "置入抽牌堆顶",
+        "lead": "从弃牌堆中选择1张牌，放到抽牌堆顶部。",
+        "confirm": "确认置顶",
+        "choiceLabel": "招式",
+        "skipLabel": null
+      },
+      "ExhaustFromHand": {
+        "title": "消耗手牌",
+        "lead": "从手牌中选择1张牌消耗。",
+        "confirm": "确认消耗",
+        "choiceLabel": "招式",
+        "skipLabel": null
+      },
+      "ExhaustFromHandThenDraw": {
+        "title": "消耗手牌并抽牌",
+        "lead": "从手牌中选择1张牌消耗，随后抽{amount}张牌。",
+        "confirm": "确认消耗",
+        "choiceLabel": "招式",
+        "skipLabel": null
+      },
+      "DrawPileToHand": {
+        "title": "从抽牌堆取牌",
+        "lead": "从抽牌堆中选择1张牌加入手牌。",
+        "confirm": "收入手牌",
+        "choiceLabel": "招式",
+        "skipLabel": null
+      },
+      "HandToDrawPileTop": {
+        "title": "将手牌置顶",
+        "lead": "从手牌中选择1张牌，放到抽牌堆顶部。",
+        "confirm": "确认置顶",
+        "choiceLabel": "招式",
+        "skipLabel": null
+      },
+      "ExhaustFromHandRepeated": {
+        "title": "消耗手牌",
+        "lead": "从手牌中选择卡牌消耗（还可选择{amount}张，可提前结束）。",
+        "confirm": "确认消耗",
+        "choiceLabel": "招式",
+        "skipLabel": "停止消耗"
+      },
+      "GeneratedCardToHand": {
+        "title": "择一招式入手",
+        "lead": "从衍生牌中选择1张加入手牌。",
+        "confirm": "收入手牌",
+        "choiceLabel": "招式",
+        "skipLabel": null
+      },
+      "CurseOfKnowledge": {
+        "title": "承受代价",
+        "lead": "必须择一承受其施加的状态（不获得卡牌，不可跳过）。",
+        "confirm": "承受代价",
+        "choiceLabel": "负担",
+        "skipLabel": null
+      },
+      "DiscardFromHandRepeated": {
+        "title": "弃置手牌",
+        "lead": "必须再从手牌中弃掉{amount}张牌。",
+        "confirm": "确认弃牌",
+        "choiceLabel": "招式",
+        "skipLabel": null
+      },
+      "MarkHandCardSly": {
+        "title": "赋予巧变",
+        "lead": "选择手牌中的1张技能牌，使其在本回合获得“巧变”（被弃掉时自动打出）。",
+        "confirm": "确认赋予",
+        "choiceLabel": "招式",
+        "skipLabel": null
+      },
+      "QueueHandCardCopies": {
+        "title": "预备下回合复制",
+        "lead": "选择1张手牌留于手中，下回合开始时获得{amount}张该牌的复制品。",
+        "confirm": "确认选择",
+        "choiceLabel": "招式",
+        "skipLabel": null
+      },
+      "RetainForNextTurn": {
+        "title": "保留手牌至下回合",
+        "lead": "选择手牌保留至下回合（最多还可保留{amount}张，可提前结束）。",
+        "confirm": "确认保留",
+        "choiceLabel": "招式",
+        "skipLabel": "停止保留"
+      },
+      "DiscardToHand": {
+        "title": "从弃牌堆取回",
+        "lead": "从弃牌堆中选择1张牌取回手牌。",
+        "confirm": "取回手牌",
+        "choiceLabel": "招式",
+        "skipLabel": null
+      },
+      "DiscardAnyThenDraw": {
+        "title": "弃牌并抽等量牌",
+        "lead": "从手牌中选择任意张牌弃置，停止后抽等量的牌。",
+        "confirm": "确认弃牌",
+        "choiceLabel": "招式",
+        "skipLabel": "停止并抽牌"
+      },
+      "UpgradeInHand": {
+        "title": "精进手牌",
+        "lead": "选择1张手牌，在本场战斗中精进。",
+        "confirm": "确认精进",
+        "choiceLabel": "招式",
+        "skipLabel": null
+      },
+      "TransfigureInHand": {
+        "title": "改易手牌",
+        "lead": "选择1张手牌，本场战斗中其耗费增加1（非X费牌），且打出时额外生效一次。",
+        "confirm": "确认改易",
+        "choiceLabel": "招式",
+        "skipLabel": null
+      },
+      "AutoPlaySkillThrice": {
+        "title": "连发三次技能",
+        "lead": "选择手牌中的1张技能牌，立即自动打出3次。",
+        "confirm": "立即打出",
+        "choiceLabel": "招式",
+        "skipLabel": null
+      },
+      "CloneColorlessInHand": {
+        "title": "复制无色手牌",
+        "lead": "选择手牌中的1张无色牌，将1张复制品加入手牌。",
+        "confirm": "确认复制",
+        "choiceLabel": "招式",
+        "skipLabel": null
+      },
+      "DualWield": {
+        "title": "复制攻击或能力牌",
+        "lead": "选择手牌中的1张攻击牌或能力牌，将{amount}张本场战斗内的复制品加入手牌。",
+        "confirm": "确认复制",
+        "choiceLabel": "招式",
+        "skipLabel": null
+      },
+      "PotionFreeInHand": {
+        "title": "手牌本场免费",
+        "lead": "选择1张手牌，使其在本场战斗中耗费变为0。",
+        "confirm": "确认选择",
+        "choiceLabel": "招式",
+        "skipLabel": null
+      },
+      "PotionDiscardToHand": {
+        "title": "取回弃牌且本回免费",
+        "lead": "从弃牌堆中选择1张牌取回手牌，该牌在本回合耗费变为0。",
+        "confirm": "取回手牌",
+        "choiceLabel": "招式",
+        "skipLabel": null
+      }
+    },
+    "rewardEntryDescription": "任选一招，也可不收",
+    "rewardEntryConfirm": "查看招式",
+    "cardRewardSkipLabel": "本次不收"
+  },
+  "license": "The MIT License (MIT)\n\nCopyright (c) 2024 The Complete Contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.\n"
+}

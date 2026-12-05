@@ -1,0 +1,13 @@
+ 
+
+
+#reference-event-prose,#reference-result-prose,#reference-scene-prose.map-prose,#reference-scene-controls .ancient-effect,#reference-scene-prose.reward-prose{font-weight:600}
+#reference-event-prose{color:#291f16}
+#reference-result-prose,#reference-result-prose p{color:#2b2118}
+#reference-result-prose .result-deed{color:#3e3021}
+#reference-result-prose .result-facts p{color:#5c2b20}
+#reference-scene-prose.map-prose{color:#33271b}
+#reference-scene-controls .ancient-effect{color:#2b2017}
+.result-choice,.result-good h3{font-family:'KGame Song',serif;font-weight:700}
+.story-stage-prose,.story-stage-effects{font-family:'KGame Song',serif;font-weight:600}
+#reference-story-stage button{font-family:'KGame Song',serif;font-weight:700}

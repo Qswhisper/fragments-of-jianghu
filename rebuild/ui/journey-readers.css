@@ -1,0 +1,45 @@
+ 
+
+
+
+
+
+
+
+html.reader-zoomed #reader.pause-root,html.reader-zoomed #reader.subpage-reading,html.reader-zoomed #reader.onboarding-reading,html.reader-zoomed #reader.potion-reading{zoom:var(--reader-zoom)}
+html.reader-zoomed[data-kgame-product] dialog#reader.pause-root{width:min(540px,calc((100vw - 32px)/var(--reader-zoom)));max-height:calc((100dvh - 32px)/var(--reader-zoom))}
+html.reader-zoomed #reader.subpage-reading,html.reader-zoomed #reader.onboarding-reading{width:min(960px,calc(86vw/var(--reader-zoom)))!important;max-width:calc(86vw/var(--reader-zoom))!important;max-height:calc(82vh/var(--reader-zoom))!important}
+html.reader-zoomed #reader.subpage-reading #reader-body,html.reader-zoomed #reader.onboarding-reading #reader-body{max-height:calc(82vh/var(--reader-zoom) - 100px)!important}
+html.reader-zoomed dialog#reader.potion-reading{width:min(810px,calc((100vw - 32px)/var(--reader-zoom)));max-height:calc((100dvh - 32px)/var(--reader-zoom))}
+
+/* The menu's relic entry carries the count. */
+html[data-kgame-product] #reader.pause-root .pause-belongings .pause-count{margin-left:.35em;font:600 .62em/1 'KGame Song',serif;color:#a99b80;letter-spacing:.04em}
+
+/* The relic page. */
+/* A fixed, inset dialog stretches to the window; the relic page fits what it holds (a short list early in a run). */
+#reader.relic-reading{--metal:#d6c7a6;height:fit-content!important}
+#reader.relic-reading .relic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:0 28px}
+#reader.relic-reading .relic-entry{display:grid;grid-template-columns:78px minmax(0,1fr);gap:14px;align-items:start;padding:13px 2px 15px;border-bottom:1px solid #a38b5a24}
+#reader.relic-reading .relic-icon{width:78px;height:78px;display:grid;place-items:center;font:400 34px/1 'KGame Ink',serif;color:var(--metal)}
+#reader.relic-reading .relic-icon img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 3px #000c)}
+#reader.relic-reading .relic-text{min-width:0}
+#reader.relic-reading .relic-text h3{margin:3px 0 5px;font:700 21px/1.35 'KGame Song',serif;color:var(--metal);letter-spacing:.04em}
+#reader.relic-reading .relic-text h3 small{margin-left:.65em;font:600 13px/1 'KGame Song',serif;color:var(--metal);opacity:.72;letter-spacing:.1em;white-space:nowrap}
+#reader.relic-reading .relic-text p{margin:0;font:600 16px/1.7 'KGame Song',serif;color:#d9cdb5;text-align:justify}
+#reader.relic-reading .relic-count{display:block;margin-top:6px;font:600 14px/1.4 'KGame Sans',sans-serif;color:#c7ad78}
+#reader.relic-reading .relic-empty{margin:18px 2px;font:600 17px/1.7 'KGame Song',serif;color:#bfb196}
+#reader.relic-reading .tone-starter{--metal:#d6c7a6}
+#reader.relic-reading .tone-common{--metal:#bcbfc0}
+#reader.relic-reading .tone-uncommon{--metal:#d4a669}
+#reader.relic-reading .tone-rare{--metal:#efcc6c}
+#reader.relic-reading .tone-shop{--metal:#c8b089}
+#reader.relic-reading .tone-event{--metal:#d99777}
+#reader.relic-reading .tone-ancient{--metal:#e9be5e}
+@media(max-height:500px){
+ #reader.relic-reading .relic-grid{grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:0 22px}
+ #reader.relic-reading .relic-entry{grid-template-columns:66px minmax(0,1fr);gap:12px;padding:9px 2px 11px}
+ #reader.relic-reading .relic-icon{width:66px;height:66px;font-size:30px}
+ #reader.relic-reading .relic-text h3{font-size:19px;margin:1px 0 3px}
+ #reader.relic-reading .relic-text p{font-size:15px;line-height:1.6}
+ #reader.relic-reading .relic-count{font-size:13px;margin-top:3px}
+}

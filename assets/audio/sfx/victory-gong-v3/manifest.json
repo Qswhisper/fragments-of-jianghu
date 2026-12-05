@@ -1,0 +1,113 @@
+{
+  "id": "victory-gong-v3",
+  "version": "1.0.21",
+  "sourceResearch": "art/recorded-gong-search-20261026-05979446/research.json",
+  "newGenerationCalls": 0,
+  "newCredits": 0,
+  "newPurchases": 0,
+  "assets": [
+    {
+      "role": "ordinary",
+      "file": "assets/audio/sfx/victory-gong-v3/ordinary.wav",
+      "sha256": "304bcc8185f0ff82fa5db46dd3a61876465c608e34d2f03815bf829ea68acbf0",
+      "sourceId": "vcsl-gong2",
+      "source": "art/recorded-gong-search-20261026-05979446/originals/vcsl-gong2.mp3",
+      "sourceSHA256": "8a65dabf483886d7609136eff6c7b1be7939b0d610824a5625b8bde558f23a6f",
+      "sourcePage": "https://github.com/sgossner/VCSL/tree/sfz/Idiophones/Struck%20Idiophones/Gong%202",
+      "author": "Versilian Studios LLC / VCSL",
+      "license": "CC0-1.0",
+      "durationSeconds": 2.1,
+      "trimStartMs": 60,
+      "fadeStartSeconds": 0.8,
+      "fadeDurationSeconds": 1.3,
+      "fadeCurve": "cos(pi/2*t)^2, continuous first derivative at both ends",
+      "constantGain": 0.9030249060507931,
+      "runtimeVolume": 0.4,
+      "truePeakDb": -4.000109668723223,
+      "defaultPeakDb": -16.780671994204504,
+      "last100msRMSDb": -70.28688562454457,
+      "finalSample": 2.88735117241192e-35,
+      "processing": "Decode48k mono,leading silence trim,1ms edge,raised-cosine tail and constant gain. No EQ,pitch shift,compression,synth/AI layer or further generation.",
+      "active": true
+    },
+    {
+      "role": "gate",
+      "file": "assets/audio/sfx/victory-gong-v3/gate.wav",
+      "sha256": "970030964320f33d7507b81ba29d23d80302b70a73a75fda66b5b18a0e66d533",
+      "sourceId": "vcsl-gong2",
+      "source": "art/recorded-gong-search-20261026-05979446/originals/vcsl-gong2.mp3",
+      "sourceSHA256": "8a65dabf483886d7609136eff6c7b1be7939b0d610824a5625b8bde558f23a6f",
+      "sourcePage": "https://github.com/sgossner/VCSL/tree/sfz/Idiophones/Struck%20Idiophones/Gong%202",
+      "author": "Versilian Studios LLC / VCSL",
+      "license": "CC0-1.0",
+      "durationSeconds": 2.8,
+      "trimStartMs": 60,
+      "fadeStartSeconds": 1.05,
+      "fadeDurationSeconds": 1.7499999999999998,
+      "fadeCurve": "cos(pi/2*t)^2, continuous first derivative at both ends",
+      "constantGain": 0.9030249060507931,
+      "runtimeVolume": 0.46,
+      "truePeakDb": -4.000109668723223,
+      "defaultPeakDb": -15.56671518713227,
+      "last100msRMSDb": -76.31347054371234,
+      "finalSample": 9.191708150748995e-35,
+      "processing": "Decode48k mono,leading silence trim,1ms edge,raised-cosine tail and constant gain. No EQ,pitch shift,compression,synth/AI layer or further generation.",
+      "active": true
+    },
+    {
+      "role": "opening",
+      "file": "assets/audio/sfx/victory-gong-v3/opening.wav",
+      "sha256": "ae6f2699f9398482f978f19aa7c5a5d0dd16548e328f0ab1cbfc9dfe467c413a",
+      "sourceId": "bsb-1485",
+      "source": "art/recorded-gong-search-20261026-05979446/originals/bsb-1485.mp3",
+      "sourceSHA256": "799968deef4f4fbdb78efe359fa475a9d9730ae6a61e2c4b1497947ad5c238f3",
+      "sourcePage": "https://bigsoundbank.com/gong-very-strong-s1485.html",
+      "author": "Joseph SARDIN",
+      "license": "CC0-1.0",
+      "durationSeconds": 1.5,
+      "trimStartMs": 90,
+      "fadeStartSeconds": 0.55,
+      "fadeDurationSeconds": 0.95,
+      "fadeCurve": "cos(pi/2*t)^2, continuous first derivative at both ends",
+      "constantGain": 0.5550550681622591,
+      "runtimeVolume": 0.28,
+      "truePeakDb": -4.999953855728273,
+      "defaultPeakDb": -20.878555380924418,
+      "last100msRMSDb": -65.01723498563987,
+      "finalSample": -3.5240582969139295e-34,
+      "processing": "Decode48k mono,leading silence trim,1ms edge,raised-cosine tail and constant gain. No EQ,pitch shift,compression,synth/AI layer or further generation.",
+      "active": false
+    }
+  ],
+  "licenses": [
+    {
+      "file": "licenses/CC0-1.0.html",
+      "sha256": "b43732f4c1463b087cf10d4daf8d8766514b2bf8f21bc5ef50905f95be227726"
+    },
+    {
+      "file": "licenses/BigSoundBank-license.html",
+      "sha256": "bb9b3492c4a1b11039ae22ace5a69f80026e78ae4619866eb417e47ac7771f7d"
+    },
+    {
+      "file": "licenses/VCSL-README.md",
+      "sha256": "51fbe4f45edddb0585c656064eb93f9d984f932b12ace38a971ffad0d784fa7d"
+    }
+  ],
+  "focusProfiles": {
+    "victory": {
+      "music": 0.62,
+      "ambience": 0.35,
+      "newUI": 0.45
+    },
+    "otherResultsUnchanged": {
+      "music": 0.78,
+      "ambience": 0.55,
+      "newUI": 0.55
+    }
+  },
+  "focusLifecycle": "Real playback Promise opens focus; natural end/error/eviction/pause/mute closes it. No fixed focus timer.",
+  "activeRoles": [
+    "ordinary",
+    "gate"
+  ]
+}

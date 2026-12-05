@@ -288,7 +288,8 @@ G.scenes = G.scenes || {};
   function getBrowseCardBoxes(layout) {
     if (G.render.journeyRedesign && window.KGAME_MOBILE) {
       var page = G.main?.getState().shop?.browsePage || 0;
-      return [0,1,2,3,4].map(function(i){var slot=i-page*3,hidden=slot<0||slot>2;return {x:hidden?-10000:64+slot*268,y:230+[0,8,-3][Math.max(0,Math.min(2,slot))],width:242,height:360,rotation:hidden?0:[-.016,.012,-.01][slot],hidden: hidden,priceOffsetY:6,priceWidth:242,priceHeight:34};});
+ 
+      return [0,1,2,3,4].map(function(i){var slot=i-page*3,hidden=slot<0||slot>2;return {x:hidden?-10000:79+slot*264,y:246+[0,6,-2][Math.max(0,Math.min(2,slot))],width:220,height:327,rotation:hidden?0:[-.016,.012,-.01][slot],hidden: hidden,priceOffsetY:6,priceWidth:220,priceHeight:34};});
     }
     if (G.render.journeyRedesign) return [0,1,2,3,4].map(function (i) {
       return {x:64+i*166,y:[316,340,322,345,326][i],width:146,height:224,rotation:[-.045,.025,-.015,.04,-.03][i],scale:1,priceOffsetY:8,priceWidth:146,priceHeight:38};

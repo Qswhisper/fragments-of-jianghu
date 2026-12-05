@@ -1,0 +1,1524 @@
+{
+  "date": "2026-11-13",
+  "tool": "Built-in image_gen.imagegen only; selected output bytes copied unchanged. Original references and failed/superseded requests retained.",
+  "scope": "Four-class S7C correction expansion. No rule, text, balance, pool, save, public identity or signature changes.",
+  "records": [
+    {
+      "id": 9,
+      "key": "AGGRESSION",
+      "class": "ironclad",
+      "name": "凶性毕露",
+      "path": "assets/cards/s7c-repair-20261113-c1/9-aggression.png",
+      "sourcePath": "local-production-source:aggression.png",
+      "sha256": "a957b6ca9218ad1e403c17c62243077d135f912f6ad5b91a3db7e2b6d1448729",
+      "bytes": 853882,
+      "requestFile": "local-production-source:README.md",
+      "references": null,
+      "mappedCardIds": [
+        9,
+        175,
+        262
+      ]
+    },
+    {
+      "id": 13,
+      "key": "ANGER",
+      "class": "ironclad",
+      "name": "怒火中烧",
+      "path": "assets/cards/s7c-repair-20261113-c1/13-anger.png",
+      "sourcePath": "local-production-source:anger.png",
+      "sha256": "aa30fa73af3de8ea7cf423b8a58153dd3cfa2d7382ab206282ba6cba0c9385d8",
+      "bytes": 757378,
+      "requestFile": "local-production-source:README.md",
+      "references": null,
+      "mappedCardIds": [
+        13,
+        141,
+        273,
+        334,
+        404,
+        493,
+        519,
+        546
+      ]
+    },
+    {
+      "id": 414,
+      "key": "SECOND_WIND",
+      "class": "ironclad",
+      "name": "换气",
+      "path": "assets/cards/s7c-repair-20261113-c1/414-second_wind.png",
+      "sourcePath": "local-production-source:second-wind.png",
+      "sha256": "72e3eb3e43a1ede4f5fe594ede6d2b10dc0ed69d89844a67c73214fbcb4ea321",
+      "bytes": 824619,
+      "requestFile": "local-production-source:README.md",
+      "references": null,
+      "mappedCardIds": [
+        119,
+        414
+      ]
+    },
+    {
+      "id": 465,
+      "key": "STOMP",
+      "class": "ironclad",
+      "name": "震脚",
+      "path": "assets/cards/s7c-repair-20261113-c1/465-stomp.png",
+      "sourcePath": "local-production-source:465-stomp.png",
+      "sha256": "af697ab1b5ec24a28dafea22a8240a8e025897f9012f799a2a3abdd4fb66e735",
+      "bytes": 948798,
+      "requestFile": "local-production-source:requests-families.json",
+      "references": [
+        "assets/cards/blade_sacrifice_technique_20260401_v8.png",
+        "assets/cards/blade_quick_cut_technique_20260330_v5.png",
+        "assets/cards/blade_gut_technique_20260331_v6.png",
+        "assets/cards/blade_hidden_edge_technique_20260401_v8.png"
+      ],
+      "mappedCardIds": [
+        155,
+        465
+      ]
+    },
+    {
+      "id": 185,
+      "key": "FEEL_NO_PAIN",
+      "class": "ironclad",
+      "name": "筋骨麻木",
+      "path": "assets/cards/s7c-repair-20261113-c1/185-feel_no_pain.png",
+      "sourcePath": "local-production-source:feel-no-pain.png",
+      "sha256": "380461eaec2f9c06f152029e56a28ec25011e157d111cd9a34c3f401d6e564f5",
+      "bytes": 906034,
+      "requestFile": "local-production-source:README.md",
+      "references": null,
+      "mappedCardIds": [
+        46,
+        95,
+        113,
+        131,
+        174,
+        185,
+        378,
+        525
+      ]
+    },
+    {
+      "id": 486,
+      "key": "SWORD_BOOMERANG",
+      "class": "ironclad",
+      "name": "回旋飞刃",
+      "path": "assets/cards/s7c-repair-20261113-c1/486-sword_boomerang.png",
+      "sourcePath": "local-production-source:486-sword_boomerang.png",
+      "sha256": "d89d3e57f598ba649e6253205cffe6594c0b757c03aa07f6ee6d8231343d877b",
+      "bytes": 965755,
+      "requestFile": "local-production-source:requests-families.json",
+      "references": [
+        "assets/cards/blade_gut_technique_20260331_v6.png",
+        "assets/cards/blade_quick_cut_technique_20260330_v5.png",
+        "assets/cards/blade_sacrifice_technique_20260401_v8.png",
+        "assets/cards/blade_hidden_edge_technique_20260401_v8.png"
+      ],
+      "mappedCardIds": [
+        99,
+        188,
+        486,
+        494
+      ]
+    },
+    {
+      "id": 364,
+      "key": "PRIMAL_FORCE",
+      "class": "ironclad",
+      "name": "返璞归真",
+      "path": "assets/cards/s7c-repair-20261113-c1/364-primal_force.png",
+      "sourcePath": "local-production-source:364-primal_force.png",
+      "sha256": "fb1a0afd34565bdcfdb80c565445939aae936a1c6e489008e5517538f3b0dd4f",
+      "bytes": 877618,
+      "requestFile": "local-production-source:requests-families.json",
+      "references": [
+        "assets/cards/blade_hidden_edge_technique_20260401_v8.png",
+        "assets/cards/blade_quick_cut_technique_20260330_v5.png",
+        "assets/cards/blade_gut_technique_20260331_v6.png",
+        "assets/cards/blade_sacrifice_technique_20260401_v8.png"
+      ],
+      "mappedCardIds": [
+        364
+      ]
+    },
+    {
+      "id": 47,
+      "key": "BLUDGEON",
+      "class": "ironclad",
+      "name": "千斤重锤",
+      "path": "assets/cards/s7c-repair-20261113-c1/47-bludgeon.png",
+      "sourcePath": "local-production-source:47-bludgeon.png",
+      "sha256": "f3d6d5f63fd49ac1854dd53ffb52715f98ab2b0136075a66b95e531c3c4d7636",
+      "bytes": 1226477,
+      "requestFile": "local-production-source:requests-families.json",
+      "references": [
+        "assets/cards/iron_monument_hammer_technique_20260331_v6.png",
+        "assets/cards/blade_quick_cut_technique_20260330_v5.png",
+        "assets/cards/blade_gut_technique_20260331_v6.png",
+        "assets/cards/blade_sacrifice_technique_20260401_v8.png",
+        "assets/cards/blade_hidden_edge_technique_20260401_v8.png"
+      ],
+      "mappedCardIds": [
+        30,
+        47,
+        295,
+        505
+      ]
+    },
+    {
+      "id": 69,
+      "key": "BURNING_PACT",
+      "class": "ironclad",
+      "name": "弃繁就简",
+      "path": "assets/cards/s7c-repair-20261113-c1/69-burning_pact.png",
+      "sourcePath": "local-production-source:burning-pact.png",
+      "sha256": "5852e5545e8dcc852903505baf70a2ec8adba73f622412a1a5fc774250c8a363",
+      "bytes": 736443,
+      "requestFile": "local-production-source:README.md",
+      "references": null,
+      "mappedCardIds": [
+        69
+      ]
+    },
+    {
+      "id": 205,
+      "key": "FORGOTTEN_RITUAL",
+      "class": "ironclad",
+      "name": "吐纳旧法",
+      "path": "assets/cards/s7c-repair-20261113-c1/205-forgotten_ritual.png",
+      "sourcePath": "local-production-source:forgotten-ritual.png",
+      "sha256": "23417c91fdd9f877a4a2e19c6b12bd9ff3a163777e0b5485b1bb874b19ce8e88",
+      "bytes": 993182,
+      "requestFile": "local-production-source:README.md",
+      "references": null,
+      "mappedCardIds": [
+        205,
+        328,
+        374
+      ]
+    },
+    {
+      "id": 466,
+      "key": "STONE_ARMOR",
+      "class": "ironclad",
+      "name": "铁片护身",
+      "path": "assets/cards/s7c-repair-20261113-c1/466-stone_armor.png",
+      "sourcePath": "local-production-source:466-stone_armor.png",
+      "sha256": "293dcadab45b5a9d171ce8ec4c610ceb61eb2372a779bcf2dd0b860e49b33fb5",
+      "bytes": 1099289,
+      "requestFile": "local-production-source:requests-families.json",
+      "references": [
+        "assets/cards/blade_hidden_edge_technique_20260401_v8.png",
+        "assets/cards/blade_quick_cut_technique_20260330_v5.png",
+        "assets/cards/blade_gut_technique_20260331_v6.png",
+        "assets/cards/blade_sacrifice_technique_20260401_v8.png"
+      ],
+      "mappedCardIds": [
+        29,
+        261,
+        466
+      ]
+    },
+    {
+      "id": 45,
+      "key": "BLOODLETTING",
+      "class": "ironclad",
+      "name": "刺穴放血",
+      "path": "assets/cards/s7c-repair-20261113-c1/45-bloodletting.png",
+      "sourcePath": "local-production-source:45-bloodletting-object-r2.png",
+      "sha256": "1bf4aff6b94da369c1b90a292bb84faf111c89d7048bb10617ff8565cf4177d1",
+      "bytes": 1048655,
+      "requestFile": "local-production-source:requests-additional.json",
+      "references": [
+        "assets/cards/blade_hidden_edge_technique_20260401_v8.png",
+        "assets/cards/blade_quick_cut_technique_20260330_v5.png",
+        "assets/cards/blade_gut_technique_20260331_v6.png",
+        "assets/cards/blade_sacrifice_technique_20260401_v8.png"
+      ],
+      "mappedCardIds": [
+        45,
+        332
+      ]
+    },
+    {
+      "id": 58,
+      "key": "BRAND",
+      "class": "ironclad",
+      "name": "火烙催劲",
+      "path": "assets/cards/s7c-repair-20261113-c1/58-brand.png",
+      "sourcePath": "local-production-source:58-brand-object-r2.png",
+      "sha256": "f6a14035741ee2d8a391530d55fdce0e414f261912f61fdfcd850b977b8883f2",
+      "bytes": 856947,
+      "requestFile": "local-production-source:requests-additional.json",
+      "references": [
+        "assets/cards/blade_gut_technique_20260331_v6.png",
+        "assets/cards/blade_quick_cut_technique_20260330_v5.png",
+        "assets/cards/blade_sacrifice_technique_20260401_v8.png",
+        "assets/cards/blade_hidden_edge_technique_20260401_v8.png"
+      ],
+      "mappedCardIds": [
+        58
+      ]
+    },
+    {
+      "id": 529,
+      "key": "UPPERCUT",
+      "class": "ironclad",
+      "name": "冲天炮",
+      "path": "assets/cards/s7c-repair-20261113-c1/529-uppercut.png",
+      "sourcePath": "local-production-source:529-uppercut.png",
+      "sha256": "532158241f6a2becc58920ff053f58582bc96777d11a7fb5630357729205f641",
+      "bytes": 766691,
+      "requestFile": "local-production-source:requests-families.json",
+      "references": [
+        "assets/cards/blade_sacrifice_technique_20260401_v8.png",
+        "assets/cards/blade_quick_cut_technique_20260330_v5.png",
+        "assets/cards/blade_gut_technique_20260331_v6.png",
+        "assets/cards/blade_hidden_edge_technique_20260401_v8.png"
+      ],
+      "mappedCardIds": [
+        189,
+        313,
+        421,
+        454,
+        526,
+        529
+      ]
+    },
+    {
+      "id": 50,
+      "key": "BODY_SLAM",
+      "class": "ironclad",
+      "name": "铁山靠",
+      "path": "assets/cards/s7c-repair-20261113-c1/50-body_slam-r2.png",
+      "sourcePath": "local-production-source:50-body_slam-r2.png",
+      "sha256": "fee2062947c84cc1d9d25895be3e2d3d1c18f40cbafb2796449e72a60a79f0cb",
+      "bytes": 1136261,
+      "requestFile": "local-production-source:requests-readable-r2.json",
+      "references": [
+        "local-production-source:50-body_slam.png",
+        "assets/cards/blade_sacrifice_technique_20260401_v8.png"
+      ],
+      "mappedCardIds": [
+        50
+      ],
+      "inheritedStyleReferences": [
+        "assets/cards/blade_sacrifice_technique_20260401_v8.png",
+        "assets/cards/blade_quick_cut_technique_20260330_v5.png",
+        "assets/cards/blade_gut_technique_20260331_v6.png",
+        "assets/cards/blade_hidden_edge_technique_20260401_v8.png"
+      ],
+      "referenceRoles": [
+        "edit-target-previous-preview",
+        "initial-original-style-authority"
+      ]
+    },
+    {
+      "id": 147,
+      "key": "DISMANTLE",
+      "class": "ironclad",
+      "name": "卸骨法",
+      "path": "assets/cards/s7c-repair-20261113-c1/147-dismantle.png",
+      "sourcePath": "local-production-source:147-dismantle.png",
+      "sha256": "c87d59f56254169df81da068841f11d50b4eafa2e077a976f2f8315f24fcf40d",
+      "bytes": 1088402,
+      "requestFile": "local-production-source:requests-additional.json",
+      "references": [
+        "assets/cards/blade_hidden_edge_technique_20260401_v8.png",
+        "assets/cards/blade_quick_cut_technique_20260330_v5.png",
+        "assets/cards/blade_gut_technique_20260331_v6.png",
+        "assets/cards/blade_sacrifice_technique_20260401_v8.png"
+      ],
+      "mappedCardIds": [
+        147
+      ]
+    },
+    {
+      "id": 240,
+      "key": "HEADBUTT",
+      "class": "ironclad",
+      "name": "铁头迎撞",
+      "path": "assets/cards/s7c-repair-20261113-c1/240-headbutt-r2.png",
+      "sourcePath": "local-production-source:240-headbutt-r2.png",
+      "sha256": "57f943f1807f691189feae1d36b1e618e3517e19eea12b42e48f96ebc8c19f72",
+      "bytes": 1041537,
+      "requestFile": "local-production-source:requests-readable-r2.json",
+      "references": [
+        "local-production-source:240-headbutt.png",
+        "assets/cards/blade_sacrifice_technique_20260401_v8.png"
+      ],
+      "mappedCardIds": [
+        240
+      ],
+      "inheritedStyleReferences": [
+        "assets/cards/blade_sacrifice_technique_20260401_v8.png",
+        "assets/cards/blade_quick_cut_technique_20260330_v5.png",
+        "assets/cards/blade_gut_technique_20260331_v6.png",
+        "assets/cards/blade_hidden_edge_technique_20260401_v8.png"
+      ],
+      "referenceRoles": [
+        "edit-target-previous-preview",
+        "initial-original-style-authority"
+      ]
+    },
+    {
+      "id": 358,
+      "key": "POMMEL_STRIKE",
+      "class": "ironclad",
+      "name": "刀柄打击",
+      "path": "assets/cards/s7c-repair-20261113-c1/358-pommel_strike.png",
+      "sourcePath": "local-production-source:358-pommel_strike.png",
+      "sha256": "05831c3e93a290c8863a25f8b45b5062cd10ce0d1b03f52f132f201fed35c25c",
+      "bytes": 1057791,
+      "requestFile": "local-production-source:requests-families.json",
+      "references": [
+        "assets/cards/blade_hidden_edge_technique_20260401_v8.png",
+        "assets/cards/blade_quick_cut_technique_20260330_v5.png",
+        "assets/cards/blade_gut_technique_20260331_v6.png",
+        "assets/cards/blade_sacrifice_technique_20260401_v8.png"
+      ],
+      "mappedCardIds": [
+        358
+      ]
+    },
+    {
+      "id": 462,
+      "key": "STAMPEDE",
+      "class": "ironclad",
+      "name": "乱棒势",
+      "path": "assets/cards/s7c-repair-20261113-c1/462-stampede.png",
+      "sourcePath": "local-production-source:462-stampede.png",
+      "sha256": "ca8cdcd6e0f056a7788fd6df48e1725f9c4e9d4f7ba53bc709695cc1f6d94056",
+      "bytes": 1064521,
+      "requestFile": "local-production-source:requests-families.json",
+      "references": [
+        "assets/cards/blade_gut_technique_20260331_v6.png",
+        "assets/cards/blade_quick_cut_technique_20260330_v5.png",
+        "assets/cards/blade_sacrifice_technique_20260401_v8.png",
+        "assets/cards/blade_hidden_edge_technique_20260401_v8.png"
+      ],
+      "mappedCardIds": [
+        462
+      ]
+    },
+    {
+      "id": 268,
+      "key": "IRON_WAVE",
+      "class": "ironclad",
+      "name": "横档推掌",
+      "path": "assets/cards/s7c-repair-20261113-c1/268-iron_wave.png",
+      "sourcePath": "local-production-source:268-iron_wave.png",
+      "sha256": "dc3c5f12cb1c3bbdee39b9fb205a09e640e021660c3a783fe24638e0f34b5507",
+      "bytes": 1065179,
+      "requestFile": "local-production-source:requests-additional.json",
+      "references": [
+        "assets/cards/blade_hidden_edge_technique_20260401_v8.png",
+        "assets/cards/blade_quick_cut_technique_20260330_v5.png",
+        "assets/cards/blade_gut_technique_20260331_v6.png",
+        "assets/cards/blade_sacrifice_technique_20260401_v8.png"
+      ],
+      "mappedCardIds": [
+        268,
+        464,
+        508
+      ]
+    },
+    {
+      "id": 538,
+      "key": "WHIRLWIND",
+      "class": "ironclad",
+      "name": "扫堂旋风",
+      "path": "assets/cards/s7c-repair-20261113-c1/538-whirlwind.png",
+      "sourcePath": "local-production-source:538-whirlwind.png",
+      "sha256": "98b5c26136cdd3eafc8c9986ff63bde1d42efaa8213ecc2c0b92fdd63bd31acc",
+      "bytes": 1013694,
+      "requestFile": "local-production-source:requests-families.json",
+      "references": [
+        "assets/cards/blade_sacrifice_technique_20260401_v8.png",
+        "assets/cards/blade_quick_cut_technique_20260330_v5.png",
+        "assets/cards/blade_gut_technique_20260331_v6.png",
+        "assets/cards/blade_hidden_edge_technique_20260401_v8.png"
+      ],
+      "mappedCardIds": [
+        538
+      ]
+    },
+    {
+      "id": 1,
+      "key": "ABRASIVE",
+      "class": "silent",
+      "name": "扣袖藏钉",
+      "path": "assets/cards/s7c-repair-20261113-c1/1-abrasive.png",
+      "sourcePath": "local-production-source:1-abrasive.png",
+      "sha256": "134dc4892e523de122db83386abab1d4635b4766ed8eea86139d1aae02d05260",
+      "bytes": 1343847,
+      "requestFile": "local-production-source:requests-families.json",
+      "references": [
+        "assets/cards/dirty_hidden_blade_technique_20260330_v5.png",
+        "assets/cards/dirty_lime_throw_technique_20260330_v5.png",
+        "assets/cards/dirty_tendon_cut_technique_20260331_v6.png",
+        "assets/cards/dirty_alley_throat_technique_20260401_v9.png"
+      ],
+      "mappedCardIds": [
+        1,
+        70,
+        430,
+        442
+      ]
+    },
+    {
+      "id": 116,
+      "key": "DAGGER_SPRAY",
+      "class": "silent",
+      "name": "漫天飞刀",
+      "path": "assets/cards/s7c-repair-20261113-c1/116-dagger_spray.png",
+      "sourcePath": "local-production-source:116-dagger_spray.png",
+      "sha256": "f636bf1fd7ad114b1bed540432f134c89ecb7cafca2d68a8d3a65d4f078f5181",
+      "bytes": 815622,
+      "requestFile": "local-production-source:requests-families.json",
+      "references": [
+        "assets/cards/dirty_lime_throw_technique_20260330_v5.png",
+        "assets/cards/dirty_hidden_blade_technique_20260330_v5.png",
+        "assets/cards/dirty_tendon_cut_technique_20260331_v6.png",
+        "assets/cards/dirty_alley_throat_technique_20260401_v9.png"
+      ],
+      "mappedCardIds": [
+        116,
+        180,
+        200,
+        276
+      ]
+    },
+    {
+      "id": 117,
+      "key": "DAGGER_THROW",
+      "class": "silent",
+      "name": "甩手镖",
+      "path": "assets/cards/s7c-repair-20261113-c1/117-dagger_throw.png",
+      "sourcePath": "local-production-source:117-dagger_throw.png",
+      "sha256": "00e0a3826cda4dd44c79eae402b66ed3129d1fd7cb3209e9902f6690fcf4540c",
+      "bytes": 773888,
+      "requestFile": "local-production-source:README.md",
+      "references": null,
+      "mappedCardIds": [
+        117,
+        199,
+        397
+      ]
+    },
+    {
+      "id": 239,
+      "key": "HAZE",
+      "class": "silent",
+      "name": "毒烟障目",
+      "path": "assets/cards/s7c-repair-20261113-c1/239-haze.png",
+      "sourcePath": "local-production-source:239-haze.png",
+      "sha256": "c104f0df413b3d544f2bf756be50ed00a1ac9128488801cb88c6ae060072d14e",
+      "bytes": 1265779,
+      "requestFile": "local-production-source:requests-families.json",
+      "references": [
+        "assets/cards/dirty_lime_throw_technique_20260330_v5.png",
+        "assets/cards/dirty_hidden_blade_technique_20260330_v5.png",
+        "assets/cards/dirty_tendon_cut_technique_20260331_v6.png",
+        "assets/cards/dirty_alley_throat_technique_20260401_v9.png"
+      ],
+      "mappedCardIds": [
+        2,
+        106,
+        239,
+        294,
+        311,
+        329
+      ]
+    },
+    {
+      "id": 57,
+      "key": "BOUNCING_FLASK",
+      "class": "silent",
+      "name": "抛掷毒瓶",
+      "path": "assets/cards/s7c-repair-20261113-c1/57-bouncing_flask.png",
+      "sourcePath": "local-production-source:57-bouncing_flask.png",
+      "sha256": "8f5edec0aee5af3fb7b56d49894f1a6ae74f6c6aa5d7045cb8e9959485419126",
+      "bytes": 799030,
+      "requestFile": "local-production-source:requests-families.json",
+      "references": [
+        "assets/cards/dirty_lime_throw_technique_20260330_v5.png",
+        "assets/cards/dirty_hidden_blade_technique_20260330_v5.png",
+        "assets/cards/dirty_tendon_cut_technique_20260331_v6.png",
+        "assets/cards/dirty_alley_throat_technique_20260401_v9.png"
+      ],
+      "mappedCardIds": [
+        57,
+        62,
+        123
+      ]
+    },
+    {
+      "id": 169,
+      "key": "ENVENOM",
+      "class": "silent",
+      "name": "淬毒",
+      "path": "assets/cards/s7c-repair-20261113-c1/169-envenom.png",
+      "sourcePath": "local-production-source:169-envenom.png",
+      "sha256": "5971b681fdfffa8b5f3cfa7b19bb5b88d266e6265af14386467e55b98f2e20bc",
+      "bytes": 1267069,
+      "requestFile": "local-production-source:requests-families.json",
+      "references": [
+        "assets/cards/dirty_alley_throat_technique_20260401_v9.png",
+        "assets/cards/dirty_hidden_blade_technique_20260330_v5.png",
+        "assets/cards/dirty_lime_throw_technique_20260330_v5.png",
+        "assets/cards/dirty_tendon_cut_technique_20260331_v6.png"
+      ],
+      "mappedCardIds": [
+        169,
+        336,
+        356
+      ]
+    },
+    {
+      "id": 25,
+      "key": "BACKSTAB",
+      "class": "silent",
+      "name": "暗箭伤人",
+      "path": "assets/cards/s7c-repair-20261113-c1/25-backstab.png",
+      "sourcePath": "local-production-source:25-backstab.png",
+      "sha256": "b16000a19b64ef6a7c130410b9c30a054650b28720308f00bb6ccecff7918204",
+      "bytes": 1027355,
+      "requestFile": "local-production-source:requests-families.json",
+      "references": [
+        "assets/cards/dirty_lime_throw_technique_20260330_v5.png",
+        "assets/cards/dirty_hidden_blade_technique_20260330_v5.png",
+        "assets/cards/dirty_tendon_cut_technique_20260331_v6.png",
+        "assets/cards/dirty_alley_throat_technique_20260401_v9.png"
+      ],
+      "mappedCardIds": [
+        25,
+        468,
+        528
+      ]
+    },
+    {
+      "id": 136,
+      "key": "DEFLECT",
+      "class": "silent",
+      "name": "卸力",
+      "path": "assets/cards/s7c-repair-20261113-c1/136-deflect.png",
+      "sourcePath": "local-production-source:136-deflect.png",
+      "sha256": "c5726c65c78a3e78020aa15351350ce8a1613c9abefb899b13da9613a39c1399",
+      "bytes": 970477,
+      "requestFile": "local-production-source:requests-silent-02.json",
+      "references": [
+        "assets/cards/dirty_lime_throw_technique_20260330_v5.png",
+        "assets/cards/dirty_hidden_blade_technique_20260330_v5.png",
+        "assets/cards/dirty_tendon_cut_technique_20260331_v6.png",
+        "assets/cards/dirty_alley_throat_technique_20260401_v9.png",
+        "local-production-source:117-dagger_throw.png"
+      ],
+      "mappedCardIds": [
+        134,
+        136,
+        323,
+        362,
+        424,
+        483
+      ]
+    },
+    {
+      "id": 15,
+      "key": "ANTICIPATE",
+      "class": "silent",
+      "name": "听风辨位",
+      "path": "assets/cards/s7c-repair-20261113-c1/15-anticipate.png",
+      "sourcePath": "local-production-source:15-anticipate.png",
+      "sha256": "f87f08998ac1c6e9347f987917aca3a6927655d680708940ca3741347c13345e",
+      "bytes": 1132585,
+      "requestFile": "local-production-source:requests-silent-02.json",
+      "references": [
+        "assets/cards/dirty_alley_throat_technique_20260401_v9.png",
+        "assets/cards/dirty_hidden_blade_technique_20260330_v5.png",
+        "assets/cards/dirty_lime_throw_technique_20260330_v5.png",
+        "assets/cards/dirty_tendon_cut_technique_20260331_v6.png",
+        "local-production-source:117-dagger_throw.png"
+      ],
+      "mappedCardIds": [
+        15,
+        391
+      ]
+    },
+    {
+      "id": 48,
+      "key": "BLUR",
+      "class": "silent",
+      "name": "迷踪步",
+      "path": "assets/cards/s7c-repair-20261113-c1/48-blur.png",
+      "sourcePath": "local-production-source:48-blur.png",
+      "sha256": "1c968ff5d067de47a0f5d81b44bb998804f8272b2c2407eebce6e440d3f3aa84",
+      "bytes": 1243810,
+      "requestFile": "local-production-source:requests-silent-02.json",
+      "references": [
+        "assets/cards/dirty_tendon_cut_technique_20260331_v6.png",
+        "assets/cards/dirty_hidden_blade_technique_20260330_v5.png",
+        "assets/cards/dirty_lime_throw_technique_20260330_v5.png",
+        "assets/cards/dirty_alley_throat_technique_20260401_v9.png",
+        "local-production-source:117-dagger_throw.png"
+      ],
+      "mappedCardIds": [
+        48,
+        202,
+        420,
+        527
+      ]
+    },
+    {
+      "id": 7,
+      "key": "AFTERIMAGE",
+      "class": "silent",
+      "name": "残影步",
+      "path": "assets/cards/s7c-repair-20261113-c1/7-afterimage.png",
+      "sourcePath": "local-production-source:7-afterimage-r2.png",
+      "sha256": "e3332da7f7c3f4461eb8b786e2e0a4f3fa5a0390c0eac223cf1c9f2e973386b3",
+      "bytes": 1275478,
+      "requestFile": "local-production-source:requests-silent-02.json",
+      "references": [
+        "local-production-source:7-afterimage.png",
+        "assets/cards/dirty_tendon_cut_technique_20260331_v6.png"
+      ],
+      "mappedCardIds": [
+        7,
+        172,
+        426,
+        451,
+        543
+      ]
+    },
+    {
+      "id": 24,
+      "key": "BACKFLIP",
+      "class": "silent",
+      "name": "向后翻跃",
+      "path": "assets/cards/s7c-repair-20261113-c1/24-backflip.png",
+      "sourcePath": "local-production-source:24-backflip.png",
+      "sha256": "096317a71afd771f4b4bbc57f51169567742e8e5a251b6fd55ee8d2a936c95b2",
+      "bytes": 1059720,
+      "requestFile": "local-production-source:requests-silent-02.json",
+      "references": [
+        "assets/cards/dirty_tendon_cut_technique_20260331_v6.png",
+        "assets/cards/dirty_hidden_blade_technique_20260330_v5.png",
+        "assets/cards/dirty_lime_throw_technique_20260330_v5.png",
+        "assets/cards/dirty_alley_throat_technique_20260401_v9.png",
+        "local-production-source:117-dagger_throw.png"
+      ],
+      "mappedCardIds": [
+        24,
+        149
+      ]
+    },
+    {
+      "id": 477,
+      "key": "SUCKER_PUNCH",
+      "class": "silent",
+      "name": "冷拳",
+      "path": "assets/cards/s7c-repair-20261113-c1/477-sucker_punch.png",
+      "sourcePath": "local-production-source:477-sucker_punch.png",
+      "sha256": "da4617a1267713ccc19c8dfc3373063f2d81f35e84096e253c5f0a69a21d515a",
+      "bytes": 1191119,
+      "requestFile": "local-production-source:requests-families.json",
+      "references": [
+        "assets/cards/dirty_hidden_blade_technique_20260330_v5.png",
+        "assets/cards/dirty_lime_throw_technique_20260330_v5.png",
+        "assets/cards/dirty_tendon_cut_technique_20260331_v6.png",
+        "assets/cards/dirty_alley_throat_technique_20260401_v9.png"
+      ],
+      "mappedCardIds": [
+        122,
+        359,
+        477,
+        482
+      ]
+    },
+    {
+      "id": 284,
+      "key": "LEG_SWEEP",
+      "class": "silent",
+      "name": "铁扫帚",
+      "path": "assets/cards/s7c-repair-20261113-c1/284-leg_sweep.png",
+      "sourcePath": "local-production-source:284-leg_sweep.png",
+      "sha256": "fb151fa8c500c1a2782ec3bc600b4aff9e6a174ac4b1d1458d5e89bc461059d1",
+      "bytes": 1159110,
+      "requestFile": "local-production-source:requests-silent-02.json",
+      "references": [
+        "assets/cards/dirty_tendon_cut_technique_20260331_v6.png",
+        "assets/cards/dirty_hidden_blade_technique_20260330_v5.png",
+        "assets/cards/dirty_lime_throw_technique_20260330_v5.png",
+        "assets/cards/dirty_alley_throat_technique_20260401_v9.png",
+        "local-production-source:117-dagger_throw.png"
+      ],
+      "mappedCardIds": [
+        284
+      ]
+    },
+    {
+      "id": 352,
+      "key": "PIERCING_WAIL",
+      "class": "silent",
+      "name": "破胆长啸",
+      "path": "assets/cards/s7c-repair-20261113-c1/352-piercing_wail.png",
+      "sourcePath": "local-production-source:352-piercing_wail.png",
+      "sha256": "7d911c72353c298f3de094586ec5bf3b24a361b6567593a89225f94c93ffe59f",
+      "bytes": 1132220,
+      "requestFile": "local-production-source:requests-families.json",
+      "references": [
+        "assets/cards/dirty_alley_throat_technique_20260401_v9.png",
+        "assets/cards/dirty_hidden_blade_technique_20260330_v5.png",
+        "assets/cards/dirty_lime_throw_technique_20260330_v5.png",
+        "assets/cards/dirty_tendon_cut_technique_20260331_v6.png"
+      ],
+      "mappedCardIds": [
+        352,
+        407
+      ]
+    },
+    {
+      "id": 469,
+      "key": "STRANGLE",
+      "class": "silent",
+      "name": "锁喉功",
+      "path": "assets/cards/s7c-repair-20261113-c1/469-strangle.png",
+      "sourcePath": "local-production-source:469-strangle.png",
+      "sha256": "fb791f2479760161a2ced8508019fe4c6098180685e760c4675d89c688307835",
+      "bytes": 1337856,
+      "requestFile": "local-production-source:requests-families.json",
+      "references": [
+        "assets/cards/dirty_alley_throat_technique_20260401_v9.png",
+        "assets/cards/dirty_hidden_blade_technique_20260330_v5.png",
+        "assets/cards/dirty_lime_throw_technique_20260330_v5.png",
+        "assets/cards/dirty_tendon_cut_technique_20260331_v6.png"
+      ],
+      "mappedCardIds": [
+        469,
+        500
+      ]
+    },
+    {
+      "id": 11,
+      "key": "ALIGNMENT",
+      "class": "regent",
+      "name": "整饬腰马",
+      "path": "assets/cards/s7c-repair-20261113-c1/11-alignment.png",
+      "sourcePath": "local-production-source:11-alignment.png",
+      "sha256": "121d9b622bed51dc72e976c56b98339fb2b6a745166149afcac5c46af5bff10d",
+      "bytes": 1998295,
+      "requestFile": "local-production-source:requests-third.json",
+      "references": [
+        "assets/cards/iron_horse_stance_technique_20260401_v7.png",
+        "assets/cards/iron_bar_technique_20260330_v5.png",
+        "assets/cards/iron_bone_break_technique_20260330_v5.png",
+        "assets/cards/iron_monument_hammer_technique_20260331_v6.png"
+      ],
+      "mappedCardIds": [
+        11
+      ]
+    },
+    {
+      "id": 418,
+      "key": "SEEKING_EDGE",
+      "class": "regent",
+      "name": "横扫千军",
+      "path": "assets/cards/s7c-repair-20261113-c1/418-seeking_edge.png",
+      "sourcePath": "local-production-source:418-seeking_edge.png",
+      "sha256": "71c2be28f18e7eae364e1c3ee1de860c36e67e5282e52767522274f3c291c817",
+      "bytes": 1396818,
+      "requestFile": "local-production-source:requests-families.json",
+      "references": [
+        "assets/cards/iron_bone_break_technique_20260330_v5.png",
+        "assets/cards/iron_bar_technique_20260330_v5.png",
+        "assets/cards/iron_monument_hammer_technique_20260331_v6.png",
+        "assets/cards/iron_horse_stance_technique_20260401_v7.png"
+      ],
+      "mappedCardIds": [
+        41,
+        377,
+        418
+      ]
+    },
+    {
+      "id": 108,
+      "key": "COSMIC_INDIFFERENCE",
+      "class": "regent",
+      "name": "沉心静气",
+      "path": "assets/cards/s7c-repair-20261113-c1/108-cosmic_indifference.png",
+      "sourcePath": "local-production-source:108-cosmic_indifference.png",
+      "sha256": "b11279379f28c0c1ad444e12427182029eec27a943c0714e955ad7bf6611c43a",
+      "bytes": 1506827,
+      "requestFile": "local-production-source:requests-third-03.json",
+      "references": [
+        "assets/cards/iron_horse_stance_technique_20260401_v7.png",
+        "assets/cards/iron_bar_technique_20260330_v5.png",
+        "assets/cards/iron_bone_break_technique_20260330_v5.png",
+        "assets/cards/iron_monument_hammer_technique_20260331_v6.png"
+      ],
+      "mappedCardIds": [
+        102,
+        108,
+        335,
+        534
+      ]
+    },
+    {
+      "id": 367,
+      "key": "PROPHESIZE",
+      "class": "regent",
+      "name": "料敌机先",
+      "path": "assets/cards/s7c-repair-20261113-c1/367-prophesize.png",
+      "sourcePath": "local-production-source:367-prophesize.png",
+      "sha256": "5bb1b4bfca72028a5d4d617972b150f08559ad1673a3e698360b40c301736cba",
+      "bytes": 1097695,
+      "requestFile": "local-production-source:requests-families.json",
+      "references": [
+        "assets/cards/iron_horse_stance_technique_20260401_v7.png",
+        "assets/cards/iron_bar_technique_20260330_v5.png",
+        "assets/cards/iron_bone_break_technique_20260330_v5.png",
+        "assets/cards/iron_monument_hammer_technique_20260331_v6.png"
+      ],
+      "mappedCardIds": [
+        129,
+        204,
+        220,
+        315,
+        367
+      ]
+    },
+    {
+      "id": 81,
+      "key": "CELESTIAL_MIGHT",
+      "class": "regent",
+      "name": "千钧三叠",
+      "path": "assets/cards/s7c-repair-20261113-c1/81-celestial_might.png",
+      "sourcePath": "local-production-source:81-celestial_might.png",
+      "sha256": "e03c28e979d1ea9aec07c5d4f467e1e61f22a471906e2d03410ce425595d6eb8",
+      "bytes": 1192490,
+      "requestFile": "local-production-source:requests-families.json",
+      "references": [
+        "assets/cards/iron_bone_break_technique_20260330_v5.png",
+        "assets/cards/iron_bar_technique_20260330_v5.png",
+        "assets/cards/iron_monument_hammer_technique_20260331_v6.png",
+        "assets/cards/iron_horse_stance_technique_20260401_v7.png"
+      ],
+      "mappedCardIds": [
+        81,
+        158,
+        290,
+        463,
+        481,
+        487
+      ]
+    },
+    {
+      "id": 230,
+      "key": "GUIDING_STAR",
+      "class": "regent",
+      "name": "引手探路",
+      "path": "assets/cards/s7c-repair-20261113-c1/230-guiding_star.png",
+      "sourcePath": "local-production-source:230-guiding_star.png",
+      "sha256": "5e6946072a9a7c789ab215f11a6ac675e5759fbeffed94a10197abc8f95f3ad2",
+      "bytes": 1065089,
+      "requestFile": "local-production-source:requests-third-03.json",
+      "references": [
+        "assets/cards/iron_bone_break_technique_20260330_v5.png",
+        "assets/cards/iron_bar_technique_20260330_v5.png",
+        "assets/cards/iron_monument_hammer_technique_20260331_v6.png",
+        "assets/cards/iron_horse_stance_technique_20260401_v7.png"
+      ],
+      "mappedCardIds": [
+        35,
+        223,
+        230,
+        293
+      ]
+    },
+    {
+      "id": 324,
+      "key": "NEUTRON_AEGIS",
+      "class": "regent",
+      "name": "重甲护身",
+      "path": "assets/cards/s7c-repair-20261113-c1/324-neutron_aegis.png",
+      "sourcePath": "local-production-source:324-neutron_aegis.png",
+      "sha256": "3fc064480eccaa07d5e2cae0c044b74e341a3e36458064d9ad5ac855fd368a46",
+      "bytes": 1539462,
+      "requestFile": "local-production-source:requests-additional.json",
+      "references": [
+        "assets/cards/iron_bar_technique_20260330_v5.png",
+        "assets/cards/iron_bone_break_technique_20260330_v5.png",
+        "assets/cards/iron_monument_hammer_technique_20260331_v6.png",
+        "assets/cards/iron_horse_stance_technique_20260401_v7.png"
+      ],
+      "mappedCardIds": [
+        324
+      ]
+    },
+    {
+      "id": 351,
+      "key": "PHOTON_CUT",
+      "class": "regent",
+      "name": "疾风掠斩",
+      "path": "assets/cards/s7c-repair-20261113-c1/351-photon_cut.png",
+      "sourcePath": "local-production-source:351-photon_cut-window-r2.png",
+      "sha256": "bf33e826a392f53c5ed644b913ec24cf41f54b28ba877db4d80891ddc8e66db3",
+      "bytes": 880631,
+      "requestFile": "local-production-source:README.md",
+      "references": null,
+      "mappedCardIds": [
+        341,
+        351,
+        445
+      ]
+    },
+    {
+      "id": 92,
+      "key": "CLOAK_OF_STARS",
+      "class": "regent",
+      "name": "旋身护体",
+      "path": "assets/cards/s7c-repair-20261113-c1/92-cloak_of_stars.png",
+      "sourcePath": "local-production-source:92-cloak_of_stars-window-r2.png",
+      "sha256": "38cfcc7f52cbc7e2c471c4d1f1108b259185f3b78d44eecf806f8e35f56af99d",
+      "bytes": 1123270,
+      "requestFile": "local-production-source:README.md",
+      "references": null,
+      "mappedCardIds": [
+        92,
+        229,
+        346
+      ]
+    },
+    {
+      "id": 215,
+      "key": "GENESIS",
+      "class": "regent",
+      "name": "桩功绵延",
+      "path": "assets/cards/s7c-repair-20261113-c1/215-genesis.png",
+      "sourcePath": "local-production-source:215-genesis.png",
+      "sha256": "c713d1a1455c3f70f3f53a05183521041308a0f4721ff93f93448e1132660eeb",
+      "bytes": 1903938,
+      "requestFile": "local-production-source:README.md",
+      "references": null,
+      "mappedCardIds": [
+        215,
+        354
+      ]
+    },
+    {
+      "id": 389,
+      "key": "REFINE_BLADE",
+      "class": "regent",
+      "name": "擦拭锋刃",
+      "path": "assets/cards/s7c-repair-20261113-c1/389-refine_blade.png",
+      "sourcePath": "local-production-source:389-refine_blade.png",
+      "sha256": "638dffa7ca69eeaf2c0f34f65951974eb50c4a6771d2bfa88c0bda9507f78878",
+      "bytes": 1485925,
+      "requestFile": "local-production-source:requests-families.json",
+      "references": [
+        "assets/cards/iron_monument_hammer_technique_20260331_v6.png",
+        "assets/cards/iron_bar_technique_20260330_v5.png",
+        "assets/cards/iron_bone_break_technique_20260330_v5.png",
+        "assets/cards/iron_horse_stance_technique_20260401_v7.png"
+      ],
+      "mappedCardIds": [
+        210,
+        389,
+        456,
+        544
+      ]
+    },
+    {
+      "id": 395,
+      "key": "RESONANCE",
+      "class": "regent",
+      "name": "震声夺气",
+      "path": "assets/cards/s7c-repair-20261113-c1/395-resonance.png",
+      "sourcePath": "local-production-source:395-resonance.png",
+      "sha256": "af0e604bcbb1d546e5dade9f4203b4cb78a9b297eec31bc680b1cdefe4ef37a4",
+      "bytes": 1097524,
+      "requestFile": "local-production-source:requests-families.json",
+      "references": [
+        "assets/cards/iron_horse_stance_technique_20260401_v7.png",
+        "assets/cards/iron_bar_technique_20260330_v5.png",
+        "assets/cards/iron_bone_break_technique_20260330_v5.png",
+        "assets/cards/iron_monument_hammer_technique_20260331_v6.png"
+      ],
+      "mappedCardIds": [
+        37,
+        100,
+        279,
+        296,
+        316,
+        395,
+        520
+      ]
+    },
+    {
+      "id": 403,
+      "key": "ROYALTIES",
+      "class": "regent",
+      "name": "红利赏银",
+      "path": "assets/cards/s7c-repair-20261113-c1/403-royalties.png",
+      "sourcePath": "local-production-source:403-royalties.png",
+      "sha256": "e2ab8398783d811f00c3fca490c060f89f1e8b124b81edb6ad2ea0041fd7cdd9",
+      "bytes": 1429742,
+      "requestFile": "local-production-source:requests-families.json",
+      "references": [
+        "assets/cards/iron_monument_hammer_technique_20260331_v6.png",
+        "assets/cards/iron_bar_technique_20260330_v5.png",
+        "assets/cards/iron_bone_break_technique_20260330_v5.png",
+        "assets/cards/iron_horse_stance_technique_20260401_v7.png"
+      ],
+      "mappedCardIds": [
+        403
+      ]
+    },
+    {
+      "id": 68,
+      "key": "BUNDLE_OF_JOY",
+      "class": "regent",
+      "name": "百宝囊",
+      "path": "assets/cards/s7c-repair-20261113-c1/68-bundle_of_joy.png",
+      "sourcePath": "local-production-source:68-bundle_of_joy.png",
+      "sha256": "8edeae4533a06d34089f3d4dcad50daab8ad5be8ce333cc778295d4b6bfa9c2c",
+      "bytes": 1671498,
+      "requestFile": "local-production-source:requests-families.json",
+      "references": [
+        "assets/cards/iron_bar_technique_20260330_v5.png",
+        "assets/cards/iron_bone_break_technique_20260330_v5.png",
+        "assets/cards/iron_monument_hammer_technique_20260331_v6.png",
+        "assets/cards/iron_horse_stance_technique_20260401_v7.png"
+      ],
+      "mappedCardIds": [
+        68,
+        376,
+        450
+      ]
+    },
+    {
+      "id": 5,
+      "key": "ADAPTIVE_STRIKE",
+      "class": "defect",
+      "name": "随势击",
+      "path": "assets/cards/s7c-repair-20261113-c1/5-adaptive_strike.png",
+      "sourcePath": "local-production-source:5-adaptive_strike-r2.png",
+      "sha256": "e1dd473022d0d895fe45989121c1254d4e675850aa22e0ea57d1fdc5ec0625eb",
+      "bytes": 983537,
+      "requestFile": "local-production-source:requests-third-03.json",
+      "references": [
+        "local-production-source:5-adaptive_strike.png"
+      ],
+      "mappedCardIds": [
+        5,
+        82,
+        269,
+        515,
+        530
+      ]
+    },
+    {
+      "id": 408,
+      "key": "SCAVENGE",
+      "class": "defect",
+      "name": "弃旧蓄气",
+      "path": "assets/cards/s7c-repair-20261113-c1/408-scavenge.png",
+      "sourcePath": "local-production-source:408-scavenge.png",
+      "sha256": "f3af1df6169d15ab422041f7d2802f021f43c81758fdb6c1e6390b9c2eb2b633",
+      "bytes": 971351,
+      "requestFile": "local-production-source:requests-third-03.json",
+      "references": [
+        "assets/cards/combo_bone_hand_technique_20260331_v6.png",
+        "assets/cards/combo_dash_technique_20260330_v5.png",
+        "assets/cards/combo_chain_punch_technique_20260330_v5.png",
+        "assets/cards/combo_close_step_technique_20260331_v6.png"
+      ],
+      "mappedCardIds": [
+        97,
+        194,
+        209,
+        338,
+        408,
+        441
+      ]
+    },
+    {
+      "id": 314,
+      "key": "MOMENTUM_STRIKE",
+      "class": "defect",
+      "name": "顺势连击",
+      "path": "assets/cards/s7c-repair-20261113-c1/314-momentum_strike.png",
+      "sourcePath": "local-production-source:314-momentum_strike.png",
+      "sha256": "63619f4a885bfd65ae4e2eff7e9230946f6b99a81ec1df47b6bbdc39d3c7548f",
+      "bytes": 925110,
+      "requestFile": "local-production-source:README.md",
+      "references": null,
+      "mappedCardIds": [
+        231,
+        314,
+        400,
+        495,
+        507,
+        536
+      ]
+    },
+    {
+      "id": 120,
+      "key": "DARKNESS",
+      "class": "defect",
+      "name": "敛气蓄重",
+      "path": "assets/cards/s7c-repair-20261113-c1/120-darkness.png",
+      "sourcePath": "local-production-source:120-darkness.png",
+      "sha256": "bd482d0a00528f0cdf50abbaf4498de350f6db3eff8edb7415e49b9dcf9fe307",
+      "bytes": 1134448,
+      "requestFile": "local-production-source:requests-families.json",
+      "references": [
+        "assets/cards/combo_bone_hand_technique_20260331_v6.png",
+        "assets/cards/combo_dash_technique_20260330_v5.png",
+        "assets/cards/combo_chain_punch_technique_20260330_v5.png",
+        "assets/cards/combo_close_step_technique_20260331_v6.png"
+      ],
+      "mappedCardIds": [
+        84,
+        101,
+        120,
+        287,
+        317,
+        425
+      ]
+    },
+    {
+      "id": 484,
+      "key": "SWEEPING_BEAM",
+      "class": "defect",
+      "name": "横扫摆掌",
+      "path": "assets/cards/s7c-repair-20261113-c1/484-sweeping_beam.png",
+      "sourcePath": "local-production-source:484-sweeping_beam.png",
+      "sha256": "7e1435cecc914d5162150566d3fee9e01602d55dfb2b96745d63f300d4b680af",
+      "bytes": 1224064,
+      "requestFile": "local-production-source:requests-families.json",
+      "references": [
+        "assets/cards/combo_bone_hand_technique_20260331_v6.png",
+        "assets/cards/combo_dash_technique_20260330_v5.png",
+        "assets/cards/combo_chain_punch_technique_20260330_v5.png",
+        "assets/cards/combo_close_step_technique_20260331_v6.png"
+      ],
+      "mappedCardIds": [
+        410,
+        484
+      ]
+    },
+    {
+      "id": 379,
+      "key": "RAINBOW",
+      "class": "defect",
+      "name": "三势连环",
+      "path": "assets/cards/s7c-repair-20261113-c1/379-rainbow.png",
+      "sourcePath": "local-production-source:379-rainbow.png",
+      "sha256": "5b47a2001c4ae985f4ff9d32b16607f33ae7033f274ffe59c7353c72416129dd",
+      "bytes": 1052909,
+      "requestFile": "local-production-source:requests-families.json",
+      "references": [
+        "assets/cards/combo_bone_hand_technique_20260331_v6.png",
+        "assets/cards/combo_dash_technique_20260330_v5.png",
+        "assets/cards/combo_chain_punch_technique_20260330_v5.png",
+        "assets/cards/combo_close_step_technique_20260331_v6.png"
+      ],
+      "mappedCardIds": [
+        12,
+        159,
+        252,
+        288,
+        379,
+        428,
+        435,
+        467,
+        488
+      ]
+    },
+    {
+      "id": 330,
+      "key": "NULL",
+      "class": "defect",
+      "name": "截脉沉锤",
+      "path": "assets/cards/s7c-repair-20261113-c1/330-null.png",
+      "sourcePath": "local-production-source:330-null.png",
+      "sha256": "baefa3d94d1486f02fcc828acd9727bb04f7ba10c3dac6eaf8f9e21bc170a0b0",
+      "bytes": 1013193,
+      "requestFile": "local-production-source:requests-families.json",
+      "references": [
+        "assets/cards/combo_bone_hand_technique_20260331_v6.png",
+        "assets/cards/combo_dash_technique_20260330_v5.png",
+        "assets/cards/combo_chain_punch_technique_20260330_v5.png",
+        "assets/cards/combo_close_step_technique_20260331_v6.png"
+      ],
+      "mappedCardIds": [
+        256,
+        305,
+        330,
+        479
+      ]
+    },
+    {
+      "id": 98,
+      "key": "COMPILE_DRIVER",
+      "class": "defect",
+      "name": "融招进击",
+      "path": "assets/cards/s7c-repair-20261113-c1/98-compile_driver.png",
+      "sourcePath": "local-production-source:98-compile_driver.png",
+      "sha256": "78862b6117baf214ad5d1ff9a183cec3e41118bb43aa1b52e05d68b38c9618c4",
+      "bytes": 992446,
+      "requestFile": "local-production-source:requests-families.json",
+      "references": [
+        "assets/cards/combo_bone_hand_technique_20260331_v6.png",
+        "assets/cards/combo_dash_technique_20260330_v5.png",
+        "assets/cards/combo_chain_punch_technique_20260330_v5.png",
+        "assets/cards/combo_close_step_technique_20260331_v6.png"
+      ],
+      "mappedCardIds": [
+        98,
+        489
+      ]
+    },
+    {
+      "id": 224,
+      "key": "GO_FOR_THE_EYES",
+      "class": "defect",
+      "name": "虚晃封眼",
+      "path": "assets/cards/s7c-repair-20261113-c1/224-go_for_the_eyes.png",
+      "sourcePath": "local-production-source:224-go_for_the_eyes-r2.png",
+      "sha256": "d784bc63fd2d4f916633fe08886d33ca87ae8ce2be39f696f2e9f496b6b39bcb",
+      "bytes": 1041905,
+      "requestFile": "local-production-source:requests-additional.json",
+      "references": [
+        "local-production-source:224-go_for_the_eyes.png",
+        "assets/cards/dirty_alley_throat_technique_20260401_v9.png",
+        "assets/cards/combo_bone_hand_technique_20260331_v6.png"
+      ],
+      "mappedCardIds": [
+        224
+      ]
+    },
+    {
+      "id": 253,
+      "key": "HOTFIX",
+      "class": "defect",
+      "name": "急整手法",
+      "path": "assets/cards/s7c-repair-20261113-c1/253-hotfix.png",
+      "sourcePath": "local-production-source:253-hotfix.png",
+      "sha256": "869836691c973ceab7e3d1618df7589f8e795259dd5700951ed4c3ec6d3795cf",
+      "bytes": 924101,
+      "requestFile": "local-production-source:requests-third-03.json",
+      "references": [
+        "assets/cards/combo_bone_hand_technique_20260331_v6.png",
+        "assets/cards/combo_dash_technique_20260330_v5.png",
+        "assets/cards/combo_chain_punch_technique_20260330_v5.png",
+        "assets/cards/combo_close_step_technique_20260331_v6.png"
+      ],
+      "mappedCardIds": [
+        216,
+        253
+      ]
+    },
+    {
+      "id": 437,
+      "key": "SKIM",
+      "class": "defect",
+      "name": "眼观六路",
+      "path": "assets/cards/s7c-repair-20261113-c1/437-skim.png",
+      "sourcePath": "local-production-source:437-skim-r2.png",
+      "sha256": "40f7e336333dc2119ed75c7bc1a7ac1c52758635a822d028ec173030664c06ac",
+      "bytes": 912917,
+      "requestFile": "local-production-source:requests-additional.json",
+      "references": [
+        "local-production-source:437-skim.png",
+        "assets/cards/dirty_alley_throat_technique_20260401_v9.png",
+        "assets/cards/combo_bone_hand_technique_20260331_v6.png"
+      ],
+      "mappedCardIds": [
+        437
+      ]
+    },
+    {
+      "id": 89,
+      "key": "CLAW",
+      "class": "defect",
+      "name": "虎爪掏心",
+      "path": "assets/cards/s7c-repair-20261113-c1/89-claw.png",
+      "sourcePath": "local-production-source:89-claw.png",
+      "sha256": "f3a51292539115418adfb20442dbffdaa5632ef9a6be432707ab7cec0b877549",
+      "bytes": 1119324,
+      "requestFile": "local-production-source:requests-families.json",
+      "references": [
+        "assets/cards/combo_bone_hand_technique_20260331_v6.png",
+        "assets/cards/combo_dash_technique_20260330_v5.png",
+        "assets/cards/combo_chain_punch_technique_20260330_v5.png",
+        "assets/cards/combo_close_step_technique_20260331_v6.png"
+      ],
+      "mappedCardIds": [
+        89
+      ]
+    },
+    {
+      "id": 219,
+      "key": "GLASSWORK",
+      "class": "defect",
+      "name": "护身旋扫",
+      "path": "assets/cards/s7c-repair-20261113-c1/219-glasswork.png",
+      "sourcePath": "local-production-source:219-glasswork.png",
+      "sha256": "8afdbaaee44188ad5ed589c7f615d5eb0821a24184ea5d6ab07f1e25541f31f0",
+      "bytes": 988226,
+      "requestFile": "local-production-source:requests-families.json",
+      "references": [
+        "assets/cards/combo_close_step_technique_20260331_v6.png",
+        "assets/cards/combo_dash_technique_20260330_v5.png",
+        "assets/cards/combo_bone_hand_technique_20260331_v6.png",
+        "assets/cards/combo_chain_punch_technique_20260330_v5.png"
+      ],
+      "mappedCardIds": [
+        54,
+        104,
+        219,
+        282,
+        392,
+        452
+      ]
+    },
+    {
+      "id": 218,
+      "key": "GLACIER",
+      "class": "defect",
+      "name": "盘步双架",
+      "path": "assets/cards/s7c-repair-20261113-c1/218-glacier.png",
+      "sourcePath": "local-production-source:218-glacier-r2.png",
+      "sha256": "76fe2cceb0e22543879d2219e42bfb77a720ffcc5765ddff4930d963464f89d0",
+      "bytes": 712343,
+      "requestFile": "local-production-source:requests-additional.json",
+      "references": [
+        "local-production-source:218-glacier.png",
+        "assets/cards/combo_bone_hand_technique_20260331_v6.png",
+        "local-production-source:92-cloak_of_stars-window-r2.png"
+      ],
+      "mappedCardIds": [
+        55,
+        63,
+        86,
+        103,
+        130,
+        190,
+        218,
+        232
+      ]
+    },
+    {
+      "id": 258,
+      "key": "ICE_LANCE",
+      "class": "defect",
+      "name": "迎门重撞",
+      "path": "assets/cards/s7c-repair-20261113-c1/258-ice_lance.png",
+      "sourcePath": "local-production-source:258-ice_lance.png",
+      "sha256": "b11ceb3443389dd9542fbeecc9900ad21f5c12db30d06290f7145d9f72913dd7",
+      "bytes": 1244571,
+      "requestFile": "local-production-source:requests-additional.json",
+      "references": [
+        "assets/cards/combo_bone_hand_technique_20260331_v6.png",
+        "assets/cards/combo_dash_technique_20260330_v5.png",
+        "assets/cards/combo_chain_punch_technique_20260330_v5.png",
+        "assets/cards/combo_close_step_technique_20260331_v6.png"
+      ],
+      "mappedCardIds": [
+        258
+      ]
+    },
+    {
+      "id": 107,
+      "key": "CORRUPTION",
+      "class": "ironclad",
+      "name": "饮鸩止渴",
+      "path": "assets/cards/s7c-repair-20261113-c1/107-corruption.png",
+      "sourcePath": "local-production-source:107-corruption.png",
+      "sha256": "29c3740b5b99cd468e4464a0b506a9e8a4e3095a7842c456a93e97c9dc68ee3b",
+      "bytes": 1222148,
+      "requestFile": "local-production-source:request-107.json",
+      "references": [
+        "assets/cards/blade_quick_cut_technique_20260330_v5.png",
+        "assets/cards/blade_hidden_edge_technique_20260401_v8.png",
+        "assets/cards/s7c-repair-20261113-c1/185-feel_no_pain.png"
+      ],
+      "referenceRoles": "First2 initial originals primary; accepted185 auxiliary.",
+      "mappedCardIds": [
+        107
+      ]
+    },
+    {
+      "id": 128,
+      "key": "DEBRIS",
+      "class": "regent",
+      "name": "碎屑",
+      "path": "assets/cards/s7c-repair-20261113-c1/128-debris.png",
+      "sourcePath": "local-production-source:128-debris.png",
+      "sha256": "d29e77daa6da45c108ac6be79f0bd151dcddc5bc8b71c1d0e35da0c2678f0971",
+      "bytes": 1406941,
+      "requestFile": "local-production-source:request-128.json",
+      "references": [
+        "assets/cards/iron_bone_break_technique_20260330_v5.png",
+        "assets/cards/iron_monument_hammer_technique_20260331_v6.png"
+      ],
+      "referenceRoles": "Both initial originals primary.",
+      "mappedCardIds": [
+        128
+      ]
+    }
+  ],
+  "superseded": [
+    {
+      "id": 50,
+      "key": "BODY_SLAM",
+      "class": "ironclad",
+      "name": "铁山靠",
+      "path": "assets/cards/s7c-repair-20261113-c1/50-body_slam.png",
+      "sourcePath": "local-production-source:50-body_slam.png",
+      "sha256": "97d7dafbed95ece650b31edfefcfd36602d2383afe52f35e9e61428a9f34a3a9",
+      "bytes": 1079757,
+      "requestFile": "local-production-source:requests-families.json",
+      "references": [
+        "assets/cards/blade_sacrifice_technique_20260401_v8.png",
+        "assets/cards/blade_quick_cut_technique_20260330_v5.png",
+        "assets/cards/blade_gut_technique_20260331_v6.png",
+        "assets/cards/blade_hidden_edge_technique_20260401_v8.png"
+      ],
+      "mappedCardIds": [
+        50
+      ],
+      "reason": "实际小卡主形偏暗，原件与132张初轮卡框保留"
+    },
+    {
+      "id": 240,
+      "key": "HEADBUTT",
+      "class": "ironclad",
+      "name": "铁头迎撞",
+      "path": "assets/cards/s7c-repair-20261113-c1/240-headbutt.png",
+      "sourcePath": "local-production-source:240-headbutt.png",
+      "sha256": "4c8d906ba2cee261dfb114c24ddd8ce7be644a8778b4eec62c7d93974b6029d1",
+      "bytes": 997000,
+      "requestFile": "local-production-source:requests-families.json",
+      "references": [
+        "assets/cards/blade_sacrifice_technique_20260401_v8.png",
+        "assets/cards/blade_quick_cut_technique_20260330_v5.png",
+        "assets/cards/blade_gut_technique_20260331_v6.png",
+        "assets/cards/blade_hidden_edge_technique_20260401_v8.png"
+      ],
+      "mappedCardIds": [
+        240
+      ],
+      "reason": "实际小卡主形偏暗，原件与132张初轮卡框保留"
+    }
+  ],
+  "additionalAudit": "local-production-source:audit-final.json",
+  "status": "Resource source and processing record.",
+  "provenanceRecordSha256": "09992213064e8ed11b87aa22ed501f7a42e0647c6f4426b1454c902e0279808c"
+}

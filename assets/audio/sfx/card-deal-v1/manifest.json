@@ -1,0 +1,38 @@
+{
+  "id": "card-deal-v1",
+  "provider": "ElevenLabs",
+  "model": "eleven_text_to_sound_v2",
+  "sourceManifest": "art/audio-elevenlabs/audition-20261023T101933Z-f41cdd/manifest.json",
+  "paidPlanAtGeneration": true,
+  "terms": [
+    {
+      "url": "https://elevenlabs.io/creative-terms",
+      "file": "licenses/creative-terms.html",
+      "sha256": "4a2b0dd6fcdc442dc0fbb62d3dbd2ef905d6a6763216b7f77134e0deb23f2c87"
+    },
+    {
+      "url": "https://elevenlabs.io/terms-of-use",
+      "file": "licenses/terms-of-use.html",
+      "sha256": "80d725fbf0511914f1419df7257ef9703dc90eb33a5a1be86333b80ac6aacbe7"
+    }
+  ],
+  "assets": [
+    {
+      "id": "deal",
+      "file": "assets/audio/sfx/card-deal-v1/deal.wav",
+      "sha256": "45e2f76ae4579b7ce3453abfb93ccd6f85b1cb9a95e791c4bdd575502a46609f",
+      "source": "art/audio-elevenlabs/audition-20261023T101933Z-f41cdd/prepared-deal-paper-medium-v2/card-deal-medium.wav",
+      "sourceSha256": "45e2f76ae4579b7ce3453abfb93ccd6f85b1cb9a95e791c4bdd575502a46609f",
+      "original": "art/audio-elevenlabs/audition-20261023T101933Z-f41cdd/originals/card-deal-medium.mp3",
+      "originalSha256": "5cb7e25f9360a09b66f2fef8a8887e3f210aecd78da46d99ae06bdfa93fb2f86",
+      "durationSeconds": 0.5890416666666667,
+      "truePeakDbtp": -3.5,
+      "processing": "Byte-identical reference audition A PCM; no recut, pitch/rate change or gain adjustment.",
+      "roles": {
+        "card_draw": 0.62,
+        "card_acquire": 0.66
+      }
+    }
+  ],
+  "generationCreditsThisAdoption": 0
+}

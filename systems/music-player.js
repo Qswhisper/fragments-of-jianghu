@@ -1,15 +1,31 @@
-/* Two native media decks, data-backed for Web Audio on direct file:// pages. */
+/* Two native media decks. The base score is embedded for direct file:// pages. */
 (function () {
   'use strict';
   window.G = window.G || {};
   G.createMusicPlayer = function (options) {
     var decks = [], active = null, desired = null, transitioning = false;
     var stopped = true, serial = 0, finishTimer = 0, lastSave = 0;
+    var unavailable = new Set();
     var positions = {}, storageKey = 'kgame-music-v1:' + location.pathname;
     try { positions = JSON.parse(localStorage.getItem(storageKey) || '{}') || {}; } catch (_) {}
+    function trackFor(asset, loop) {
+      if (unavailable.has(asset.track) && asset.fallbackTrack) return asset.fallbackTrack;
+      if (!asset.alternateTrack || unavailable.has(asset.alternateTrack)) return asset.track;
+      var alternatePlaying = positions[asset.track + ':playlist'] === asset.alternateTrack;
+      if (loop) return alternatePlaying ? asset.track : asset.alternateTrack;
+      return alternatePlaying ? asset.alternateTrack : asset.track;
+    }
+    function matches(deck, request) {
+      return deck?.track === trackFor(request.asset) && deck.asset?.entry === request.asset.entry;
+    }
+    function edges(deck, track=deck.track) {
+      var window = options.loopEdges?.(track);
+      return { start:window?.start || 0, end:Math.min(deck.media.duration, window?.end ?? Infinity) };
+    }
     function bookmark(deck) {
       if (!deck || !deck.track || !Number.isFinite(deck.media.currentTime)) return;
       positions[deck.track] = deck.media.ended ? 0 : deck.media.currentTime;
+      if (deck.asset?.entry) positions[deck.track + ':entry'] = deck.asset.entry;
       try { localStorage.setItem(storageKey, JSON.stringify(positions)); } catch (_) {}
     }
     function ramp(deck, value, seconds) {
@@ -33,35 +49,66 @@
       }
     }
     async function load(deck, track) {
-      var library = G.musicLibrary && G.musicLibrary[track];
-      if (!library) throw new Error('Music data unavailable: ' + track);
+      var embedded = G.musicLibrary?.[track]?.dataUrl, local = embedded ? null : options.source?.(track);
+      if (!embedded && !local) throw new Error('Music data unavailable: ' + track);
       if (deck.loading && deck.loadingTrack === track) return deck.loading;
       if (deck.track === track && deck.media.readyState >= 1) return;
-      deck.media.pause(); deck.gain.gain.value = 0; deck.track = track;
+      deck.cancelLoad?.(new Error('Music load superseded'));
+      deck.media.pause(); deck.gain.gain.value = 0; deck.track = null;
+      if (deck.blobUrl) URL.revokeObjectURL(deck.blobUrl);
+      deck.blobUrl = null;
+      var controller = local ? new AbortController() : null;
       deck.loadingTrack = track;
       deck.loading = new Promise(function (resolve, reject) {
-        var timer = setTimeout(function () { clean(); reject(new Error('Music load timeout')); }, 10000);
-        function clean() { clearTimeout(timer); deck.media.removeEventListener('loadedmetadata', ready); deck.media.removeEventListener('error', fail); }
-        function ready() { clean(); resolve(); }
-        function fail() { clean(); reject(new Error('Music decode failed')); }
-        deck.media.addEventListener('loadedmetadata', ready); deck.media.addEventListener('error', fail);
-        deck.media.src = library.dataUrl; deck.media.load();
+        var timer = setTimeout(function () { fail(new Error('Music load timeout')); }, 10000);
+        function clean() {
+          clearTimeout(timer); deck.cancelLoad = null;
+          deck.media.removeEventListener('loadedmetadata', ready);
+          deck.media.removeEventListener('error', decodeError);
+        }
+        function ready() { clean(); deck.track = track; resolve(); }
+        function fail(error) { clean(); controller?.abort(); reject(error); }
+        function decodeError() { fail(new Error('Music decode failed')); }
+        function open(source) {
+          deck.media.addEventListener('loadedmetadata', ready);
+          deck.media.addEventListener('error', decodeError);
+          deck.media.src = source; deck.media.load();
+        }
+        deck.cancelLoad = fail;
+        if (embedded) open(embedded);
+        else {
+          // Local hosts can serve the whole OGG without supporting media range requests.
+          fetch(local, { signal: controller.signal }).then(function (response) {
+            if (!response.ok) throw new Error('Music file unavailable: ' + response.status);
+            return response.blob();
+          }).then(function (bytes) {
+            if (controller.signal.aborted) return;
+            deck.blobUrl = URL.createObjectURL(bytes);
+            open(deck.blobUrl);
+          }).catch(function (error) { if (!controller.signal.aborted) fail(error); });
+        }
       });
       var pending = deck.loading;
       try { await pending; } finally { if (deck.loading === pending) { deck.loading = null; deck.loadingTrack = null; } }
     }
+    function warmLoop() {
+      if (stopped || !desired?.asset.entry || !active || !matches(active,desired)) return;
+      var track = trackFor(desired.asset,true);
+      var standby = decks.find(function (deck) { return deck !== active; });
+      load(standby,track).catch(function () { /* The requested transition retries and handles fallback. */ });
+    }
     async function reconcile(loop) {
       if (stopped || transitioning || !desired) return;
       pool();
-      var request = desired, asset = request.asset;
-      if (!loop && active && active.track === asset.track) {
+      var request = desired, asset = request.asset, track = trackFor(asset, loop);
+      if (!loop && active && matches(active, request)) {
         var resumed = active, resumeToken = serial;
         resumed.requestToken = resumeToken;
         active.key = request.key; active.asset = asset;
         // suspend() zeros the native media volume as well as the gain. Restore
         // both on the same deck, retaining its currentTime through inspections.
         active.media.volume = options.audible() ? 1 : 0;
-        if (active.media.ended) active.media.currentTime = 0;
+        if (active.media.ended) active.media.currentTime = edges(active).start;
         if (active.media.paused) {
           active.gain.gain.value = 0;
           try { await active.media.play(); } catch (_) { options.debug('audio:asset_music_blocked'); return; }
@@ -70,19 +117,24 @@
           if (resumed.requestToken === resumeToken) resumed.media.pause();
           return;
         }
-        ramp(active, asset.volume, .35); options.changed(active.media); return;
+        ramp(active, asset.volume, .35); options.changed(active.media); warmLoop(); return;
       }
       transitioning = true;
       var token = ++serial, outgoing = active;
       var incoming = decks.find(function (deck) { return deck !== outgoing; });
       incoming.requestToken = token;
+      var loaded = false;
+      function stillWanted() { return trackFor(desired.asset, loop) === track && desired.asset.entry === asset.entry; }
       try {
-        await load(incoming, asset.track);
+        await load(incoming, track);
+        loaded = true;
         if (token !== serial || stopped) return;
-        var position = loop ? 0 : Number(positions[asset.track]) || 0;
-        incoming.media.currentTime = Math.max(0, Math.min(position, Math.max(0, incoming.media.duration - 3.1)));
+        if (!stillWanted()) { transitioning = false; reconcile(false); return; }
+        var sameEntry = !asset.entry || positions[track + ':entry'] === asset.entry;
+        var boundary = edges(incoming,track);
+        var position = loop || !sameEntry ? boundary.start : Number(positions[track]) || boundary.start;
+        incoming.media.currentTime = Math.max(boundary.start, Math.min(position, boundary.end - 3.1));
         incoming.media.playbackRate = 1; incoming.media.volume = options.audible() ? 1 : 0;
-        incoming.key = request.key; incoming.asset = asset;
         incoming.gain.gain.cancelScheduledValues(options.context().currentTime);
         incoming.gain.gain.value = 0;
         await incoming.media.play();
@@ -91,26 +143,39 @@
           if (incoming.requestToken === token) incoming.media.pause();
           return;
         }
+        if (!stillWanted()) { incoming.media.pause(); transitioning = false; reconcile(false); return; }
+        request = desired; asset = request.asset;
+        incoming.key = request.key; incoming.asset = asset;
+        if (asset.alternateTrack) {
+          positions[asset.track + ':playlist'] = track;
+          if (loop && outgoing.track !== track) positions[outgoing.track] = 0;
+        }
+        bookmark(incoming);
         active = incoming; options.changed(incoming.media);
         var fade = loop ? 3 : .7;
         ramp(incoming, asset.volume, fade);
         if (outgoing) ramp(outgoing, 0, fade);
-        options.debug(loop ? 'music:loop_crossfade' : 'music:transition', { track: asset.track, key: request.key, seconds: fade });
+        options.debug(loop ? 'music:loop_crossfade' : 'music:transition', { track: track, key: request.key, seconds: fade });
         finishTimer = setTimeout(function () {
           finishTimer = 0;
           if (token !== serial) return;
           if (outgoing) {
-            if (!loop) bookmark(outgoing);
+            if (!loop && outgoing.track !== active.track) bookmark(outgoing);
             outgoing.media.pause(); outgoing.gain.gain.value = 0;
           }
           transitioning = false;
-          if (!stopped && desired && (desired.asset.track !== active.track || desired.key !== active.key)) reconcile(false);
+          if (!stopped && desired && (!matches(active, desired) || desired.key !== active.key)) reconcile(false);
+          else warmLoop();
         }, fade * 1000);
       } catch (error) {
         if (token === serial) {
           transitioning = false;
           incoming.media.pause();
-          options.debug('audio:asset_music_blocked', { message: error.message, track: asset.track });
+          options.debug('audio:asset_music_blocked', { message: error.message, track: track });
+          if (!loaded && options.source?.(track)) {
+            unavailable.add(track);
+            reconcile(loop && matches(outgoing, desired));
+          } else if (!stillWanted()) reconcile(false);
         }
       }
     }
@@ -129,8 +194,8 @@
     setInterval(function () {
       if (stopped || !active) return;
       if (Date.now() - lastSave > 5000) { bookmark(active); lastSave = Date.now(); }
-      if (!transitioning && desired && desired.asset.track === active.track &&
-          Number.isFinite(active.media.duration) && active.media.currentTime >= active.media.duration - 3) reconcile(true);
+      if (!transitioning && desired && matches(active, desired) &&
+          Number.isFinite(active.media.duration) && active.media.currentTime >= edges(active).end - 3) reconcile(true);
     }, 50);
     window.addEventListener('pagehide', function () { bookmark(active); suspend(); });
     return {

@@ -17,12 +17,17 @@ window.G = window.G || {};
     reward: { track: "journey", volume: 0.7 },
     shop: { track: "journey", volume: 0.7 }
   };
+  var LOCAL_MUSIC_TRACKS = new Set(["journey-2", "combat-2", "nemesis-3", "nemesis-2", "interlude"]);
+  // Measured edges of the shipped score, in seconds. Keep the audio files intact.
+  var MUSIC_LOOP_EDGES = {combat:{start:.46}, "combat-2":{end:165.09},
+    "nemesis-2":{start:.43}, "nemesis-3":{start:.87,end:192.54}};
   var SFX_ASSETS = {
     ui_press: { src: "assets/audio/sfx/material-metal-v1/select.wav", volume: 0.14 },
     ui_target: { src: "assets/audio/sfx/material-metal-v1/select.wav", volume: 0.12 },
     card_draw: { src: "assets/audio/sfx/card-deal-v1/deal.wav", volume: 0.22 },
     card_acquire: { src: "assets/audio/sfx/card-deal-v1/deal.wav", volume: 0.24 },
     card_discard: { src: "assets/audio/sfx/material-metal-v1/discard.wav", volume: 0.30 },
+    status_applied: { src: "assets/audio/sfx/material-metal-v1/select.wav", volume: 0.14 },
     turn_confirm: { src: "assets/audio/sfx/material-metal-v1/discard.wav", volume: 0.28 },
     ui_soft: { src: "assets/audio/sfx/material-metal-v1/select.wav", volume: 0.22 },
     ui_confirm: { src: "assets/audio/sfx/material-metal-v1/inspect.wav", volume: 0.24 },
@@ -67,6 +72,8 @@ window.G = window.G || {};
   var musicDuckTimerId = 0;
   var currentMusicKey = null;
   var desiredMusicKey = null;
+  var currentMusicAsset = null;
+  var desiredMusicAsset = null;
   var musicStep = 0;
   var musicDuckFactor = 1;
   var musicPlayer = null;
@@ -75,6 +82,7 @@ window.G = window.G || {};
   var appliedMusicTarget = null;
   var uiCueTimes = {};
   var activeSfxByKey = {};
+  var completedCueSerial = 0;
   var activeSfxMix = {};
   var cachedSfxByKey = {};
   var pendingSfxTimers = new Set();
@@ -186,6 +194,7 @@ window.G = window.G || {};
       runtime.currentMusicElement = null;
     }
     currentMusicKey = null;
+    currentMusicAsset = null;
   }
 
   function cleanupActiveSfx(key, audio) {
@@ -211,10 +220,13 @@ window.G = window.G || {};
     refreshResultFocus();
   }
 
-  function stopAllActiveSfx() {
+  function stopAllActiveSfx(options) {
     pendingSfxTimers.forEach(function (timer) { window.clearTimeout(timer); });
     pendingSfxTimers.clear();
     Object.keys(activeSfxByKey).forEach(function (key) {
+      if (options?.preserveGunshotAudio && activeSfxMix[key].asset.finishNaturally) return;
+      if (options && options.preserveResultAudio && /^result_victory/.test(activeSfxMix[key].cue)) return;
+      if (options && options.preserveUiAudio && /^(?:ui_|style_)|^(?:card_inspect|turn_confirm)$/.test(activeSfxMix[key].cue)) return;
       stopActiveSfx(key);
     });
   }
@@ -223,12 +235,17 @@ window.G = window.G || {};
     return runtime.masterVolumeValue * (bus === "music" ? BUS_GAIN.music * runtime.musicVolumeValue * musicDuckFactor * resultMusicFactor : BUS_GAIN.sfx * runtime.sfxVolumeValue);
   }
 
-  function applyMediaVolume(media, bus, assetVolume) {
+  function applyMediaVolume(media, bus, assetVolume, limit) {
     if (!media) {
       return;
     }
 
-    media.volume = Math.max(0, Math.min(1, getBusVolume(bus) * (assetVolume || 1)));
+    media.volume = Math.max(0, Math.min(limit ?? 1, getBusVolume(bus) * (assetVolume || 1)));
+  }
+
+  function applyActiveSfxVolume(key) {
+    var voice = activeSfxMix[key];
+    applyMediaVolume(activeSfxByKey[key], 'sfx', voice.asset.volume * voice.gain, voice.volumeCap);
   }
 
   // Quiet place beds have their own two-voice limit. They cannot evict a hit,
@@ -331,8 +348,6 @@ window.G = window.G || {};
   }
 
   function applyCurrentMusicLevel() {
-    var currentAsset = currentMusicKey ? MUSIC_ASSETS[currentMusicKey] : null;
-
     if (runtime.musicGain) {
       var gain = runtime.musicGain.gain, ctx = runtime.context;
       var target = BUS_GAIN.music * runtime.musicVolumeValue * musicDuckFactor * resultMusicFactor;
@@ -346,7 +361,7 @@ window.G = window.G || {};
     if (musicPlayer) {
       musicPlayer.setAudible(getBusVolume('music') > 0 && !musicPaused && !pageSuspended && runtime.enabled);
     } else if (runtime.currentMusicElement) {
-      applyMediaVolume(runtime.currentMusicElement, "music", currentAsset ? currentAsset.volume : 1);
+      applyMediaVolume(runtime.currentMusicElement, "music", currentMusicAsset ? currentMusicAsset.volume : 1);
     }
   }
 
@@ -367,7 +382,7 @@ window.G = window.G || {};
       var factor = focused ? resultUiFactor : 1;
       voice.gain = voice.gain / (voice.uiFocusFactor || 1) * factor;
       voice.uiFocusFactor = factor;
-      applyMediaVolume(activeSfxByKey[key], 'sfx', SFX_ASSETS[key].volume * voice.gain);
+      applyActiveSfxVolume(key);
     });
     applyCurrentMusicLevel();
     ambienceVoices.filter(function(v) { return v.ready && v.key === ambienceDesired.key; }).forEach(function(v) {
@@ -404,9 +419,13 @@ window.G = window.G || {};
 
   function playExternalSfx(key, delayMs, mix) {
     var cueKey = key;
+    // A silent settings change must not consume the short audible-click
+    // debounce window and suppress the next deliberate unmute activation.
+    if (SFX_ASSETS[key] && runtime.enabled && runtime.unlocked && getBusVolume('sfx') <= 0) { completedCueSerial++;return true; }
     var gain = mix && Number.isFinite(mix.gain) ? Math.max(0,Math.min(1.2,mix.gain)) : 1;
+    if (/^ui_|^card_inspect$|^style_|^turn_confirm$/.test(cueKey)) gain *= .40;
     // UI detail must never steal a contact, shot or the full dealing sound tail.
-    var priority = /^result_|^card_(draw|acquire)$/.test(cueKey) ? 4 : /^ui_|^card_inspect$|^style_/.test(cueKey) ? 1 : /windup|^player_(blade|combo|iron|dirty|basic)$|^enemy_melee$/.test(cueKey) ? 2 : 3;
+    var priority = /^result_|^card_(draw|acquire)$/.test(cueKey) ? 4 : /^ui_|^card_inspect$|^style_/.test(cueKey) ? 1 : /windup|^player_(blade|combo|iron|dirty|basic)$|^enemy_melee$|^status_applied$/.test(cueKey) ? 2 : 3;
     if (resultFocused && priority === 1) gain *= resultUiFactor;
     if (/^ui_|^card_inspect$/.test(key)) {
       var now = Date.now();
@@ -425,58 +444,72 @@ window.G = window.G || {};
     if (!asset || !runtime.enabled || !runtime.unlocked) {
       return false;
     }
+    completedCueSerial++;
 
     if (getBusVolume('sfx') <= 0) return true;
     var startPlayback=function () {
       if(timer!==undefined)pendingSfxTimers.delete(timer);
       if (!runtime.enabled || !runtime.unlocked || getBusVolume('sfx') <= 0) return;
       var audio = getCachedSfx(key);
+      var voiceKey = key;
+      var volumeCap;
       var playAttempt = null;
 
-      // Keep consecutive contacts readable without accumulating long sample tails.
-      var voices = Object.keys(activeSfxByKey).filter(function(voice){return voice!==key;});
-      if (voices.length >= 3) {
-        var quietest = voices.reduce(function(a,b){return activeSfxMix[b].priority<activeSfxMix[a].priority?b:a;});
-        if (activeSfxMix[quietest].priority > priority) {
-          pushDebug('audio:detail_suppressed',{cue:cueKey});return;
+      if (asset.finishNaturally) {
+        // Leave headroom for the shared reflections at high user volume.
+        if (Object.values(activeSfxMix).some(function(voice){return voice.asset===asset;})) volumeCap = asset.overlapVolumeCap;
+        // Reuse the preloaded sample once it is idle. Overlapping reports get
+        // independent media so a new shot cannot restart the previous echo.
+        if (activeSfxByKey[key]) {
+          voiceKey = key + ':' + (sfxPlaybackSerial + 1);
+          audio = audio.cloneNode();
+          watchSfx(audio, voiceKey, key);
         }
-        stopActiveSfx(quietest);
+      } else {
+        var voices = Object.keys(activeSfxByKey).filter(function(voice){return voice!==key && !activeSfxMix[voice].asset.finishNaturally;});
+        if (voices.length >= 3) {
+          var quietest = voices.reduce(function(a,b){return activeSfxMix[b].priority<activeSfxMix[a].priority?b:a;});
+          if (activeSfxMix[quietest].priority > priority) {
+            pushDebug('audio:detail_suppressed',{cue:cueKey});return;
+          }
+          stopActiveSfx(quietest);
+        }
+        stopActiveSfx(key);
       }
-      stopActiveSfx(key);
-      activeSfxByKey[key] = audio;
-      activeSfxMix[key] = {gain:gain,priority:priority,cue:cueKey,uiFocusFactor:priority === 1 && resultFocused ? resultUiFactor : 1};
+      activeSfxByKey[voiceKey] = audio;
+      activeSfxMix[voiceKey] = {asset:asset,gain:gain,volumeCap:volumeCap,priority:priority,cue:cueKey,uiFocusFactor:priority === 1 && resultFocused ? resultUiFactor : 1};
       audio.currentTime = 0;
       var playbackId = ++sfxPlaybackSerial;
       audio.kgamePlaybackId = playbackId;
-      applyMediaVolume(audio, "sfx", asset.volume * gain);
+      applyActiveSfxVolume(voiceKey);
       audio.playbackRate = asset.playbackRate || 1;
       playAttempt = audio.play();
       if (/^result_|^card_acquire$/.test(cueKey) && playAttempt && playAttempt.then) {
         // Loading/rejected playback does not duck the score. Real media start
         // opens focus; natural end, eviction, pause and mute all close it.
         playAttempt.then(function() {
-          if (activeSfxByKey[key] !== audio || audio.kgamePlaybackId !== playbackId) return;
-          activeSfxMix[key].resultPlaying = true;
+          if (activeSfxByKey[voiceKey] !== audio || audio.kgamePlaybackId !== playbackId) return;
+          activeSfxMix[voiceKey].resultPlaying = true;
           refreshResultFocus();
         }, function() {});
       }
       if (playAttempt && typeof playAttempt.catch === "function") {
         playAttempt.catch(function () {
           if (audio.kgamePlaybackId !== playbackId) return;
-          cleanupActiveSfx(key, audio);
+          cleanupActiveSfx(voiceKey, audio);
           pushDebug("audio:asset_sfx_blocked", { key: key });
         });
       }
       if (asset.maxDurationMs) {
         var clipTimer = window.setTimeout(function () {
           pendingSfxTimers.delete(clipTimer);
-          if (activeSfxByKey[key] !== audio || audio.kgamePlaybackId !== playbackId) {
+          if (activeSfxByKey[voiceKey] !== audio || audio.kgamePlaybackId !== playbackId) {
             return;
           }
 
           audio.pause();
           audio.currentTime = 0;
-          cleanupActiveSfx(key, audio);
+          cleanupActiveSfx(voiceKey, audio);
           pushDebug("audio:asset_sfx_clip", { key: key, maxDurationMs: asset.maxDurationMs });
         }, asset.maxDurationMs);
         pendingSfxTimers.add(clipTimer);
@@ -492,22 +525,27 @@ window.G = window.G || {};
     return true;
   }
 
+  function watchSfx(audio, voiceKey, key) {
+    audio.addEventListener('error', function () {
+      cleanupActiveSfx(voiceKey, audio);
+      pushDebug('audio:asset_sfx_error', { key: key });
+    });
+    audio.addEventListener('ended', function () { cleanupActiveSfx(voiceKey, audio); });
+  }
+
   function getCachedSfx(key) {
     if (cachedSfxByKey[key]) return cachedSfxByKey[key];
     var audio = new window.Audio(SFX_ASSETS[key].src);
     audio.preload = 'auto';
-    audio.addEventListener('error', function () {
-      cleanupActiveSfx(key, audio);
-      pushDebug('audio:asset_sfx_error', { key: key });
-    });
-    audio.addEventListener('ended', function () { cleanupActiveSfx(key, audio); });
+    watchSfx(audio, key, key);
     cachedSfxByKey[key] = audio;
     audio.load();
     return audio;
   }
 
-  function stopCombatSfx() {
-    stopAllActiveSfx();
+  function stopCombatSfx(options) {
+    if (options?.continueCombat) return;
+    stopAllActiveSfx(options);
     // Already scheduled synthesized tails must not follow a retry into the new fight.
     if (runtime.context && runtime.sfxGain) {
       runtime.sfxGain.disconnect();
@@ -531,12 +569,11 @@ window.G = window.G || {};
       Object.keys(profile.assets).forEach(function (key) { SFX_ASSETS[key] = profile.assets[key]; });
       Object.keys(profile.groups).forEach(function (key) { SFX_ASSETS[key] = { variants: profile.groups[key].slice() }; });
     }
+    if (G.interfaceSounds) Object.keys(G.interfaceSounds.assets).forEach(function(key){SFX_ASSETS[key]=cloneJson(G.interfaceSounds.assets[key]);});
     pushDebug('audio:profile', { id: combatSoundProfile });
   }
 
-  function startExternalMusic(key) {
-    var asset = MUSIC_ASSETS[key];
-
+  function startExternalMusic(key, asset) {
     if (!asset || !runtime.enabled || !runtime.unlocked || !G.createMusicPlayer) {
       return false;
     }
@@ -545,12 +582,17 @@ window.G = window.G || {};
         context: getContext,
         parent: function () { return runtime.musicGain; },
         debug: pushDebug,
+        source: function (track) {
+          return LOCAL_MUSIC_TRACKS.has(track) ? "assets/audio/music/suno-weathered-v2/" + track + ".ogg" : null;
+        },
+        loopEdges: function (track) { return MUSIC_LOOP_EDGES[track]; },
         changed: function (media) { runtime.currentMusicElement = media; },
         audible: function () { return getBusVolume('music') > 0 && !musicPaused && !pageSuspended && runtime.enabled; }
       });
     }
     if (currentMusicKey !== key) pushDebug("music:asset:" + key);
     currentMusicKey = key;
+    currentMusicAsset = asset;
     musicPlayer.select(key, asset);
     return true;
   }
@@ -756,8 +798,7 @@ window.G = window.G || {};
 
   function playStylePreview(styleId) {
     pushDebug("sfx:style_" + styleId);
-    // Selecting a school is a menu action, not an unseen strike or metal clash.
-    playExternalSfx("ui_soft");
+    playExternalSfx("style_" + styleId);
   }
 
   function playPlayerCard(styleId, meta) {
@@ -819,6 +860,19 @@ window.G = window.G || {};
 
   function playerSoundMaterial(state, template) {
     return G.cards.getAttackMaterial(state, template);
+  }
+
+  var audibleDebuffs=new Set(['Weak','Vulnerable','Frail','Poison','Tangled','Stunned','Doom']);
+  function hasNewDebuff(before,after) {
+    function increased(old,actor) {
+      return actor.hp>0&&(actor.refBuffs||[]).some(function(buff){
+        return audibleDebuffs.has(buff.id)&&buff.magnitude>(old?.refBuffs?.find(b=>b.id===buff.id)?.magnitude||0);
+      });
+    }
+    return increased(before.player,after.player)||after.combat.enemies.some(function(actor){
+      var old=before.combat.enemies.find(e=>e.id===actor.id);
+      return old?.hp>0&&increased(old,actor);
+    });
   }
 
   function playPlayerContact(before, after, contact) {
@@ -1170,11 +1224,12 @@ window.G = window.G || {};
       return;
     }
 
-    if (currentMusicKey === key && (musicIntervalId || runtime.currentMusicElement)) {
+    if (currentMusicKey === key && currentMusicAsset === desiredMusicAsset &&
+        (musicIntervalId || runtime.currentMusicElement)) {
       return;
     }
 
-    if (startExternalMusic(key)) {
+    if (startExternalMusic(key, desiredMusicAsset)) {
       return;
     }
 
@@ -1185,6 +1240,7 @@ window.G = window.G || {};
 
     stopMusic();
     currentMusicKey = key;
+    currentMusicAsset = desiredMusicAsset;
     musicStep = 0;
     pushDebug("music:" + key);
 
@@ -1234,7 +1290,14 @@ window.G = window.G || {};
     return Promise.resolve(true);
   }
 
-  function setDesiredMusicKey(key) {
+  function setDesiredMusicKey(key, score) {
+    var base = MUSIC_ASSETS[key];
+    var asset = base && score ? Object.assign({ fallbackTrack: base.track }, base, score) : base;
+    var previous = desiredMusicAsset;
+    if (key !== desiredMusicKey || asset?.track !== previous?.track ||
+        asset?.entry !== previous?.entry || asset?.alternateTrack !== previous?.alternateTrack) {
+      desiredMusicAsset = asset;
+    }
     desiredMusicKey = key || null;
     ensureMusic();
   }
@@ -1472,7 +1535,7 @@ window.G = window.G || {};
   }
 
   function syncState(previousState, nextState, options) {
-    setDesiredMusicKey(getSceneMusicKey(nextState));
+    setDesiredMusicKey(getSceneMusicKey(nextState), options?.score);
     syncAmbience(nextState);
 
     // Restoring an already committed receipt sets music but never awards a cue.
@@ -1533,12 +1596,13 @@ window.G = window.G || {};
   }
 
   G.audio = {
+    playStylePreview: playStylePreview,
     playSceneArrival: function(scene) {
       // The place fade carries arrival; avoid a universal confirmation clack.
       pushDebug('sfx:scene_arrival', { scene:scene });
     },
     playUiCue: function (cue) {
-      var material = {press:'ui_press',target:'ui_target',draw:'card_draw',discard:'card_discard',turn:'turn_confirm'}[cue];
+      var material = {press:'ui_press',select:'ui_select',page:'ui_page',toggle:'ui_toggle',target:'ui_target',draw:'card_draw',discard:'card_discard',turn:'turn_confirm'}[cue];
       if(material){pushDebug('sfx:'+material);playExternalSfx(material);}
       else if (cue === "confirm") playUiConfirm();
       else if (cue === "open") playCardInspect("basic");
@@ -1566,19 +1630,39 @@ window.G = window.G || {};
         if (before.combat.result !== 'defeat' && after.combat.result === 'defeat') playDefeat();
       };
       if(type==='outcome'){outcome();return;}
-      if(type==='discard'&&before.combat.hand.length)G.audio.playUiCue('discard');
-      if(type==='turn_start'||type==='player_hit'){
+      if(type==='status_applied'){
+        if(hasNewDebuff(before,after))playExternalSfx('status_applied');
+        return;
+      }
+      if(type==='player_poison'){
+        if(hpLoss>0)playExternalSfx('status_fester',0,{gain:.35});
+        return;
+      }
+      if(type==='discard'){
+        if(before.combat.hand.length)G.audio.playUiCue('discard');
+        return;
+      }
+      if(type==='draw'||type==='turn_start'||(type==='player_hit'&&!enemy?.deferDraw)){
         var oldHand=new Set(before.combat.hand.map(function(c){return c.id;}));
         if(after.combat.hand.some(function(c){return !oldHand.has(c.id);}))G.audio.playUiCue('draw');
+        if(type==='draw')return;
       }
       if (type === 'enemy_windup') {
-        if (!data.damage && (data.firearmPrep || data.firearm || data.gunPose)) playGunPrep(data.firearmStage || 'rifle',data.firearmStep || 0);
+        if (data.type==='attack' && !data.firearm) {
+          playEnemyMelee(0,G.render.combatVfx?.profile(before,enemy.id));
+          return;
+        }
+        if (data.type!=='attack' && !data.damage && (data.firearmPrep || data.firearm || data.gunPose)) playGunPrep(data.firearmStage || 'rifle',data.firearmStep || 0);
         else if (data.damage && !data.firearm) playEnemyMelee(0,G.render.combatVfx?.profile(before,enemy.id));
         else if (data.block) playEnemyBrace();
         return;
       }
       if (type === 'player_windup') {
         var template=enemy&&enemy.cardTemplate;
+        if(enemy?.derived&&template){
+          if(enemy.confirmCard&&template.type!=='attack')playExternalSfx('card_discard',0,{gain:.36});
+          return;
+        }
         var attacking=template ? !!(template.damage||template.damagePerFlaw||template.damagePerCombo||template.damagePerBlock||template.hits||template.trueDamage) : getTotalEnemyHp(before)!==getTotalEnemyHp(after)||before.combat.enemies.some(function(e,i){return e.block>(after.combat.enemies[i]?.block||0);});
         var style=template?.style||after.combat.lastPlayedCardStyle||'basic';
         if(style==='basic')style=after.player.chosenStyle||'basic';
@@ -1587,10 +1671,12 @@ window.G = window.G || {};
         // effect beat, including status-only actions. No sword sweep for them.
         if(material==='powder'||material==='needle')return;
         if (attacking) playPlayerCard(style,{attackStyle:material});
-        else playUiSoft();
+        else if (!before.referenceView) playUiSoft();
+        else if (template) playExternalSfx('card_discard',0,{gain:.36});
         return;
       }
-      if (type === 'enemy_hit' && data.damage && data.firearm) playGunShot(data.firearmStage || 'rifle',data.target === 'all');
+      if (type === 'enemy_hit' && (data.damage || data.type==='attack') && data.firearm)
+        playGunShot(data.firearmStage || enemy.firearmStage || 'rifle',data.target === 'all');
       if (type !== 'turn_start' && blockSpent > 0) playBlock((after.player.block||0)===0&&hpLoss>0);
       if (type !== 'turn_start' && type !== 'discard' && hpLoss > 0) {
         var attackStyle=type==='enemy_hit'&&G.render.combatVfx ? G.render.combatVfx.profile(before,enemy.id) : '';
@@ -1600,9 +1686,11 @@ window.G = window.G || {};
       if (type === 'player_hit') {
         var enemyBlockBefore=before.combat.enemies.reduce(function(n,e){return n+(e.block||0);},0);
         var enemyBlockAfter=after.combat.enemies.reduce(function(n,e){return n+(e.block||0);},0);
-        if (enemyBlockBefore>enemyBlockAfter) playBlock(enemyBlockAfter===0&&getTotalEnemyHp(before)>getTotalEnemyHp(after));
+        var blocked=enemyBlockBefore>enemyBlockAfter;
+        var dealtHp=getTotalEnemyHp(before)>getTotalEnemyHp(after);
+        if (blocked) playBlock(enemyBlockAfter===0&&dealtHp);
         var material=playerSoundMaterial(after,enemy&&enemy.cardTemplate);
-        if (getTotalEnemyHp(before)>getTotalEnemyHp(after)||(material==='powder'&&enemy?.cardTemplate)) {
+        if (dealtHp||(!blocked&&(material==='powder'||material==='needle')&&enemy?.cardTemplate)) {
           playPlayerContact(before,after,enemy);
         }
       }
@@ -1632,7 +1720,6 @@ window.G = window.G || {};
     },
     applySettings: function (settings) {
       var volume = Number(settings && settings.volume);
-      var currentAsset = currentMusicKey ? MUSIC_ASSETS[currentMusicKey] : null;
 
       if (!isFinite(volume)) {
         return getDebugState();
@@ -1651,7 +1738,7 @@ window.G = window.G || {};
       applyCurrentMusicLevel();
       ensureMusic();
       if (runtime.sfxGain) runtime.sfxGain.gain.value = BUS_GAIN.sfx * runtime.sfxVolumeValue;
-      Object.keys(activeSfxByKey).forEach(function(key){applyMediaVolume(activeSfxByKey[key],'sfx',SFX_ASSETS[key].volume*activeSfxMix[key].gain);});
+      Object.keys(activeSfxByKey).forEach(applyActiveSfxVolume);
       if (getBusVolume('sfx') <= 0) stopAllActiveSfx();
       ambienceVoices.forEach(ambienceLevel);
       ensureAmbience();
@@ -1681,6 +1768,39 @@ window.G = window.G || {};
     pageSuspended = document.hidden;
     if (pageSuspended) stopAllActiveSfx();
     ensureMusic(); ensureAmbience();
+  });
+
+  // Reference pages use DOM controls. Only a completed activation earns a
+  // click cue, and a semantic cue from the target handler takes precedence.
+  // Capture the serial before that handler so one click never sounds twice.
+  var buttonActivations = new WeakMap();
+  function buttonCue(button) {
+    if (button.dataset.audioCue) return button.dataset.audioCue;
+    var label=button.getAttribute('aria-label')||button.textContent||'',action=button.dataset.referenceAction||'';
+    if (action.startsWith('route-')) return 'none';
+    if (/返回|关闭|收起|再想想|本次不收|跳过|取消/.test(label)) return 'return';
+    if (/上一页|下一页|前一页|后一页|前一叠|后一叠|前一段|后一段|回到当前位置|归位/.test(label)) return 'page';
+    if (/^(?:choice|shop|upgrade)-/.test(action)||button.dataset.style||/温酒裹伤|残灯练招/.test(label)) return 'select';
+    if (button.id==='open-pause'||button.matches('.entry-loadout,.reference-card-tile')||/设置|鸣谢|翻看|查看|细读|牌堆|余势与主招|初入江湖|教学/.test(label)||/^(牌组|旧物|药囊|宿敌)$/.test(label.trim())) return 'open';
+    if (/确认|收下|启程|前往|入城|踏入九城|再续前路|开始行程|继续|我来挑选|试着出招|带走|领取|成交|就此疗伤/.test(label)) return 'confirm';
+    return 'press';
+  }
+  document.addEventListener('click', function (event) {
+    if (!window.KGAME_STORAGE_NAMESPACE) return;
+    var button = event.target.closest && event.target.closest('button');
+    if (!button || button.disabled || button.getAttribute('aria-disabled')==='true') return;
+    if(document.querySelector('#busy')?.hidden===false&&!button.closest('dialog[open]'))return;
+    var cue = buttonCue(button);
+    if (cue === 'none') return;
+    G.audio.handleUserGesture();
+    buttonActivations.set(event, {serial:completedCueSerial,cue:cue});
+  }, true);
+  document.addEventListener('click', function (event) {
+    var activation = buttonActivations.get(event);
+    if (activation && activation.serial === completedCueSerial) G.audio.playUiCue(activation.cue);
+  });
+  document.addEventListener('change',function(event){
+    if(window.KGAME_STORAGE_NAMESPACE&&event.target.matches('input[type="range"],input[type="checkbox"],input[type="radio"],select')&&!event.target.disabled){G.audio.handleUserGesture();G.audio.playUiCue('toggle');}
   });
   if (G.adoptedCombatSounds) setCombatSoundProfile(G.adoptedCombatSounds);
 })();

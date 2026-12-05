@@ -1,0 +1,239 @@
+{
+  "schema": "asset-identity-v1",
+  "date": "2026-11-29",
+  "processing": "Downscaled from the returned 3840x2160 PNG to 2560x1440 (Lanczos), JPEG quality 92, 4:4:4.",
+  "files": [
+    {
+      "file": "assets/journey/scene-backdrops-20261129/cellar.jpg",
+      "bytes": 744405,
+      "sha256": "7e465dd41f48127e6ec20a03f8c60c68768e1862dd6854d4c5e29f26cea204b0",
+      "size": [
+        2560,
+        1440
+      ],
+      "source": "local-production-source:cellar-v1.png",
+      "sourceSha256": "66326d982f0852c05136b2ec8b6c1e8aa22c274d4814e8f92be1117a591cc027",
+      "provider": "foxrouter",
+      "requestedModel": "gpt-image-2.6-sunburst",
+      "requestedSize": "3840x2160",
+      "quality": "high",
+      "requestRecord": "local-production-source:cellar-v1-call.json",
+      "inputs": [
+        "assets/journey/story-20261002/event-act1.png",
+        "assets/journey/ending-gpt4k-20261110/scroll-delivered.png",
+        "assets/journey/fire-gpt4k-20261111/fire-family.png"
+      ]
+    },
+    {
+      "file": "assets/journey/scene-backdrops-20261129/canal-night.jpg",
+      "bytes": 700108,
+      "sha256": "55c0cfdb13e5e852a33d08fee698ccbb6679869131420e679a8155b01c19adbe",
+      "size": [
+        2560,
+        1440
+      ],
+      "source": "local-production-source:canal-night-v2.png",
+      "sourceSha256": "92abc0de389a2007a9e94ccaa20e27541048ce039d82b1c82408f27693039bb3",
+      "provider": "foxrouter",
+      "requestedModel": "gpt-image-2.6-sunburst",
+      "requestedSize": "3840x2160",
+      "quality": "high",
+      "requestRecord": "local-production-source:canal-night-v2-call.json",
+      "inputs": [
+        "assets/journey/story-20261002/event-act1.png",
+        "assets/journey/ending-gpt4k-20261110/scroll-delivered.png",
+        "assets/journey/fire-gpt4k-20261111/fire-family.png"
+      ]
+    },
+    {
+      "file": "assets/journey/scene-backdrops-20261129/arrival-gate.jpg",
+      "bytes": 759219,
+      "sha256": "96ad717aad40d7ffe61c2ae329d2dd531858ba1171fe13252bbe62acd48115a8",
+      "size": [
+        2560,
+        1440
+      ],
+      "source": "local-production-source:arrival-gate-v2.png",
+      "sourceSha256": "0a23d915e08074a7c0cbdbb06c68821992aa8408bdf70c6ae11ce2bfae99dc4e",
+      "provider": "foxrouter",
+      "requestedModel": "gpt-image-2.6-sunburst",
+      "requestedSize": "3840x2160",
+      "quality": "high",
+      "requestRecord": "local-production-source:arrival-gate-v2-call.json",
+      "inputs": [
+        "assets/journey/story-20261002/arrival-gate.png",
+        "assets/journey/ending-gpt4k-20261110/scroll-delivered.png",
+        "assets/journey/fire-gpt4k-20261111/fire-family.png"
+      ]
+    },
+    {
+      "file": "assets/journey/scene-backdrops-20261129/river-reeds.jpg",
+      "bytes": 805293,
+      "sha256": "b60846b05ad1f0ad295568c47b68b37198162b1ade99dadd6fa15140b1dd1e9a",
+      "size": [
+        2560,
+        1440
+      ],
+      "source": "local-production-source:river-reeds-v1.png",
+      "sourceSha256": "53bfef8bbacf83cdc7831ca4fcc3f950a229d43064926c7ed2b100739835e091",
+      "provider": "foxrouter",
+      "requestedModel": "gpt-image-2.6-sunburst",
+      "requestedSize": "3840x2160",
+      "quality": "high",
+      "requestRecord": "local-production-source:river-reeds-v1-call.json",
+      "inputs": [
+        "assets/journey/scene-backdrops-20261129/cellar.jpg",
+        "assets/journey/scene-backdrops-20261129/canal-night.jpg",
+        "assets/journey/fire-gpt4k-20261111/fire-family.png"
+      ]
+    },
+    {
+      "file": "assets/journey/scene-backdrops-20261129/ruined-temple.jpg",
+      "bytes": 732616,
+      "sha256": "c9cf8ce39ddadd22deec49ab4f50a5b3306790debcc5901c5ff17fab39a12b7e",
+      "size": [
+        2560,
+        1440
+      ],
+      "source": "local-production-source:ruined-temple-v1.png",
+      "sourceSha256": "ce5243c8568243e16597f0a5770154c8c67d07c397a308ce314fc7dc105ea770",
+      "provider": "foxrouter",
+      "requestedModel": "gpt-image-2.6-sunburst",
+      "requestedSize": "3840x2160",
+      "quality": "high",
+      "requestRecord": "local-production-source:ruined-temple-v1-call.json",
+      "inputs": [
+        "assets/journey/scene-backdrops-20261129/cellar.jpg",
+        "assets/journey/scene-backdrops-20261129/canal-night.jpg",
+        "assets/journey/fire-gpt4k-20261111/fire-family.png"
+      ]
+    },
+    {
+      "file": "assets/journey/scene-backdrops-20261129/old-mansion.jpg",
+      "bytes": 757755,
+      "sha256": "04c43f7f3964ba7dcbb92eccbd78ed4c000f2e6967c0becd678226791d05dc22",
+      "size": [
+        2560,
+        1440
+      ],
+      "source": "local-production-source:old-mansion-v1.png",
+      "sourceSha256": "28a2ed586e8b8446c3741e664519c543104b49d0b5f2e4e5aec94ed04aecb39e",
+      "provider": "foxrouter",
+      "requestedModel": "gpt-image-2.6-sunburst",
+      "requestedSize": "3840x2160",
+      "quality": "high",
+      "requestRecord": "local-production-source:old-mansion-v1-call.json",
+      "inputs": [
+        "assets/journey/scene-backdrops-20261129/cellar.jpg",
+        "assets/journey/scene-backdrops-20261129/canal-night.jpg",
+        "assets/journey/fire-gpt4k-20261111/fire-family.png"
+      ]
+    },
+    {
+      "file": "assets/journey/scene-backdrops-20261129/night-street.jpg",
+      "bytes": 934063,
+      "sha256": "ae1c9682e492a3a802fe809bcf4524b42186b24ce6d890c82fa3a7a61988ece8",
+      "size": [
+        2560,
+        1440
+      ],
+      "source": "local-production-source:night-street-v1.png",
+      "sourceSha256": "0ed12a9aba6153d32d7df47eea85e3a923ee30212f0b5d047353f03a746c84e6",
+      "provider": "foxrouter",
+      "requestedModel": "gpt-image-2.6-sunburst",
+      "requestedSize": "3840x2160",
+      "quality": "high",
+      "requestRecord": "local-production-source:night-street-v1-call.json",
+      "inputs": [
+        "assets/journey/scene-backdrops-20261129/cellar.jpg",
+        "assets/journey/scene-backdrops-20261129/canal-night.jpg",
+        "assets/journey/fire-gpt4k-20261111/fire-family.png"
+      ]
+    },
+    {
+      "file": "assets/journey/scene-backdrops-20261129/old-forest.jpg",
+      "bytes": 942213,
+      "sha256": "814262171a08ac61509a12184820e1ca9dc2d9f4c0e323823b1d78a6cd8ee657",
+      "size": [
+        2560,
+        1440
+      ],
+      "source": "local-production-source:old-forest-v1.png",
+      "sourceSha256": "15ee39a36caaca1248749d1e9129f1b6fdc3cb7dcd16570933398a4cec95f92a",
+      "provider": "foxrouter",
+      "requestedModel": "gpt-image-2.6-sunburst",
+      "requestedSize": "3840x2160",
+      "quality": "high",
+      "requestRecord": "local-production-source:old-forest-v1-call.json",
+      "inputs": [
+        "assets/journey/scene-backdrops-20261129/cellar.jpg",
+        "assets/journey/scene-backdrops-20261129/canal-night.jpg",
+        "assets/journey/fire-gpt4k-20261111/fire-family.png"
+      ]
+    },
+    {
+      "file": "assets/journey/scene-backdrops-20261129/mountain-road.jpg",
+      "bytes": 806382,
+      "sha256": "82a49f068f5b957d224b57f2b97b051f22bc4eb599c29dd847086959e277f439",
+      "size": [
+        2560,
+        1440
+      ],
+      "source": "local-production-source:mountain-road-v1.png",
+      "sourceSha256": "c7a484a97f3a0d62bd3bf8806fd46694961ea849b4e4ddf8f70c12ca353f5698",
+      "provider": "foxrouter",
+      "requestedModel": "gpt-image-2.6-sunburst",
+      "requestedSize": "3840x2160",
+      "quality": "high",
+      "requestRecord": "local-production-source:mountain-road-v1-call.json",
+      "inputs": [
+        "assets/journey/scene-backdrops-20261129/cellar.jpg",
+        "assets/journey/scene-backdrops-20261129/canal-night.jpg",
+        "assets/journey/fire-gpt4k-20261111/fire-family.png"
+      ]
+    },
+    {
+      "file": "assets/journey/scene-backdrops-20261129/burial-mounds.jpg",
+      "bytes": 809757,
+      "sha256": "bf1bb702ba5e71cee582460d3f0a67a02bd213b4e28a54493c7a0b4a0d872365",
+      "size": [
+        2560,
+        1440
+      ],
+      "source": "local-production-source:burial-mounds-v1.png",
+      "sourceSha256": "4dccbd2c7d4068eb4023c7b69665de3bfb5b4072b9c577402ee58affa84756a1",
+      "provider": "foxrouter",
+      "requestedModel": "gpt-image-2.6-sunburst",
+      "requestedSize": "3840x2160",
+      "quality": "high",
+      "requestRecord": "local-production-source:burial-mounds-v1-call.json",
+      "inputs": [
+        "assets/journey/scene-backdrops-20261129/cellar.jpg",
+        "assets/journey/scene-backdrops-20261129/canal-night.jpg",
+        "assets/journey/fire-gpt4k-20261111/fire-family.png"
+      ]
+    },
+    {
+      "file": "assets/journey/scene-backdrops-20261129/kiln-yard.jpg",
+      "bytes": 768517,
+      "sha256": "1806afae89d0ccba83cf55afdb110b4b1fc49f940eec6efdba98a8ca8b93725a",
+      "size": [
+        2560,
+        1440
+      ],
+      "source": "local-production-source:kiln-yard-v1.png",
+      "sourceSha256": "444055565e1ea1e03f114a89586f2b644cd7de31110efed4e2614dd6730bef62",
+      "provider": "foxrouter",
+      "requestedModel": "gpt-image-2.6-sunburst",
+      "requestedSize": "3840x2160",
+      "quality": "high",
+      "requestRecord": "local-production-source:kiln-yard-v1-call.json",
+      "inputs": [
+        "assets/journey/scene-backdrops-20261129/cellar.jpg",
+        "assets/journey/scene-backdrops-20261129/canal-night.jpg",
+        "assets/journey/fire-gpt4k-20261111/fire-family.png"
+      ]
+    }
+  ],
+  "provenanceRecordSha256": "0bd84809eedfff5f0fbee4c115a2e4750a7ec8d950ee50b860bf79c363d6c503"
+}

@@ -1,0 +1,48 @@
+ 
+
+
+
+#journey-bar{--bar-h:3.44cqw;--shade:7.19cqw;--item:calc(var(--bar-h)*.66);position:absolute;left:0;right:0;top:0;height:var(--bar-h);z-index:11;display:flex;align-items:center;justify-content:space-between;padding:0 1.6cqw 0 2.2cqw;box-sizing:border-box;pointer-events:none;color:#ede0c6;font-family:'KGame Sans',sans-serif}
+#journey-bar[hidden]{display:none}
+@media (pointer:coarse){#journey-bar{--bar-h:4.53cqw;--shade:8.75cqw;padding:0 1.2cqw 0 2cqw}}
+#journey-bar .bar-shade{position:absolute;left:0;right:0;top:0;height:var(--shade);z-index:-1;pointer-events:none;background:linear-gradient(#070a0bb3,#070a0b6b 48%,#070a0b00)}
+#journey-bar .bar-group{display:flex;align-items:center;gap:calc(var(--bar-h)*.55);pointer-events:auto}
+ 
+#journey-bar .bar-group{position:relative}
+#journey-bar .bar-group::before{content:'';position:absolute;left:calc(var(--bar-h)*-.9);right:calc(var(--bar-h)*-.9);top:calc(var(--bar-h)*-.32);bottom:calc(var(--bar-h)*-.42);z-index:-1;pointer-events:none;background:radial-gradient(closest-side,#070a0ba6,#070a0b70 52%,#070a0b00)}
+#journey-bar .bar-stat{position:relative;display:inline-flex;align-items:baseline;gap:calc(var(--bar-h)*.16);padding:0;margin:0;border:0;background:none;box-shadow:none;color:inherit;white-space:nowrap;filter:none;min-height:0;min-width:0;text-shadow:0 .08cqw .2cqw #000d}
+#journey-bar .bar-label{font:700 calc(var(--bar-h)*.3)/1 'KGame Song',serif;color:#b9aa8b;letter-spacing:.06em}
+#journey-bar .bar-value{font:600 calc(var(--bar-h)*.44)/1 'KGame Sans',sans-serif;color:#efe2c8}
+#journey-bar .bar-stat.low .bar-value{color:#efa58f}
+/* The health meter: a hairline under the figures, as on the old ledger. */
+#journey-bar .bar-meter{position:absolute;left:0;right:0;bottom:calc(var(--bar-h)*-.16);height:2px;background:#d6c9ab26}
+#journey-bar .bar-meter>i{display:block;height:100%;background:#bd6b54}
+#journey-bar .bar-stat.low .bar-meter>i{background:#dc856c}
+#journey-bar button.bar-stat{cursor:pointer}
+#journey-bar button.bar-stat::after{content:'';position:absolute;left:0;right:0;bottom:calc(var(--bar-h)*-.16);height:1px;background:#b9935f;opacity:0;transition:opacity .15s}
+#journey-bar button.bar-stat:hover::after,#journey-bar button.bar-stat:focus-visible::after{opacity:1}
+#journey-bar button.bar-stat:hover .bar-value,#journey-bar button.bar-stat:focus-visible .bar-value{color:#fff3da}
+#journey-bar button.bar-stat:focus-visible{outline:none}
+/* Medicine and relics: the combat belt, here without its wooden tiles and bronze sockets. */
+#journey-bar .bar-belt{display:flex;align-items:center}
+#journey-bar #combat-belt{position:static;max-width:none;gap:calc(var(--bar-h)*.34);pointer-events:none}
+#journey-bar #combat-belt .belt-group{gap:calc(var(--bar-h)*.1)}
+#journey-bar #combat-belt .belt-item{padding:calc(var(--bar-h)*.08);margin:calc(var(--bar-h)*-.08)}
+#journey-bar #combat-belt .belt-seal{width:var(--item);height:var(--item);background:none;font-size:calc(var(--item)*.5);color:#e5d4b0;filter:none;text-shadow:0 .08cqw .2cqw #000}
+#journey-bar #combat-belt .belt-seal img{width:100%;height:100%;filter:drop-shadow(0 .08cqw .16cqw #000d)}
+#journey-bar #combat-belt .belt-item:not(.has-icon) .belt-seal{border:1px solid #c7ad8059;border-radius:50%;box-sizing:border-box}
+#journey-bar #combat-belt .potion.empty .belt-seal{border:1px dashed #c7ad8040;border-radius:50%;opacity:1;width:calc(var(--item)*.72);height:calc(var(--item)*.72);margin:calc(var(--item)*.14)}
+ 
+#journey-bar #combat-belt .belt-relics{display:none}
+#journey-bar .bar-menu-slot{display:flex;align-items:center}
+#journey-bar #open-pause.bar-menu{position:static;inset:auto;z-index:auto;flex:none;display:grid;place-items:center;width:calc(var(--bar-h)*.9);height:calc(var(--bar-h)*.9);padding:0;margin:0 0 0 calc(var(--bar-h)*.15);border:0;background:none;box-shadow:none;color:#d6c4a0;font:400 calc(var(--bar-h)*.56)/1 'KGame Sans',sans-serif;cursor:pointer;pointer-events:auto;text-shadow:0 .08cqw .2cqw #000d;min-height:0;min-width:0}
+#journey-bar #open-pause.bar-menu[hidden]{display:none}
+@media (pointer:coarse){#journey-bar #open-pause.bar-menu{min-width:44px;min-height:44px}}
+#journey-bar #open-pause.bar-menu:hover{color:#fff0d0}
+#journey-bar #open-pause.bar-menu:focus-visible{color:#fff0d0;outline:1px solid #b9935f;outline-offset:2px}
+/* The old places for the same information give way to the bar. */
+#game-shell.journey-bar-on .story-stage-status{display:none}
+ 
+#game-shell.journey-bar-on #reference-scene-prose.map-prose{top:23.611%;height:28.056%}
+ 
+@media(max-height:500px){#game-shell.journey-bar-on .story-stage-heading{top:12.5%}}

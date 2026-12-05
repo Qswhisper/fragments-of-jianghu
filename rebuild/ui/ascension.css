@@ -1,0 +1,43 @@
+ 
+
+
+/* 此行账簿: the run's warrants under the style line, and the stamp when this delivery raised the next one. */
+#journey-dialog.reference-ledger .ledger-warrant{font:600 20px/1.5 'KGame Song',serif;color:#d49a82;letter-spacing:.1em;margin-top:4px;text-shadow:0 2px 4px #000c}
+#journey-dialog.reference-ledger .ledger-unlock{display:flex;align-items:center;gap:16px;margin:20px 0 4px}
+#journey-dialog.reference-ledger .ledger-unlock-seal{flex:none;display:grid;place-items:center;width:58px;height:58px;padding-bottom:2px;box-sizing:border-box;background:url('../../assets/ui/combat_card_red_stamp_gpt4ovip_transparent_02_cropped.png') center/contain no-repeat;color:#f4e5d3;font:400 31px/1 'KGame Ink','KGame Song',serif;transform:rotate(-7deg);filter:drop-shadow(0 2px 3px #0008)}
+#journey-dialog.reference-ledger .ledger-unlock div{display:grid;gap:3px;min-width:0}
+#journey-dialog.reference-ledger .ledger-unlock strong{font:400 27px/1.3 'KGame Ink',serif;color:#ead8b4;letter-spacing:.12em;font-weight:400;text-shadow:0 2px 5px #000b}
+#journey-dialog.reference-ledger .ledger-unlock span:not(.ledger-unlock-seal){font:600 17px/1.6 'KGame Song',serif;color:#c9b896;text-shadow:0 2px 4px #000c}
+/* Pressed once, after the ledger has opened: a short settle, no bounce. */
+#journey-dialog.reference-ledger .ledger-unlock.fresh .ledger-unlock-seal{animation:warrant-stamp .34s cubic-bezier(.2,.7,.3,1) .65s both}
+#journey-dialog.reference-ledger .ledger-unlock.fresh div{animation:warrant-words .4s ease-out .85s both}
+@keyframes warrant-stamp{from{opacity:0;transform:rotate(-7deg) scale(1.14)}to{opacity:1;transform:rotate(-7deg) scale(1)}}
+@keyframes warrant-words{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#journey-dialog.reference-ledger .ledger-unlock.fresh .ledger-unlock-seal,#journey-dialog.reference-ledger .ledger-unlock.fresh div{animation:none}}
+@media(max-height:550px),(max-width:800px){
+ #journey-dialog.reference-ledger .ledger-warrant{font-size:16px;margin-top:2px}
+ #journey-dialog.reference-ledger .ledger-unlock{gap:11px;margin:11px 0 2px}
+ #journey-dialog.reference-ledger .ledger-unlock-seal{width:42px;height:42px;font-size:23px}
+ #journey-dialog.reference-ledger .ledger-unlock strong{font-size:21px}
+ #journey-dialog.reference-ledger .ledger-unlock span:not(.ledger-unlock-seal){font-size:14px;line-height:1.5}
+}
+
+/* 追缉报录: the warrants listed under the pursuit head's tally, folded like 头目如何接任. */
+#reader.pursuit-reading .pursuit-warrants{margin:4px 0 14px;color:#d8a58c;font:600 15px/1.7 'KGame Song',serif}
+#reader.pursuit-reading .pursuit-warrants summary{cursor:pointer;text-underline-offset:4px;letter-spacing:.06em}
+#reader.pursuit-reading .pursuit-warrants ol{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+#reader.pursuit-reading .pursuit-warrants li{display:grid;gap:1px}
+#reader.pursuit-reading .pursuit-warrants b{font:600 14px/1.5 'KGame Song',serif;color:#ead9bd;letter-spacing:.04em}
+#reader.pursuit-reading .pursuit-warrants li span{font:600 13px/1.6 'KGame Song',serif;color:#bfae92}
+
+/* Level 10: the ink veil between the two final gates. */
+#game-shell>.ascension-seam{position:absolute;inset:0;z-index:8;display:grid;place-content:center;justify-items:center;gap:1.1cqw;pointer-events:auto;cursor:pointer;
+  background:radial-gradient(ellipse 62% 48% at 50% 46%,#070a0bdd,#070a0bf2 70%,#070a0bfa);opacity:0;transition:opacity .38s ease-out}
+#game-shell>.ascension-seam.on{opacity:1}
+#game-shell>.ascension-seam.off{opacity:0;transition-duration:.42s;transition-timing-function:ease-in}
+#game-shell>.ascension-seam.still{transition:none}
+#game-shell>.ascension-seam strong{font:400 6.2cqw/1.1 'KGame Ink',serif;font-weight:400;letter-spacing:.2em;padding-left:.2em;color:#e7d5b1;text-shadow:0 .3cqw .9cqw #000;opacity:0;transition:opacity .3s ease-out}
+#game-shell>.ascension-seam span{font:600 1.75cqw/1.5 'KGame Song',serif;letter-spacing:.14em;color:#bba98b;opacity:0;transition:opacity .3s ease-out .12s}
+#game-shell>.ascension-seam.words strong,#game-shell>.ascension-seam.words span{opacity:1}
+#game-shell>.ascension-seam.still strong,#game-shell>.ascension-seam.still span{transition:none}
+@media(max-height:550px),(max-width:800px){#game-shell>.ascension-seam span{font-size:2.3cqw}}

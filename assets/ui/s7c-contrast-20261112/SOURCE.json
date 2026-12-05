@@ -1,0 +1,25 @@
+{
+  "schema": "asset-identity-v1",
+  "assets": [
+    {
+      "path": "assets/ui/s7c-contrast-20261112/wrist-wrap.png",
+      "bytes": 2144330,
+      "sha256": "da90f42812e2692a6f37eb05297b544394d474d1c5136196f343d17c9c281b3d",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/ui/s7c-contrast-20261112/bamboo-clapper.png",
+      "bytes": 1508494,
+      "sha256": "8310cd24270d82a30fa8e0bd5fc95fdcd7099abc64ef39afc13108ca2859da70",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA"
+    }
+  ]
+}

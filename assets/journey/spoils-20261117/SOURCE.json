@@ -1,0 +1,12 @@
+{
+  "tool": "built-in image_gen",
+  "status": "p52 working review, user visual acceptance pending",
+  "path": "assets/journey/spoils-20261117/act1-street.png",
+  "generatedSource": "local-generation-source:exec-f18f8cb2-a5fd-426a-87dc-0882307484ba.png",
+  "references": [
+    "assets/journey/scene-style-20261110/chen-handoff.png",
+    "assets/journey/art-refresh-20261013/reward-act1-street.png"
+  ],
+  "scope": "Act1 street spoils and associated card-choice background only; opening and other acts retained",
+  "provenanceRecordSha256": "5a0154b35a8da3029f9a8b3ed1db9f47651d3f8659bf4e144bddbee25f3c3f1f"
+}

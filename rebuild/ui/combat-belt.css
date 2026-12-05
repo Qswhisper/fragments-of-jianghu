@@ -1,0 +1,30 @@
+/* Combat belt over the top-left of the battlefield, sized in the shell's own width.
+   Medicine sits in bronze-rimmed wooden sockets and relics on small wooden plaques
+   (assets/ui/belt-20261128, same dark wood and worn bronze as the HUD's plaques). */
+#combat-belt{position:absolute;left:1.9%;top:2.2%;z-index:5;display:flex;align-items:center;gap:1.3cqw;pointer-events:none;max-width:46%}
+#combat-belt .belt-group{display:flex;flex-wrap:nowrap;gap:.3cqw;align-items:center}
+#combat-belt .belt-item{position:relative;pointer-events:auto;padding:0;margin:0;border:0;background:none;box-shadow:none;cursor:pointer;line-height:1;filter:none;transition:transform .12s ease}
+#combat-belt .belt-item:hover{filter:none;transform:translateY(-.12cqw)}
+#combat-belt .belt-item:focus-visible{outline:2px solid #c5a171;outline-offset:2px}
+#combat-belt .belt-seal{display:grid;place-items:center;width:2.9cqw;height:2.9cqw;font:700 1.35cqw/1 'KGame Song','Noto Serif SC',serif;color:#ead9b2;text-shadow:0 .08cqw 0 #000;background:url('../../assets/ui/belt-20261128/relic-tile.png') center/100% 100% no-repeat;filter:drop-shadow(0 .12cqw .2cqw #000c)}
+#combat-belt .potion .belt-seal{background-image:url('../../assets/ui/belt-20261128/potion-socket.png');font-size:1.25cqw}
+#combat-belt .potion.empty{cursor:default}
+#combat-belt .potion.empty .belt-seal{opacity:.8}
+#combat-belt .belt-seal img{display:block;width:74%;height:74%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 .06cqw .08cqw #000b)}
+#combat-belt .potion .belt-seal img{width:70%;height:70%}
+#combat-belt .belt-more .belt-seal{font:700 1.1cqw/1 'Noto Sans SC',sans-serif;color:#e6cf9c}
+#combat-belt .belt-count{position:absolute;right:-.3cqw;bottom:-.3cqw;min-width:1.2cqw;padding:.05cqw .2cqw;font:700 .86cqw/1.1 'Noto Sans SC',sans-serif;color:#1a1410;background:#e4cf9f;border-radius:.6cqw;text-align:center;box-shadow:0 .05cqw .12cqw #000a}
+#combat-belt-tip{position:absolute;z-index:9;max-width:25%;padding:.75cqw .95cqw;background:#141713f2;border:1px solid #8a744f;color:#e6d8bb;font:1.05cqw/1.6 'KGame Song','Noto Serif SC',serif;pointer-events:none;box-shadow:0 .3cqw .9cqw #000a}
+#combat-belt-tip strong{display:block;font-size:1.22cqw;color:#f1e2c2}
+#combat-belt-tip small{display:block;font-size:.88cqw;color:#a99c80;margin-top:.1cqw}
+#combat-belt-tip p{margin:.35cqw 0 0}
+/* Phones: larger pieces so each stays a comfortable touch target. */
+@media (pointer:coarse){
+  #combat-belt{gap:1.5cqw}
+  #combat-belt .belt-group{gap:.45cqw}
+  #combat-belt .belt-seal{width:4.2cqw;height:4.2cqw;font-size:1.9cqw}
+  #combat-belt .potion .belt-seal{font-size:1.8cqw}
+  #combat-belt .belt-more .belt-seal{font-size:1.6cqw}
+  #combat-belt .belt-count{font-size:1.2cqw}
+}
+@media (prefers-reduced-motion:reduce){#combat-belt .belt-item{transition:none}#combat-belt .belt-item:hover{transform:none}}

@@ -1,0 +1,45 @@
+{
+  "date": "2026-11-19",
+  "status": "Class-selection sounds: shield guard for iron and Dagger woosh for dirty.",
+  "uiManifest": "assets/audio/sfx/kenney-ui-two-v1/manifest.json",
+  "scope": "Class-selection previews only. Existing combat hit/parry banks, music and victory gong unchanged.",
+  "assets": [
+    {
+      "id": "style_iron",
+      "label": "格挡 A",
+      "file": "assets/audio/sfx/class-selection-stock-v1/iron-guard.mp3",
+      "sha256": "45b4a53130c49de73eaf132b6274c8494a70a93a9886fa2f25ea47762ee61048",
+      "bytes": 20977,
+      "source": "local-production-source:guard-a.mp3",
+      "author": "nekoninja",
+      "title": "shield guard",
+      "sourcePage": "https://freesound.org/people/nekoninja/sounds/370203/",
+      "license": "CC0 1.0",
+      "standaloneVolume": 0.24414,
+      "engineVolume": 0.29773171,
+      "playbackRate": 1,
+      "processing": "None. Original source bytes retained. Playback volume compensates existing 0.82 SFX bus to match approved audition."
+    },
+    {
+      "id": "style_dirty",
+      "label": "暗器 A",
+      "file": "assets/audio/sfx/class-selection-stock-v1/dirty-dagger.wav",
+      "sha256": "f8483970bec9e69ed7234545da9ee59a733c5310c8becbd3db8b6a63064c3049",
+      "bytes": 75236,
+      "source": "local-production-source:dart-a.wav",
+      "author": "Mixkit",
+      "title": "Dagger woosh",
+      "sourcePage": "https://mixkit.co/free-sound-effects/woosh/",
+      "license": "Mixkit Sound Effects Free License",
+      "standaloneVolume": 0.53528,
+      "engineVolume": 0.65278049,
+      "playbackRate": 1,
+      "processing": "None. Original source bytes retained. Playback volume compensates existing 0.82 SFX bus to match approved audition."
+    }
+  ],
+  "licenses": [
+    "licenses/CC0-1.0.txt",
+    "licenses/Mixkit-SFX-Free.html"
+  ],
+  "provenanceRecordSha256": "18eedab0159ce928b3a9be88302758aa68c98430cb1279671a1d96651ae2e6d7"
+}

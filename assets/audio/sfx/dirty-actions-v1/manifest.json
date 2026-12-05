@@ -1,0 +1,98 @@
+{
+  "id": "dirty-actions-v1",
+  "sourceManifest": "art/audio-elevenlabs/audition-20261025T030118Z-538911/manifest.json",
+  "processing": "Linear filtering/normalization only; 260/180Hz HP, 8.5kHz LP, .5ms onset /20ms tail fade, original transient retained; no tanh, synthetic bass or added noise.",
+  "terms": [
+    {
+      "url": "https://elevenlabs.io/creative-terms",
+      "file": "licenses/creative-terms.html",
+      "sha256": "795b7fb2d32e8eeaef5c1ce3810a68eaae6092d9ce1c61bdf9dd76f5a30ee8aa"
+    },
+    {
+      "url": "https://elevenlabs.io/terms-of-use",
+      "file": "licenses/terms-of-use.html",
+      "sha256": "1b0cca5dea86f9ea17e046e02b86d6ef0cf94dc445b04bfc8f495ad7534e5b49"
+    }
+  ],
+  "assets": [
+    {
+      "file": "assets/audio/sfx/dirty-actions-v1/powder-1.wav",
+      "sha256": "560fc6b4fea79ea3ba90e61680f9ab9ea49826b83a926d662772f012be9806cb",
+      "source": "art/audio-elevenlabs/audition-20261025T030118Z-538911/originals/lime-burst.mp3",
+      "sourceSHA256": "46676b784d246609cdf048bddadea0aadc5a5ccaea6b674c0f4b0cd2ec5d57b7",
+      "onsetTrimMs": 0.0,
+      "durationSeconds": 0.54,
+      "variantRate": 1,
+      "runtimeVolume": 0.5,
+      "defaultRms40Db": -26.915951721127268,
+      "truePeakDb": -4.999912443868871,
+      "clippedSamples": 0
+    },
+    {
+      "file": "assets/audio/sfx/dirty-actions-v1/powder-2.wav",
+      "sha256": "f2e1a94bea66c1e8c3fe113b955002909d44c412c0e5df69419558f9251e6831",
+      "source": "art/audio-elevenlabs/audition-20261025T030118Z-538911/originals/lime-burst.mp3",
+      "sourceSHA256": "46676b784d246609cdf048bddadea0aadc5a5ccaea6b674c0f4b0cd2ec5d57b7",
+      "onsetTrimMs": 0.0,
+      "durationSeconds": 0.5538541666666666,
+      "variantRate": 0.975,
+      "runtimeVolume": 0.5,
+      "defaultRms40Db": -26.90164795511282,
+      "truePeakDb": -5.000128092387505,
+      "clippedSamples": 0
+    },
+    {
+      "file": "assets/audio/sfx/dirty-actions-v1/powder-3.wav",
+      "sha256": "4596bd93c3e92bc2ba678d700d16194490f67679305e33dd5810a71f0a3ba720",
+      "source": "art/audio-elevenlabs/audition-20261025T030118Z-538911/originals/lime-burst.mp3",
+      "sourceSHA256": "46676b784d246609cdf048bddadea0aadc5a5ccaea6b674c0f4b0cd2ec5d57b7",
+      "onsetTrimMs": 0.0,
+      "durationSeconds": 0.5268333333333334,
+      "variantRate": 1.025,
+      "runtimeVolume": 0.5,
+      "defaultRms40Db": -26.960648358591076,
+      "truePeakDb": -5.0000285503197786,
+      "clippedSamples": 0
+    },
+    {
+      "file": "assets/audio/sfx/dirty-actions-v1/needle-1.wav",
+      "sha256": "085944450f8234300f3e448ab774805ee7b2f3fea85a3d49d250b6ce1c1d508e",
+      "source": "art/audio-elevenlabs/audition-20261025T030118Z-538911/originals/needle-prick.mp3",
+      "sourceSHA256": "0b8f4b647822572e56509a8dc07a9d48efc13a018dccb108d920797668d9a5af",
+      "onsetTrimMs": 0.0,
+      "durationSeconds": 0.18,
+      "variantRate": 1,
+      "runtimeVolume": 0.5,
+      "defaultRms40Db": -26.649974373829274,
+      "truePeakDb": -4.9997870127411765,
+      "clippedSamples": 0
+    },
+    {
+      "file": "assets/audio/sfx/dirty-actions-v1/needle-2.wav",
+      "sha256": "7e5d3c838db4471435692922e2ea52bb5c3ebc222e3aaaac3a4d5f56839a16b5",
+      "source": "art/audio-elevenlabs/audition-20261025T030118Z-538911/originals/needle-prick.mp3",
+      "sourceSHA256": "0b8f4b647822572e56509a8dc07a9d48efc13a018dccb108d920797668d9a5af",
+      "onsetTrimMs": 0.0,
+      "durationSeconds": 0.184625,
+      "variantRate": 0.975,
+      "runtimeVolume": 0.5,
+      "defaultRms40Db": -26.570739876841532,
+      "truePeakDb": -5.000098514318523,
+      "clippedSamples": 0
+    },
+    {
+      "file": "assets/audio/sfx/dirty-actions-v1/needle-3.wav",
+      "sha256": "f72bd540686ee48795e5eef2d588c8a8dda46d971643ee45b84bdcb46120e385",
+      "source": "art/audio-elevenlabs/audition-20261025T030118Z-538911/originals/needle-prick.mp3",
+      "sourceSHA256": "0b8f4b647822572e56509a8dc07a9d48efc13a018dccb108d920797668d9a5af",
+      "onsetTrimMs": 0.0,
+      "durationSeconds": 0.175625,
+      "variantRate": 1.025,
+      "runtimeVolume": 0.5,
+      "defaultRms40Db": -26.70567624171507,
+      "truePeakDb": -4.999933457791251,
+      "clippedSamples": 0
+    }
+  ],
+  "provenanceRecordSha256": "e045c47c8e1aa8cb41cdccac8a9ab03b6589a9f62d94756359fa9169034fa23d"
+}

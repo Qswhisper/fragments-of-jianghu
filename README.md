@@ -4,91 +4,62 @@
 
 **Fragments of Jianghu**
 
-晚清武侠 · 单机卡牌构筑 · 离线游玩
+晚清武侠 · 单人卡牌构筑 · 离线游玩
 
-[下载游戏](https://github.com/Qswhisper/fragments-of-jianghu/releases/latest) · [更新记录](https://github.com/Qswhisper/fragments-of-jianghu/releases) · [问题反馈](https://github.com/Qswhisper/fragments-of-jianghu/issues)
+[下载已发布版本](https://github.com/Qswhisper/fragments-of-jianghu/releases/latest) · [更新记录](docs/CHANGELOG.md) · [问题反馈](https://github.com/Qswhisper/fragments-of-jianghu/issues)
 
 </div>
 
-[![津门街战 · 吹命刀](docs/media/battle-tianjin.png)](docs/media/battle-tianjin.png)
+![吹命刀对阵追兵](docs/media/v1.5-battle.png)
 
-清末，你带着一份密约穿过五道封锁。挑选招式与旧物，在追兵、旧识和宿敌之间，走完这趟险路。
+你带着一份残卷，穿过三程险路。挑选招式与旧物，在追兵、旧识和人情之间，走完这趟送卷路。
 
-*An offline wuxia deck-building game set in the late Qing era.*
+本作基于《杀戮尖塔 2》的玩法进行开发。
 
-## 下载与安装
+## 版本与安装
 
-当前版本：**1.0.58**。
+当前版本 **1.5.0**。下载完整游戏包即可游玩。
 
-| 平台 | 下载 | 安装方式 |
-| --- | --- | --- |
-| Windows x64 | [完整安装包 EXE](https://github.com/Qswhisper/fragments-of-jianghu/releases/download/v1.0.58/Fragments-of-Jianghu-1.0.58-Windows.exe) | 运行安装程序，自带运行环境 |
-| Android 8+ | [安装包 APK](https://github.com/Qswhisper/fragments-of-jianghu/releases/download/v1.0.58/Fragments-of-Jianghu-1.0.58-Android.apk) | 安装后横屏游玩；更新时覆盖安装 |
-| PC 浏览器 | [完整离线包 ZIP](https://github.com/Qswhisper/fragments-of-jianghu/releases/download/v1.0.58/Fragments-of-Jianghu-1.0.58-PC.zip) | 解压完整目录，用 Chrome 或 Edge 打开 `play.html` |
+| 平台 | 安装方式 |
+| --- | --- |
+| [Windows 64位](https://github.com/Qswhisper/fragments-of-jianghu/releases/download/v1.5.0/Jianghu-1.5.0-Windows.exe) | 运行下载包解压，打开文件夹中的“江湖残卷.exe” |
+| [Android 8及以上](https://github.com/Qswhisper/fragments-of-jianghu/releases/download/v1.5.0/Jianghu-1.5.0-Android.apk) | 下载APK，安装后横屏游玩 |
 
-游戏可离线运行，进度保存在本机，各平台存档独立。浏览器版升级时请保留原文件路径、浏览器及用户配置；卸载或清除应用数据会影响进度。Windows 安装包目前未作数字签名。
+游戏可离线运行，进度保存在本机。1.0.x与本版存档不通用；安卓若无法覆盖安装，需先卸载旧版，卸载会清除旧进度。
 
 ## 玩法
 
-- **四种流派**：吹命刀、外家横练、下三滥、贴身短打，各有不同的出招节奏。
-- **构筑取舍**：在招式、升级与旧物之间选择，围绕所选流派调整打法。
-- **宿敌记忆**：旧战中的招式会被记住，宿敌重逢时会作出回应。
-- **选择留痕**：穿过五卷路线，部分事件会影响后续遭遇与人物回应。
+- **四种流派**：吹命刀、下三滥、外家横练、贴身短打。同一个送卷人，四种打法。
+- **构筑取舍**：收集招式与旧物，升级、舍牌，围绕自己的打法调整行囊。
+- **三程行旅**：战斗、奇遇、黑市与歇脚交替推进，一路选择留下人情与旧事。
+- **追缉调防**：追缉处记下实际交锋，给后面的对手作准备。
+- **十道缉令**：逐级挑战更难的行程，各流派分别解锁。
 
 ## 游戏画面
 
-### 刀与枪
-
-南下渡口 · 下三滥
-
-[![渡口交锋](docs/media/battle-river.png)](docs/media/battle-river.png)
-
-| 租界关口 · 外家横练 | 北洋铁路营 · 贴身短打 |
+| 选择前路 | 暗巷黑市 |
 | --- | --- |
-| [![外家横练迎战租界总巡长](docs/media/battle-inspector.png)](docs/media/battle-inspector.png) | [![贴身短打对阵铁路营追兵](docs/media/battle-railway.png)](docs/media/battle-railway.png) |
+| ![行程地图](docs/media/v1.5-map.png) | ![黑市陈列](docs/media/v1.5-shop.png) |
 
-### 暗巷与旅途
+![路上的奇遇](docs/media/v1.5-event.png)
 
-暗巷黑市 · 购招、寻旧物、撤去旧招
-
-[![暗巷黑市](docs/media/shop.png)](docs/media/shop.png)
-
-| 焦土驿道 · 选择前路 | 破庙暂歇 · 养伤练招 |
-| --- | --- |
-| [![焦土驿道水墨路线图](docs/media/map-embers.png)](docs/media/map-embers.png) | [![破庙中的休整](docs/media/rest.png)](docs/media/rest.png) |
-
-### 旧仇与奇遇
-
-旧仇再会 · 宿敌带着新的准备归来
-
-[![宿敌再会](docs/media/nemesis.png)](docs/media/nemesis.png)
-
-难民破船 · 渡口的一次抉择
-
-[![难民破船](docs/media/event-act5_refugee_boat.png)](docs/media/event-act5_refugee_boat.png)
-
-| 灰里旧旗 | 雨夜电报局 |
-| --- | --- |
-| [![焦土中的旧旗与操练册](docs/media/event-act2_buried_flag.png)](docs/media/event-act2_buried_flag.png) | [![雨夜电报局的取舍](docs/media/event-act4_telegraph_station.png)](docs/media/event-act4_telegraph_station.png) |
-
-以上为 1.0.43 版本游戏画面（本次沿用原场景美术），可点击查看原图。
-
-## 开发
+## 从源码运行
 
 <details>
-<summary>从源码运行</summary>
+<summary>展开运行与检查命令</summary>
 
-需要 Node.js 20+、Python 3.11+。首次运行先恢复游戏资源：
+需要Node.js 20或更新版本、.NET 10 SDK、PowerShell 7及Python 3.11或更新版本。
 
-```sh
+```powershell
 npm ci
 npm run assets:setup
+npm start
 ```
 
-随后打开 `play.html`。检查命令为 `npm test`；详见[构建说明](docs/BUILDING.md)。
+打开 `http://127.0.0.1:17658/rebuild/product.html`。检查命令为 `npm test`；详见[构建说明](docs/BUILDING.md)。
 
 </details>
 
 ## 许可
 
-原创程序代码采用 [MIT](LICENSE)。游戏美术、音乐、字体及截图遵循[素材与第三方声明](THIRD_PARTY_NOTICES.md)。
+原创程序代码采用[MIT](LICENSE)。规则库、美术、音乐、音效与字体的来源和许可见[素材与第三方声明](THIRD_PARTY_NOTICES.md)。

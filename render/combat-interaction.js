@@ -6,6 +6,7 @@ G.render = G.render || {};
   var enemyEffects = ["damage", "damageFromCurrentBlock", "ironBoneDamage", "flaw", "fester", "blind", "crippleTurns", "consumeFlaw", "consumeFester", "bonusDamageIfTargetHasFester"];
 
   function needsEnemy(template) {
+    if (template.referenceCard) return template.cardTarget === 'AnyEnemy' || template.target === 'enemy';
     return enemyEffects.some(function (key) { return !!template[key]; });
   }
 
@@ -18,18 +19,18 @@ G.render = G.render || {};
   function clear(){rejection=null;focusKey=dragCueId='';}
   function reject(state,card,reason){
     rejection={id:card.id,reason,age:0,encounter:state.combat.encounterId};
-    G.audio?.playUiCue('reject');
+    if(!state.referenceView)G.audio?.playUiCue('reject');
   }
   function update(delta,state){
-    const t=targetState(state,G.scenes.combat.getEnemyLayoutBoxes(state));
-    const focus=t?.legal&&t.target?(t.enemy?t.target.enemy.id:'player'):'';
-    if(focus&&focus!==focusKey)G.audio?.playUiCue('target');
-    focusKey=focus;
-    const dragged=t?.drag?.dragging?t.card.id:'';
-    // Lifting a hand card is not acquiring/drawing a new batch. Reserve the
-    // complete dealing sound for real draws, including 闪身刺's draw effect.
-    if(dragged&&dragged!==dragCueId)G.audio?.playUiCue('lift');
-    dragCueId=dragged;
+    if(!state.referenceView){
+      const t=targetState(state,G.scenes.combat.getEnemyLayoutBoxes(state));
+      const focus=t?.legal&&t.target?(t.enemy?t.target.enemy.id:'player'):'';
+      if(focus&&focus!==focusKey)G.audio?.playUiCue('target');
+      focusKey=focus;
+      const dragged=t?.drag?.dragging?t.card.id:'';
+      if(dragged&&dragged!==dragCueId)G.audio?.playUiCue('lift');
+      dragCueId=dragged;
+    }
     if(!rejection)return;
     rejection.age+=Math.max(0,Number(delta)||0);
     if(state.scene!=='combat'||state.combat.encounterId!==rejection.encounter||rejection.age>=430)clear();
@@ -39,14 +40,29 @@ G.render = G.render || {};
     const reduced=state.settings?.reducedMotion||window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     return {...rejection,offsetX:reduced?0:Math.sin(rejection.age/430*Math.PI*6)*7*(1-rejection.age/430)};
   }
-  function targetState(state,enemyBoxes){
+  // Untargeted cards follow the guidance ("向上拖出"): releasing anywhere above
+  // the resting hand plays them, not only over the hero or the health bar.
+  function playZone(layout){
+    const top=Math.max(180,(Number(layout?.handY)||574)-56);
+    return {x:0,y:0,width:1280,height:top,zone:true};
+  }
+  function selfTargets(state){
+    if(!state.referenceView)return [selfBox];
+    const presentation=G.render.realisticCombat,layout=G.scenes.combat.debugGetLayout();
+    const bar=window.KGAME_MOBILE?G.render.mobileCombat.playerHealthBox(layout):presentation.playerHealthBox;
+    const health={...bar,health:true,hitX:bar.x-6,hitY:bar.y-24,hitWidth:bar.width+12,hitHeight:bar.height+33};
+    return [health,presentation.playerFrame({x:0,y:0},state),playZone(layout)];
+  }
+  function targetState(state,enemyBoxes,pointer=G.main.getPointer(),cardId){
     if(state.combat.result!=='active'||state.combat.ui?.overlay||G.main.isPaused()||(G.scenes.combat.feedback&&!G.scenes.combat.feedback.acceptsCards()))return null;
-    const drag=G.render.animations.getCardDrag('combat'),id=drag?.dragging?drag.cardId:state.combat.selectedCardId;
+    const drag=G.render.animations.getCardDrag('combat'),id=cardId??(drag?.dragging?drag.cardId:state.combat.selectedCardId);
     const card=state.combat.hand.find(c=>c.id===id);if(!card)return null;
-    const enemy=needsEnemy(state.combat.cardLibrary[card.name]||card),legal=card.playable&&state.player.energy>=(Number(card.cost)||0);
-    const targets=legal?(enemy?enemyBoxes.filter(b=>b.enemy.hp>0&&(!state.combat.interactiveEnemyIds||state.combat.interactiveEnemyIds.includes(b.enemy.id))):[selfBox]):[];
-    const pointer=G.main.getPointer();
-    return {card,enemy,legal,targets,target:targets.find(b=>contains(b,pointer)),drag,pointer};
+    const enemy=needsEnemy(card.referenceCard?card:state.combat.cardLibrary[card.name]||card);
+    const legal=card.playable&&state.player.energy>=(Number(card.cost)||0);
+    const targets=legal?(enemy?enemyBoxes.filter(b=>b.enemy.hp>0&&(!state.combat.interactiveEnemyIds||state.combat.interactiveEnemyIds.includes(b.enemy.id))):selfTargets(state)):[];
+    const target=targets.find(b=>contains(b,pointer));
+    const covered=target&&state.referenceView&&G.scenes.combat.getHandCardAtPoint(state,pointer);
+    return {card,enemy,legal,targets,target:covered?null:target,drag,pointer};
   }
 
   // The alpha of the actual, cropped portrait owns the target rim. It cannot
@@ -82,7 +98,11 @@ G.render = G.render || {};
     if (!t?.legal) return;
     ctx.save();
     // Eligibility is on the figure; focus is a short underline tied to its ledger.
-    if(t.target){
+    if(t.target?.health){
+      const b=t.target;
+      ctx.strokeStyle='#bac4aa';ctx.globalAlpha=.75;ctx.lineWidth=1.2;
+      ctx.strokeRect(b.x-2,b.y-2,b.width+4,b.height+6);
+    }else if(t.target&&(t.enemy||!state.referenceView)){
       const b=t.target, x=b.x+b.width/2;
       const y=t.enemy?b.y+b.height-18:b.y+b.height-20;
       ctx.strokeStyle=t.enemy?'#ccbaa0':'#bac4aa';ctx.globalAlpha=.75;ctx.lineWidth=1.2;

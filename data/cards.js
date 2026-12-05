@@ -1255,6 +1255,7 @@ G.cards = G.cards || {};
   G.cards.getAttackMaterial = function (state, template) {
     var card=template||{},style=card.style==='basic'?state.player.chosenStyle:card.style||state.player.chosenStyle;
     if (card.attackMaterial) return card.attackMaterial;
+    if (card.referenceCard && ['SHIV','BACKSTAB','DAGGER_THROW','DAGGER_SPRAY'].includes(card.refKey)) return 'needle';
     if (style!=='dirty') return style==='blade'?'blade':style==='iron'?'heavy':'fist';
     var name=(card.name||'').replace(/\+$/,'');
     if (/^(撒石灰|贴地扬灰|翻伤撒盐)$/.test(name)) return 'powder';

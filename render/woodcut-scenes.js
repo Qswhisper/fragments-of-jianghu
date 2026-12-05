@@ -96,28 +96,45 @@
     label(ctx,count,b.x + b.width / 2,y + 17,16,C.paper,'center',600,true);
     label(ctx,name,b.x + b.width / 2,y + 49,11,active ? C.text : C.muted,'center');
   }
+  function combatSupport(ctx,state,ui,id,box,text,enabled=true){
+    const paint=brush=>{
+      if(ui?.secondaryControl)ui.secondaryControl(brush,box,text,enabled);
+      else W.button(brush,box,text,{size:14});
+    };
+    const entry=G.render.sceneEntry,departure=G.render.combatDeparture;
+    if(!state.referenceView||!entry||!departure){paint(ctx);return;}
+    const bounds={x:box.x-12,y:box.y-12,width:box.width+24,height:box.height+24};
+    entry.part(ctx,id,{delay:550,duration:280,y:14},()=>departure.control(ctx,id,bounds,paint));
+  }
   function combat(state, ctx) {
     const feedback = G.scenes.combat.feedback;
     if (feedback) state = feedback.getView(state);
     const S = G.scenes.combat, L = S.debugGetLayout(), c = state.combat;
     const presentation = W.combatPresentation;
     const mobile=window.KGAME_MOBILE&&G.render.mobileCombat;
+    const loss=G.render.combatDeparture?.loss(state);
+    const hudAlpha=loss?.hud??1,actorAlpha=loss?.actors??1;
     (presentation?.stage || combatStage)(ctx,state);
+    ctx.save();ctx.globalAlpha*=hudAlpha;
     if (!presentation?.enemyInfo) label(ctx, c.encounterName || '九城 · 狭路相逢', 40, 35, 17, C.muted, 'left', 500, true);
     if(mobile)mobile.round(ctx,state);
     else if (presentation?.roundPlaque) presentation.roundPlaque(ctx,state);
     else label(ctx, '回合  ' + Math.max(1, c.turn), 640, 35, 17, C.paper, 'center',500,true);
+    ctx.restore();
     const playerShake = G.render.animations.getStaggerOffset('combat', 'player');
     const playerMotion = feedback?.getMotion('player') || {x:0,y:0};
     playerShake.x += playerMotion.x; playerShake.y += playerMotion.y;
     const style = state.player.chosenStyle || 'blade';
-    const playerFrame = presentation?.playerFrame ? presentation.playerFrame(playerShake) : rect(142 + playerShake.x, 175 + playerShake.y, 430, 418);
+    const playerFrame = presentation?.playerFrame ? presentation.playerFrame(playerShake,state) : rect(142 + playerShake.x, 175 + playerShake.y, 430, 418);
     const drawFigure = presentation?.figure || W.figure;
-    ctx.save();ctx.globalAlpha = feedback?.actorAlpha('player') ?? 1;
-    G.render.combatInteraction.renderFigureTarget(ctx,state,'player',presentation?presentation.playerArt(style):'player-'+style+'-rear-v3',playerFrame,style!=='combo');
-    const paintPlayer=()=>drawFigure(ctx, presentation ? presentation.playerArt(style) : 'player-' + style + '-rear-v3', playerFrame, style !== 'combo');
+    const playerFlip=G.render.referenceComposition?.playerFlip?.(state,style!=='combo')??(style!=='combo');
+    ctx.save();ctx.globalAlpha *= (feedback?.actorAlpha('player') ?? 1)*actorAlpha;
+    G.render.combatInteraction.renderFigureTarget(ctx,state,'player',presentation?presentation.playerArt(style):'player-'+style+'-rear-v3',playerFrame,playerFlip);
+    const paintPlayer=()=>drawFigure(ctx, presentation ? presentation.playerArt(style) : 'player-' + style + '-rear-v3', playerFrame, playerFlip);
     if(feedback?.paintActor)feedback.paintActor(ctx,'player',playerFrame,paintPlayer);else paintPlayer();ctx.restore();
-    S.getEnemyLayoutBoxes(state).forEach(box => {
+    const enemyBoxes=S.getEnemyLayoutBoxes(state),referenceOverlays=[];
+    const paintedBoxes=enemyBoxes.some(b=>b.referenceSlots>3)?enemyBoxes.slice().sort((a,b)=>a.zIndex-b.zIndex):enemyBoxes;
+    paintedBoxes.forEach(box => {
       const e = box.enemy;
       if (e.hp <= 0) return;
       const cx = box.x + box.width / 2;
@@ -128,13 +145,23 @@
       // Layout boxes already include the enemy's stagger offset, including hit targets.
       const enemyArt = (presentation?.enemyArt || W.enemyArt)(shown), enemyFrame = rect(box.x + recoil + motion.x, box.y + 32 + motion.y, box.width, Math.min(310, box.height - 82));
       enemyFrame.slotRole=box.slotRole;enemyFrame.moving=!!box.moving;
-      ctx.save();ctx.globalAlpha = feedback?.actorAlpha(e.id) ?? 1;
+      G.render.combatVfx?.warm?.(enemyArt);
+      ctx.save();ctx.globalAlpha *= (feedback?.actorAlpha(e.id) ?? 1)*actorAlpha;
       G.render.combatInteraction.renderFigureTarget(ctx,state,e.id,enemyArt,enemyFrame,presentation?presentation.enemyFlip(shown):enemyArt.startsWith('enemy-blade-front'));
       const paintEnemy=()=>drawFigure(ctx, enemyArt, enemyFrame, presentation ? presentation.enemyFlip(shown) : enemyArt.startsWith('enemy-blade-front'));
       if(feedback?.paintActor)feedback.paintActor(ctx,e.id,enemyFrame,paintEnemy);else paintEnemy();
       ctx.restore();
-      if(mobile){mobile.enemy(ctx,e,shown,box,!!firing);return;}
-      if (presentation?.enemyInfo) { presentation.enemyInfo(ctx,e,shown,box,!!firing); return; }
+      // A blow knocks the body back; the readout (name, blood, intent) keeps its slot, as on touch.
+      const steady=box.baseX===undefined?box:{...box,x:box.baseX,y:box.baseY??box.y};
+      if(box.referenceSlots>3&&box.referenceCaptionWidth){
+        const caption={...steady,x:steady.x+(box.width-box.referenceCaptionWidth)/2,baseX:box.baseX+(box.width-box.referenceCaptionWidth)/2,width:box.referenceCaptionWidth};
+        referenceOverlays.push(()=>{if(mobile)mobile.enemy(ctx,e,shown,caption,!!firing);else presentation.enemyInfo(ctx,e,shown,caption,!!firing);});return;
+      }
+      if(mobile||presentation?.enemyInfo){
+        ctx.save();ctx.globalAlpha*=hudAlpha;
+        if(mobile)mobile.enemy(ctx,e,shown,steady,!!firing);else presentation.enemyInfo(ctx,e,shown,steady,!!firing);
+        ctx.restore();return;
+      }
       // Small danger mark belongs to its opponent, without a hanging panel.
       const intent = W.enemyIntent(shown);
       ctx.save(); ctx.shadowColor = '#050606'; ctx.shadowBlur = 8;
@@ -148,6 +175,8 @@
       const tags = S.getEnemyStatusChips(e, false).map(chip => chip.text);
       if (tags.length) label(ctx, tags.join(' · '), cx, by + 43, 11, C.danger, 'center');
     });
+    ctx.save();ctx.globalAlpha*=hudAlpha;
+    referenceOverlays.forEach(paint=>paint());
     if(mobile)mobile.player(ctx,state,L);
     else if (presentation?.playerInfo) presentation.playerInfo(ctx,state);
     else {
@@ -160,18 +189,21 @@
     }
     if(mobile)mobile.controls(ctx,state,L);
     else {
-    if(presentation?.ui.secondaryControl)presentation.ui.secondaryControl(ctx,L.combatDetails,'战况 · 旧物');
-    else W.button(ctx,L.combatDetails,'战况 · 旧物',{size:14});
+    // 2026-12-01: the 战况/旧物 plaques are retired; their corner holds the larger 体力 seal (the round plaque opens 战况).
+    if(state.referenceView&&L.energySeal&&presentation?.energySeal){const b=L.energySeal,paint=c=>presentation.energySeal(c,b,state.player);G.render.sceneEntry.part(ctx,'energy',{delay:550,duration:280,y:14},()=>G.render.combatDeparture.control(ctx,'energy',b,paint));}else combatSupport(ctx,state,presentation?.ui,'details',L.combatDetails,'战况 · 旧物');
     (presentation?.pile || combatPile)(ctx, L.drawPile, c.drawPileCount, '抽牌');
     (presentation?.pile || combatPile)(ctx, L.discardPile, c.discardPileCount, '弃牌');
     // Keep the original physical wood token; brightness rises only on hover.
-    ctx.save(); ctx.globalAlpha = presentation?.endTurn || W.hovered(L.endTurn) ? 1 : .78;
-    if (presentation?.endTurn) {const paint=()=>presentation.endTurn(ctx,L.endTurn,feedback?.isBusy());if(G.render.journeyMotion)G.render.journeyMotion.surface(ctx,'combat-end',L.endTurn,{enabled:!feedback?.isBusy(),entry:false,lift:1},paint);else paint();}
+    ctx.save(); ctx.globalAlpha *= presentation?.endTurn || W.hovered(L.endTurn) ? 1 : .78;
+    if (presentation?.endTurn) {
+      const disabled=feedback?.isBusy()||(G.main?.canEndTurn?.()===false);
+      const paint=()=>presentation.endTurn(ctx,L.endTurn,disabled);
+      if(G.render.journeyMotion)G.render.journeyMotion.surface(ctx,'combat-end',L.endTurn,{enabled:!disabled,entry:false,lift:1},paint);else paint();
+    }
     else W.button(ctx, L.endTurn, '结束回合', { size: 23 });
     ctx.restore();
     if (G.relicRuntime?.hasRelic(state, 'cheat_cuff')) {
-      if(presentation?.ui.secondaryControl)presentation.ui.secondaryControl(ctx,L.cheatCuff,'袖口换牌',G.relicRuntime.canUseCheatCuff(state));
-      else W.button(ctx, L.cheatCuff, '袖口换牌', { size: 14 });
+      combatSupport(ctx,state,presentation?.ui,'cuff',L.cheatCuff,'袖口换牌',G.relicRuntime.canUseCheatCuff(state));
     }
     }
     G.render.combatInteraction.render(ctx, state, S.getHandLayoutBoxes(state), S.getEnemyLayoutBoxes(state));
@@ -180,6 +212,7 @@
     // Touch has a full-size long-press reader. A second floating preview would
     // cover the opponent's HP and intent while the player is choosing a target.
     if(!mobile)S.renderInspector(ctx, state, L);
+    ctx.restore();
     feedback?.render(ctx,state);
     G.render.victoryMark?.render(ctx,state);
     const overlay = c.ui?.overlay;
@@ -187,7 +220,8 @@
       W.panel(ctx, overlay); label(ctx, overlay.title, overlay.x + 24, overlay.y + 30, 24);
       paragraph(ctx, (overlay.title==='抽牌堆'?'下一张 → 底部：':'')+(overlay.items || []).join(' · '), overlay.x + 24, overlay.y + 66, overlay.width - 48, 17, C.text, 16);
     }
-    if (c.result !== 'active' && !feedback?.isBusy() && !(c.result==='victory'&&G.render.victoryMark)) {
+    if (c.result !== 'active' && !feedback?.isBusy() &&
+        !(c.result==='victory'&&G.render.victoryMark) && !G.render.victoryMark?.defeat(ctx,state)) {
       const paint=brush=>{W.panel(brush,L.result);label(brush,c.result==='victory'?'搏杀得手':'折戟江湖',L.result.x+L.result.width/2,L.result.y+37,30,C.paper,'center',600,true);label(brush,c.result==='victory'?'清点此战所得…':'点击任意处，查看本局记录',L.result.x+L.result.width/2,L.result.y+79,17,C.text,'center');};
       if(G.render.combatDeparture)G.render.combatDeparture.hud(ctx,'outcome',L.result,paint);else paint(ctx);
     }

@@ -3,9 +3,13 @@
   'use strict';
   const A=G.render.assets,texture='assets/ui/combat_card_torn_rice_paper_gpt4ovip_transparent_01.png';
   A.getImageEntry(texture);
-  function ink(ctx,value,x,y,size=18,color='#302a23',align='left'){
-    if(G.render.sceneEntry?.active()&&G.render.sceneEntry.text(ctx,x,y,()=>ink(ctx,value,x,y,size,color,align)))return;
-    G.render.ui.drawLabel(ctx,String(value),x,y,{size,color,align,fontFamily:"'KGame Ink',serif",weight:600,shadow:false,opticalCenter:true});
+ 
+
+  const T=()=>G.type;
+  function ink(ctx,value,x,y,size=18,color='#302a23',align='left',role=null){
+    if(G.render.sceneEntry?.active()&&G.render.sceneEntry.text(ctx,x,y,()=>ink(ctx,value,x,y,size,color,align,role)))return;
+    const [fontFamily,weight]=T()?.title(size,600,"'KGame Ink',serif",role)||["'KGame Ink',serif",600];
+    G.render.ui.drawLabel(ctx,String(value),x,y,{size,color:T()?.ink(color)??color,align,fontFamily,weight,shadow:false,opticalCenter:true});
   }
   function sheet(ctx,b,{dark=false,alpha=1,tone=null}={}){
     const U=G.render.canvasUtils,pad=18,w=b.width,h=b.height,density=U.density(ctx);
@@ -29,7 +33,9 @@
   }
   function seal(ctx,x,y,size,word='行',alpha=1){
     ctx.save();ctx.translate(x,y);ctx.rotate(-.055);ctx.globalAlpha*=alpha;ctx.fillStyle='#83392d';ctx.fillRect(-size/2,-size/2,size,size);
-    ctx.strokeStyle='#c99975';ctx.lineWidth=.7;ctx.strokeRect(-size/2+3,-size/2+3,size-6,size-6);ink(ctx,word,0,1,size*.64,'#dfcab0','center');ctx.restore();
+    ctx.strokeStyle='#c99975';ctx.lineWidth=.7;ctx.strokeRect(-size/2+3,-size/2+3,size-6,size-6);
+    if(T()?.on()){const [fontFamily,weight]=T().seal();G.render.ui.drawLabel(ctx,word,0,1,{size:size*.62,color:'#e6d3b9',align:'center',fontFamily,weight,shadow:false,opticalCenter:true});}
+    else ink(ctx,word,0,1,size*.64,'#dfcab0','center');ctx.restore();
   }
   function action(ctx,b,label,options={}){
     const motion=G.render.journeyMotion;
@@ -86,9 +92,41 @@
       ctx.save();ctx.fillStyle=light?'#6b4d3226':'#d6c9ab25';ctx.fillRect(bar.x,bar.y,bar.width,bar.height);ctx.fillStyle=accent;ctx.fillRect(bar.x,bar.y,bar.width*ratio,bar.height);ctx.restore();
     }
   }
-  // Fade the title's backing into the illustration on both axes; never darken the whole scene.
-  let headingWash;
-  function headingBackdrop(ctx){
+ 
+
+  const barOn=()=>!!G.journeyBar?.on?.();
+  const headingTop=()=>window.KGAME_MOBILE?92:86;
+ 
+
+
+
+
+
+  const TONE='7,10,11';
+  // Per page, [inner, solid, alpha]: clear at `inner`, the full alpha from `solid` out to the frame's edge.
+  const EDGES={
+    event:{right:[640,1280,.42],left:[470,0,.55]},
+    result:{right:[400,1280,.6],left:[470,0,.55]},
+    reward:{right:[320,470,.6],left:[430,0,.55]},
+    contact:{right:[340,575,.66],left:[430,0,.55]},
+    shop:{left:[400,0,.48]},
+    rest:{right:[520,640,.7]}
+  };
+  function edge(ctx,side,[inner,solid,alpha]){
+    const g=ctx.createLinearGradient(inner,0,solid,0);
+    g.addColorStop(0,'rgba('+TONE+',0)');g.addColorStop(.45,'rgba('+TONE+','+(alpha*.55).toFixed(3)+')');g.addColorStop(1,'rgba('+TONE+','+alpha+')');
+    ctx.save();ctx.fillStyle=g;if(side==='right')ctx.fillRect(inner,0,1280-inner,720);else ctx.fillRect(0,0,inner,720);ctx.restore();
+  }
+  // The page's right edge (the reading side), and both edges' values for the wide-screen continuation. The left edge is
+  // drawn with the title (headingBackdrop), so every titled page has its ground.
+  function pageShade(ctx,page){
+    const spec=EDGES[page]||{};
+    G.render.worldViewport?.edges?.({left:spec.left?spec.left[2]:0,right:spec.right?spec.right[2]:0});
+    if(spec.right)edge(ctx,'right',spec.right);
+  }
+  // The title's ground: under the bar, the page's left edge shade.
+  function headingBackdrop(ctx,page='event'){
+    if(barOn()){edge(ctx,'left',EDGES[page]?.left||EDGES.event.left);return;}
     if(!headingWash){
       headingWash=document.createElement('canvas');headingWash.width=690;headingWash.height=215;const c=headingWash.getContext('2d');
       const across=c.createLinearGradient(0,0,690,0);across.addColorStop(0,'#111818e8');across.addColorStop(.58,'#111818b8');across.addColorStop(1,'#11181800');c.fillStyle=across;c.fillRect(0,0,690,215);
@@ -96,20 +134,27 @@
     }
     ctx.drawImage(headingWash,0,0);
   }
-  function sceneHeading(ctx,title,subtitle){
-    headingBackdrop(ctx);
+  // Without the bar: fade the title's backing into the illustration on both axes; never darken the whole scene.
+  let headingWash;
+  function sceneHeading(ctx,title,subtitle,page='event'){
+    const bar=barOn(),y=bar?headingTop():76;
+    headingBackdrop(ctx,page);
     const opts={fontFamily:"'KGame Ink',serif",weight:700,opticalCenter:true,shadowBlur:5,shadowOffsetY:2,shadowOffsetX:0};
-    G.render.ui.drawLabel(ctx,title,55,76,{...opts,size:47,color:'#f3e7ce'});
-    ctx.save();ctx.strokeStyle='#bb8061';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(57,105);ctx.lineTo(133,105);ctx.stroke();ctx.restore();
-    G.render.ui.drawLabel(ctx,subtitle,58,130,{...opts,weight:600,size:20,color:'#dfd2ba'});
+    const [titleFamily,titleWeight]=T()?.title(47,700)||[opts.fontFamily,700],[subFamily,subWeight]=T()?.title(20,600)||[opts.fontFamily,600];
+    G.render.ui.drawLabel(ctx,title,55,y,{...opts,fontFamily:titleFamily,weight:titleWeight,size:47,color:'#f3e7ce'});
+    ctx.save();ctx.strokeStyle='#bb8061';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(57,y+29);ctx.lineTo(133,y+29);ctx.stroke();ctx.restore();
+ 
+    G.render.ui.drawLabel(ctx,subtitle,58,y+54,{...opts,fontFamily:subFamily,weight:subWeight,size:20,color:'#dfd2ba'});
   }
+  const currencyLabel=state=>state?.referenceCurrencyLabel||'大洋';
   function ledger(ctx,state,{x=42,y=627,width=494,compact=false}={}){
+    if(barOn())return;
     const p=state.player,names=p.masterDeckNames||[],healthWidth=width*.39,goldWidth=width*.27;
     ctx.save();const wash=ctx.createLinearGradient(x,y-12,x+width+30,y-12);wash.addColorStop(0,'#0d1315ed');wash.addColorStop(.83,'#0d1315cc');wash.addColorStop(1,'#0d131500');ctx.fillStyle=wash;ctx.fillRect(x-12,y-12,width+54,compact?72:86);ctx.restore();
-    const items=[{type:'health',label:'气血',value:p.hp+' / '+p.maxHp,ratio:p.hp/p.maxHp},{type:'gold',label:'大洋',value:p.gold},{type:'deck',label:'招式',value:names.length+' 张'}];
+    const items=[{type:'health',label:'气血',value:p.hp+' / '+p.maxHp,ratio:p.hp/p.maxHp},{type:'gold',label:currencyLabel(state),value:p.gold},{type:'deck',label:'招式',value:names.length+' 张'}];
     const offsets=[0,healthWidth,healthWidth+goldWidth],widths=[healthWidth,goldWidth,width-healthWidth-goldWidth];
     items.forEach((item,i)=>resource(ctx,item,{x:x+offsets[i],y,width:widths[i]-12,height:compact?58:66},{plain:true}));
     if(!compact&&p.relics?.length)ink(ctx,'随身旧物 '+p.relics.length+' 件',x+healthWidth+goldWidth+8,y+65,13,'#a79d8b');
   }
-  G.render.journeyMaterials={ink,sheet,seal,action,resourceIcon,resource,headingBackdrop,sceneHeading,ledger};
+  G.render.journeyMaterials={ink,sheet,seal,action,resourceIcon,resource,headingBackdrop,headingTop,sceneHeading,barOn,ledger,currencyLabel,edge,pageShade,EDGES};
 })();

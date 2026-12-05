@@ -1,0 +1,92 @@
+{
+  "id": "contact-presence-v1",
+  "inheritedSourceManifest": "assets/audio/sfx/material-metal-v1/manifest.json",
+  "processing": {
+    "highpassHz": 90,
+    "highShelfHz": 650,
+    "highShelfDb": 6,
+    "targetRuntimePhoneBandRms40Dbfs": -25,
+    "phoneMeasurement": "350–6500Hz ideal diagnostic band, not a OnePlus speaker measurement",
+    "sourceTruePeakCeilingDbfs": -4.5
+  },
+  "assets": [
+    {
+      "file": "assets/audio/sfx/contact-presence-v1/contact-1.wav",
+      "source": "assets/audio/sfx/material-metal-v1/contact-1.wav",
+      "sourceSHA256": "0f61f0509c129db4e756478e4a56d8324dd7ba0b3be4fd5e29a4d22ca59479f8",
+      "sha256": "cf4b3b46d0e3f1edfe6cd986642ab18cc42d0038d095356a5f9f8b07c6545788",
+      "duration": 0.099125,
+      "runtimeVolume": 0.74,
+      "phoneRms40DbBefore": -34.18553476035764,
+      "phoneRms40DbAfter": -25.15131683309288,
+      "truePeakDbfs": -4.499989685440411,
+      "linearNormalization": 1.0193861416110224,
+      "clippedSamples": 0
+    },
+    {
+      "file": "assets/audio/sfx/contact-presence-v1/contact-2.wav",
+      "source": "assets/audio/sfx/material-metal-v1/contact-2.wav",
+      "sourceSHA256": "fe5921fa5bce8794264ab26ec55782972a03aa9603485f357a1b3be1ef05fb14",
+      "sha256": "38da95e9f08fd2a5defab734d54356d0444783258ae12a21e926356ca7e878fa",
+      "duration": 0.1030625,
+      "runtimeVolume": 0.74,
+      "phoneRms40DbBefore": -34.122301968948925,
+      "phoneRms40DbAfter": -25.037519232145154,
+      "truePeakDbfs": -4.499929286647807,
+      "linearNormalization": 1.0264284963503207,
+      "clippedSamples": 0
+    },
+    {
+      "file": "assets/audio/sfx/contact-presence-v1/contact-3.wav",
+      "source": "assets/audio/sfx/material-metal-v1/contact-3.wav",
+      "sourceSHA256": "acae56020fe41e8a1538e4f25a5c3f2c76b97b5c9fef3644a52e19645ed333bf",
+      "sha256": "eb8ab52872a252500c976bec9ff8f0a3ff42cd9adc25a31b29eb2d57ee031ce3",
+      "duration": 0.0955,
+      "runtimeVolume": 0.74,
+      "phoneRms40DbBefore": -34.27431661401741,
+      "phoneRms40DbAfter": -25.251011659088554,
+      "truePeakDbfs": -4.50011696872124,
+      "linearNormalization": 1.011800500848173,
+      "clippedSamples": 0
+    },
+    {
+      "file": "assets/audio/sfx/contact-presence-v1/heavy-1.wav",
+      "source": "assets/audio/sfx/material-metal-v1/heavy-1.wav",
+      "sourceSHA256": "17d833be7d2cb6271d59984680821b63915c40b5833285e308c865ecbd931945",
+      "sha256": "8409a8dc492c637df107e228e1b54c6ce1725bc2d0e651992aa15f56dadc4de3",
+      "duration": 0.11204166666666666,
+      "runtimeVolume": 0.74,
+      "phoneRms40DbBefore": -33.240870310140366,
+      "phoneRms40DbAfter": -25.000004946868145,
+      "truePeakDbfs": -4.724742858141299,
+      "linearNormalization": 0.9414551563224971,
+      "clippedSamples": 0
+    },
+    {
+      "file": "assets/audio/sfx/contact-presence-v1/heavy-2.wav",
+      "source": "assets/audio/sfx/material-metal-v1/heavy-2.wav",
+      "sourceSHA256": "921209ccc27240152e02f85bd55782c35a295d13bba0d69180d8dea0825559e8",
+      "sha256": "d7fbcec29dc1e4bd7ac58f8ac6d5609cb3152f9d27e1c400cf561209aca7d032",
+      "duration": 0.11654166666666667,
+      "runtimeVolume": 0.74,
+      "phoneRms40DbBefore": -33.10655240851296,
+      "phoneRms40DbAfter": -25.000000211607695,
+      "truePeakDbfs": -4.870110514297499,
+      "linearNormalization": 0.9351109041096356,
+      "clippedSamples": 0
+    },
+    {
+      "file": "assets/audio/sfx/contact-presence-v1/heavy-3.wav",
+      "source": "assets/audio/sfx/material-metal-v1/heavy-3.wav",
+      "sourceSHA256": "c256def8ad720566ef99f860f2022e76ec1b5625c2ea4044b26a57c5054684bd",
+      "sha256": "e7836aec7ab977c2ebff2b1842f9b213c6b28a72358977bd7e14e73a713be042",
+      "duration": 0.10795833333333334,
+      "runtimeVolume": 0.74,
+      "phoneRms40DbBefore": -33.31481059786742,
+      "phoneRms40DbAfter": -25.000000937544723,
+      "truePeakDbfs": -4.6209034097323896,
+      "linearNormalization": 0.9444345015814539,
+      "clippedSamples": 0
+    }
+  ]
+}

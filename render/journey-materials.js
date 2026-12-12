@@ -11,6 +11,12 @@
     const [fontFamily,weight]=T()?.title(size,600,"'KGame Ink',serif",role)||["'KGame Ink',serif",600];
     G.render.ui.drawLabel(ctx,String(value),x,y,{size,color:T()?.ink(color)??color,align,fontFamily,weight,shadow:false,opticalCenter:true});
   }
+  // A long page title steps down, never below the brush face's display size, so it clears the label beside it.
+  function fitSize(ctx,value,size,maxWidth,min=32,role=null){const s=String(value??'');let n=size;ctx.save();for(;n>min;n-=2){const [f,w]=T()?.title(n,600,"'KGame Ink',serif",role)||["'KGame Ink',serif",600];ctx.font=w+' '+n+'px '+f;if(ctx.measureText(s).width<=maxWidth)break;}ctx.restore();return Math.max(min,n);}
+  // A page's top-left title: Song bold on the dark ground, stepped down to fit like fitSize.
+  function pageTitle(ctx,value,x,y,size=44,maxWidth=null,color='#ede0c8'){
+    const n=maxWidth?fitSize(ctx,value,size,maxWidth,32,'page'):size;ink(ctx,value,x,y,n,color,'left','page');return n;
+  }
   function sheet(ctx,b,{dark=false,alpha=1,tone=null}={}){
     const U=G.render.canvasUtils,pad=18,w=b.width,h=b.height,density=U.density(ctx);
     const paint=brush=>paintSheet(brush,{x:pad,y:pad,width:w,height:h},{dark,tone});
@@ -95,7 +101,18 @@
  
 
   const barOn=()=>!!G.journeyBar?.on?.();
-  const headingTop=()=>window.KGAME_MOBILE?92:86;
+  // Under the bar a page title sat about 20 below it while reward pages left 60–120 empty at the bottom.
+  // Titles under the bar drop 24; reward pages move their content with them (rewardDrop), except where the
+  // bottom row is already low: receipts keep their buttons, and spoils with potion-discard buttons keep the body.
+  const DROP=24;
+  const headingTop=()=>(window.KGAME_MOBILE?92:86)+DROP;
+  function rewardDrop(part='body',reward=null){
+    if(!barOn())return 0;
+    if(part!=='body')return DROP;
+    if(reward)return reward.referenceSpoilsOverview&&reward.referenceExtras?.length?0:DROP;
+    const s=G.main?.getLayoutState?.();
+    return s?.rewardOverview&&s.rewardExtras?0:DROP;
+  }
  
 
 
@@ -140,7 +157,7 @@
     const bar=barOn(),y=bar?headingTop():76;
     headingBackdrop(ctx,page);
     const opts={fontFamily:"'KGame Ink',serif",weight:700,opticalCenter:true,shadowBlur:5,shadowOffsetY:2,shadowOffsetX:0};
-    const [titleFamily,titleWeight]=T()?.title(47,700)||[opts.fontFamily,700],[subFamily,subWeight]=T()?.title(20,600)||[opts.fontFamily,600];
+    const [titleFamily,titleWeight]=T()?.title(47,700,"'KGame Ink',serif",'page')||[opts.fontFamily,700],[subFamily,subWeight]=T()?.title(20,600)||[opts.fontFamily,600];
     G.render.ui.drawLabel(ctx,title,55,y,{...opts,fontFamily:titleFamily,weight:titleWeight,size:47,color:'#f3e7ce'});
     ctx.save();ctx.strokeStyle='#bb8061';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(57,y+29);ctx.lineTo(133,y+29);ctx.stroke();ctx.restore();
  
@@ -156,5 +173,5 @@
     items.forEach((item,i)=>resource(ctx,item,{x:x+offsets[i],y,width:widths[i]-12,height:compact?58:66},{plain:true}));
     if(!compact&&p.relics?.length)ink(ctx,'随身旧物 '+p.relics.length+' 件',x+healthWidth+goldWidth+8,y+65,13,'#a79d8b');
   }
-  G.render.journeyMaterials={ink,sheet,seal,action,resourceIcon,resource,headingBackdrop,headingTop,sceneHeading,barOn,ledger,currencyLabel,edge,pageShade,EDGES};
+  G.render.journeyMaterials={ink,fitSize,pageTitle,sheet,seal,action,resourceIcon,resource,headingBackdrop,headingTop,rewardDrop,sceneHeading,barOn,ledger,currencyLabel,edge,pageShade,EDGES};
 })();

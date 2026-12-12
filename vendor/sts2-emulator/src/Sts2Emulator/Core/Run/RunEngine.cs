@@ -22,6 +22,7 @@ public sealed class RunEngine
         State.Floor = 1;
         State.Phase = RunPhase.Ancient;
         State.Deck = [];
+        State.SpoilsMaps.Clear();
         foreach (int cardId in RunProfile.Current.Starter)
         {
             RunNonCombatEffects.AddCardToDeck(State, new CardInstance(cardId, Upgraded: false));
@@ -1209,6 +1210,7 @@ public sealed class RunEngine
                 return -1;
             }
 
+            SpoilsMapRules.AfterRoomEntered(State);
             // `MawBank.AfterRoomEntered(RunState.BaseRoom == room)` -- the room the player
             // just walked into, whatever kind it is. Fired here rather than inside the
             // switch because every branch below either starts a combat or changes phase,
@@ -1988,7 +1990,7 @@ public sealed class RunEngine
             // which is invisible for Neow (its rewards are WithSkippingDisallowed) and
             // wrong for every event, whose second queued potion is declined far more often
             // than it is taken.
-            State.PendingPotionRewards.Clear();
+            AbandonRewardScreen();
             return LeaveRewardScreen(out terminal);
         }
 
@@ -2059,6 +2061,24 @@ public sealed class RunEngine
     /// below, so the result page is shown once the screen is done with. Only a screen
     /// nobody is waiting on advances to the map.
     /// </remarks>
+    private void AbandonRewardScreen()
+    {
+        RunRewardGenerator.ClearRewardScreen(State);
+        Array.Clear(State.RewardCards);
+        Array.Clear(State.RewardUpgraded);
+        State.LastingCandyRewardCard = 0;
+        State.LastingCandyRewardUpgraded = false;
+        State.CardRewardRerollAvailable = false;
+        State.PendingPotionRewards.Clear();
+        State.PendingBonusRelicRewards.Clear();
+        State.PendingOtherCharacterCardRewards = 0;
+        State.ExtraCardRewardsOwed = 0;
+        State.PendingSpecialCardReward = 0;
+        State.PendingRelicReward = false;
+        State.RewardEnchantIndex = -1;
+        State.RewardEnchantment = Enchantment.None;
+    }
+
     private int LeaveRewardScreen(out bool terminal)
     {
         terminal = false;
@@ -2087,6 +2107,8 @@ public sealed class RunEngine
                 return 0;
             }
         }
+
+        AbandonRewardScreen();
 
         if (State.NeowAwaitingProceed)
         {
@@ -2141,10 +2163,7 @@ public sealed class RunEngine
         // return. Read off the phase rather than passed in, so a new event that offers
         // rewards gets the return without having to remember to ask for it.
         State.EventAwaitingProceed = State.Phase == RunPhase.Event;
-        State.RewardGold = 0;
-        State.RelicReward = 0;
-        State.RewardPotion = 0;
-        State.PendingPotionRewards.Clear();
+        AbandonRewardScreen();
         State.PendingPotionRewards.AddRange(potionIds);
         OfferNextRestPotion();
         State.Phase = RunPhase.RelicReward;
@@ -2281,6 +2300,7 @@ public sealed class RunEngine
 
     private int AdvanceAfterRelicReward(out bool terminal)
     {
+        AbandonRewardScreen();
         if (State.CurrentNodeType == RunConstants.NodeBoss)
         {
             // RunManager.EnterNextAct: a boss is the end of the RUN only in the last act.
@@ -2319,6 +2339,7 @@ public sealed class RunEngine
             return false;
         }
 
+        SpoilsMapRules.AfterMapGenerated(State);
         RunRewardGenerator.ClearRewardScreen(State);
         // Through EnterMapPhase, not by setting the phase: the options have to be
         // refreshed too, and on a new act the only one is the act's starting ancient.
@@ -2522,6 +2543,10 @@ public sealed class RunEngine
     private int StepEvent(int action, out bool terminal)
     {
         terminal = false;
+        // Event rewards belong to this event, never to a dismissed combat screen.
+        // Do not change ClearRewardScreen: combat generation calls it while rewards
+        // owed by that same combat are still being populated.
+        AbandonRewardScreen();
         if (State.EventId == RunConstants.EventResultPending)
         {
             State.EventId = 0;
@@ -2779,6 +2804,7 @@ public sealed class RunEngine
                         State,
                         new CardInstance(RunConstants.SpoilsMapCard, Upgraded: false)
                     );
+                    SpoilsMapRules.AfterObtained(State);
                 }
                 else if (action == 1)
                 {
@@ -3402,7 +3428,7 @@ public sealed class RunEngine
                     // charged the player for a decision they never got to make.
                     State.PlayerHp = Math.Max(0, State.PlayerHp - (action == 1 ? 5 : 15));
                     State.EventPage = action;
-                    if(RunProfile.Current.ReferenceMode) RunNonCombatEffects.DollRoomOffer(State, action==1?2:3);
+                    if(BalanceSimulationProfile.SourceEventOffers) RunNonCombatEffects.DollRoomOffer(State, action==1?2:3);
                     return 0;
                 }
                 else if (action != RunConstants.EventSkipAction)
@@ -3978,13 +4004,13 @@ public sealed class RunEngine
                 // upgrade nothing in the event grants.
                 if (action is >= 0 and <= 2)
                 {
-                    var pools = ColorfulPhilosopherPools();
-                    if (action >= pools.Count)
+                    var pools = ColorfulPhilosopherOffers();
+                    if (action >= pools.Length || pools[action].Cards.Length == 0)
                     {
                         return -1;
                     }
 
-                    OfferColorfulPhilosopherRewards(pools[action]);
+                    OfferColorfulPhilosopherRewards(pools[action].Cards);
                     return 0;
                 }
 
@@ -5334,13 +5360,30 @@ public sealed class RunEngine
     }
 
     /// <summary>The surviving pools, in option order. Rolled on entry, never here.</summary>
-    private List<int[]> ColorfulPhilosopherPools()
+    public (string Key, int[] Cards)[] ColorfulPhilosopherOffers()
     {
         var order = RunNonCombatEffects.ColorfulPhilosopherPoolOrder;
-        return RunNonCombatEffects
-            .ColorfulPhilosopherPools(State)
-            .Select(index => order[index])
-            .ToList();
+        string[] keys = ["NECROBINDER", "REGENT", "SILENT", "DEFECT"];
+        var selected = RunNonCombatEffects.ColorfulPhilosopherPools(State);
+        if (BalanceSimulationProfile.SourceFixes || WuxiaRules.PhilosophersRestored)
+        {
+            var sourceKeys = RunNonCombatEffects.ColorfulPhilosopherPoolKeys;
+            return selected.Select(i => (sourceKeys[i], order[i])).ToArray();
+        }
+        var originalKeys = selected.Select(i => keys[i]).ToHashSet();
+        (string Key, int[] Cards)[] replacements = [
+            ("IRONCLAD", GeneratedData.CardPools.Ironclad.ToArray()),
+            ("SILENT", GeneratedData.CardPools.Silent.ToArray()),
+            ("REGENT", GeneratedData.CardPools.Regent.ToArray()),
+            ("DEFECT", GeneratedData.CardPools.Defect.ToArray())];
+        string player = RunProfile.Current.Kind.ToString().ToUpperInvariant();
+        return selected.Select(i => {
+            if (order[i].Any(RunRewardGenerator.IsAllowedSolo)) return (keys[i], order[i]);
+            foreach (var candidate in replacements)
+                if (candidate.Key != player && !originalKeys.Contains(candidate.Key)
+                    && candidate.Cards.Any(RunRewardGenerator.IsAllowedSolo)) return candidate;
+            return (keys[i], Array.Empty<int>());
+        }).ToArray();
     }
 
     /// <summary>
@@ -5425,7 +5468,10 @@ public sealed class RunEngine
 
     private void WriteEventActionMask(Span<int> mask)
     {
-        SetMask(mask, RunConstants.EventSkipAction);
+        bool compulsoryFight = State.EventPage == 1 && State.EventId is
+            RunConstants.EventDenseVegetation or RunConstants.EventPunchOff or RunConstants.EventTheLanternKey;
+        if (!compulsoryFight && !(State.EventId == RunConstants.EventTinkerTime && State.EventPage is 1 or 2))
+            SetMask(mask, RunConstants.EventSkipAction);
         switch (State.EventId)
         {
             case RunConstants.EventUnrestSite:
@@ -5559,9 +5605,10 @@ public sealed class RunEngine
                 // The option count is run state -- one per unlocked pool the player is
                 // not, capped at three -- so it is not in the extracted count table. No
                 // option is ever locked; the event only ever shows what it can offer.
-                for (int i = 0; i < ColorfulPhilosopherPools().Count; i++)
+                var philosopherOffers = ColorfulPhilosopherOffers();
+                for (int i = 0; i < philosopherOffers.Length; i++)
                 {
-                    SetMask(mask, i);
+                    if (philosopherOffers[i].Cards.Length > 0) SetMask(mask, i);
                 }
 
                 break;
@@ -5648,7 +5695,7 @@ public sealed class RunEngine
                 break;
             case RunConstants.EventTabletOfTruth when State.EventPage > 0:
                 // The project ends training after the four retained costs.
-                if (!WuxiaRules.Active || State.EventPage < 4) SetMask(mask, 0);
+                if (!WuxiaRules.Active || BalanceSimulationProfile.OriginalEvents || State.EventPage < 4) SetMask(mask, 0);
                 SetMask(mask, 1);
                 break;
             case RunConstants.EventDenseVegetation when State.EventPage == 1:

@@ -104,6 +104,32 @@ public static class JourneyContinuityRules
         _=>0
     };
 
+    // Pure, ordered filtering. A blocker names the first stage that eliminates all pairs.
+    // Called only by explicit observation, never rolls RNG or changes a run.
+    internal static BalanceSimulationProfile.EchoOpportunity ObserveEchoOpportunity(RunState s)
+    {
+        var c = s.Continuity;
+        int act = s.CurrentActIndex + 1;
+        BalanceSimulationProfile.EchoOpportunity Result(string reason, BalanceSimulationProfile.EchoCombination[]? pairs = null) =>
+            new(act, s.Floor, s.CurrentMapCoord.ToString(), pairs ?? [], reason,
+                Hash(s.StringSeed+":people:"+act+":"+s.CurrentMapCoord)%100 < (act==3?76:62));
+        if (c is null) return Result("no-earlier-fact");
+        if (c.Echoes.Count >= 2 || c.LastEchoAct == act) return Result("limit");
+        var facts = c.Facts.OrderBy(f => f.Floor).Where(f => f.Act < act).ToArray();
+        if (facts.Length == 0) return Result("no-earlier-fact");
+        facts = facts.Where(f => s.Floor-f.Floor >= 3).ToArray();
+        if (facts.Length == 0) return Result("fact-too-near");
+        facts = facts.Where(f => !c.Echoes.Any(e => e.Key.StartsWith("echo:"+f.Chain+":"))).ToArray();
+        if (facts.Length == 0) return Result("line-already-echoed");
+        var pairs = facts.Select(f => { string key="echo:"+f.Chain+":"+Variant(c,f); return new BalanceSimulationProfile.EchoCombination(key,EchoCarrier(key)); }).ToArray();
+        pairs = pairs.Where(p => s.EventSequence.Contains(p.Carrier)).ToArray();
+        if (pairs.Length == 0) return Result("carrier-not-in-sequence");
+        pairs = pairs.Where(p => !s.VisitedEventIds.Contains(p.Carrier)).ToArray();
+        if (pairs.Length == 0) return Result("carrier-visited");
+        pairs = pairs.Where(p => RunNonCombatEffects.IsEventAllowed(s,p.Carrier)).ToArray();
+        return pairs.Length == 0 ? Result("carrier-not-allowed") : Result("",pairs);
+    }
+
     public static int ChooseEvent(RunState s,int scheduled)
     {
         var c=s.Continuity;
@@ -111,7 +137,7 @@ public static class JourneyContinuityRules
         c.PendingStory="";
         int act=s.CurrentActIndex+1;
         if(c.Echoes.Count>=2||c.LastEchoAct==act)return scheduled;
-        if(Hash(s.StringSeed+":people:"+act+":"+s.CurrentMapCoord)%100>=(act==3?76:62))return scheduled;
+        if(!WuxiaRules.EchoAlways && Hash(s.StringSeed+":people:"+act+":"+s.CurrentMapCoord)%100>=(act==3?76:62))return scheduled;
         foreach(var fact in c.Facts.OrderBy(f=>f.Floor))
         {
             if(fact.Act>=act||s.Floor-fact.Floor<3||c.Echoes.Any(e=>e.Key.StartsWith("echo:"+fact.Chain+":")))continue;

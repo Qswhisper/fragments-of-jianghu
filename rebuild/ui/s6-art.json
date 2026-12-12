@@ -2342,7 +2342,7 @@
     },
     "116": {
       "key": "INFUSED_CORE",
-      "path": "assets/items-20261128/relic-116-infused-core.png",
+      "path": "assets/items-20261128/relic-116-infused-wraps.png",
       "family": "items-20261128"
     },
     "143": {
@@ -3794,7 +3794,7 @@
     },
     "58": {
       "key": "STAR_POTION",
-      "path": "assets/items-20261128/potion-58-star-potion.png",
+      "path": "assets/items-20261128/potion-58-tiger-bone-wine.png",
       "family": "items-20261128"
     },
     "2": {

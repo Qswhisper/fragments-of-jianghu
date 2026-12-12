@@ -189,7 +189,7 @@
     }
     if(mobile)mobile.controls(ctx,state,L);
     else {
-    // 2026-12-01: the 战况/旧物 plaques are retired; their corner holds the larger 体力 seal (the round plaque opens 战况).
+    // The 战况/旧物 plaques are retired; their corner holds the larger 体力 seal (the round plaque opens 战况).
     if(state.referenceView&&L.energySeal&&presentation?.energySeal){const b=L.energySeal,paint=c=>presentation.energySeal(c,b,state.player);G.render.sceneEntry.part(ctx,'energy',{delay:550,duration:280,y:14},()=>G.render.combatDeparture.control(ctx,'energy',b,paint));}else combatSupport(ctx,state,presentation?.ui,'details',L.combatDetails,'战况 · 旧物');
     (presentation?.pile || combatPile)(ctx, L.drawPile, c.drawPileCount, '抽牌');
     (presentation?.pile || combatPile)(ctx, L.discardPile, c.discardPileCount, '弃牌');

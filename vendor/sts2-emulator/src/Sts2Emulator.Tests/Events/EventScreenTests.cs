@@ -87,10 +87,8 @@ public class EventScreenTests
         Assert.Equal(RunPhase.Event, engine.State.Phase);
         Assert.Equal(hpBefore, engine.State.PlayerHp);
         Assert.Equal(1, engine.State.EventPage);
-        // The fight, plus the leave-without-choosing action the emulator offers at every
-        // event and the game offers at almost none -- its own divergence, tracked by
-        // EventOptionGatingTests rather than here.
-        Assert.Equal(new[] { 0, RunConstants.EventSkipAction }, LegalActions(engine));
+        // This page accepts only the fight; do not advertise an unusable leave action.
+        Assert.Equal(new[] { 0 }, LegalActions(engine));
     }
 
     [Fact]

@@ -4,7 +4,7 @@ namespace Sts2Emulator.Core.Effects;
 /// <summary>KGame's missing single-player potion effects, pinned to the reference snapshot.</summary>
 public static class ReferencePotions
 {
-    public static bool Active => RunProfile.Current.ReferenceMode;
+    public static bool Active => BalanceSimulationProfile.PotionReference;
     public static string Name(int id) => GeneratedData.Potions.Get(id).Name;
     public static bool Targeted(int id) => Name(id) is "BeetleJuice" or "FirePotion" or "PoisonPotion" or "PotionShapedRock" or "PowderedDemise" or "VulnerablePotion" or "WeakPotion";
     public static bool Usable(int id, CombatState? state = null) => Name(id) != "FairyInABottle" && (!WuxiaRules.Active || state == null || Name(id) != "EntropicBrew" || WuxiaRules.CanReplenish(state));
@@ -67,7 +67,7 @@ public static class ReferencePotions
             case "DropletOfPrecognition":Choose(s,CardSelectionKind.DrawPileToHand,s.DrawPile.Count);break;
             case "Duplicator":Power(s,BuffId.Duplication,1);break;
             case "EnergyPotion":CardEffects.GainEnergy(s,2);break;
-            case "EntropicBrew":for(var i=0;i<s.MaxPotionSlots;i++)if(s.PotionSlots[i]==0 && WuxiaRules.CanReplenish(s)){s.PotionSlots[i]=Roll(s,rng);if(WuxiaRules.Active)s.PotionReserve--;}break;
+            case "EntropicBrew":for(var i=0;i<s.MaxPotionSlots;i++)if(s.PotionSlots[i]==0 && WuxiaRules.CanReplenish(s)){s.PotionSlots[i]=Roll(s,rng);if(WuxiaRules.Active && BalanceSimulationProfile.PotionQuota)s.PotionReserve--;}break;
             case "ExplosiveAmpoule":CardEffects.DealUnpoweredDamageToAll(s,10);break;
             case "FirePotion":if(CardEffects.TargetedEnemyFor(s) is {} fire)CardEffects.DealUnpoweredDamage(s,fire,20);break;
             case "FlexPotion":Power(s,BuffId.Strength,5);Power(s,BuffId.TemporaryStrength,5);break;

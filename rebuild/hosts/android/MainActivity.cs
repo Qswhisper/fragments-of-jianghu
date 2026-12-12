@@ -16,7 +16,7 @@ using System.Text.Json;
 namespace KGame.AndroidHost;
 
 [Activity(Name = "com.kgame.jianghu.MainActivity", Label = "江湖残卷", MainLauncher = true, Exported = true,
-    ScreenOrientation = ScreenOrientation.SensorLandscape, ConfigurationChanges = ConfigChanges.Orientation | ConfigChanges.ScreenSize | ConfigChanges.KeyboardHidden)]
+    ScreenOrientation = ScreenOrientation.SensorLandscape, ConfigurationChanges = ConfigChanges.Orientation | ConfigChanges.ScreenSize | ConfigChanges.KeyboardHidden | ConfigChanges.SmallestScreenSize | ConfigChanges.ScreenLayout | ConfigChanges.UiMode)]
 public sealed class MainActivity : Activity
 {
     internal const string Host = "appassets.androidplatform.net";

@@ -487,7 +487,7 @@ public static class CombatFactory
         }
 
         RelicEffects.ApplyCombatStart(state, rng);
-        RelicEffects.ApplyStartOfPlayerTurn(state, rng);
+        CombatEngine.BalanceOpeningTurnStart(state, rng);
 
         QueueCombatStartAutoPlays(state);
         RelicEffects.ApplyAfterPlayerHpChanged(state);

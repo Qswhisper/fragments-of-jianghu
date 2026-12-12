@@ -8,8 +8,12 @@
   const contains=(p,b)=>!!p&&!!b&&p.x>=b.x&&p.x<=b.x+b.width&&p.y>=b.y&&p.y<=b.y+b.height,active=()=>!!G.render.realisticJourney;
   const actionContains=(p,b)=>G.render.canvasUtils.containsAction(p,b);
   // Keep the full journey's native pause control clear at every viewport scale.
-  const B={deck:box(1100,92,134,40),restDeck:box(1100,92,134,40),close:box(1100,92,134,40),prev:box(356,600,102,38),next:box(550,600,102,38),upgradePrev:box(602,560,112,40),upgradeNext:box(1050,560,112,40)};
+  const B={restDeck:box(1100,92,134,40),close:box(1100,92,134,40),prev:box(356,600,102,38),next:box(550,600,102,38),upgradePrev:box(602,560,112,40),upgradeNext:box(1050,560,112,40)};
+  // Reward pages drop their head row with the page title (12-08, rewardDrop); the book and rest keep theirs.
+  const headDrop=()=>G.main?.getSceneName?.()==='reward'?(G.render.journeyMaterials?.rewardDrop?.('head')||0):0;
+  const bodyDrop=()=>G.render.journeyMaterials?.rewardDrop?.()||0;
   Object.defineProperties(B,{
+    deck:{enumerable:true,get:()=>box(1100,92+headDrop(),134,40)},
     confirm:{enumerable:true,get:()=>rewardConfirmBox()},
     restConfirm:{enumerable:true,get:()=>restConfirmBox(G.main?.getLayoutState().restChoice)},
     cancel:{enumerable:true,get:()=>{const r=G.main?.getLayoutState();return r?.receiptKind==='reward'?box(564,650,190,44):r?.hasReceipt?B.deck:box(622,588,178,44);}},
@@ -17,7 +21,7 @@
   });
   function rewardLayout(count){
     const L=base.rewardLayout(count),w=count===4?140:184,gap=count===4?24:30,start=866-(count*w+(count-1)*gap)/2;
-    if(G.render.journeyRedesign){const overview=!!G.main?.getLayoutState?.().rewardOverview,rw=count===4?174:194,rg=count===4?22:32,rx=785-(count*rw+(count-1)*rg)/2;L.cards=Array.from({length:count},(_,i)=>box(rx+i*(rw+rg),overview?214:178,rw,overview?336:306));L.skip=box(444,overview?608:552,190,48);return L;}
+    if(G.render.journeyRedesign){const overview=!!G.main?.getLayoutState?.().rewardOverview,d=bodyDrop(),rw=count===4?174:194,rg=count===4?22:32,rx=785-(count*rw+(count-1)*rg)/2;L.cards=Array.from({length:count},(_,i)=>box(rx+i*(rw+rg),(overview?214:178)+d,rw,overview?336:306));L.skip=box(444,(overview?608:552)+d,190,48);return L;}
     L.cards=Array.from({length:count},(_,i)=>box(start+i*(w+gap),240,w,304));L.skip=box(564,600,190,44);return L;
   }
   function cardBox(r,index){
@@ -26,7 +30,7 @@
     return {...box(b.x+(b.width-b.width*scale)/2,b.y+(b.height-b.height*scale)/2-lift,b.width*scale,b.height*scale),scale};
   }
   function rewardConfirmBox(r){
-    if(G.render.journeyRedesign)return box(918,G.main?.getLayoutState?.().rewardOverview?608:552,252,48);
+    if(G.render.journeyRedesign)return box(918,(G.main?.getLayoutState?.().rewardOverview?608:552)+bodyDrop(),252,48);
     return box(972,600,220,44);
   }
   function restLayout(){return {...base.restLayout(),heal:box(750,266,430,118),upgrade:box(750,430,430,118),healLabel:box(762,274,360,50),upgradeLabel:box(762,438,360,50),back:box(1090,634,144,40)};}

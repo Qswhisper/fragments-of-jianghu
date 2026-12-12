@@ -38,7 +38,7 @@ public sealed class BasicPractice : IPractice
 
     static Session Fight(bool challenge, List<CardInstance>? deck = null, int hp = 80)
     {
-        var s = new Session("ironclad", "PRACTICEBASIC", WuxiaRules.Version);
+        var s = new Session("ironclad", "PRACTICEBASIC", WuxiaRules.EighthVersion);
         s.Engine.Reset(s.Seed);
         for (var i = 0; i < 40 && s.Engine.State.Phase != RunPhase.Combat; i++)
         {

@@ -2,16 +2,19 @@
 G.render.referencePolish=(()=>{
   const A=G.render.assets,M=G.render.journeyMaterials,W=G.render.woodcut;
   const box=(x,y,width,height)=>({x,y,width,height});
-  const compactResult=r=>!r.body&&!r.goods?.length;
-  // 2026-12-01: a short result (no story text, no goods) gets a sheet sized to what it says: the choice, that
+  const compactResult=r=>!r.goods?.length&&(!r.body||!!r.eventKey&&r.body.length<=40);
+  // A short result (no story text, no goods) gets a sheet sized to what it says: the choice, that
   // option's own line (r.deed) and the gains, instead of a tall sheet that is mostly empty.
+  // Plain encounters now close with one short line (r.body, at most 28 characters,
+  // shown in place of r.deed); those keep the sized sheet too. Story encounters (no r.eventKey) keep the tall sheet.
   const factLines=r=>{const names=new Set((r.goods||[]).map(g=>g.name));return (r.lines||[]).filter(line=>![...names].some(name=>line==='获得 '+name||line==='获得旧物 '+name));};
   // Heights follow polish.css: prose 1.72cqw/1.65 (2.3cqw on the phone), the choice line, the deed's bottom margin and
   // the facts block's rule, padding and paragraph margins, in canvas pixels.
   function compactSize(r){
     const phone=!!window.KGAME_MOBILE,line=phone?48.6:36.3,per=phone?17:23;
-    const deed=r.deed?Math.ceil(r.deed.length/per):0,facts=factLines(r).length;
-    const prose=(r.choice?(phone?56:46):0)+(deed?deed*line+14:0)+(facts?16+facts*(line+5):0)+10;
+    // The page shows r.body (margin 1.5cqw) when there is one, else r.deed (margin 1.1cqw).
+    const text=r.body||r.deed||'',deed=text?Math.ceil(text.length/per):0,gap=r.body?19:14,facts=factLines(r).length;
+    const prose=(r.choice?(phone?56:46):0)+(deed?deed*line+gap:0)+(facts?16+facts*(line+5):0)+10;
     const height=Math.max(300,Math.min(600,Math.ceil(118+prose+104)));
     return {top:Math.round(360-height/2),height};
   }
@@ -48,7 +51,7 @@ G.render.referencePolish=(()=>{
  
     if(M.barOn?.())M.pageShade(c,'contact');else{const shade=c.createLinearGradient(340,0,1280,0);shade.addColorStop(0,'#070c0c00');shade.addColorStop(.25,'#070c0cb0');shade.addColorStop(1,'#070c0c65');c.fillStyle=shade;c.fillRect(340,0,940,720);}
     c.save();c.globalAlpha*=contactAlpha('heading');
-    M.headingBackdrop(c,'contact');M.ink(c,s.reward.referenceHeading,54,M.barOn?.()?M.headingTop():66,44,'#ede0c8');c.restore();
+    M.headingBackdrop(c,'contact');M.pageTitle(c,s.reward.referenceHeading,54,M.barOn?.()?M.headingTop():66,44,348);c.restore();
   }
   function ancient(s,c){
     const r=s.reward;contactStage(s,c);
@@ -65,10 +68,10 @@ G.render.referencePolish=(()=>{
       // Full effects stay in the adjacent scrollable DOM column, including long offers.
       if(selected){c.strokeStyle='#d7b77d';c.lineWidth=2;c.strokeRect(b.x-3,b.y-3,b.width+6,b.height+6);M.seal(c,b.x+b.width-23,b.y+23,29,'取',.95);}
     });
-    const chosen=r.options[r.reviewSelectedIndex];M.ink(c,chosen?'已选 · '+chosen.name:'点选一件，核对后带走。',420,588,21,'#d3c1a1');c.restore();
+    const chosen=r.options[r.reviewSelectedIndex];if(chosen)M.ink(c,'已选 · '+chosen.name,420,588,21,'#d3c1a1');c.restore(); // The label row already says how to choose. Keep restore() outside this comment, or a clip stays on the canvas for every later scene.
     c.save();c.globalAlpha*=contactAlpha('action');
     M.action(c,confirm,r.referenceConfirmLabel,{primary:true,enabled:!!chosen});if(!r.referenceContact){M.action(c,G.render.realisticJourney.boxes.deck,'翻看行囊');M.ledger(c,s,{x:42,y:614,width:328,compact:true});}
-    if(window.KGAME_MOBILE)M.ink(c,'长按牌面或旧物细读',58,574,22,'#d7c9af');c.restore();
+    c.restore();
   }
   function ancientContent(layer,r,select,inspect){
     r.options.forEach((o,i)=>{const b=choiceBox(r,i),p=document.createElement('div');p.className='ancient-effect';p.tabIndex=0;p.textContent=o.description;p.setAttribute('aria-label',o.name+' · 完整效果');Object.assign(p.style,{left:(b.x+18)/12.8+'%',top:(b.y+221)/7.2+'%',width:(b.width-36)/12.8+'%',height:(b.height-239)/7.2+'%'});let down,timer,held=false;

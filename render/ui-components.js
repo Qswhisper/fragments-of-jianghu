@@ -54,9 +54,15 @@ G.render.ui = G.render.ui || {};
     return getUiBodyFontFamily();
   }
 
+  // The current-rules look belongs to every r8-or-later journey (rebuild/ui/rules-version.js).
+  // Pages without that module are not rules-driven and keep the plain look.
+  function isModernRules(rules) {
+    return !!(window.KGameRules && KGameRules.modern(rules));
+  }
+
   function getReferenceBurden(card) {
     var source = getCardDataSource(card) || {};
-    if (source.referenceRules !== "kgame-wuxia-0.107.1-r8") return null;
+    if (!isModernRules(source.referenceRules)) return null;
     if (source.type === "curse") return {label: "咒", note: "诅咒", fill: "rgba(73, 56, 42, 0.92)", shape: "diamond"};
     if (source.type === "status") return {label: "状", note: "状态", fill: "rgba(56, 56, 60, 0.92)", shape: "square"};
     return null;
@@ -68,7 +74,7 @@ G.render.ui = G.render.ui || {};
     var burden = getReferenceBurden(card);
     if (burden) return burden;
     var reference = getCardDataSource(card) || {};
-    if (reference.referenceRules === 'kgame-wuxia-0.107.1-r8') {
+    if (isModernRules(reference.referenceRules)) {
       // A skill which raises another card's damage is still a skill. Classify
       // current native cards by their data, never by translated wording.
       if (reference.type === 'attack') return {label:'攻',fill:'rgba(96, 28, 30, 0.94)'};
@@ -1551,7 +1557,7 @@ G.render.ui = G.render.ui || {};
     var isExpandedTextLayout = isRewardLayout || isDetailLayout;
     var combatReadout = card.artRole === "combat" ? getCombatCardReadout(card) : null;
     var isCombatHand = !!combatReadout && !isExpandedTextLayout;
-    var currentReading = card.referenceRules === 'kgame-wuxia-0.107.1-r8' || sourceCard && sourceCard.referenceRules === 'kgame-wuxia-0.107.1-r8';
+    var currentReading = isModernRules(card.referenceRules) || sourceCard && isModernRules(sourceCard.referenceRules);
     var cardSeal = currentReading && window.KGameCardSeals && KGameCardSeals.meta(card);
     var ruleText = currentReading && (card.referenceFaceText || sourceCard && sourceCard.referenceFaceText) || card.text;
     var artInsetX = 9;
@@ -1849,7 +1855,7 @@ G.render.ui = G.render.ui || {};
       shadow: false,
       fontFamily: getUiBodyFontFamily()
     });
-    if (card.referenceStarCost != null && card.referenceRules === 'kgame-wuxia-0.107.1-r8') {
+    if (card.referenceStarCost != null && isModernRules(card.referenceRules)) {
       // Both are payments. Group the secondary cost beside the unchanged
       // energy circle; native type and synergy marks stay separate.
       var starValue = (card.referenceStarX ? 'X·' : '') + card.referenceStarCost;
@@ -1974,6 +1980,20 @@ G.render.ui = G.render.ui || {};
     }
  
 
+    if (isExpandedTextLayout && readingScale <= 1) {
+      // Reward and detail faces: set the rules in the room the card really has, half a point smaller at most,
+      // so a face fades only when its text cannot fit. Long-press reading stays as it was.
+      ctx.save();
+      var faceRoom = bodyY + bodyHeight - 3 - textStartY, faceSize = ruleTextSize, faceLeading = textLineHeight, faceFitted = false;
+      for (var roomSize = faceSize; roomSize >= faceSize - 0.5; roomSize -= 0.25) {
+        ctx.font = "700 " + roomSize + "px " + readableFontFamily;
+        var roomLines = useCardTypesetting && G.render.journeyTypesetting ? G.render.journeyTypesetting.lines(ctx, ruleText, bodyWidth - 12).length : buildWrappedLineLayout(ctx, ruleText, bodyWidth - 12, 0).lines.length;
+        var roomLeading = faceLeading * roomSize / faceSize;
+        if (roomLines * roomLeading <= faceRoom + roomLeading / 2) { ruleTextSize = roomSize; textLineHeight = roomLeading; maxLines = roomLines; faceFitted = true; break; }
+      }
+      if (!faceFitted) maxLines = Math.max(maxLines, Math.floor((faceRoom + faceLeading / 2) / faceLeading));
+      ctx.restore();
+    }
     if (isExpandedTextLayout && readingScale > 1) {
       ctx.save();
       var readRoom = bodyY + bodyHeight - 3 - textStartY;
@@ -2001,7 +2021,7 @@ G.render.ui = G.render.ui || {};
     drawWrappedLabel(ctx, ruleText, bodyX + 6, textStartY, bodyWidth - 12, textLineHeight, {
       size: ruleTextSize,
       keywordColor: mechanicPalette.paper,
-      keywordSpans: (card.referenceRules === 'kgame-wuxia-0.107.1-r8' || sourceCard && sourceCard.referenceRules === 'kgame-wuxia-0.107.1-r8') && window.KGameReadingClarity ? KGameReadingClarity.ranges : null,
+      keywordSpans: (isModernRules(card.referenceRules) || sourceCard && isModernRules(sourceCard.referenceRules)) && window.KGameReadingClarity ? KGameReadingClarity.ranges : null,
       journeyTypeset: useCardTypesetting,
       color: isRewardLayout ? "#17100c" : "#18120f",
       maxLines: maxLines,

@@ -141,6 +141,8 @@ public sealed class RunState
     public int Floor;
     public RunPhase Phase;
     public List<CardInstance> Deck = [];
+    // Reconstructed by replay, only populated by the r10 quest-card event.
+    public List<SpoilsMapQuest> SpoilsMaps = [];
     public List<RelicInstance> Relics = [];
 
     /// <summary>

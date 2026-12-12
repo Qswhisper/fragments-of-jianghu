@@ -76,8 +76,8 @@
     "BUNDLE_OF_JOY": {
       "id": "BUNDLE_OF_JOY",
       "name": "百宝囊",
-      "text": "随机将3张无色牌置入手牌。消耗。",
-      "upgradeText": "随机将4张无色牌置入手牌。消耗。"
+      "text": "随机将3张杂学牌置入手牌。消耗。",
+      "upgradeText": "随机将4张杂学牌置入手牌。消耗。"
     },
     "CHARGE": {
       "id": "CHARGE",
@@ -160,8 +160,8 @@
     "DECISIONS_DECISIONS": {
       "id": "DECISIONS_DECISIONS",
       "name": "随机应变",
-      "text": "耗费6点余势。抽3张牌。选择手牌中的1张技能牌，将其连续打出3次。消耗。",
-      "upgradeText": "耗费6点余势。抽5张牌。选择手牌中的1张技能牌，将其连续打出3次。消耗。"
+      "text": "耗费6点余势。抽3张牌。选择手牌中的1张技法牌，将其连续打出3次。消耗。",
+      "upgradeText": "耗费6点余势。抽5张牌。选择手牌中的1张技法牌，将其连续打出3次。消耗。"
     },
     "DEFEND_REGENT": {
       "id": "DEFEND_REGENT",
@@ -262,8 +262,8 @@
     "HEIRLOOM_HAMMER": {
       "id": "HEIRLOOM_HAMMER",
       "name": "祖传八棱锤",
-      "text": "造成20点伤害。选择手牌中的1张无色牌，将其1张复制置入手牌。",
-      "upgradeText": "造成25点伤害。选择手牌中的1张无色牌，将其1张复制置入手牌。"
+      "text": "造成20点伤害。选择手牌中的1张杂学牌，将其1张复制置入手牌。",
+      "upgradeText": "造成25点伤害。选择手牌中的1张杂学牌，将其1张复制置入手牌。"
     },
     "HIDDEN_CACHE": {
       "id": "HIDDEN_CACHE",
@@ -304,20 +304,20 @@
     "LUNAR_BLAST": {
       "id": "LUNAR_BLAST",
       "name": "厚积薄发",
-      "text": "本回合每已打出过1张技能牌，便造成4点伤害1次。",
-      "upgradeText": "本回合每已打出过1张技能牌，便造成5点伤害1次。"
+      "text": "本回合每已打出过1张技法牌，便造成4点伤害1次。",
+      "upgradeText": "本回合每已打出过1张技法牌，便造成5点伤害1次。"
     },
     "MAKE_IT_SO": {
       "id": "MAKE_IT_SO",
       "name": "得心应手",
-      "text": "造成6点伤害。你在同一回合中每打出3张技能牌，便将此牌收回手牌。",
-      "upgradeText": "造成9点伤害。你在同一回合中每打出3张技能牌，便将此牌收回手牌。"
+      "text": "造成6点伤害。你在同一回合中每打出3张技法牌，便将此牌收回手牌。",
+      "upgradeText": "造成9点伤害。你在同一回合中每打出3张技法牌，便将此牌收回手牌。"
     },
     "MANIFEST_AUTHORITY": {
       "id": "MANIFEST_AUTHORITY",
       "name": "亮明字号",
-      "text": "获得7点架势。随机将1张无色牌置入手牌。",
-      "upgradeText": "获得8点架势。随机将1张已升阶的无色牌置入手牌。"
+      "text": "获得7点架势。随机将1张杂学牌置入手牌。",
+      "upgradeText": "获得8点架势。随机将1张已升阶的杂学牌置入手牌。"
     },
     "METEOR_SHOWER": {
       "id": "METEOR_SHOWER",
@@ -412,8 +412,8 @@
     "QUASAR": {
       "id": "QUASAR",
       "name": "奇门变招",
-      "text": "耗费2点余势。从3张随机无色牌中选择1张置入手牌。",
-      "upgradeText": "耗费2点余势。从3张随机已升阶的无色牌中选择1张置入手牌。"
+      "text": "耗费2点余势。从3张随机杂学牌中选择1张置入手牌。",
+      "upgradeText": "耗费2点余势。从3张随机已升阶的杂学牌中选择1张置入手牌。"
     },
     "RADIATE": {
       "id": "RADIATE",
@@ -448,8 +448,8 @@
     "ROYALTIES": {
       "id": "ROYALTIES",
       "name": "红利赏银",
-      "text": "战斗结束时，获得30两银钱。",
-      "upgradeText": "战斗结束时，获得40两银钱。"
+      "text": "战斗结束时，获得30铜钱。",
+      "upgradeText": "战斗结束时，获得40铜钱。"
     },
     "SEEKING_EDGE": {
       "id": "SEEKING_EDGE",
@@ -484,8 +484,8 @@
     "SPECTRUM_SHIFT": {
       "id": "SPECTRUM_SHIFT",
       "name": "博采众长",
-      "text": "在你的回合开始时，随机将1张无色牌置入手牌。",
-      "upgradeText": "在你的回合开始时，随机将1张无色牌置入手牌。"
+      "text": "在你的回合开始时，随机将1张杂学牌置入手牌。",
+      "upgradeText": "在你的回合开始时，随机将1张杂学牌置入手牌。"
     },
     "SPOILS_OF_BATTLE": {
       "id": "SPOILS_OF_BATTLE",
@@ -570,7 +570,7 @@
     "DIVINE_DESTINY": {
       "id": "DIVINE_DESTINY",
       "name": "天命虎符",
-      "text": "古旧遗物替换来源。在每场战斗的首回合开始时，获得6点余势。"
+      "text": "在每场战斗的首回合开始时，获得6点余势。"
     },
     "DIVINE_RIGHT": {
       "id": "DIVINE_RIGHT",
@@ -600,7 +600,7 @@
     "ORANGE_DOUGH": {
       "id": "ORANGE_DOUGH",
       "name": "陈皮药团",
-      "text": "在每场战斗开始时，随机将2张无色牌置入手牌。"
+      "text": "在每场战斗开始时，随机将2张杂学牌置入手牌。"
     },
     "REGALITE": {
       "id": "REGALITE",
@@ -617,7 +617,7 @@
     "COSMIC_CONCOCTION": {
       "id": "COSMIC_CONCOCTION",
       "name": "百草秘传散",
-      "text": "随机将3张已升阶的无色牌置入手牌。"
+      "text": "随机将3张已升阶的杂学牌置入手牌。"
     },
     "KINGS_COURAGE": {
       "id": "KINGS_COURAGE",
@@ -713,7 +713,7 @@
     },
     "ROYALTIES": {
       "name": "红利赏银",
-      "text": "战斗结束时获得{amount}点额外银钱。"
+      "text": "战斗结束时额外获得{amount}铜钱。"
     },
     "SEEKING_EDGE": {
       "name": "横扫千军",
@@ -721,7 +721,7 @@
     },
     "SPECTRUM_SHIFT": {
       "name": "博采众长",
-      "text": "回合开始时随机将{amount}张无色牌置入手牌。"
+      "text": "回合开始时随机将{amount}张杂学牌置入手牌。"
     },
     "STAR_NEXT_TURN": {
       "name": "暗藏后劲",

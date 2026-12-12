@@ -346,6 +346,7 @@ public static class StateCloning
             Floor = state.Floor,
             Phase = state.Phase,
             Deck = [.. state.Deck],
+            SpoilsMaps = [.. state.SpoilsMaps],
             Relics = [.. state.Relics],
             UsedUpRelics = [.. state.UsedUpRelics],
             MaxPotionSlots = state.MaxPotionSlots,

@@ -30,12 +30,18 @@ internal sealed record BalanceDecision(string Phase, string Context, string[] Op
 internal sealed class BalanceRun
 {
     public int Schema { get; set; } = 1;
+    public int Ascension { get; set; }
+    public string Ablation { get; set; } = "none";
+    public bool BroadDeaths { get; set; }
+    public int LastBossAction { get; set; }
+    public List<Sts2Emulator.Core.Run.BalanceSimulationProfile.DeathRecord> TurnStartDeaths { get; set; } = [];
     public string Character { get; set; } = "";
     public string Seed { get; set; } = "";
     public string Policy { get; set; } = "";
     public string Group { get; set; } = "";
     public string Outcome { get; set; } = "";
     public bool Won { get; set; }
+    public object? FailureContext { get; set; }
     public int StopAct { get; set; }
     public int StopFloor { get; set; }
     public int StopStation { get; set; }
@@ -58,6 +64,14 @@ internal sealed class BalanceRun
     public object? GeneratedRooms { get; set; }
     public int[] GeneratedEncounters { get; set; } = [];
     public Dictionary<string,int> EchoCountsByLine { get; set; } = [];
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<Sts2Emulator.Core.Run.BalanceSimulationProfile.EchoOpportunity>? EchoOpportunities { get; set; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public Sts2Emulator.Core.Run.JourneyEcho[]? EchoDetails { get; set; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<object>? EchoArrivals { get; set; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<object>? PhilosopherObservations { get; set; }
 }
 internal static class BalanceJson
 {

@@ -1,7 +1,7 @@
 /* Current-r8 reading aids. Never mutate a native rule view or saved run. */
 (() => {
   'use strict';
-  const RULES='kgame-wuxia-0.107.1-r8';
+  // r8 or later, as rules-version.js reads it.
   const palette={paper:{resource:'#123d52',attack:'#6d201e',guard:'#164a34',queue:'#43315d',status:'#5b4217',category:'#3c3f3b',debuff:'#672735',value:'#5e2c18'},dark:{resource:'#8ed0df',attack:'#f0a49a',guard:'#a3d0ad',queue:'#c7b7e8',status:'#e8cc8f',category:'#c7c7c2',debuff:'#e6aeb3',value:'#ead5a3'}};
   let words={terms:[],cards:{}},terms=[],pattern=/$^/g;
   const el=(tag,text,cls)=>{const node=document.createElement(tag);if(text!=null)node.textContent=text;if(cls)node.className=cls;return node;};
@@ -75,5 +75,5 @@
     const focus=el('details',null,'reading-basics');focus.append(el('summary','熟练如何改变招路数值'),paragraph(copy.focus));
     for(const section of copy.exceptions)focus.append(block(section));body.append(focus);
   }
-  window.KGameReadingClarity={configure,active:rules=>rules===RULES,ranges,rich,item,definitions,resource,prepared,getCopy:()=>structuredClone(words),palette};
+  window.KGameReadingClarity={configure,active:rules=>!!window.KGameRules?.modern(rules),ranges,rich,item,definitions,resource,prepared,getCopy:()=>structuredClone(words),palette};
 })();

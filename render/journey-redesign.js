@@ -2,8 +2,23 @@
 (function(){
   'use strict';
   const A=G.render.assets,W=G.render.woodcut,M=G.render.journeyMaterials,B=G.render.journeyBook;
-  // The shop wall carries two empty display boards (2026-11-28 edit of shop-interior.png) so goods stand on wood.
+  // The shop wall carries two empty display boards (shop-interior.png) so goods stand on wood.
   const root='assets/journey/redesign-20261005/',art={shop:'assets/journey/shop-20261128/shop-shelves.png',reward:root+'reward-ground.png'};
+  // The spoils' copper is a tray of strung cash on dark wood with old bronze corners (the combat belt's
+  // materials) instead of a paper slip with a sack. The amount sits on the tray floor, still: no count-up, no shine.
+  const coinTrayPath='assets/journey/coin-tray-20261208/coin-tray.png';A.getImageEntry(coinTrayPath);
+  function coinTray(c,b,amount=null,label='铜钱'){
+    const e=A.getImageEntry(coinTrayPath),ratio=e.loaded?e.image.width/e.image.height:.49;
+    const h=Math.min(b.height,b.width/ratio),w=h*ratio,x=b.x+(b.width-w)/2,y=b.y+(b.height-h)/2;
+    c.save();c.shadowColor='#000b';c.shadowBlur=16;c.shadowOffsetY=7;
+    if(e.loaded)c.drawImage(e.image,x,y,w,h);else{c.fillStyle='#211a14';c.fillRect(x,y,w,h);}
+    c.restore();
+    if(amount==null)return;
+    const phone=!!window.KGAME_MOBILE,song=G.type?.families?.song||"'KGame Song',serif",cut={shadow:true,shadowColor:'#000d',shadowBlur:3,shadowOffsetX:0,shadowOffsetY:2,opticalCenter:true,align:'center',fontFamily:song};
+    G.render.ui.drawLabel(c,label,x+w/2,y+h*.71,{...cut,size:phone?22:19,weight:700,color:'#ab9878'});
+    G.render.ui.drawLabel(c,String(amount),x+w/2,y+h*.835,{...cut,size:phone?48:44,weight:700,color:'#e5d2aa'});
+  }
+  const coinGain=lines=>{for(const s of lines||[]){const m=/^铜钱 \+(\d+)$/.exec(s);if(m)return +m[1];}return 0;};
   const nemesisScenes=Object.fromEntries(['chief','mack'].flatMap(family=>['blade','revolver','carbine','rifle'].map(stage=>[family+'-'+stage,'assets/journey/integration-20261005/nemesis-'+family+'-'+stage+'.png'])));
   const box=(x,y,width,height)=>({x,y,width,height}),inside=(p,b)=>p&&p.x>=b.x&&p.x<=b.x+b.width&&p.y>=b.y&&p.y<=b.y+b.height;
   const ink=(c,s,x,y,size=20,color='#dbceb5',align='left')=>W.text(c,String(s||''),x,y,size,color,align,600,true);
@@ -40,7 +55,7 @@
     c.save();c.globalAlpha*=price.alpha;
     M.ink(c,price.text,paper.x+paper.width/2,paper.y+42,window.KGAME_MOBILE?24:19,price.sold?'#64543d':'#74382b','center');c.restore();
   }
-  // Goods stand on the upper wall board (top edge y167, x451–922 on the 2026-11-28 shop wall),
+  // Goods stand on the upper wall board (top edge y167, x451–922 on the shop wall),
   // three to a page, with the price tag pinned to the board's front edge.
   const SHELF={top:167,centers:[508,690,852]},opaqueBounds=new Map();
   function itemBounds(image,path){
@@ -73,17 +88,19 @@
  
 
   function shopBackground(c){place(c,art.shop);if(M.barOn?.())return;const g=c.createLinearGradient(0,0,0,150);g.addColorStop(0,'#080f14bf');g.addColorStop(1,'#080f1400');c.fillStyle=g;c.fillRect(0,0,1280,150);}
-  function shopHeading(c,s,title){if(M.barOn?.()){const y=M.headingTop()+4;M.pageShade(c,'shop');M.headingBackdrop(c,'shop');ink(c,title,54,y,42,'#ede0c8');if(window.KGAME_MOBILE&&s.shop?.mode!=='remove')ink(c,'长按商品细读',58,y+50,22,'#d7c9af');return;}ink(c,title,54,57,42,'#ede0c8');ink(c,M.currencyLabel(s)+' '+s.player.gold,58,104,23,'#ccb280');G.render.journeyMotion?.resourceCue(c,'gold',box(51,82,155,38),{x:222,y:104,size:22});if(window.KGAME_MOBILE&&s.shop?.mode!=='remove')ink(c,'长按商品细读',58,145,22,'#d7c9af');}
+  // With the bar, the receipt band takes the hint's place under the title on phones.
+  const shopNoteShown=s=>!!s.shop?.note&&(!s.referenceView||s.shop.mode==='browse'&&!s.shop.purchaseSelection);
+  function shopHeading(c,s,title){if(M.barOn?.()){const y=M.headingTop()+4;M.pageShade(c,'shop');M.headingBackdrop(c,'shop');M.pageTitle(c,title,54,y,42);if(window.KGAME_MOBILE&&s.shop?.mode!=='remove'&&!shopNoteShown(s))ink(c,'长按商品细读',58,y+50,22,'#d7c9af');return;}M.pageTitle(c,title,54,57,42);ink(c,M.currencyLabel(s)+' '+s.player.gold,58,104,23,'#ccb280');G.render.journeyMotion?.resourceCue(c,'gold',box(51,82,155,38),{x:222,y:104,size:22});if(window.KGAME_MOBILE&&s.shop?.mode!=='remove')ink(c,'长按商品细读',58,145,22,'#d7c9af');}
   // Reference shops: same shelf on every screen. Phones keep their larger type in two short lines that clear the cards below;
   // on desktop the page sign rests on the lower board.
   const shopGoodsLayout=state=>{
-    if(state.referenceRules!=='kgame-wuxia-0.107.1-r8')return null;
+    if(!window.KGameRules?.modern(state.referenceRules))return null;
     const phone=!!window.KGAME_MOBILE,tagHeight=phone?52:48;
     const iconW=phone?112:100,iconH=phone?96:88;
     return {shelf:true,phone,tagHeight,boxes:SHELF.centers.map(x=>box(x-76,SHELF.top-100,152,108+tagHeight)),icons:SHELF.centers.map(x=>box(x-iconW/2,SHELF.top+2-iconH,iconW,iconH)),pager:phone?(M.barOn?.()?box(936,72,292,50):box(318,8,376,50)):box(562,256,256,46)};
   };
   const checkoutCardBox=relic=>relic?box(200,232,270,250):box(210,185,244,361);
-  const receiptCardBox=()=>G.render.journeyMotion?.rect('receipt-card',box(474,178,236,350))||box(474,178,236,350);
+  const receiptCardBox=()=>{const b=box(474,178+(M.rewardDrop?.()||0),236,350);return G.render.journeyMotion?.rect('receipt-card',b)||b;};
 
   function counterLighting(){
     const U=G.render.canvasUtils;
@@ -244,7 +261,8 @@
       if(s.purchaseSelection){const q=s.purchaseSelection,o=(q.type==='relic'?s.relicOffers:s.cardOffers)[q.index];checkout(c,state,{...o,type:q.type},false,local);}
       else if(local?.billState)checkout(c,local.billState,{...local.offer,type:local.selection.type},false,local);
     }
-    if(s.note&&(!state.referenceView||s.mode==='browse'&&!s.purchaseSelection)){const note=local?.note??1;sample?.note('shopNote',note);c.save();c.globalAlpha*=note;const y=state.referenceView?168:window.KGAME_MOBILE?176:665;wash(c,box(24,y,state.referenceView?570:920,state.referenceView?24+Math.min(3,Math.max(1,Math.ceil([...s.note].length/(window.KGAME_MOBILE?21:30))))*(window.KGAME_MOBILE?31:24):48),.8);wrap(c,s.note,54,y+12,state.referenceView?520:880,window.KGAME_MOBILE?24:17,'#d7c9af',state.referenceView?3:1);c.restore();}
+    // The receipt band keeps to the left column, clear of the first good's tag (x 432 on).
+    if(s.note&&(!state.referenceView||s.mode==='browse'&&!s.purchaseSelection)){const note=local?.note??1;sample?.note('shopNote',note);c.save();c.globalAlpha*=note;const ref=state.referenceView,phone=!!window.KGAME_MOBILE,size=phone?22:17,most=ref?(phone?2:3):1,lines=ref?Math.min(most,Math.max(1,Math.ceil([...s.note].length/Math.floor(352/(size+1))))):1,y=ref?(phone?166:168):phone?176:665;wash(c,box(24,y,ref?400:920,ref?20+lines*(size+7):48),.8);wrap(c,s.note,54,y+(ref?10:12),ref?352:880,ref?size:phone?24:17,'#d7c9af',most);c.restore();}
   }
   const detailBox=box(624,608,224,54);
   function nemesisScene(n,source){
@@ -299,7 +317,7 @@
     };
     const mix=(a,b,t)=>a+(b-a)*t,shift=(b,x,y)=>({...b,x:b.x+x,y:b.y+y});
     const blend=(a,b,t)=>box(mix(a.x,b.x,t),mix(a.y,b.y,t),mix(a.width,b.width,t),mix(a.height,b.height,t));
-    const receiptBox=box(474,178,236,350);
+    const receiptAt=()=>box(474,178+(M.rewardDrop?.()||0),236,350),hd=()=>M.rewardDrop?.('head')||0,bd=()=>M.rewardDrop?.()||0;
     let cue=null,stock=null,picked=null,trace={};
     const enabled=()=>!G.render.journeyMotion.disabled();
     const active=()=>!!cue&&enabled();
@@ -421,9 +439,9 @@
       if(!enabled()||state.reviewPanel||!r.referenceDecisionDraft&&!r.referenceDraftReceipt)return false;
       if(receipt?.title==='收招上路'){
         const closing=cue?.kind==='decline'?cue:null,age=closing?.age??650;
-        if(closing){const {old}=closing;old.options.forEach((o,i)=>{const b=R.cardBox(old,i),t=smooth(age,i*28,340+i*24),end=box(560+i*7,238+i*4,b.width*.65,b.height*.65);layer(c,'retire'+i,1-smooth(age,230,450),()=>stampedCard(c,o,blend(b,end,t),b.width));});}
-        layer(c,'closedManual',smooth(age,270,500),()=>{const b=box(484,192,218,306);M.sheet(c,b,{tone:'#8e7655'});W.image(c,A.getRelicPath('secret_manual'),box(507,217,172,198));ink(c,'收招',b.x+b.width/2,454,26,'#493a29','center');});
-        layer(c,'declineHeading',smooth(age,280,480),()=>{ink(c,'收招上路',54,titleY(),44,'#ede0c8');ink(c,'本次未收新招',782,258,30,'#e2cc9e');ink(c,'原有招式仍在行囊中。',782,312,21,'#c3b59b');});
+        if(closing){const {old}=closing;old.options.forEach((o,i)=>{const b=R.cardBox(old,i),t=smooth(age,i*28,340+i*24),end=box(560+i*7,238+i*4+bd(),b.width*.65,b.height*.65);layer(c,'retire'+i,1-smooth(age,230,450),()=>stampedCard(c,o,blend(b,end,t),b.width));});}
+        layer(c,'closedManual',smooth(age,270,500),()=>{const d=bd(),b=box(484,192+d,218,306);M.sheet(c,b,{tone:'#8e7655'});W.image(c,A.getRelicPath('secret_manual'),box(507,217+d,172,198));ink(c,'收招',b.x+b.width/2,454+d,26,'#493a29','center');});
+        layer(c,'declineHeading',smooth(age,280,480),()=>{M.pageTitle(c,'收招上路',54,titleY(),44);ink(c,'本次未收新招',782,258+bd(),30,'#e2cc9e');ink(c,'原有招式仍在行囊中。',782,312+bd(),21,'#c3b59b');});
         layer(c,'declineControls',smooth(age,400,620),()=>{M.action(c,R.boxes.deck,'翻看行囊');M.action(c,R.boxes.accept,'继续上路',{primary:true,enabled:!receipt.lockMs});});
         return true;
       }
@@ -435,57 +453,55 @@
           old.options.forEach((o,i)=>{
             if(i===index)return;
             const b=slots[i],t=smooth(age,30+i*11,236+i*16);
-            const destination=box(760+b.width*.16,220,b.width*.79,b.height*.87);
+            const destination=box(760+b.width*.16,220+bd(),b.width*.79,b.height*.87);
             layer(c,'depart'+i,1-t,()=>{
               const position=blend(b,destination,t);
               stampedCard(c,o,position,b.width);dimCard(c,position,from[i].dim);
             });
           });
           layer(c,'oldTitle',1-smooth(age,0,140),()=>{
-            ink(c,old.referenceHeading,54,titleY(),44,'#ede0c8');ink(c,old.referenceChoiceLabel,444,118,27,'#e3d5ba');
-            ink(c,'已选 · '+old.options[index].name,444,516,21,'#ccbda3');
-            if(window.KGAME_MOBILE)ink(c,'长按牌面或旧物细读',58,574,22,'#d7c9af');
+            M.pageTitle(c,old.referenceHeading,54,titleY(),44,372);ink(c,old.referenceChoiceLabel,444,118+hd(),27,'#e3d5ba');
+            ink(c,'已选 · '+old.options[index].name,444,516+bd(),21,'#ccbda3');
           });
           layer(c,'oldControls',1-smooth(age,0,100),()=>{
-            if(!old.referenceDirect)M.action(c,box(918,552,252,48),old.referenceConfirmLabel,{primary:true});
-            if(!old.referenceHideSkip)M.action(c,box(444,552,190,48),old.referenceSkipLabel);
+            if(!old.referenceDirect)M.action(c,box(918,552+bd(),252,48),old.referenceConfirmLabel,{primary:true});
+            if(!old.referenceHideSkip)M.action(c,box(444,552+bd(),190,48),old.referenceSkipLabel);
             paintExtraControls(c,old);
           });
-          const destination=blend(chosen,receiptBox,smooth(age,44,389));
+          const destination=blend(chosen,receiptAt(),smooth(age,44,389));
           trace.received=destination;stampedCard(c,old.options[index],destination,chosen.width);
           layer(c,'oldBorder',from[index].border*(1-smooth(age,0,95)),()=>selectionBorder(c,destination));
         }else{
           const exact=picked?.receipt===receipt?picked:null,entry=exact?.entry||G.cards.getCardByName(receipt.cardName);
-          if(entry){trace.received=receiptBox;stampedCard(c,entry,receiptBox,exact?.width??draftWidth(3));}
+          if(entry){trace.received=receiptAt();stampedCard(c,entry,receiptAt(),exact?.width??draftWidth(3));}
         }
         layer(c,'receiptHeading',smooth(age,160,340),()=>{
-          ink(c,receipt.title,54,titleY(),44,'#ede0c8');ink(c,'清点妥当，继续上路。',58,titleY()+50,22,'#caae7b');
+          M.pageTitle(c,receipt.title,54,titleY(),44);ink(c,'清点妥当，继续上路。',58,titleY()+50,22,'#caae7b');
         });
-        layer(c,'receiptLines',smooth(age,236,445),()=>receipt.lines.forEach((s,i)=>wrap(c,s,782,240+i*92,388,23,'#dfd0b4',3)));
+        layer(c,'receiptLines',smooth(age,236,445),()=>receipt.lines.forEach((s,i)=>wrap(c,s,782,240+bd()+i*92,388,23,'#dfd0b4',3)));
         layer(c,'receiptButton',smooth(age,322,540),()=>M.action(c,R.boxes.accept,'继续上路',{primary:true,enabled:!receipt.lockMs}));
       }else{
         const open=cue?.kind==='unfold'?cue:null,age=open?.age??640;
         if(open)layer(c,'oldTitle',1-smooth(age,0,176),()=>{
-          ink(c,open.old.referenceHeading,54,titleY(),44,'#ede0c8');ink(c,open.old.referenceChoiceLabel,444,118,27,'#e3d5ba');
+          M.pageTitle(c,open.old.referenceHeading,54,titleY(),44,372);ink(c,open.old.referenceChoiceLabel,444,118+hd(),27,'#e3d5ba');
         });
         if(open)layer(c,'oldControls',1-smooth(age,0,126),()=>{
-          const offer=open.cover.option,b=open.old.referenceSpoilsOverview?box(918,608,252,48):box(918,552,252,48);
-          ink(c,'已选 · '+offer.name,444,586,21,'#ccbda3');
+          const d=M.rewardDrop?.('body',open.old)||0,offer=open.cover.option,b=open.old.referenceSpoilsOverview?box(918,608+d,252,48):box(918,552+d,252,48);
+          ink(c,'已选 · '+offer.name,444,586+d,21,'#ccbda3');
           if(!open.old.referenceDirect)M.action(c,b,offer.confirmLabel,{primary:true});
-          if(!open.old.referenceHideSkip)M.action(c,box(444,608,190,48),open.old.referenceSkipLabel);
+          if(!open.old.referenceHideSkip)M.action(c,box(444,608+d,190,48),open.old.referenceSkipLabel);
           paintExtraControls(c,open.old);
         });
         layer(c,'draftTitle',smooth(age,163,346),()=>{
-          ink(c,r.referenceHeading,54,titleY(),44,'#ede0c8');ink(c,r.referenceChoiceLabel,444,118,27,'#e3d5ba');
+          M.pageTitle(c,r.referenceHeading,54,titleY(),44,372);ink(c,r.referenceChoiceLabel,444,118+hd(),27,'#e3d5ba');
         });
         focusPlates(c,r);
         const choice=r.options[r.reviewSelectedIndex];
         layer(c,'draftControls',smooth(age,457,630),()=>{
-          ink(c,choice?'已选 · '+choice.name:(r.referenceSelectionHint||'点选一件，核对后带走。'),444,516,21,'#ccbda3');
+          ink(c,choice?'已选 · '+choice.name:(r.referenceSelectionHint??''),444,516+bd(),21,'#ccbda3');
           if(!r.referenceDirect)M.action(c,R.boxes.confirm,r.referenceConfirmLabel,{primary:true,enabled:!!choice});
           if(!r.referenceHideSkip)M.action(c,G.scenes.reward.getLayout(r.options.length).skip,r.referenceSkipLabel);
         });
-        if(window.KGAME_MOBILE)ink(c,'长按牌面或旧物细读',58,574,22,'#d7c9af');
       }
       trace.bag=1;M.action(c,R.boxes.deck,'翻看行囊');
       return true;
@@ -516,37 +532,39 @@
   function rewardContent(state,c,r,receipt){
     if(draftMotion.content(state,c,r,receipt))return;
     const R=G.render.realisticJourney;
-    const bar=M.barOn?.();
-    if(!r.referenceContact)ink(c,receipt?receipt.title:r.referenceHeading||'战后拾遗',54,bar?M.headingTop():66,44,'#ede0c8');
+    const bar=M.barOn?.(),hd=M.rewardDrop?.('head')||0,bd=M.rewardDrop?.('body',r)||0;
+    if(!r.referenceContact){const heading=receipt?receipt.title:r.referenceHeading||'战后拾遗';M.pageTitle(c,heading,54,bar?M.headingTop():66,44,receipt?null:372);}
     if(state.referenceView&&!receipt){
       // Reference introductions are full prose, not the original one-line gold total.
       // Keep them in the existing left reading column, clear of the choice heading.
-      if(!r.referenceProseOverlay)wrap(c,r.referenceLead||'',58,126,312,window.KGAME_MOBILE?26:23,'#caae7b',13);
-      if(window.KGAME_MOBILE)ink(c,r.referenceContact&&r.referenceUpgrade?'长按牌面细读':'长按牌面或旧物细读',58,574,22,'#d7c9af');
+      // The long-press reading now rides on the label row (scene-adapter), not a second line here.
+      if(!r.referenceProseOverlay)wrap(c,r.referenceLead||'',58,126+hd,312,window.KGAME_MOBILE?26:23,'#caae7b',13);
     }else{
-      ink(c,receipt?'清点妥当，继续上路。':r.referenceLead??('此战所得  '+r.goldAward+' '+M.currencyLabel(state)),58,bar?136:116,22,'#caae7b');
-      if(window.KGAME_MOBILE&&!receipt)ink(c,'长按牌面或旧物细读',58,bar?176:160,22,'#d7c9af');
+      ink(c,receipt?'清点妥当，继续上路。':r.referenceLead??('此战所得  '+r.goldAward+' '+M.currencyLabel(state)),58,bar?136+hd:116,22,'#caae7b');
     }
     if(receipt){
-      const entry=receipt.cardName&&G.cards.getCardByName(receipt.cardName);if(entry)card(c,entry,receiptCardBox(state),-.025*G.render.journeyMotion.enter(0,420));
-      G.render.journeyMotion.receiptContent(c,()=>receipt.lines.forEach((s,i)=>wrap(c,s,entry?782:482,240+i*92,entry?388:648,23,'#dfd0b4',3)));
+      const entry=receipt.cardName&&G.cards.getCardByName(receipt.cardName),coins=!entry&&coinGain(receipt.lines);
+      if(entry)card(c,entry,receiptCardBox(state),-.025*G.render.journeyMotion.enter(0,420));
+      else if(coins){c.save();c.globalAlpha*=G.render.journeyMotion.enter(0,420);coinTray(c,receiptCardBox(state));c.restore();}
+      const side=entry||coins;
+      G.render.journeyMotion.receiptContent(c,()=>receipt.lines.forEach((s,i)=>wrap(c,s,side?782:482,240+bd+i*92,side?388:648,23,'#dfd0b4',3)));
       M.action(c,r.referenceDraftReceipt?R.boxes.deck:R.boxes.cancel,'翻看行囊');M.action(c,R.boxes.accept,'继续上路',{primary:true,enabled:!receipt.lockMs});return;
     }
-    ink(c,r.referenceChoiceLabel||(r.mode==='relic'?'先取旧物':r.basicDraftAct?'本门补招 · 择一式':'择一式带走'),444,118,27,'#e3d5ba');
+    ink(c,r.referenceChoiceLabel??(r.mode==='relic'?'先取旧物':r.basicDraftAct?'本门补招 · 择一式':'择一式带走'),444,118+hd,27,'#e3d5ba');
     if(r.lastRelicChoice){
-      ink(c,r.lastRelicChoice==='放弃旧物'?'旧物未取':r.lastRelicChoice+'已收好',1168,152,20,'#c4b294','right');
+      ink(c,r.lastRelicChoice==='放弃旧物'?'旧物未取':r.lastRelicChoice+'已收好',1168,152+hd,20,'#c4b294','right');
       const relic=Object.values(G.relics.definitions).find(o=>o.name===r.lastRelicChoice);
-      if(relic){c.save();c.globalAlpha*=G.render.journeyMotion.relicOpacity(relic.id);W.image(c,A.getRelicPath(relic.id),box(1180,138,28,28));c.restore();}
+      if(relic){c.save();c.globalAlpha*=G.render.journeyMotion.relicOpacity(relic.id);W.image(c,A.getRelicPath(relic.id),box(1180,138+hd,28,28));c.restore();}
     }
-    r.options.forEach((o,i)=>{const b=R.cardBox(r,i),selected=r.referenceGroupSelected||r.reviewSelectedIndex===i;draftMotion.recordCover(r,b,o);G.render.journeyMotion.surface(c,'reward-choice:'+i,b,{distance:10,lift:0,delay:i*28},()=>{if(r.mode==='relic'){M.sheet(c,b);const readable=state.referenceRules==='kgame-wuxia-0.107.1-r8',overview=readable&&r.referenceSpoilsOverview;if(readable){c.save();const center=b.y+(overview?86:80),radius=Math.min(overview?83:64,(b.width-(overview?20:26))/2),middle=b.x+b.width/2,shade=c.createRadialGradient(middle,center,20,middle,center,radius);shade.addColorStop(0,'#191d1bed');shade.addColorStop(.72,'#272a27bb');shade.addColorStop(1,'#25292200');c.fillStyle=shade;c.fillRect(middle-radius,center-radius,radius*2,radius*2);c.restore();}W.image(c,G.render.assets.getRelicPath(o.id),readable?box(b.x+16,b.y+(overview?22:8),b.width-32,overview?130:142):box(b.x+24,b.y+20,b.width-48,114));M.ink(c,o.name,b.x+16,b.y+(overview?192:165),22);wrap(c,o.description,b.x+16,b.y+(overview?214:187),b.width-32,17,'#51422f',5);}else card(c,o,b);
+    r.options.forEach((o,i)=>{const b=R.cardBox(r,i),selected=r.referenceGroupSelected||r.reviewSelectedIndex===i;draftMotion.recordCover(r,b,o);G.render.journeyMotion.surface(c,'reward-choice:'+i,b,{distance:10,lift:0,delay:i*28},()=>{if(r.mode==='relic'&&Number.isFinite(o.coins)){coinTray(c,b,o.coins,M.currencyLabel(state));}else if(r.mode==='relic'){M.sheet(c,b);const readable=!!window.KGameRules?.modern(state.referenceRules),overview=readable&&r.referenceSpoilsOverview;if(readable){c.save();const center=b.y+(overview?86:80),radius=Math.min(overview?83:64,(b.width-(overview?20:26))/2),middle=b.x+b.width/2,shade=c.createRadialGradient(middle,center,20,middle,center,radius);shade.addColorStop(0,'#191d1bed');shade.addColorStop(.72,'#272a27bb');shade.addColorStop(1,'#25292200');c.fillStyle=shade;c.fillRect(middle-radius,center-radius,radius*2,radius*2);c.restore();}W.image(c,G.render.assets.getRelicPath(o.id),readable?box(b.x+16,b.y+(overview?22:8),b.width-32,overview?130:142):box(b.x+24,b.y+20,b.width-48,114));M.ink(c,o.name,b.x+16,b.y+(overview?192:165),22);wrap(c,o.description,b.x+16,b.y+(overview?214:187),b.width-32,17,'#51422f',5);}else card(c,o,b);
       if(selected){c.strokeStyle='#cba36b';c.lineWidth=2;c.strokeRect(b.x-3,b.y-3,b.width+6,b.height+6);}});});
-    const choice=Number.isInteger(r.reviewSelectedIndex)?r.options[r.reviewSelectedIndex]:null;ink(c,r.referenceGroup?(r.referenceGroupSelected?'已选整组三式':'选择一组后确认'):choice?'已选 · '+choice.name:!state.referenceView&&G.journeyPreparation?.canDraft(state)?r.basicDraftAct?'本门补招每卷一次；确认带走时使用。':'点选后确认；菜单→招式可改选本门补招。':(r.referenceSelectionHint||'点选一件，核对后带走。'),444,r.referenceSpoilsOverview?586:516,21,'#ccbda3');
+    const choice=Number.isInteger(r.reviewSelectedIndex)?r.options[r.reviewSelectedIndex]:null;ink(c,r.referenceGroup?(r.referenceGroupSelected?'已选整组三式':'选择一组后确认'):choice?'已选 · '+choice.name:!state.referenceView&&G.journeyPreparation?.canDraft(state)?r.basicDraftAct?'本门补招每卷一次；确认带走时使用。':'点选后确认；菜单→招式可改选本门补招。':(r.referenceSelectionHint??''),444,(r.referenceSpoilsOverview?586:516)+bd,21,'#ccbda3');
     if(!r.referenceDirect&&!(r.referenceContact&&r.referenceUpgrade))M.action(c,R.boxes.confirm,r.referenceConfirmLabel||(r.mode==='relic'?'收下旧物':'带走此式'),{primary:true,enabled:r.referenceGroup?r.referenceGroupSelected:!!choice});
     if(!r.referenceHideSkip)M.action(c,G.scenes.reward.getLayout(r.options.length).skip,r.referenceSkipLabel||(r.mode==='relic'?'不取旧物':'不取招式'));
     if(!r.referenceContact)M.action(c,R.boxes.deck,'翻看行囊');
   }
   const originalReward=G.render.realisticJourney.renderReward;
-  G.render.journeyRedesign={art,nemesisScenes,nemesisScene,detailBox,shop,warmShopEntry,nemesis,reward,receiptCardBox,checkoutCardBox,shopGoodsLayout};A.getImageEntry(art.shop);G.render.realisticCombat.assetPaths.push(art.shop);
+  G.render.journeyRedesign={art,nemesisScenes,nemesisScene,detailBox,shop,warmShopEntry,nemesis,reward,receiptCardBox,checkoutCardBox,shopGoodsLayout};A.getImageEntry(art.shop);G.render.realisticCombat.assetPaths.push(art.shop,coinTrayPath);
   // These renderers replace the earlier entry wrapper. Preserve its DOM cleanup
   // for direct save restoration as well as ordinary map-to-place transitions.
   function placeRenderer(draw){return function(s,c){document.getElementById('entry-ui').hidden=true;G.journeyShell?.syncUI(s);draw(s,c);};}

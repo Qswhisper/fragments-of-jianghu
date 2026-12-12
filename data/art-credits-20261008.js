@@ -29,7 +29,7 @@ window.KGAME_ART_CREDITS={
     },
     {
       "id": "boxer",
-      "name": "义和团拳师",
+      "name": "拳会拳师",
       "reference": "董福祥 / Dong Fuxiang",
       "period": "Publication and photograph dates separated in cited record",
       "factionPeriod": "《清史稿》卷455记武卫后军、甘军入卫及随扈清廷；仅面貌取材，不声称其本人为游戏拳师。",
@@ -53,7 +53,7 @@ window.KGAME_ART_CREDITS={
     },
     {
       "id": "boxer_leader",
-      "name": "义和团香主",
+      "name": "拳会香主",
       "reference": "毓贤 / Yuxian",
       "period": "Publication and photograph dates separated in cited record",
       "factionPeriod": "《清史稿》卷465记清廷巡抚及支持大刀会/义和团，与革命派身份不同；照片原书1904，不把出版年当拍摄年。",
@@ -488,7 +488,7 @@ window.KGAME_ART_CREDITS={
     },
     {
       "id": "act3_red_turban",
-      "name": "红头阿三",
+      "name": "印度巡捕",
       "reference": "希拉·辛格 / Hira Singh of Nabha",
       "period": "Photo/publication/scan distinguished in source record",
       "factionPeriod": "1911原百科记锡克Nabha邦及Hira英帝国服务军1897-98Tirah；不是Rajput Pratap或其子反英Ripudaman。仅面貌，不称真人上海巡捕，不据宗教推定恶。",

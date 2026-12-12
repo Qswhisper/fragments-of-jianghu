@@ -1,4 +1,4 @@
-/* 2026-11-29 plain encounters: one backdrop per place instead of one per act
+/* Plain encounters: one backdrop per place instead of one per act
    (docs/art/SCENE-BACKDROP-STANDARD.md). Presentation only, never read by the rules.
    Used by render/journey-story.js (event page, arrival scene), rebuild/ui/heritage.js (scene surface)
    and rebuild/ui/polish.js (event result page). Drop this file's <script> to return to the act backdrops. */

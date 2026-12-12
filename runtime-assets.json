@@ -1,11 +1,11 @@
 {
-  "version": "1.5.0",
-  "tag": "v1.5.0",
+  "version": "1.8.0",
+  "tag": "v1.8.0",
   "scope": "Runtime resources for the complete Fragments of Jianghu game; individual asset terms remain applicable.",
   "archive": {
-    "fileName": "Jianghu-1.5.0-Android.apk",
-    "bytes": 2036966611,
-    "sha256": "69ba7ccb1876145d2459b35abcc33420c0a1a7b495525221f4b97e8943ff59d3",
+    "fileName": "Jianghu-1.8.0-Android.apk",
+    "bytes": 2045778917,
+    "sha256": "441f087baa415016cd5f59be75ace35ac1b1fe6027e2f9cd358653d7923ba65b",
     "entryPrefix": "assets/game/"
   },
   "files": [
@@ -4175,6 +4175,66 @@
       "sha256": "36d76b566bb2a5e1d31b4b3ab65a73a2817686c9cf45b1ce9554c5bfbaa5d01a"
     },
     {
+      "path": "assets/era-1911/epilogue-archive.jpg",
+      "bytes": 669120,
+      "sha256": "3f10b16ffd092b3b253b9e4620be3480cd4197896e7c67e551cdb6f9b87bc941"
+    },
+    {
+      "path": "assets/era-1911/epilogue-street.jpg",
+      "bytes": 788161,
+      "sha256": "8d8d1c5f6a9b19c0de2b75d2b24c7d3a997fee86ff29032a088d69b9a3c6da86"
+    },
+    {
+      "path": "assets/era-1911/era-map-act1.jpg",
+      "bytes": 912266,
+      "sha256": "0bcd588c7e319fb9a7e69071a23c77ca82dedca8eacf633fc9a5babaaca0525d"
+    },
+    {
+      "path": "assets/era-1911/era-map-act2.jpg",
+      "bytes": 916006,
+      "sha256": "65d6901ad74800b69dff6775c568f9d0ac0e3d22bf8775479f1713bae2526ee7"
+    },
+    {
+      "path": "assets/era-1911/era-map-act3.jpg",
+      "bytes": 920111,
+      "sha256": "344db361bdbb62faceca0940714653c550531b7cabcbe714dfafc98c59680977"
+    },
+    {
+      "path": "assets/era-1911/era-paper.jpg",
+      "bytes": 282398,
+      "sha256": "1c79c8ff4f957f9b1a215a6459307ed1f76a39ee9ff75b27658af3423ccdbfaf"
+    },
+    {
+      "path": "assets/era-1911/head-street.jpg",
+      "bytes": 657477,
+      "sha256": "4fe50e244cc8d63f66df231863ed483f235515b6baebc7979542d73d5c7f01a2"
+    },
+    {
+      "path": "assets/era-1911/ledger-inn.jpg",
+      "bytes": 453020,
+      "sha256": "9c3e94b32951d9d403829e4bf73646cd6068a448d0ed61b0a5d136aa7269a24e"
+    },
+    {
+      "path": "assets/era-1911/sight-caravan.jpg",
+      "bytes": 811623,
+      "sha256": "b85d5b37b9911b6e6b53f04d4ae32747c7b382b66427acd8c81f1f66af31d244"
+    },
+    {
+      "path": "assets/era-1911/sight-dagongbao.jpg",
+      "bytes": 528295,
+      "sha256": "a37d190f087f163ad748c0cb72d4e65a1fe12c925c89c4d04edacbae4b9568d0"
+    },
+    {
+      "path": "assets/era-1911/sight-platform.jpg",
+      "bytes": 527862,
+      "sha256": "6e03eed1189183a03df70598c93983141f6eae20d49292e5ec8515bf346aebcc"
+    },
+    {
+      "path": "assets/era-1911/sights-cover.jpg",
+      "bytes": 508476,
+      "sha256": "fa3994a1066455e0ac103e3a4547eb253cba671796d1cc4fb193e494ce054678"
+    },
+    {
       "path": "assets/fonts/bundled-fonts.js",
       "bytes": 8551960,
       "sha256": "4cc79d30104cf5a368ea2e6fc5fbc4eb97ff3aaa0c1ccc059720da6e6a241df0"
@@ -4450,6 +4510,11 @@
       "sha256": "f434917f2471860c3373ec25c68bccdcfbd9d9607edb206189eb315a07d4d15c"
     },
     {
+      "path": "assets/items-20261128/potion-58-tiger-bone-wine.png",
+      "bytes": 76011,
+      "sha256": "00740114e59a1632ad650b19616a7f583cd1dde948d0076f1b1ffba6ce10b607"
+    },
+    {
       "path": "assets/items-20261128/potion-59-strength-potion.png",
       "bytes": 92930,
       "sha256": "b2449c7c74f644c53356dc211d6e42dd3728025e3b927067ad2441091890dd8a"
@@ -4603,6 +4668,11 @@
       "path": "assets/items-20261128/relic-116-infused-core.png",
       "bytes": 72241,
       "sha256": "b586c85ca5d119057c6e5f9a1140fd911cb9e2c500f79a3d829260668282b60b"
+    },
+    {
+      "path": "assets/items-20261128/relic-116-infused-wraps.png",
+      "bytes": 90221,
+      "sha256": "12f83b09cf25bce3edc22be73f4b34e21f811f60d16ed21bf8ad2d2bcbaa36c3"
     },
     {
       "path": "assets/items-20261128/relic-117-intimidating-helmet.png",
@@ -6073,6 +6143,11 @@
       "path": "assets/journey/chapters-20261030/tianjin-verification.png",
       "bytes": 4767457,
       "sha256": "7d41f2dd4d29970098bdd2dd4d7fc806b06de6f4f861d8a40393eccaaa86440c"
+    },
+    {
+      "path": "assets/journey/coin-tray-20261208/coin-tray.png",
+      "bytes": 590871,
+      "sha256": "022ce7018565e3dca477ef6684d46bc9824429fed05144a7d55f75e9d64546e9"
     },
     {
       "path": "assets/journey/defeat-20261121/rain-alley.png",

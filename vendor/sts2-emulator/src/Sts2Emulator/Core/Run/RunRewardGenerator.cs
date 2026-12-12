@@ -839,7 +839,7 @@ public static class RunRewardGenerator
         // itself.
         if (Effects.RelicEffects.WidensCardRewardsToEveryPool(state))
         {
-            pool = RunProfile.Current.ReferenceMode ? [.. pool, .. RunProfile.Current.OtherCards.ToArray()] :
+            pool = RunProfile.Current.ReferenceMode && !BalanceSimulationProfile.OriginalCards ? [.. pool, .. RunProfile.Current.OtherCards.ToArray()] :
             [
                 .. pool,
                 .. GeneratedData.CardPools.Silent.ToArray(),

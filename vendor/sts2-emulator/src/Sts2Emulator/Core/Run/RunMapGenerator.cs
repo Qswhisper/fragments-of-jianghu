@@ -315,7 +315,7 @@ public static class RunMapGenerator
             [
                 RunConstants.EventAmalgamator,
                 RunConstants.EventBugslayer,
-                .. (RunProfile.Current.ReferenceMode ? Array.Empty<int>() : new[] { RunConstants.EventColorfulPhilosophers }),
+                .. (RunProfile.Current.ReferenceMode && !WuxiaRules.PhilosophersRestored ? Array.Empty<int>() : new[] { RunConstants.EventColorfulPhilosophers }),
                 RunConstants.EventColossalFlower,
                 RunConstants.EventFieldOfManSizedHoles,
                 RunConstants.EventInfestedAutomaton,
@@ -499,7 +499,7 @@ public static class RunMapGenerator
     /// the run is actually standing on. The fallback is the constant, for a state whose
     /// map has not been generated yet.
     /// </remarks>
-    private static int StandardBossRow(RunState state) => RunConstants.MapBossRow - (RunProfile.Current.ReferenceMode ? Math.Clamp(state.CurrentActIndex, 0, 2) : 0);
+    private static int StandardBossRow(RunState state) => RunConstants.MapBossRow - (BalanceSimulationProfile.MapReference ? Math.Clamp(state.CurrentActIndex, 0, 2) : 0);
 
     public static int BossRow(RunState state)
     {
@@ -566,9 +566,9 @@ public static class RunMapGenerator
         // the two: an Underdocks act 1 would have read "act_2_map" instead of
         // "act_1_map" and desynced the entire map.
         var mapRng = state.Rng.ActMapRng(state.CurrentActIndex);
-        int restCount = RunProfile.Current.ReferenceMode && state.CurrentActIndex == 2
+        int restCount = BalanceSimulationProfile.MapReference && state.CurrentActIndex == 2
             ? mapRng.NextGaussianInt(6, 1, 5, 6) : mapRng.NextGaussianInt(7, 1, 6, 7);
-        int unknownCount = RunProfile.Current.ReferenceMode && state.CurrentActIndex > 0
+        int unknownCount = BalanceSimulationProfile.MapReference && state.CurrentActIndex > 0
             ? mapRng.NextGaussianInt(11, 1, 9, 13) : mapRng.NextGaussianInt(12, 1, 10, 14);
 
         var starts = new List<(int Col, int Row)>();

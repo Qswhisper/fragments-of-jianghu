@@ -3,7 +3,7 @@
   'use strict';
   const root='assets/journey/expansion-20261007/',portraits='assets/portraits/expansion-20261007/';
   const revision=window.KGAME_ART_REVISION;
-  // 2026-11-28 elite/boss redraw: only the stages r8 reaches; everything else falls back to the revision.
+  // Redrawn elite and boss stages: only the stages r8 reaches; everything else falls back to the revision.
   const redraw=window.KGAME_ENEMY_REDRAW;
   const names=['沦陷九城','焦土驿道','津门租界','北洋铁路营','南下渡口'];
   const places=Object.fromEntries(names.flatMap((name,i)=>['street','gate'].map(kind=>{
@@ -19,7 +19,7 @@
     return places['act'+act+'-'+kind];
   }
   function openingFollowUp(view){
-    return view?.rules==='kgame-wuxia-0.107.1-r8'&&view.act===1&&view.position?.y===0&&
+    return !!window.KGameRules?.modern(view?.rules)&&view.act===1&&view.position?.y===0&&
       view.ancient?.id==='NEOW'&&view.ancient.proceed&&
       ['TransformSelect','CardReward','RelicReward','BundleSelect'].includes(view.phase);
   }
@@ -27,7 +27,7 @@
     return openingFollowUp(view)&&view.phase==='TransformSelect'&&view.choose?.kind==='Upgrade';
   }
   function rewardArt(view){
-    if(view?.rules==='kgame-wuxia-0.107.1-r8'&&view.act===1&&(view.phase==='Ancient'||openingFollowUp(view)))
+    if(!!window.KGameRules?.modern(view?.rules)&&view.act===1&&(view.phase==='Ancient'||openingFollowUp(view)))
       return 'assets/journey/spoils-20261117/act1-street.png';
     if(!['RelicReward','CardReward'].includes(view?.phase))return null;
     return places['act'+(view.act===3?5:view.act)+'-street']?.rewardPath??null;

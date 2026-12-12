@@ -10,7 +10,7 @@ public static class DefectSamples
     public static Session Create(string name)
     {
         if(!Names.Contains(name))throw new ArgumentException("Unknown Defect sample");
-        var session=new Session("defect","S5"+name.Replace("defect-","").ToUpperInvariant(),WuxiaRules.Version);
+        var session=new Session("defect","S5"+name.Replace("defect-","").ToUpperInvariant(),WuxiaRules.EighthVersion);
         session.Engine.Reset(session.Seed);
         for(int i=0;i<40&&session.Engine.State.Phase!=RunPhase.Combat;i++)
         {

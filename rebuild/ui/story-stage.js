@@ -20,12 +20,32 @@ window.KGameStoryStage = function (hooks) {
     if(entry.failed&&art===chen&&data.art)entry=G.render.assets.getImageEntry(data.art);
     const picture=entry.image;picture.className='story-stage-art';picture.alt='';
     root.append(picture,node('div',null,'story-stage-shade'));
-    const header=node('header',null,'story-stage-heading');header.append(node('span','第 '+v.act+' 程','story-stage-act'),node('h1',data.title));root.append(header);
+    const header=node('header',null,'story-stage-heading');header.append(node('span','第 '+v.act+' 程','story-stage-act'),node('h1',data.title));if(data.date)header.append(node('p',data.date,'story-stage-date'));root.append(header);
     if(data.context?.startsWith('echo:')){const cause=action('前尘起因',()=>hooks.causes(data.context),'story-stage-cause');cause.dataset.cause='';root.append(cause);}
     if(type!=='passage'){const status=node('div','气血 '+v.hp+' / '+v.maxHp+'　铜钱 '+v.gold,'story-stage-status');root.append(status);}
   }
-  function section(cls){root.querySelector('.story-stage-content')?.remove();const n=node('div',null,'story-stage-content '+cls);root.append(n);if(!KGameSceneHandoff.reduced()&&!KGameSceneHandoff.settlingScene()){const a=n.animate([{opacity:0},{opacity:1}],{duration:160,easing:'ease-out'});a.finished.catch(()=>{});n.addEventListener('pointerdown',()=>a.finish(),{once:true,capture:true});}return n;}
+  function section(cls){moreWatch?.disconnect();root.querySelector('.story-stage-content')?.remove();const n=node('div',null,'story-stage-content '+cls);root.append(n);if(!KGameSceneHandoff.reduced()&&!KGameSceneHandoff.settlingScene()){const a=n.animate([{opacity:0},{opacity:1}],{duration:160,easing:'ease-out'});a.finished.catch(()=>{});n.addEventListener('pointerdown',()=>a.finish(),{once:true,capture:true});}return n;}
   function prose(text,cls='story-stage-prose'){const p=node('div',null,cls);p.tabIndex=0;p.setAttribute('aria-label','完整正文');String(text||'').split('\n').filter(Boolean).forEach(t=>p.append(node('p',t)));return p;}
+  // An event's reading box that runs past its space says so, in the words the opening
+  // passages already use (product-entry.js 向下阅读). On a 20:9 phone five echo pages ran a line past the box.
+  // It sits at the left of the footer row, so showing it never takes height from the box it measures.
+  // It asks whether the last line's glyphs are out of sight, not the box's scroll size: a last line whose
+  // leading alone runs past the box is read in full. A resize or the fonts arriving re-check it, and so
+  // does scrolling, so it goes once the end is in view.
+  const moreChecks=new WeakMap(),moreWatch=window.ResizeObserver?new ResizeObserver(list=>{for(const e of list)moreChecks.get(e.target)?.();}):null;
+  function more(box,footer){
+    const hint=node('span','向下阅读 ↓','story-stage-more');hint.setAttribute('aria-hidden','true');footer.prepend(hint);
+    const check=()=>{
+      // Once scrolled, the box's top edge fades (story-stage.css), so a line rolled out of
+      // the top leaves no cut glyph feet along it (the phone result page).
+      box.classList.toggle('story-stage-scrolled',box.scrollTop>1);
+      let last=null;const walk=document.createTreeWalker(box,NodeFilter.SHOW_TEXT);while(walk.nextNode())if(walk.currentNode.nodeValue.trim())last=walk.currentNode;
+      if(!last||!box.isConnected){hint.hidden=true;return;}
+      const range=document.createRange();range.selectNodeContents(last);const lines=range.getClientRects(),r=box.getBoundingClientRect();
+      hint.hidden=!lines.length||lines[lines.length-1].bottom<=r.top+box.clientTop+box.clientHeight+1;
+    };
+    moreChecks.set(box,check);box.addEventListener('scroll',check,{passive:true});moreWatch?.observe(box);document.fonts?.ready.then(check);check();
+  }
   // The fire scene keeps the choice in place as the consequence settles.
   const fireScene='act1_child_in_embers';
   const fireAnimations=new Set();
@@ -215,6 +235,9 @@ window.KGameStoryStage = function (hooks) {
     const footer=node('footer'),forward=action('继续上路',data.next,'story-stage-forward');
     footer.append(forward);
     panel.append(result,footer);
+    // The fire page's result reads like the others: its gains below the fold say 向下阅读, and once
+    // scrolled its top edge fades (on a 20:9 phone the 救人出巷 gains sat under the box with no sign of them).
+    more(result,footer);
     for(const child of [...result.children]){
       if(child===receipt)fadeFire(child,0,1,265,690);
       else fireAnimate(child,[{opacity:0,clipPath:'inset(0 0 25% 0)'},{opacity:1,clipPath:'inset(0)'}],{duration:385,delay:360});
@@ -226,7 +249,7 @@ window.KGameStoryStage = function (hooks) {
 
   function event(v,data){
     const art=data.art||eventArts[data.eventId];
-    if(!art||!eligible(v)&&!(data.art&&v.rules==='kgame-wuxia-0.107.1-r8'))return false;
+    if(!art||!eligible(v)&&!(data.art&&!!window.KGameRules?.modern(v.rules)))return false;
     base(v,data,'event',art);
     if(data.eventId===fireScene){
       root.classList.add('fire-decision-scene');
@@ -235,7 +258,7 @@ window.KGameStoryStage = function (hooks) {
     }else readEvent();
     return true;
   }
-  // 2026-11-30: at a 人情 root both real choices are remembered along the road (leaving is not):
+  // At a 人情 root both real choices are remembered along the road (leaving is not):
   // a small seal beside them. The button keeps the option's own name. (Not `remember`: that one keeps the reading place.)
   function sealRemembered(button,o){
     if(!String(content?.context||'').startsWith('root:')||o.action===3||!window.KGamePursuit)return;
@@ -244,8 +267,8 @@ window.KGameStoryStage = function (hooks) {
     mark.append(node('i','记'),document.createTextNode(KGamePursuit.remember));button.append(mark);
   }
   function readEvent(){
-    root.classList.remove('choosing','has-selection');const p=section('story-stage-reading');p.append(prose(content.body));
-    const footer=node('footer');footer.append(action('查看选项',chooseEvent,'story-stage-forward'));p.append(footer);
+    root.classList.remove('choosing','has-selection');const p=section('story-stage-reading'),body=prose(content.body);p.append(body);
+    const footer=node('footer');footer.append(action('查看选项',chooseEvent,'story-stage-forward'));p.append(footer);more(body,footer);
   }
   function chooseEvent(focusIndex){
     root.classList.add('choosing');root.classList.toggle('has-selection',selection!=null);const p=section('story-stage-decision'),choices=node('nav',null,'story-stage-options');choices.setAttribute('aria-label','事件选择');
@@ -283,9 +306,9 @@ window.KGameStoryStage = function (hooks) {
     // Many reference objects still share unrelated legacy miniatures. This scene
     // receipt keeps the actual name/effect, without presenting a false object.
     for(const g of data.goods||[]){const entry=node('div',null,'story-stage-good');entry.append(node('strong',g.name),node('p',g.description));body.append(entry);}
-    p.append(body);const footer=node('footer');footer.append(action('继续上路',data.next,'story-stage-forward'));p.append(footer);return true;
+    p.append(body);const footer=node('footer');footer.append(action('继续上路',data.next,'story-stage-forward'));p.append(footer);more(body,footer);return true;
   }
-  function hide(toResult=false){if(toResult&&mode==='event'&&root.classList.contains('fire-decision-scene'))return;fireCancelAnimations();fireControls=null;root.hidden=true;root.replaceChildren();mode='';model=null;}
+  function hide(toResult=false){if(toResult&&mode==='event'&&root.classList.contains('fire-decision-scene'))return;fireCancelAnimations();fireControls=null;moreWatch?.disconnect();root.hidden=true;root.replaceChildren();mode='';model=null;}
   function cancel(){if(mode==='event'&&root.classList.contains('choosing')){if(root.classList.contains('fire-decision-scene'))fireRead(true);else{selection=null;readEvent();}return true;}return false;}
   function controls(){if(root.hidden)return [];const frame=shell.getBoundingClientRect();return [...root.querySelectorAll('button')].map(b=>{const r=b.getBoundingClientRect();return {label:b.getAttribute('aria-label')||b.textContent,id:b.dataset.referenceAction,x:(r.x-frame.x)*1280/frame.width,y:(r.y-frame.y)*720/frame.height,width:r.width*1280/frame.width,height:r.height*720/frame.height,disabled:b.disabled};});}
   return {event,passage,result,hide,cancel,controls,get active(){return !root.hidden;}};

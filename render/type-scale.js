@@ -17,7 +17,9 @@
   'use strict';
   window.G = window.G || {};
   const INK = "'KGame Ink',serif", SONG = "'KGame Song',serif", SANS = "'KGame Sans',sans-serif";
-  const FACES = {display: [INK, 400], heading: [SONG, 700], body: [SONG, 600], note: [SONG, 600], seal: [SONG, 800], number: [SANS, 600]};
+  // `page`: the big title at a page's top left, on a dark ground (reward pages, the contact, the shop). Song bold,
+  // like the style page's titles; the brush face stays for titles printed on paper (map, encounter paper).
+  const FACES = {display: [INK, 400], page: [SONG, 700], heading: [SONG, 700], body: [SONG, 600], note: [SONG, 600], seal: [SONG, 800], number: [SANS, 600]};
   const LEVELS = {
     display: {pc: 44, phone: 44}, heading: {pc: 24, phone: 30}, body: {pc: 22, phone: 29}, note: {pc: 21, phone: 26}
   };

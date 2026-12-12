@@ -19,7 +19,18 @@ window.KGameHeritage = (() => {
       ctx.fillStyle='#101112';ctx.fillRect(0,0,1280,720);if(!A.getImageEntry(paths[mode]).loaded){frame=requestAnimationFrame(paint);return;}A.drawImageCover(ctx,paths[mode],0,0,1280,720);const shade=ctx.createLinearGradient(mode==='menu'?0:640,0,1280,0);shade.addColorStop(0,mode==='menu'?'#04060726':'#04060700');shade.addColorStop(mode==='menu'?.45:.5,mode==='menu'?'#04060700':'#04060719');shade.addColorStop(1,mode==='menu'?'#04060700':'#04060761');ctx.fillStyle=shade;ctx.fillRect(0,0,1280,720);}
     paint();
   }
-  function menu({saved,newRun,resume,settings,credits,quit,practice,special}){
+  function menu({saved,newRun,resume,settings,credits,quit,practice,special,sights}){
+    if(window.KGAME_PRODUCT_MODE&&sights){
+      // 见闻录 (story step 2, batch 4; shown once the cross-run store is there) joins the column under 再续前路.
+      // On a phone with every entry present the column packs a little tighter so the last one stays on screen.
+      const compact=document.querySelector('#game-canvas').getBoundingClientRect().width<900,tight=compact&&saved&&quit;
+      backdrop('menu');label('江湖残卷','entry-title',78,compact?68:98,470,94);label('晚清背景策略卡牌游戏','entry-subtitle entry-version',88,compact?174:204,650,38);
+      const first=button('踏入九城','entry-menu-button primary',82,compact?(tight?240:260):310,350,compact?(tight?76:80):62,newRun),arrow=document.createElement('span');arrow.className='cinematic-forward';arrow.setAttribute('aria-hidden','true');first.append(arrow);
+      const step=compact?(tight?76:88):60,h=compact?(tight?72:80):48;let y=compact?(tight?324:348):386;
+      if(saved){button('再续前路','entry-menu-button',82,y,350,compact?h:58,resume);y+=compact?step:92;}else if(!compact)y=414;
+      for(const [name,cls,fn] of [['见闻录','entry-menu-button',sights],['设置','entry-menu-button',settings],['制作与鸣谢','entry-menu-button',credits],...(quit?[['退出游戏','entry-menu-button entry-quit',quit]]:[])]){button(name,cls,82,y,350,h,fn);y+=step;}
+      return;
+    }
     if(window.KGAME_PRODUCT_MODE){
       const compact=document.querySelector('#game-canvas').getBoundingClientRect().width<900;
       backdrop('menu');label('江湖残卷','entry-title',78,compact?68:98,470,94);label('晚清背景策略卡牌游戏','entry-subtitle entry-version',88,compact?174:204,650,38);

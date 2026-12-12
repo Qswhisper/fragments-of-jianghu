@@ -80,6 +80,6 @@ dialog#journey-dialog.reference-ledger[open]{display:block}
 /* First contact presents the three gifts without a premature inventory HUD. */
 #reference-scene-prose.reward-prose.contact-prose{left:4.2%;top:18.5%;width:24%;height:39%;font-size:1.85cqw;line-height:1.8;color:#ded0b4}
 
-/* 2026-12-01: a short result shows the chosen option's own line; the phone gets larger type on the result sheet. */
+/* A short result shows the chosen option's own line; the phone gets larger type on the result sheet. */
 #reference-result-prose .result-deed{margin:0 0 1.1cqw;color:#55432f}
 @media(max-height:500px){#reference-result-prose{font-size:2.3cqw}.result-choice{font-size:2.4cqw}}

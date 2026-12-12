@@ -25,12 +25,21 @@ public class Session(string character, string seed, string rules=WuxiaRules.Lega
     void SyncActors() { if(Engine.State.ActiveCombat is {} c) foreach(var e in c.Enemies) Actor(e); }
     readonly List<object> LastTrace=[];
     static readonly JsonSerializerOptions SnapshotOptions = new(){IncludeFields=true,Converters={new JsonStringEnumConverter()}};
+    object EnemyView(CombatState c, EnemyState e, int i) {
+        var effects=IntentView.Effects(c,i,Engine.State.ActiveCombatRng);
+        return new {index=i,actor=Actor(e),slot=e.Slot < 0 ? i : e.Slot,member=e.MemberSerial,id=e.DefId,name=Data.Enemies.Get(e.DefId).Name,hp=e.Hp,maxHp=e.MaxHp,block=e.Block,buffs=e.Buffs.ToArray(),intent=new {type=e.CurrentIntent.Type.ToString(),damage=e.CurrentIntent.AnnouncedDamage(e.Buffs,c.PlayerBuffs),hits=e.CurrentIntent.Hits,attacks=e.CurrentIntent.Type==IntentType.Attack||e.CurrentIntent.CarriesDamage,effects=effects.Primary},secondary=e.SecondaryIntent is {} secondary ? new {secondary.Type,secondary.Magnitude,secondary.Hits,secondary.CarriesDamage,effects=effects.Secondary} : null};
+    }
+    object EventInfo(RunState s) {
+        var node=JsonSerializer.SerializeToNode(new{id=s.EventId,key=Catalog.EventKey(s.EventId),page=s.EventPage,value0=s.EventValue0,value1=s.EventValue1,offer=s.EventRandomOffer,dolls=s.EventId==RunConstants.EventDollRoom && s.EventPage>0?s.EventRandomOffer:[],cost=s.EventId==RunConstants.EventTabletOfTruth?RunNonCombatEffects.TabletOfTruthCost(s):0},RunApi.Json)!.AsObject();
+        if(s.EventId==RunConstants.EventColorfulPhilosophers)node["offerKeys"]=JsonSerializer.SerializeToNode(Engine.ColorfulPhilosopherOffers().Select(o=>o.Key),RunApi.Json);
+        return node;
+    }
     object CombatView(CombatState c) {
         var selection=c.PendingSelection; var selected=selection==null?[]:SelectionCards(c,selection);
         var result = new {
                 potionReserve=c.PotionReserve,infernoReserve=c.InfernoReserve.ToArray(),facing=BuffSystem.Get(c.PlayerBuffs,BuffId.Surrounded), hp=c.PlayerHp,maxHp=c.PlayerMaxHp,gold=c.PlayerGold,turn=c.Turn,energy=c.Energy,maxEnergy=c.MaxEnergy,block=c.PlayerBlock,buffs=c.PlayerBuffs.ToArray(),
                 hand=c.Hand.Select(x=>Card(x,c)).ToArray(),draw=c.DrawPile.Select(x=>Card(x,DefectContent.Enabled?c:null)).OrderBy(x=>JsonSerializer.Serialize(x)).ToArray(),discard=c.DiscardPile.Select(x=>Card(x,DefectContent.Enabled?c:null)).ToArray(),exhaust=c.ExhaustPile.Select(x=>Card(x,DefectContent.Enabled?c:null)).ToArray(),
-                enemies=c.Enemies.Select((e,i)=>new {index=i,actor=Actor(e),slot=e.Slot < 0 ? i : e.Slot,member=e.MemberSerial,id=e.DefId,name=Data.Enemies.Get(e.DefId).Name,hp=e.Hp,maxHp=e.MaxHp,block=e.Block,buffs=e.Buffs.ToArray(),intent=new {type=e.CurrentIntent.Type.ToString(),damage=e.CurrentIntent.AnnouncedDamage(e.Buffs,c.PlayerBuffs),hits=e.CurrentIntent.Hits,attacks=e.CurrentIntent.Type==IntentType.Attack||e.CurrentIntent.CarriesDamage},secondary=e.SecondaryIntent}),
+                enemies=c.Enemies.Select((e,i)=>EnemyView(c,e,i)),
                 selection=selection==null?null:new {kind=selection.Kind.ToString(),source=selection.SourceCardDefId,amount=selection.Amount,skippable=selection.Skippable,cards=selected},
                 encounter=c.EncounterId,isElite=c.IsEliteCombat,isBoss=Engine.State.CurrentNodeType==RunConstants.NodeBoss
             };
@@ -95,13 +104,13 @@ public class Session(string character, string seed, string rules=WuxiaRules.Lega
             potions=(c?.PotionSlots??s.PotionSlots).Take(c?.MaxPotionSlots??s.MaxPotionSlots).ToArray(),
             actions=Enumerable.Range(0,mask.Length).Where(i=>mask[i]!=0).ToArray(),
             combat=c==null?null:CombatView(c),trace=LastTrace,
-            map=s.MapNodes.Values.Select(n=>new {x=n.Col,y=n.Row,type=n.NodeType,edges=n.Children.Select(e=>new{x=e.Col,y=e.Row})}),
+            map=s.MapNodes.Values.Select(n=>MapNodeView(s,n)),
             position=s.CurrentMapCoord is {} coord?new {x=coord.Col,y=coord.Row}:null,
             routes=s.MapOptionCoords.Select((v,i)=>new {action=i,type=s.MapNodeTypes[i],x=v?.Col,y=v?.Row}),
             ancient=new {id=s.Ancient,options=s.NeowOptions,proceed=s.NeowAwaitingProceed},
             rewards=new {gold=s.RewardGold,potion=s.RewardPotion,relic=s.RelicReward,card=s.RewardCardPending,cards=s.RewardCards.Select((id,i)=>id==0?null:Card(new(id,s.RewardUpgraded[i]))).ToArray(),fourth=s.LastingCandyRewardCard==0?null:Card(new(s.LastingCandyRewardCard,s.LastingCandyRewardUpgraded))},
             shop=new {cards=s.ShopCards.Select(id=>id==0?null:Card(new(id,false))).ToArray(),relics=s.ShopRelics,potions=s.ShopPotions,prices=s.ShopCosts,removed=s.ShopRemovalUsedThisVisit},
-            eventInfo=new{id=s.EventId,key=Catalog.EventKey(s.EventId),page=s.EventPage,value0=s.EventValue0,value1=s.EventValue1,offer=s.EventRandomOffer,dolls=s.EventId==RunConstants.EventDollRoom && s.EventPage>0?s.EventRandomOffer:[],cost=s.EventId==RunConstants.EventTabletOfTruth?RunNonCombatEffects.TabletOfTruthCost(s):0},
+            eventInfo=EventInfo(s),
             choose=new{kind=s.PendingSelectionKind.ToString(),remaining=s.PendingSelectionCount,rest=s.PendingRestUpgrade,offer=s.PendingOfferCards.Select(id=>Card(new(id,false))).ToArray(),optional=s.PendingOfferOptional,picks=s.PendingOfferPicks},
             bundle=new{cards=s.BundleOffer.Select(id=>Card(new(id,false))).ToArray(),selected=s.SelectedBundle},
             fakeMerchant=new{stock=s.EventRelicStock??[],price=RunConstants.FakeMerchantRelicCost},
@@ -117,6 +126,11 @@ public class Session(string character, string seed, string rules=WuxiaRules.Lega
         if(Ascension>=10)node["bossChain"]=JsonSerializer.SerializeToNode(new {first=s.Acts.Last().BossEncounterId,second=s.SecondBossEncounterId,stage=s.SecondBossStarted?2:1},options);
         if(s.Continuity is not null) { node["continuity"]=JsonSerializer.SerializeToNode(s.Continuity,options); node["continuityCarry"]=JsonSerializer.SerializeToNode(s.Continuity.Carry(),options); }
         return node;
+    }
+    static object MapNodeView(RunState state,RunMapNode n) {
+        var result=new {x=n.Col,y=n.Row,type=n.NodeType,edges=n.Children.Select(e=>new{x=e.Col,y=e.Row})};
+        if(!SpoilsMapRules.IsMarked(state,n.Col,n.Row))return result;
+        var node=JsonSerializer.SerializeToNode(result,RunApi.Json)!.AsObject();node["spoilsMark"]=true;return node;
     }
     static object Card(CardInstance c,CombatState? state=null) {
         var d=Data.Cards.Get(c.DefId);
@@ -135,7 +149,11 @@ public class Session(string character, string seed, string rules=WuxiaRules.Lega
     }
     static object[] SelectionCards(CombatState c,PendingCardSelection s) {
         if(s.Kind is CardSelectionKind.GeneratedCardToHand or CardSelectionKind.CurseOfKnowledge) return s.GeneratedCandidates.Select(id=>Card(new CardInstance(id,s.GeneratedUpgraded,FreeThisTurn:s.Kind==CardSelectionKind.GeneratedCardToHand&&!s.GeneratedRetained){RetainForCombat=s.GeneratedRetained},c)).ToArray();
-        var pile=s.Kind switch {CardSelectionKind.DiscardToDrawPileTop or CardSelectionKind.DiscardToHand or CardSelectionKind.PotionDiscardToHand=>c.DiscardPile,CardSelectionKind.DrawPileToHand=>c.DrawPile,_=>c.Hand};
+        var pile=s.Kind switch {
+            CardSelectionKind.DiscardToDrawPileTop or CardSelectionKind.DiscardToHand or CardSelectionKind.PotionDiscardToHand => c.DiscardPile,
+            CardSelectionKind.DrawPileToHand or CardSelectionKind.TransformDrawToMinionDiveBomb or CardSelectionKind.TransformDrawPileToSoul or CardSelectionKind.ExhaustFromDrawPile => c.DrawPile,
+            _ => c.Hand
+        };
         return s.Candidates.Select(i=>Card(pile[i],c)).ToArray();
     }
 }

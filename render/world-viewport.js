@@ -83,8 +83,11 @@
    const wash=c.createLinearGradient(0,0,1280,0);wash.addColorStop(0,'#c9b99de6');wash.addColorStop(.23,'#c9b99d80');wash.addColorStop(.36,'#c9b99d00');c.fillStyle=wash;c.fillRect(-2000,-2000,5280,4720);
    c.fillStyle='#c8b89b38';c.fillRect(310,-2000,2970,4720);
  
-   const out=c.createLinearGradient(1280,0,Math.max(1281,1280+(view.width-1280)*.3),0);out.addColorStop(0,'#c4b49666');out.addColorStop(1,'#c4b496f7');c.fillStyle=out;c.fillRect(1280,-2000,2000,4720);
-   if(view.height>721)for(const [from,to] of [[0,-(view.height-720)*.3],[720,720+(view.height-720)*.3]]){const g=c.createLinearGradient(0,from,0,to);g.addColorStop(0,'#c4b49666');g.addColorStop(1,'#c4b496f7');c.fillStyle=g;c.fillRect(-2000,from?720:-2000,5280,2000);}
+   // The wash starts clear at the sheet's edge and only reaches paper at the screen's edge.
+   // It used to start at 40% and be near-opaque a third of the way out, a hard band on 20:9 phones.
+   const sx=(view.width-1280)/2,sy=(view.height-720)/2;
+   const out=c.createLinearGradient(1280,0,Math.max(1281,1280+sx),0);out.addColorStop(0,'#c4b49600');out.addColorStop(.5,'#c4b4963d');out.addColorStop(1,'#c4b496b3');c.fillStyle=out;c.fillRect(1280,-2000,2000,4720);
+   if(view.height>721)for(const [from,to] of [[0,-sy],[720,720+sy]]){const g=c.createLinearGradient(0,from,0,to);g.addColorStop(0,'#c4b49600');g.addColorStop(.5,'#c4b4963d');g.addColorStop(1,'#c4b496b3');c.fillStyle=g;c.fillRect(-2000,from?720:-2000,5280,2000);}
    if(!G.journeyBar?.on?.())c.fillStyle='#222920',c.fillRect(-2000,-2000,5280,2082);
   }
  
@@ -122,7 +125,10 @@
   c.save();
  
 
-  c.filter=(filter&&filter!=='none'?filter+' ':'')+'blur('+((atlas?34:22)*k).toFixed(1)+'px)'+(atlas?'':' brightness(.94) saturate(.88)');
+  // The map's extension is its crisp mirror, so the sheet runs on past its
+  // edge with no seam (a mirror meets the frame pixel for pixel); shade() fades it into paper towards the screen's edge.
+  // The 34px blur left a crisp-to-soft seam at the frame on 20:9 phones. Other scenes keep theirs.
+  c.filter=atlas?(filter&&filter!=='none'?filter:'none'):(filter&&filter!=='none'?filter+' ':'')+'blur('+(22*k).toFixed(1)+'px) brightness(.94) saturate(.88)';
   c.globalAlpha=options.alpha??1;
   for(const i of [-1,0,1])for(const j of [-1,0,1]){
    c.save();c.translate(i>0?2560:0,j>0?1440:0);c.scale(i?-1:1,j?-1:1);c.drawImage(image,r.x,r.y,r.w,r.h);c.restore();

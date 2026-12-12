@@ -73,7 +73,7 @@ public sealed class RunApi(Func<string, Session>? sampleFactory = null)
         if (request.Ascension is < 0 or > 10) return Reply(400, new { error = "Ascension must be between 0 and 10" });
         if (request.Character is not ("ironclad" or "silent" or "regent" or "defect") || request.Character == "regent" && WuxiaRules.Revision(request.Rules) < 7 || request.Character == "defect" && WuxiaRules.Revision(request.Rules) < 8 || request.Seed is null || request.Seed.Length is < 1 or > 20 || !Regex.IsMatch(request.Seed, "^[A-Za-z0-9]+$")) return Reply(400, new { error = "Invalid run settings" });
         if (request.Actions is { Length: > 12000 }) return Reply(400, new { error = "Save is too large" });
-        if (request.Rules is not (WuxiaRules.LegacyVersion or WuxiaRules.FirstVersion or WuxiaRules.PreviousVersion or WuxiaRules.ThirdVersion or WuxiaRules.FourthVersion or WuxiaRules.FifthVersion or WuxiaRules.SixthVersion or WuxiaRules.SeventhVersion or WuxiaRules.Version)) return Reply(400, new { error = "Unsupported rules version" });
+        if (request.Rules is not (WuxiaRules.LegacyVersion or WuxiaRules.FirstVersion or WuxiaRules.PreviousVersion or WuxiaRules.ThirdVersion or WuxiaRules.FourthVersion or WuxiaRules.FifthVersion or WuxiaRules.SixthVersion or WuxiaRules.SeventhVersion or WuxiaRules.EighthVersion or WuxiaRules.NinthVersion or WuxiaRules.Version)) return Reply(400, new { error = "Unsupported rules version" });
         var session = new Session(request.Character, request.Seed, request.Rules, request.Ascension);
         using var profile = RunProfile.Use(session.Profile);
         session.Engine.Reset(request.Seed);

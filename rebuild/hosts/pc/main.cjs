@@ -3,13 +3,13 @@ const {app,BrowserWindow,Menu,protocol,session,ipcMain}=require('electron');
 const fs=require('node:fs'),path=require('node:path'),{spawn}=require('node:child_process');
 const {createGameHandler}=require('./game-protocol.cjs');
 const {openSaveStore}=require('./save-store.cjs');
-const verify=process.argv.includes('--kgame-verify'),dataArg=process.argv.find(a=>a.startsWith('--kgame-data='));
+const verify=process.argv.includes('--kgame-verify'),verifyWindow=verify&&process.argv.includes('--kgame-verify-window'),dataArg=process.argv.find(a=>a.startsWith('--kgame-data='));
 const bundle=process.env.KGAME_REFERENCE_BUNDLE||process.env.KGAME_S3_BUNDLE||path.resolve(process.resourcesPath,'..');
 const profile=dataArg?.slice(13)||path.join(app.getPath('appData'),'FragmentsOfJianghu','production-v1');
 if(!path.isAbsolute(profile))throw Error('Profile must be absolute');
 fs.mkdirSync(profile,{recursive:true});app.setPath('userData',profile);
 app.setAppUserModelId('com.kgame.jianghu.desktop');
-if(verify){app.commandLine.appendSwitch('mute-audio');app.commandLine.appendSwitch('headless');}
+if(verify){app.commandLine.appendSwitch('mute-audio');if(verifyWindow)app.commandLine.appendSwitch('disable-features','CalculateNativeWinOcclusion');else app.commandLine.appendSwitch('headless');}
 protocol.registerSchemesAsPrivileged([{scheme:'jianghu',privileges:{standard:true,secure:true,supportFetchAPI:true,stream:true}}]);
 let service,window;
 const saveFile=path.join(profile,'reference-saves.json');
@@ -43,8 +43,8 @@ async function main(){
   session.defaultSession.setPermissionRequestHandler((_w,_p,cb)=>cb(false));
   session.defaultSession.setPermissionCheckHandler(()=>false);
   session.defaultSession.webRequest.onBeforeRequest((d,cb)=>cb({cancel:!d.url.startsWith('jianghu://game/')&&!d.url.startsWith('data:')&&!d.url.startsWith('blob:jianghu://game/')}));
-  window=new BrowserWindow({width:1280,height:760,title:'江湖残卷',icon:path.join(__dirname,'brand_icon.png'),show:!verify,backgroundColor:'#101411',autoHideMenuBar:true,webPreferences:{preload:path.join(__dirname,'preload.cjs'),nodeIntegration:false,contextIsolation:true,sandbox:true,devTools:verify,backgroundThrottling:!verify,offscreen:verify}});
-  if(verify){window.webContents.setFrameRate(60);window.webContents.startPainting();}
+  window=new BrowserWindow({width:1280,height:760,...(verifyWindow?{x:-20000,y:-20000,skipTaskbar:true,focusable:false}:{}),title:'江湖残卷',icon:path.join(__dirname,'brand_icon.png'),show:!verify,backgroundColor:'#101411',autoHideMenuBar:true,webPreferences:{preload:path.join(__dirname,'preload.cjs'),nodeIntegration:false,contextIsolation:true,sandbox:true,devTools:verify,backgroundThrottling:!verify,offscreen:verify&&!verifyWindow}});
+  if(verify&&!verifyWindow){window.webContents.setFrameRate(60);window.webContents.startPainting();}if(verifyWindow)window.showInactive();
   window.webContents.setWindowOpenHandler(()=>({action:'deny'}));
   window.webContents.on('will-navigate',(e,url)=>{if(!url.startsWith('jianghu://game/'))e.preventDefault();});
   window.on('closed',()=>app.quit());

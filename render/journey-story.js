@@ -3,7 +3,7 @@
   'use strict';
   const A=G.render.assets,P=G.render.journeyMaterials,root='assets/journey/story-20261002/';
   const defeat=window.KGAME_PRODUCT_MODE?'assets/journey/defeat-20261121/rain-alley.png':root+'report-defeat.png';
-  // 2026-11-29: plain encounters use one backdrop per place (data/event-backdrops-20261129.js); act backdrops stay as the fallback.
+  // Plain encounters use one backdrop per place (data/event-backdrops-20261129.js); act backdrops stay as the fallback.
   const places=window.KGAME_EVENT_BACKDROPS;
   const paths={arrival:places?.arrival?places.root+places.arrival:root+'arrival-gate.png',victory:root+'report-victory-v2.png',defeat,events:Array.from({length:5},(_,i)=>root+'event-act'+(i+1)+'.png')};
   const placeFor=key=>{const place=places?.events?.[key];return place?places.root+place+'.jpg':null;};
@@ -35,7 +35,7 @@
     const M=G.render.journeyMotion;if(M)M.surface(ctx,'story-letter',paper,{distance:22,angle:-.016,enabled:false},draw);else draw();
   }
   function action(ctx,b,label,primary=false){const draw=()=>P.action(ctx,b,label,{primary});const M=G.render.journeyMotion;if(M)M.surface(ctx,'story-action:'+label,b,{distance:10},draw);else draw();}
-  // 2026-12-01: the paper page lays its options out by content. Each option is as tall as its description (up to
+  // The paper page lays its options out by content. Each option is as tall as its description (up to
   // three lines, no "…"), so the usual two options plus 离开 share one page; long sets still page, with the page
   // turns written on the paper instead of buttons on the painting. The phone gets a wider sheet and larger type.
   const sheetX=phone=>phone?640:740,sheetWidth=phone=>phone?560:442;

@@ -50,7 +50,11 @@ dialog#reader { color:#d8c9b1; background:linear-gradient(120deg,#151616f5,#0e10
 #reference-scene-controls button { position:absolute; padding:0; margin:0; border:0; border-radius:0; background:none; box-shadow:none; color:transparent; font-size:0; pointer-events:auto; }
 #reference-scene-controls button:focus-visible { outline:2px solid #c5a171; outline-offset:3px; }
 #reference-scene-controls button:disabled { pointer-events:none; }
+/* Phone layout: small text actions keep their drawn size but take a 44px tap; the extra area lies under every real button. */
+@media (pointer:coarse) { #reference-scene-controls button::before { content:''; position:absolute; left:50%; top:50%; width:max(100%,44px); height:max(100%,44px); transform:translate(-50%,-50%); z-index:-1; } }
 #reference-event-prose { position:absolute; overflow:auto; pointer-events:auto; white-space:pre-wrap; color:#392f23; font-family:'KGame Song',serif; line-height:1.4; scrollbar-width:thin; scrollbar-color:#78664c transparent; padding-right:6px; box-sizing:border-box; }
+/* No one- or two-character last line in an encounter's opening or closing. */
+#reference-event-prose, #reference-result-prose .result-story { text-wrap:pretty; }
 .cards:has(.reference-card-tile) { grid-template-columns:repeat(auto-fit,minmax(170px,210px)); justify-content:center; }
 .cards .reference-card-tile { padding:0; color:#d6c5a7; background:none; box-shadow:none; clip-path:none; }
 .reference-card-tile canvas { display:block; width:100%; height:auto; }

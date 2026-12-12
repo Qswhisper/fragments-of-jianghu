@@ -1,0 +1,2016 @@
+{
+  "schema": 1,
+  "rules": "kgame-wuxia-0.107.1-r8",
+  "character": "ironclad",
+  "seed": "P2I00077",
+  "actions": [
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": 1
+    },
+    {
+      "action": 0,
+      "target": 1
+    },
+    {
+      "action": 2,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 5,
+      "target": -1
+    },
+    {
+      "action": 4,
+      "target": -1
+    },
+    {
+      "action": 2,
+      "target": -1
+    },
+    {
+      "action": 5,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": 0
+    },
+    {
+      "action": 1,
+      "target": 0
+    },
+    {
+      "action": 2,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 2,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 2,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": 0
+    },
+    {
+      "action": 0,
+      "target": 0
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 6,
+      "target": -1
+    },
+    {
+      "action": 2,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 2,
+      "target": -1
+    },
+    {
+      "action": 2,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 2,
+      "target": 0
+    },
+    {
+      "action": 1,
+      "target": 0
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 4,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": 1
+    },
+    {
+      "action": 0,
+      "target": 0
+    },
+    {
+      "action": 2,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 2,
+      "target": 1
+    },
+    {
+      "action": 0,
+      "target": 0
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": 0
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 2,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 4,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 14,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": 0
+    },
+    {
+      "action": 5,
+      "target": -1
+    },
+    {
+      "action": 4,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": 0
+    },
+    {
+      "action": 5,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": 0
+    },
+    {
+      "action": 2,
+      "target": 0
+    },
+    {
+      "action": 2,
+      "target": 0
+    },
+    {
+      "action": 0,
+      "target": 0
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 12,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 10,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 14,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 14,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 10,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 15,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 2,
+      "target": -1
+    },
+    {
+      "action": 4,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": 0
+    },
+    {
+      "action": 2,
+      "target": 0
+    },
+    {
+      "action": 5,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": 0
+    },
+    {
+      "action": 0,
+      "target": 0
+    },
+    {
+      "action": 2,
+      "target": 0
+    },
+    {
+      "action": 0,
+      "target": 0
+    },
+    {
+      "action": 0,
+      "target": 0
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": 0
+    },
+    {
+      "action": 2,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 2,
+      "target": 0
+    },
+    {
+      "action": 0,
+      "target": 0
+    },
+    {
+      "action": 2,
+      "target": -1
+    },
+    {
+      "action": 2,
+      "target": -1
+    },
+    {
+      "action": 4,
+      "target": -1
+    },
+    {
+      "action": 4,
+      "target": 0
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 2,
+      "target": 0
+    },
+    {
+      "action": 0,
+      "target": 0
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 4,
+      "target": -1
+    },
+    {
+      "action": 7,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 4,
+      "target": -1
+    },
+    {
+      "action": 4,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": 0
+    },
+    {
+      "action": 1,
+      "target": 0
+    },
+    {
+      "action": 3,
+      "target": 0
+    },
+    {
+      "action": 1,
+      "target": 0
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 2,
+      "target": -1
+    },
+    {
+      "action": 2,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": 1
+    },
+    {
+      "action": 2,
+      "target": 0
+    },
+    {
+      "action": 1,
+      "target": 0
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 2,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": 0
+    },
+    {
+      "action": 0,
+      "target": 0
+    },
+    {
+      "action": 1,
+      "target": 0
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 6,
+      "target": -1
+    },
+    {
+      "action": 5,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": 0
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 6,
+      "target": -1
+    },
+    {
+      "action": 2,
+      "target": 0
+    },
+    {
+      "action": 2,
+      "target": -1
+    },
+    {
+      "action": 4,
+      "target": 0
+    },
+    {
+      "action": 7,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 4,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 2,
+      "target": 0
+    },
+    {
+      "action": 0,
+      "target": 3
+    },
+    {
+      "action": 1,
+      "target": 0
+    },
+    {
+      "action": 0,
+      "target": 3
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 2,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 6,
+      "target": 0
+    },
+    {
+      "action": 4,
+      "target": 0
+    },
+    {
+      "action": 0,
+      "target": 0
+    },
+    {
+      "action": 2,
+      "target": 0
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 2,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": 0
+    },
+    {
+      "action": 2,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 4,
+      "target": 1
+    },
+    {
+      "action": 4,
+      "target": -1
+    },
+    {
+      "action": 4,
+      "target": 0
+    },
+    {
+      "action": 3,
+      "target": 0
+    },
+    {
+      "action": 2,
+      "target": -1
+    },
+    {
+      "action": 2,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": 0
+    },
+    {
+      "action": 3,
+      "target": 0
+    },
+    {
+      "action": 2,
+      "target": 1
+    },
+    {
+      "action": 0,
+      "target": 1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": 0
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 5,
+      "target": -1
+    },
+    {
+      "action": 6,
+      "target": -1
+    },
+    {
+      "action": 2,
+      "target": 0
+    },
+    {
+      "action": 0,
+      "target": 1
+    },
+    {
+      "action": 1,
+      "target": 1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": 0
+    },
+    {
+      "action": 1,
+      "target": 0
+    },
+    {
+      "action": 1,
+      "target": 0
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 6,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 4,
+      "target": -1
+    },
+    {
+      "action": 4,
+      "target": -1
+    },
+    {
+      "action": 5,
+      "target": -1
+    },
+    {
+      "action": 4,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": 0
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 2,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 2,
+      "target": 0
+    },
+    {
+      "action": 2,
+      "target": 0
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 19,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 13,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 2,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 2,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": 0
+    },
+    {
+      "action": 3,
+      "target": 0
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 2,
+      "target": 0
+    },
+    {
+      "action": 2,
+      "target": 0
+    },
+    {
+      "action": 1,
+      "target": 0
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 20,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": 0
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 4,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": 0
+    },
+    {
+      "action": 0,
+      "target": 0
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": 0
+    },
+    {
+      "action": 0,
+      "target": 0
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 4,
+      "target": 0
+    },
+    {
+      "action": 4,
+      "target": 0
+    },
+    {
+      "action": 2,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": 0
+    },
+    {
+      "action": 0,
+      "target": 0
+    },
+    {
+      "action": 0,
+      "target": 0
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": 0
+    },
+    {
+      "action": 0,
+      "target": 0
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": 0
+    },
+    {
+      "action": 0,
+      "target": 0
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": 0
+    },
+    {
+      "action": 1,
+      "target": 0
+    },
+    {
+      "action": 2,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 2,
+      "target": -1
+    },
+    {
+      "action": 2,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": 0
+    },
+    {
+      "action": 0,
+      "target": 0
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": 0
+    },
+    {
+      "action": 0,
+      "target": 0
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 2,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": 0
+    },
+    {
+      "action": 1,
+      "target": 0
+    },
+    {
+      "action": 2,
+      "target": 0
+    },
+    {
+      "action": 3,
+      "target": 0
+    },
+    {
+      "action": 4,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 2,
+      "target": 0
+    },
+    {
+      "action": 2,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": 0
+    },
+    {
+      "action": 0,
+      "target": 0
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 2,
+      "target": -1
+    },
+    {
+      "action": 4,
+      "target": -1
+    },
+    {
+      "action": 14,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 5,
+      "target": 0
+    },
+    {
+      "action": 2,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": 0
+    },
+    {
+      "action": 2,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": 0
+    },
+    {
+      "action": 0,
+      "target": 0
+    },
+    {
+      "action": 0,
+      "target": 0
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 2,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": 0
+    },
+    {
+      "action": 2,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 2,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": 0
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": 1
+    },
+    {
+      "action": 0,
+      "target": 1
+    },
+    {
+      "action": 2,
+      "target": 1
+    },
+    {
+      "action": 1,
+      "target": 1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": 0
+    },
+    {
+      "action": 2,
+      "target": -1
+    },
+    {
+      "action": 6,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": 0
+    },
+    {
+      "action": 0,
+      "target": 0
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": 0
+    },
+    {
+      "action": 0,
+      "target": 0
+    },
+    {
+      "action": 3,
+      "target": 0
+    },
+    {
+      "action": 0,
+      "target": 0
+    },
+    {
+      "action": 2,
+      "target": -1
+    },
+    {
+      "action": 2,
+      "target": -1
+    },
+    {
+      "action": 4,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 3,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 4,
+      "target": 0
+    },
+    {
+      "action": 0,
+      "target": 0
+    },
+    {
+      "action": 1,
+      "target": 0
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": 0
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 2,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": 0
+    },
+    {
+      "action": 1,
+      "target": -1
+    },
+    {
+      "action": 1,
+      "target": 0
+    },
+    {
+      "action": 0,
+      "target": -1
+    },
+    {
+      "action": 0,
+      "target": 0
+    },
+    {
+      "action": 0,
+      "target": 0
+    }
+  ]
+}

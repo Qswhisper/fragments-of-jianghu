@@ -116,8 +116,8 @@ G.enemies = G.enemies || {};
 
   var definitions = {
     routed_qing_soldier: createDefinition("routed_qing_soldier", "溃逃清兵", "normal", 25, 6, "simple"),
-    boxer: createDefinition("boxer", "义和团拳师", "normal", 30, 5, "boxer"),
-    boxer_leader: createDefinition("boxer_leader", "义和团香主", "normal", 40, 10, "boxer_leader", {
+    boxer: createDefinition("boxer", "拳会拳师", "normal", 30, 5, "boxer"),
+    boxer_leader: createDefinition("boxer_leader", "拳会香主", "normal", 40, 10, "boxer_leader", {
       summonEvery: 3
     }),
     foreign_scout: createDefinition("foreign_scout", "洋兵斥候", "normal", 28, 7, "rifle_scout", {
@@ -176,7 +176,7 @@ G.enemies = G.enemies || {};
       shootDamage: 13,
       shootPierceRatio: 0.1
     }),
-    act3_red_turban: createDefinition("act3_red_turban", "红头阿三", "normal", 47, 12, "simple"),
+    act3_red_turban: createDefinition("act3_red_turban", "印度巡捕", "normal", 47, 12, "simple"),
     act3_runner: createDefinition("act3_runner", "跑狗探子", "normal", 42, 10, "city_tracker"),
     act3_elite_barlow: createDefinition("act3_elite_barlow", "巡捕房教头·巴洛", "elite", 104, 13, "mack", {
       prepBlock: 8,

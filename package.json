@@ -1,15 +1,16 @@
 {
   "name": "kgame",
-  "version": "1.5.0",
-  "releaseVersion": "1.5",
+  "version": "1.8.0",
+  "releaseVersion": "1.8",
   "description": "江湖残卷：单机武侠卡牌构筑游戏",
   "private": true,
   "scripts": {
+    "assets:setup": "python scripts/setup-assets.py",
     "start": "pwsh -NoProfile -File scripts/start-reference.ps1",
-    "test": "node scripts/verify.mjs rules",
+    "test": "node tests/sights-store.mjs && node scripts/verify.mjs rules",
     "test:product": "node tests/product-entry.mjs",
     "test:experience": "node tests/product-experience.mjs",
-    "assets:setup": "python scripts/setup-assets.py"
+    "test:sights": "node tests/sights-store.mjs"
   },
   "keywords": [],
   "author": "",

@@ -55,7 +55,7 @@
   }
   function round(ctx,state){
     const b={x:538,y:22,width:204,height:54},c=state.combat,turn=String(Math.max(1,c.turn||1));
-    // 2026-12-01: no encounter line under the plaque; tapping the plaque opens 战况.
+    // No encounter line under the plaque; tapping the plaque opens 战况.
     layer(ctx,JSON.stringify([turn]),{x:532,y:18,width:216,height:62},brush=>{
       brush.fillStyle='rgba(7,8,8,.86)';brush.fillRect(b.x,b.y,b.width,b.height);
       P.ui.thinFrame(brush,b,'rgba(119,112,95,.24)');
@@ -161,7 +161,7 @@
     // These controls span opposite corners. Snapshot their actual areas during
     // departure instead of allocating an otherwise empty full-screen buffer.
     const part=(id,b,paint)=>{const q={x:b.x-32,y:b.y-32,width:b.width+64,height:Math.max(b.height,104)+64};if(G.render.combatDeparture?.control)return G.render.combatDeparture.control(ctx,id,q,paint);return paint(ctx);};
-    // 2026-12-01: the 战况/旧物 plaques are retired; the larger 体力 seal takes their place beside the draw pile.
+    // The 战况/旧物 plaques are retired; the larger 体力 seal takes their place beside the draw pile.
     if(state.referenceView&&L.energySeal&&P.energySeal)part('energy',L.energySeal,c=>P.energySeal(c,L.energySeal,state.player));
     part('draw',L.drawPile,c=>pile(c,L.drawPile,state.combat.drawPileCount,'抽牌'));part('discard',L.discardPile,c=>pile(c,L.discardPile,state.combat.discardPileCount,'弃牌'));
     const b=L.endTurn,busy=G.scenes.combat.feedback.isBusy()||(G.main?.canEndTurn?.()===false),active=!busy&&W.hovered(b);

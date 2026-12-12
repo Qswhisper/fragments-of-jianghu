@@ -8,7 +8,7 @@ using Sts2Emulator.Core.Rng;
 
 internal static class BalanceSimulation
 {
-    internal sealed record Options(string[] Characters, string[] Seeds, string[] Policies, string[] Groups, string Output, int Jobs, bool PairedElites, int MaxActions, int MaxTurns);
+    internal sealed record Options(string[] Characters, string[] Seeds, string[] Policies, string[] Groups, string Output, int Jobs, bool PairedElites, int MaxActions, int MaxTurns, int Ascension = 0, string Ablation = "none", bool BroadDeaths = true, bool EchoAlways = false, bool PhilosophersRestored = false, bool ObserveEcho = false, bool ObservePhilosophers = false, string Rules = WuxiaRules.EighthVersion);
     internal static Options Parse(string[] args)
     {
         string Get(string key, string value) { int i = Array.IndexOf(args, key); return i >= 0 && i + 1 < args.Length ? args[i + 1] : value; }
@@ -17,18 +17,34 @@ internal static class BalanceSimulation
         var policies = List(Get("--policies", Get("--policy", "greedy,lookahead")));
         var groups = List(Get("--groups", Get("--group", "A,B,C")));
         var seeds = Array.IndexOf(args, "--seed-file") >= 0 ? List(File.ReadAllText(Get("--seed-file", ""))) : Array.IndexOf(args, "--seeds") >= 0 ? List(Get("--seeds", "")) : Enumerable.Range(1, int.Parse(Get("--count", "200"))).Select(i => "BR8" + i.ToString("D6")).ToArray();
-        if (chars.Any(x => !new[] { "ironclad", "silent", "regent", "defect" }.Contains(x)) || policies.Any(x => !new[] { "greedy", "lookahead" }.Contains(x)) || groups.Any(x => !new[] { "A", "B", "C" }.Contains(x))) throw new ArgumentException("Unknown character, policy or group");
+        if (chars.Any(x => !new[] { "ironclad", "silent", "regent", "defect" }.Contains(x)) || policies.Any(x => !new[] { "greedy", "lookahead", "ruler1", "ruler2", "ruler3", "ruler4" }.Contains(x)) || groups.Any(x => !new[] { "A", "B", "C", "R" }.Contains(x))) throw new ArgumentException("Unknown character, policy or group");
         if (seeds.Length == 0 || seeds.Any(s => !System.Text.RegularExpressions.Regex.IsMatch(s, "^[A-Za-z0-9]{1,20}$")) || seeds.Select(SeedHelper.Canonicalize).Distinct().Count() != seeds.Length) throw new ArgumentException("Unique canonical seed list required");
+        string rules = Get("--rules", WuxiaRules.EighthVersion);
+        if (rules is not (WuxiaRules.EighthVersion or WuxiaRules.NinthVersion)) throw new ArgumentException("Balance A/B requires r8 or r9");
         int jobs = int.Parse(Get("--jobs", "1"));
         if (jobs != 1) throw new ArgumentException("Use --jobs 1: upstream CombatFactory uses process-wide scratch state; thread-parallel rules calls are not safe.");
-        return new(chars, seeds, policies, groups, Path.GetFullPath(Get("--output", "output/verification/balance-r8-" + DateTime.Now.ToString("yyyyMMdd"))), jobs, Get("--paired-elites", "true") == "true", int.Parse(Get("--max-actions", "5000")), int.Parse(Get("--max-turns", "150")));
+        return new(chars, seeds, policies, groups, Path.GetFullPath(Get("--output", "output/verification/balance-r8-" + DateTime.Now.ToString("yyyyMMdd"))), jobs, Get("--paired-elites", "true") == "true", int.Parse(Get("--max-actions", "5000")), int.Parse(Get("--max-turns", "150")), int.Parse(Get("--ascension", "0")), Get("--ablation", "none"), Get("--broad-deaths", "true") == "true", Get("--echo-always", "false") == "true", Get("--philosophers-restored", "false") == "true", Get("--observe-echo", "false") == "true", Get("--observe-philosophers", "false") == "true", rules);
     }
-    internal static IDisposable? Laboratory(string group) => group switch
+    internal static IDisposable? Laboratory(string group, Options? options = null)
     {
-        "B" => BalanceSimulationProfile.Use(new(Continuity: false)),
-        "C" => BalanceSimulationProfile.Use(new(ReferenceMode: false, Continuity: false, ContentRevision: 8)),
-        _ => null
-    };
+        string ablation = options?.Ablation ?? "none";
+        if (!new[]{"none","map","potions","encounters","cards","continuity","relics","events","potion-pool","potion-quota","reference-mode","mechanics","all"}.Contains(ablation)) throw new ArgumentException("Unknown ablation");
+        bool Is(string name) => ablation == name || ablation == "all";
+        return BalanceSimulationProfile.Use(group == "C"
+            ? new(ReferenceMode: false, Continuity: false, ContentRevision: 8, AuditTurnDeaths: options?.Policies.Any(p => p.StartsWith("ruler")) ?? false, BroadTurnDeaths: options?.BroadDeaths ?? true)
+            : group == "R" ? new(ReferenceMode: false, Continuity: false, ContentRevision: 8, MapReference: true, PotionReference: true, SourceFixes: true, PotionPoolFilter: false, PotionQuota: false, AuditTurnDeaths: true, BroadTurnDeaths: options?.BroadDeaths ?? true)
+            : new(ReferenceMode: Is("reference-mode") ? false : null,
+                Continuity: group == "B" || Is("continuity") ? false : null,
+                ActEventEligibility: Is("continuity"), SourceFixes: ablation == "all",
+                PreserveSourceOffers: Is("reference-mode"),
+                OriginalMechanics: Is("mechanics"), EchoAlways: options?.EchoAlways ?? false,
+                PhilosophersRestored: options?.PhilosophersRestored ?? false,
+                MapReference: ablation == "map" ? false : Is("reference-mode") ? true : null, PotionReference: ablation == "potions" ? false : Is("reference-mode") ? true : null,
+                OriginalEncounters: Is("encounters"), OriginalCards: Is("cards"),
+                OriginalRelics: Is("relics"), OriginalEvents: Is("events"),
+                PotionPoolFilter: Is("potion-pool") ? false : null, PotionQuota: Is("potion-quota") ? false : null,
+                AuditTurnDeaths: options?.Policies.Any(p => p.StartsWith("ruler")) ?? false, BroadTurnDeaths: options?.BroadDeaths ?? true));
+    }
     public static int Run(string[] args)
     {
         if (args.Contains("--self-test")) return BalanceChecks.Run(args);
@@ -39,7 +55,7 @@ internal static class BalanceSimulation
         var cases = (from character in options.Characters from cohort in options.Groups from policy in options.Policies from seed in options.Seeds select (character, cohort, policy, seed)).ToArray();
         var results = new BalanceRun[cases.Length]; var timings = new double[cases.Length];
         int done = 0; var watch = Stopwatch.StartNew();
-        BalanceJson.Write(Path.Combine(options.Output, "CONFIG.json"), new { schema = 1, options, commandArguments = args, engine = WuxiaRules.Version, framework = System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription, policies = "greedy one-action; lookahead width=3 depth=2 plus one opponent turn; public-derived resampled RNG; no actual hidden draw order", damageMetric = "sum of positive player HP decreases at existing engine observer boundaries, includes self-damage; per-combat net HP loss also reported", deterministicData = "runs.jsonl excludes wall-clock timing; execution metadata is separate" });
+        BalanceJson.Write(Path.Combine(options.Output, "CONFIG.json"), new { schema = 1, options, commandArguments = args, engine = WuxiaRules.NinthVersion, framework = System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription, policies = "greedy one-action; lookahead width=3 depth=2 plus one opponent turn; ruler1-3: public-derived resampled RNG; ruler4: faithful engine clones and actual isolated RNG", damageMetric = "sum of positive player HP decreases at existing engine observer boundaries, includes self-damage; per-combat net HP loss also reported", deterministicData = "runs.jsonl excludes wall-clock timing; execution metadata is separate" });
         using var raw = new StreamWriter(Path.Combine(options.Output, "runs.jsonl"), false, new UTF8Encoding(false));
         for (int i = 0; i < cases.Length; i++)
         {
@@ -58,9 +74,11 @@ internal static class BalanceSimulation
     }
     internal static BalanceRun Simulate(string character, string group, string policy, string seed, Options options)
     {
-        using var profile = RunProfile.Use(RunProfile.For(character, group == "C" ? 0 : 8));
-        using var laboratory = Laboratory(group);
-        var run = new BalanceRun { Character = character, Group = group, Policy = policy, Seed = seed };
+        using var profile = RunProfile.Use(RunProfile.For(character, group is "C" or "R" ? 0 : WuxiaRules.Revision(options.Rules), options.Ascension));
+        using var laboratory = Laboratory(group, options);
+        var run = new BalanceRun { Character = character, Group = group, Policy = policy, Seed = seed, Ascension = options.Ascension, Ablation = options.Ablation, BroadDeaths = options.BroadDeaths };
+        if (options.ObserveEcho) { run.EchoOpportunities = []; run.EchoArrivals = []; }
+        if (options.ObservePhilosophers) run.PhilosopherObservations = [];
         var engine = new RunEngine(); BalanceFight? fight = null;
         try
         {
@@ -72,10 +90,19 @@ internal static class BalanceSimulation
                 var s = engine.State; run.ReachedActs[s.CurrentActIndex] = true;
                 if (s.Phase == RunPhase.Complete) { run.Won = s.LastPlayerWon && s.CurrentActIndex == s.Acts.Count - 1 && (s.Continuity is null || s.Continuity.Outcome == "victory"); run.Outcome = run.Won ? "victory" : "defeat"; break; }
                 if (s.Phase == RunPhase.Combat && s.ActiveCombat!.Turn >= options.MaxTurns) { run.Outcome = "limit"; break; }
-                var move = BalancePolicy.Choose(engine, run);
+                var move = policy.StartsWith("ruler") ? RulerPolicy.Choose(engine, run) : BalancePolicy.Choose(engine, run);
                 if (s.Phase != RunPhase.Combat)
                 {
                     var legal = BalancePolicy.Legal(engine); run.Decisions.Add(new(s.Phase.ToString(), $"act:{s.CurrentActIndex+1};floor:{s.Floor};event:{s.EventId};position:{s.CurrentMapCoord};selected:{(s.Phase==RunPhase.Map?s.MapOptionCoords[move.Action]:null)}", legal.Select(i => BalancePolicy.Label(s, i)).ToArray(), BalancePolicy.Label(s, move.Action)));
+                }
+                if (options.ObservePhilosophers && s.EventId == RunConstants.EventColorfulPhilosophers && s.Phase is RunPhase.Event or RunPhase.CardReward)
+                {
+                    var offers = engine.ColorfulPhilosopherOffers();
+                    run.PhilosopherObservations!.Add(new { actionIndex = run.Actions.Count, act = s.CurrentActIndex+1, s.Floor, phase = s.Phase.ToString(), s.EventPage,
+                        doors = offers.Select(o => new { o.Key, allowedCards = o.Cards.Count(RunRewardGenerator.IsAllowedSolo) }),
+                        selectedAction = move.Action, selectedDoor = s.Phase == RunPhase.Event && move.Action < offers.Length ? offers[move.Action].Key : null,
+                        rewardCards = s.RewardCards.ToArray(), pendingOffers = s.PendingCardOffers.Select(a=>a.ToArray()).ToArray(),
+                        selectedCard = s.Phase == RunPhase.CardReward && move.Action < s.RewardCards.Length ? (int?)s.RewardCards[move.Action] : null });
                 }
                 var previous = s.Phase; int previousAct = s.CurrentActIndex;
                 // A matched original-encounter branch uses an exact pre-entry copy; it
@@ -85,10 +112,15 @@ internal static class BalanceSimulation
                 int oldHp = s.ActiveCombat?.PlayerHp ?? s.PlayerHp;
                 int observedHp = oldHp, loss = 0;
                 CombatEngine.ReferenceObserver = (_, c, _) => { loss += Math.Max(0, observedHp - c.PlayerHp); observedHp = c.PlayerHp; };
+                BalanceSimulationProfile.DeathObserver = d => run.TurnStartDeaths.Add(d);
+                BalanceSimulationProfile.EchoObserver = options.ObserveEcho ? run.EchoOpportunities!.Add : null;
                 try { if (engine.Step(move.Action, move.Target, out _, out _, out _) != 0) throw new InvalidOperationException("Legal action rejected: " + move); }
-                finally { CombatEngine.ReferenceObserver = null; }
+                finally { CombatEngine.ReferenceObserver = null; BalanceSimulationProfile.DeathObserver = null; BalanceSimulationProfile.EchoObserver = null; }
                 run.Actions.Add(move);
                 s = engine.State;
+                if (options.ObserveEcho && previous == RunPhase.Map && s.Phase == RunPhase.Event
+                    && s.Continuity?.StoryFloor == s.Floor && s.Continuity.ActiveStory.StartsWith("echo:"))
+                    run.EchoArrivals!.Add(new { act = s.CurrentActIndex+1, s.Floor, key = s.Continuity.ActiveStory, s.EventId });
                 if (previous != RunPhase.Combat && s.Phase == RunPhase.Combat)
                 {
                     var c = s.ActiveCombat!; var continuity = s.Continuity;
@@ -97,7 +129,7 @@ internal static class BalanceSimulation
                     fight = new() { Act = s.CurrentActIndex + 1, Floor = s.Floor, Station = s.CurrentMapCoord.Row + 1, Type = type, Encounter = c.EncounterId, ScheduledEncounter = scheduled > 0 ? scheduled : c.EncounterId, HpStart = c.PlayerHp, Preparation = type == "elite" ? continuity?.ActivePreparation ?? "" : "", Disrupted = type == "elite" && (continuity?.ActiveDisruption ?? false) };
                     fight.CounterSelected = type == "elite" && fight.Preparation != "" && !fight.Disrupted && fight.Encounter != fight.ScheduledEncounter;
                     run.Combats.Add(fight);
-                    if (type == "boss") run.BossEntryHp[s.CurrentActIndex] = c.PlayerHp;
+                    if (type == "boss") { run.BossEntryHp[s.CurrentActIndex] = c.PlayerHp; run.LastBossAction = run.Actions.Count; }
                     if (fight.CounterSelected && branch is not null)
                     {
                         try
@@ -127,14 +159,25 @@ internal static class BalanceSimulation
             if (run.Outcome == "") { run.Outcome = engine.State.Phase == RunPhase.Complete ? engine.State.LastPlayerWon ? "victory" : "defeat" : "limit"; run.Won = run.Outcome == "victory"; }
         }
         catch (Exception ex) when (ex is not OutOfMemoryException) { run.Outcome = "error"; run.Error = ex.ToString(); }
-        finally { CombatEngine.ReferenceObserver = null; }
+        finally { CombatEngine.ReferenceObserver = null; BalanceSimulationProfile.DeathObserver = null; BalanceSimulationProfile.EchoObserver = null; }
         var state = engine.State;
+        run.FailureContext = new { phase = state.Phase.ToString(), state.EventId, state.EventPage, state.Ancient, state.NeowOptions, state.PendingSelectionKind,
+            deck = state.Deck.Select(c => new { c.DefId, c.Upgraded }), hand = state.ActiveCombat?.Hand.Select(c => new { c.DefId, c.Upgraded }),
+            enemies = state.ActiveCombat?.Enemies.Select(e => new { e.DefId, e.Hp, e.MaxHp, buffs = e.Buffs.ToArray() }) };
         run.StopAct = state.CurrentActIndex + 1; run.StopFloor = state.Floor; run.StopStation = state.CurrentMapCoord.Row + 1;
         run.FinalHp = state.Phase == RunPhase.Combat ? state.ActiveCombat?.PlayerHp ?? state.PlayerHp : state.PlayerHp;
         run.DeckSize = state.Deck.Count; run.Relics = state.Relics.Count; run.Gold = state.ActiveCombat is not null && state.Phase == RunPhase.Combat ? state.ActiveCombat.PlayerGold : state.Gold;
         run.FinalDeck = state.Deck.Select(c => c.DefId).ToArray(); run.FinalRelics = state.Relics.Select(r => r.DefId).ToArray(); run.Echoes = state.Continuity?.Echoes.Select(e => e.Key).ToArray() ?? [];
+        if (options.ObserveEcho) run.EchoDetails = state.Continuity?.Echoes.ToArray() ?? [];
         run.EchoCountsByLine = new[]{"family","school","transport","informer"}.ToDictionary(line=>line,line=>run.Echoes.Count(e=>e.Split(':')[1]==line));
         run.RngEnd = state.Rng.GetType().GetProperties().Where(p => p.PropertyType == typeof(GameRng)).Select(p => { var rng = (GameRng)p.GetValue(state.Rng)!; return new { stream = p.Name, rng.RawSeed, rng.CallCount }; }).ToArray();
+        if (run.Won)
+        {
+            string folder = Path.Combine(options.Output, "winning-actions"); Directory.CreateDirectory(folder);
+            BalanceJson.Write(Path.Combine(folder, $"{character}-{group}-{policy}-{options.Ascension}-{seed}.json"), new { schema = 1, character, seed, rules = group is "C" or "R" ? WuxiaRules.LegacyVersion : options.Rules,
+                ascension = options.Ascension, actions = run.Actions, seenActs = Array.Empty<int>(), routeVisits = Array.Empty<object>(), nemesis = new { id = (string?)null, encounters = Array.Empty<object>() }, shopStock = (object?)null,
+                eventOrigin = (object?)null, receipt = "", initialContinuity = (object?)null, storyReads = Array.Empty<int>() });
+        }
         return run;
     }
     private static (int loss, int turns, bool won) PlayFight(RunEngine engine, BalanceRun parent, Options options)
@@ -146,8 +189,9 @@ internal static class BalanceSimulation
             var c = engine.State.ActiveCombat!; if (c.Turn >= options.MaxTurns) throw new InvalidOperationException("Paired fight turn limit");
             var move = BalancePolicy.Choose(engine, fake); int hp = c.PlayerHp;
             CombatEngine.ReferenceObserver = (_, next, _) => { loss += Math.Max(0, hp - next.PlayerHp); hp = next.PlayerHp; };
-            try { if (engine.Step(move.Action, move.Target, out _, out _, out _) != 0) throw new InvalidOperationException("Paired move rejected"); }
-            finally { CombatEngine.ReferenceObserver = null; }
+            
+                try { if (engine.Step(move.Action, move.Target, out _, out _, out _) != 0) throw new InvalidOperationException("Paired move rejected"); }
+            finally { CombatEngine.ReferenceObserver = null; BalanceSimulationProfile.DeathObserver = null; BalanceSimulationProfile.EchoObserver = null; }
             loss += Math.Max(0, hp - engine.State.ActiveCombat!.PlayerHp); fake.Actions.Add(move);
         }
         if (engine.State.Phase == RunPhase.Combat) throw new InvalidOperationException("Paired action limit");

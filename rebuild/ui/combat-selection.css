@@ -9,3 +9,10 @@
 .combat-choice{display:flex;flex-direction:column;max-height:calc(72% - 16px);overflow:hidden}.combat-choice header,.combat-choice footer,.combat-choice-lead{flex-shrink:0}.combat-choice-cards{min-height:0;flex:1 1 auto}@media(max-height:500px){.combat-choice{max-height:calc(77% - 2px)}}
 
 .combat-choice header>div{min-width:0}.combat-choice-cards>.reference-card-tile:first-child{margin-left:auto}.combat-choice-cards>.reference-card-tile:last-child{margin-right:auto}
+/* Tapping an opponent opens a small note beside it (enemyReader), one line per fact; tighter on phones so it stays a note. */
+#reader.item-reading.enemy-note .help-row{display:flex;gap:.9em;align-items:baseline;padding:6px 0}#reader.item-reading.enemy-note .help-row dt{flex:0 0 auto;margin:0}#reader.item-reading.enemy-note .help-row dd{line-height:1.5}
+/* What a named status or card does, under the move that brings it; quieter than the move itself. */
+#reader.item-reading.enemy-note .help-row dd .help-note{display:block;margin-top:3px;font-size:.86em;line-height:1.5;color:#b8a789}
+@media(max-height:500px){dialog#reader.item-reading.enemy-note{padding:8px 14px;font-size:15px;line-height:1.45}#reader.item-reading.enemy-note h2{font-size:21px}#reader.item-reading.enemy-note header{margin-bottom:0;padding-bottom:3px}#reader.item-reading.enemy-note .help-row{padding:4px 0}#reader.item-reading.enemy-note #reader-close{min-height:40px;padding:4px 0 4px 10px}}
+/* On touch screens the 战况 plaque answers to 44px tall, like the bar's controls. */
+@media (pointer:coarse){.combat-tool-hit::before{content:'';position:absolute;left:0;right:0;top:50%;height:max(100%,44px);transform:translateY(-50%)}}

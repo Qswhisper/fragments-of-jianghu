@@ -19,6 +19,14 @@
 #journey-bar .bar-meter>i{display:block;height:100%;background:#bd6b54}
 #journey-bar .bar-stat.low .bar-meter>i{background:#dc856c}
 #journey-bar button.bar-stat{cursor:pointer}
+/* On touch screens each control in the bar answers from the bar's top edge down to 44px. The controls sit
+   centred in the bar, so 50% minus half the bar is the bar's top in each one's own box. The old halo, centred on the
+   control, lost its upper part past the screen edge (39px of 44 left), and the medicine had none (28px). Medicine keeps
+   its own width: neighbours sit closer than 44px apart. */
+@media (pointer:coarse){
+  #journey-bar button.bar-stat::before,#journey-bar #open-pause.bar-menu::before{content:'';position:absolute;left:50%;top:calc(50% - var(--bar-h)/2);width:max(100%,44px);height:max(var(--bar-h),44px);transform:translateX(-50%)}
+  #journey-bar #combat-belt .belt-item::before{content:'';position:absolute;left:0;right:0;top:calc(50% - var(--bar-h)/2);height:max(var(--bar-h),44px);transform:none}
+}
 #journey-bar button.bar-stat::after{content:'';position:absolute;left:0;right:0;bottom:calc(var(--bar-h)*-.16);height:1px;background:#b9935f;opacity:0;transition:opacity .15s}
 #journey-bar button.bar-stat:hover::after,#journey-bar button.bar-stat:focus-visible::after{opacity:1}
 #journey-bar button.bar-stat:hover .bar-value,#journey-bar button.bar-stat:focus-visible .bar-value{color:#fff3da}
@@ -29,7 +37,10 @@
 #journey-bar #combat-belt .belt-group{gap:calc(var(--bar-h)*.1)}
 #journey-bar #combat-belt .belt-item{padding:calc(var(--bar-h)*.08);margin:calc(var(--bar-h)*-.08)}
 #journey-bar #combat-belt .belt-seal{width:var(--item);height:var(--item);background:none;font-size:calc(var(--item)*.5);color:#e5d4b0;filter:none;text-shadow:0 .08cqw .2cqw #000}
-#journey-bar #combat-belt .belt-seal img{width:100%;height:100%;filter:drop-shadow(0 .08cqw .16cqw #000d)}
+/* Without the belt's bronze sockets the medicine sat at full strength on the dark bar; it rests dimmer and comes
+   back under the pointer or keyboard focus, where its tip opens. */
+#journey-bar #combat-belt .belt-seal img{width:100%;height:100%;filter:brightness(.66) saturate(.7) drop-shadow(0 .08cqw .16cqw #000d);transition:filter .15s}
+#journey-bar #combat-belt .belt-item:hover .belt-seal img,#journey-bar #combat-belt .belt-item:focus-visible .belt-seal img{filter:brightness(1) saturate(1) drop-shadow(0 .08cqw .16cqw #000d)}
 #journey-bar #combat-belt .belt-item:not(.has-icon) .belt-seal{border:1px solid #c7ad8059;border-radius:50%;box-sizing:border-box}
 #journey-bar #combat-belt .potion.empty .belt-seal{border:1px dashed #c7ad8040;border-radius:50%;opacity:1;width:calc(var(--item)*.72);height:calc(var(--item)*.72);margin:calc(var(--item)*.14)}
  
@@ -37,12 +48,15 @@
 #journey-bar .bar-menu-slot{display:flex;align-items:center}
 #journey-bar #open-pause.bar-menu{position:static;inset:auto;z-index:auto;flex:none;display:grid;place-items:center;width:calc(var(--bar-h)*.9);height:calc(var(--bar-h)*.9);padding:0;margin:0 0 0 calc(var(--bar-h)*.15);border:0;background:none;box-shadow:none;color:#d6c4a0;font:400 calc(var(--bar-h)*.56)/1 'KGame Sans',sans-serif;cursor:pointer;pointer-events:auto;text-shadow:0 .08cqw .2cqw #000d;min-height:0;min-width:0}
 #journey-bar #open-pause.bar-menu[hidden]{display:none}
-@media (pointer:coarse){#journey-bar #open-pause.bar-menu{min-width:44px;min-height:44px}}
+@media (pointer:coarse){#journey-bar #open-pause.bar-menu{position:relative;min-width:44px}}
 #journey-bar #open-pause.bar-menu:hover{color:#fff0d0}
 #journey-bar #open-pause.bar-menu:focus-visible{color:#fff0d0;outline:1px solid #b9935f;outline-offset:2px}
 /* The old places for the same information give way to the bar. */
 #game-shell.journey-bar-on .story-stage-status{display:none}
  
 #game-shell.journey-bar-on #reference-scene-prose.map-prose{top:23.611%;height:28.056%}
+/* Reward-page titles sit 24 lower under the bar (journeyMaterials.headingTop); the left column follows. */
+#game-shell.journey-bar-on #reference-scene-prose.reward-prose{top:20%}
+#game-shell.journey-bar-on #reference-scene-prose.reward-prose.contact-prose{top:21.833%}
  
 @media(max-height:500px){#game-shell.journey-bar-on .story-stage-heading{top:12.5%}}

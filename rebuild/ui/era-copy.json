@@ -1,0 +1,782 @@
+{
+  "note": "1911 presentation copy (story step 2, batches 1-2 and 4). Dates are 宣统三年 lunar dates, checked with Intl zh-CN-u-ca-chinese. Display only: nothing here feeds rules, RNG or saves.",
+  "intro": {
+    "1": {
+      "date": "宣统三年九月二十",
+      "place": "北城"
+    },
+    "2": {
+      "date": "宣统三年九月廿四",
+      "place": "津门"
+    },
+    "3": {
+      "date": "宣统三年十月初九",
+      "place": "江边"
+    }
+  },
+  "passage": {
+    "1": {
+      "date": "宣统三年九月廿二",
+      "place": "北城"
+    },
+    "2": {
+      "date": "宣统三年九月廿三",
+      "place": "北城",
+      "paper": "1"
+    },
+    "3": {
+      "date": "宣统三年九月廿九",
+      "place": "津门"
+    },
+    "4": {
+      "date": "宣统三年九月三十",
+      "place": "津门以南",
+      "paper": "2"
+    },
+    "5": {
+      "date": "宣统三年十月十一",
+      "place": "江边渡口"
+    }
+  },
+  "map": {
+    "arts": {
+      "1": "assets/era-1911/era-map-act1.jpg",
+      "2": "assets/era-1911/era-map-act2.jpg",
+      "3": "assets/era-1911/era-map-act3.jpg"
+    },
+    "baked": "The seals, names, route and notes below are printed into the arts; changing them here also means baking the arts again.",
+    "sheet": [
+      24,
+      56,
+      608,
+      608
+    ],
+    "extent": {
+      "lon": [
+        98.4,
+        127
+      ],
+      "lat": [
+        18,
+        42.5
+      ]
+    },
+    "title": "时局图",
+    "legend": "朱印：已宣布独立的省份",
+    "provinces": [
+      {
+        "name": "湖北",
+        "seal": "鄂",
+        "at": [
+          112,
+          31.4
+        ],
+        "act": 1
+      },
+      {
+        "name": "湖南",
+        "seal": "湘",
+        "at": [
+          111.6,
+          27.4
+        ],
+        "act": 1
+      },
+      {
+        "name": "陕西",
+        "seal": "陕",
+        "at": [
+          108.8,
+          35.2
+        ],
+        "act": 1
+      },
+      {
+        "name": "江西",
+        "seal": "赣",
+        "at": [
+          115.6,
+          27
+        ],
+        "act": 1
+      },
+      {
+        "name": "山西",
+        "seal": "晋",
+        "at": [
+          112,
+          37
+        ],
+        "act": 1
+      },
+      {
+        "name": "云南",
+        "seal": "滇",
+        "at": [
+          101.8,
+          24.6
+        ],
+        "act": 1
+      },
+      {
+        "name": "贵州",
+        "seal": "黔",
+        "at": [
+          106.8,
+          26.9
+        ],
+        "act": 1
+      },
+      {
+        "name": "江苏",
+        "seal": "苏",
+        "at": [
+          120,
+          33.7
+        ],
+        "act": 1
+      },
+      {
+        "name": "浙江",
+        "seal": "浙",
+        "at": [
+          120.1,
+          29
+        ],
+        "act": 1
+      },
+      {
+        "name": "广西",
+        "seal": "桂",
+        "at": [
+          108.8,
+          23.8
+        ],
+        "act": 1
+      },
+      {
+        "name": "安徽",
+        "seal": "皖",
+        "at": [
+          116.5,
+          31.2
+        ],
+        "act": 1
+      },
+      {
+        "name": "广东",
+        "seal": "粤",
+        "at": [
+          113,
+          23.6
+        ],
+        "act": 1
+      },
+      {
+        "name": "福建",
+        "seal": "闽",
+        "at": [
+          118,
+          26
+        ],
+        "act": 2
+      },
+      {
+        "name": "山东",
+        "seal": "鲁",
+        "at": [
+          118.6,
+          36.2
+        ],
+        "act": 2,
+        "withdrawn": 3
+      },
+      {
+        "name": "四川",
+        "seal": "川",
+        "at": [
+          103.3,
+          30.3
+        ],
+        "act": 3
+      }
+    ],
+    "cities": [
+      {
+        "name": "京师",
+        "at": [
+          116.4,
+          39.9
+        ],
+        "side": "right"
+      },
+      {
+        "name": "天津",
+        "at": [
+          117.2,
+          39.1
+        ],
+        "side": "right"
+      },
+      {
+        "name": "石家庄",
+        "at": [
+          114.5,
+          38.05
+        ],
+        "side": "left"
+      },
+      {
+        "name": "武昌",
+        "at": [
+          114.3,
+          30.55
+        ],
+        "side": "below"
+      },
+      {
+        "name": "南京",
+        "at": [
+          118.78,
+          32.05
+        ],
+        "side": "right"
+      },
+      {
+        "name": "上海",
+        "at": [
+          121.47,
+          31.23
+        ],
+        "side": "right"
+      }
+    ],
+    "route": [
+      [
+        116.4,
+        39.9
+      ],
+      [
+        117.2,
+        39.1
+      ],
+      [
+        116.3,
+        37.45
+      ],
+      [
+        117,
+        36.7
+      ],
+      [
+        117.3,
+        34.6
+      ],
+      [
+        117.4,
+        32.95
+      ],
+      [
+        118.62,
+        32.12
+      ]
+    ],
+    "acts": {
+      "1": {
+        "reached": 0,
+        "count": "十二省",
+        "notes": [
+          {
+            "at": [
+              114.5,
+              38.05
+            ],
+            "text": "九月十七\n吴禄贞遇刺",
+            "side": "below"
+          }
+        ]
+      },
+      "2": {
+        "reached": 1,
+        "count": "十四省",
+        "notes": [
+          {
+            "at": [
+              116.4,
+              39.9
+            ],
+            "text": "九月廿三\n袁世凯进京",
+            "side": "above"
+          }
+        ]
+      },
+      "3": {
+        "reached": 6,
+        "count": "十四省　山东已取消",
+        "notes": [
+          {
+            "at": [
+              114.25,
+              30.56
+            ],
+            "text": "十月初七\n汉阳失守",
+            "side": "above"
+          },
+          {
+            "at": [
+              118.78,
+              32.05
+            ],
+            "text": "联军围城",
+            "side": "below"
+          }
+        ]
+      }
+    }
+  },
+  "paperButton": "读报",
+  "paperClose": "放下报纸",
+  "papers": {
+    "1": {
+      "masthead": "正宗爱国报",
+      "date": "宣统三年九月廿二",
+      "place": "北京白话报",
+      "items": [
+        {
+          "title": "石家庄吴统制遇刺",
+          "body": "列位，本月十七日凌晨，第六镇统制吴禄贞在石家庄车站遇刺，参谋长和副官也同死于此。外间说法不一，究竟何人下手，眼下并无定论。"
+        },
+        {
+          "title": "皖粤闽相继独立",
+          "body": "南边风声一日紧似一日。十八日安徽宣布独立，隔了一日广东也宣布独立。福州那边十九日动了兵，到昨日廿一，也已宣布独立。"
+        },
+        {
+          "title": "袁总理不日进京",
+          "body": "前些日子朝廷已任命袁世凯为内阁总理大臣。这几日京中风传，袁总理不日便要到京，街坊邻里都在议论此事。"
+        }
+      ]
+    },
+    "2": {
+      "masthead": "大公报",
+      "date": "宣统三年九月廿七",
+      "western": "西历一千九百十一年十一月十七日",
+      "place": "天津",
+      "items": [
+        {
+          "title": "袁内阁昨日成立",
+          "body": "袁世凯自廿三日率卫队抵京，昨日廿六，新内阁业已成立。时局纷乱之际，新阁初立，朝野上下皆注视其举动。"
+        },
+        {
+          "title": "山东宣告独立",
+          "body": "接来信称，山东已于本月廿三日宣布独立。截至今日，宣布独立之省份已达十余处，风潮所及，日见其广。"
+        },
+        {
+          "title": "镇江立联军图南京",
+          "body": "江浙联军司令部已于本月廿一日在镇江成立，整顿兵马。闻其所图，不日将会攻南京，江南战事恐难久缓。"
+        }
+      ]
+    },
+    "3": {
+      "masthead": "申报",
+      "date": "宣统三年十月初八",
+      "western": "西历一千九百十一年十一月二十八日",
+      "place": "上海　南边船上带来",
+      "items": [
+        {
+          "title": "汉阳昨日失守",
+          "body": "昨日初七，北军攻陷汉阳，民军势促，已退守武昌。汉阳既失，两军隔江相持，江上战局由此一变。"
+        },
+        {
+          "title": "联军围攻南京城外",
+          "body": "江浙联军围攻南京城外各处已有多日，连日炮声不绝。城内外攻守甚急，战事正酣，尚未知何时可定。"
+        },
+        {
+          "title": "山东取消独立",
+          "body": "据北方来讯，山东已于本月初四日取消独立。距其前月宣告独立不过旬余，一时南北议论颇多。"
+        }
+      ]
+    }
+  },
+  "epilogue": {
+    "eyebrow": "尾声",
+    "arts": {
+      "timeline": "assets/era-1911/epilogue-street.jpg",
+      "people": "assets/era-1911/epilogue-street.jpg",
+      "closing": "assets/era-1911/epilogue-archive.jpg"
+    },
+    "date": "宣统三年十二月廿五",
+    "titles": {
+      "timeline": "年表",
+      "people": "故人",
+      "closing": "卷宗封存"
+    },
+    "monthSplit": "十月",
+    "world": [
+      [
+        "九月十七",
+        "吴禄贞在石家庄车站遇刺"
+      ],
+      [
+        "九月廿三",
+        "袁世凯带卫队进京"
+      ],
+      [
+        "九月廿六",
+        "袁内阁成立"
+      ],
+      [
+        "十月初四",
+        "山东取消独立"
+      ],
+      [
+        "十月初七",
+        "汉阳失守，民军退守武昌"
+      ],
+      [
+        "十月十二",
+        "南京光复"
+      ],
+      [
+        "十月廿八",
+        "南北议和在上海开议"
+      ],
+      [
+        "十一月十三",
+        "民国元年元旦，南京临时政府成立"
+      ],
+      [
+        "十二月初八",
+        "良弼在北京遇炸，掷弹的彭家珍殉难"
+      ],
+      [
+        "十二月廿五",
+        "清帝颁下逊位诏书"
+      ]
+    ],
+    "mine": {
+      "start": [
+        "九月十七",
+        "那夜老陈从后门放你出了营"
+      ],
+      "m1": [
+        "九月廿二",
+        "在城根铺子从老陈手里接过原件"
+      ],
+      "m2": [
+        "九月廿三",
+        "揣着截下的报录，随人群出了北城"
+      ],
+      "m3": [
+        "九月廿九",
+        "在津门找掌柜核清了账上的签押"
+      ],
+      "m4": [
+        "九月三十",
+        "铁路工友拆断了转运支线"
+      ],
+      "m5": [
+        "十月十一",
+        "在江边渡口把残卷交给接应人"
+      ],
+      "flag": [
+        "十月十二",
+        "隔江望见南京城头换了旗"
+      ],
+      "peng": [
+        "十二月初八",
+        "津门站台上点验军需的那个年轻军官，原来就是他"
+      ]
+    },
+    "days": {
+      "1": [
+        "九月二十",
+        "九月廿一",
+        "九月廿二"
+      ],
+      "2": [
+        "九月廿四",
+        "九月廿五",
+        "九月廿六",
+        "九月廿七",
+        "九月廿八"
+      ],
+      "3": [
+        "十月初九",
+        "十月初十"
+      ]
+    },
+    "deeds": {
+      "family-help": "把小满从火巷里背了出来，葛木匠塞给你一件旧物",
+      "family-not": "在火巷里取走钱匣，没带小满出巷",
+      "school-help": "在暗渠下与邓教头平心搭手拆招",
+      "school-not": "在暗渠下强夺了邓教头怀里的秘卷",
+      "transport-help": "帮骆把头的驮队脱出冷箭阵，分得一份酬银",
+      "transport-not": "独闯冷箭阵，夺走驮队的大箱重金",
+      "informer-help": "护着断指的余九翻过砖窑后墙",
+      "informer-not": "任追缉处的眼线带走余九，拿了他们的药"
+    },
+    "echoes": {
+      "shelter": "葛木匠拉着药铺板车，在客栈后巷接应你",
+      "watched": "葛木匠家巷口有暗探，他隔着墙把木匣递了出来",
+      "distance": "在坍塌的货栈外，葛木匠只把你当雇主",
+      "fellowship": "旧营同门在祠堂接应你，留下一册拳经",
+      "divided": "老教习按着规矩，跟你换了招",
+      "closed": "旧营的熟人在凉亭里冷着脸卖茶",
+      "crossing": "骆把头的驮队在浅沟停下，与你分了账",
+      "joined": "骆把头的驮队在山坳里等你会合",
+      "bargain": "在坍塌的货栈前，骆把头只跟你论价做买卖",
+      "allies": "书铺掌柜说，余九的口供已平安递出",
+      "tracked": "你赶到时，联络货棚已被官兵先搜过",
+      "receipt": "你凭砖窑里记下的记号，找到了旧货栈"
+    },
+    "people": {
+      "family": "葛木匠父子",
+      "school": "邓教头",
+      "transport": "骆把头",
+      "informer": "余九"
+    },
+    "fates": {
+      "family-help": "开春后，葛木匠带着小满去了西山，在煤窑里给老陈打下手，父子俩总算落了脚。",
+      "family-not": "那条烧过的巷子后来重修了，墙根抹了新灰，搬来的都是新街坊，没人再提那场火。",
+      "school-help": "到了民国元年，旧营的弟兄有的南下投了军，有的回了老家。邓教头偶尔给同门捎信，总还记着你。",
+      "school-not": "旧营的人后来各自散了，有的回了乡，有的隐了姓，再没人提起过你。",
+      "transport-help": "你在渡口收到的那张老陈的便条，是骆把头的驮队从西山一程一程捎出来的。",
+      "transport-not": "自打铁路通了，驮煤进京的活计一年比一年少，骆把头的驮队也越跑越稀。",
+      "informer-help": "余九那份口供，和津门查出的名单句句对得上。事过之后，他再没回过追缉处。",
+      "informer-not": "砖窑那晚之后，北城再没人见过余九，也没人打听过他的下落。"
+    },
+    "noPeople": "这一路你没有在谁的事上停留。",
+    "closing": {
+      "same": "逊位诏书颁下这天，北城的追缉处撤了差事，堆着的旧案卷宗一摞摞贴上封条，送去归档。沈铁山脱下那件黑呢马褂，把随身记路数的硬皮簿子，连同吴部一案的卷宗一并封存。往后不会再有人翻它了。",
+      "successor": "逊位诏书颁下这天，北城的追缉处撤了差事，吴部一案就此了结。{头目}把手里未结的卷宗收拢起来，连同沈铁山留下的那本硬皮簿子，一并贴上封条，送进库房。往后不会再有人翻它了。"
+    },
+    "final": "你的卷送到了。",
+    "next": "继续",
+    "back": "上一页",
+    "report": "查看本局结算"
+  },
+  "heads": {
+    "note": "The pursuit chief shows himself on passage pages 2, 3 and 5. Which lines appear is chosen from the run's own pursuit records: the chief in office (continuity.generation, names from continuity-copy ui.successorNames) and the style noted in the last recorded fight (continuity.history; same words as the map orders). Pages 2 and 3 are written to fit the reading box at 915x412 without scrolling. Display only.",
+    "street": "assets/era-1911/head-street.jpg",
+    "p2": {
+      "first": "接应人摊开截下的驿站报录，{路数}，批令末尾签着追缉处提调沈铁山。夹页上记着津门几处货栈和经手签押。",
+      "sighting": "这天袁世凯进京，人人都望着车驾。只有一个穿黑呢马褂的人背对着车，在硬皮簿子上写字，眼角扫着人群。",
+      "successor": "接应人摊开截下的驿站报录，{路数}。批令签的却是{头目}，沈铁山已经退了差事。夹页上记着津门几处货栈和经手签押。",
+      "crowd": "这天袁世凯进京，人人都望着车驾。你把原件和夹页贴身收好，混在人群里出了城门，往津门去了。"
+    },
+    "style": {
+      "Attack": "上面说你劲道刚猛",
+      "Skill": "上面说你步法轻盈",
+      "Power": "上面说你气劲积得慢",
+      "none": "上面还没有你的路数"
+    },
+    "p3": {
+      "lead": "货栈后堂里，津门掌柜掩上门，把原件与旧账并排摊开，逐个核对私印签押，抄下军械经手人的名字。",
+      "first": "掌柜捎来口信：老陈在西山煤窑落了脚。又说追缉处的{头目}这两天守在车站，一节一节地查往南的车。你没进车站，顺着铁路往南走。",
+      "successor": "掌柜捎来口信：老陈在西山煤窑落了脚。又说追缉处换了人，{头目}拿着沈铁山的簿子守在车站，一节一节地查往南的车。你顺着铁路往南走。"
+    },
+    "p5": "快船离岸不久，渡口上亮起一串灯笼。你退进墙影里望过去，{头目}带人赶到，在跳板尽头站了一阵，把簿子合上，转身走了。{一路}",
+    "route": {
+      "one": "从北城到江边，领头追你的始终是他。",
+      "many": "从北城到江边，追你的人前后换了{数}个。"
+    },
+    "numbers": [
+      "",
+      "一",
+      "两",
+      "三",
+      "四",
+      "五",
+      "六",
+      "七",
+      "八",
+      "九",
+      "十"
+    ],
+    "origins": {
+      "沈铁山": "北洋巡警学堂出身，追缉处提调。",
+      "赵怀安": "九门提督衙门的老缉捕，熟京城胡同。",
+      "马振武": "北洋兵营调来的哨官，惯使快枪。",
+      "周敬堂": "民政部书办出身，管惯了公文案卷。",
+      "韩成栋": "巡防营管带出身，领兵守过关卡。",
+      "石破山": "码头帮会出身，招安后入了官差。",
+      "卢定邦": "在日本学过侦探的年轻人。",
+      "魏长风": "旗下侍卫出身，常替王府办私差。"
+    }
+  },
+  "ledger": {
+    "note": "人情簿 in the pause menu (film pages like the epilogue): the epilogue double timeline cut at today, then the people met and what came of it. World lines are epilogue.world plus the dated items below, all from the three newspapers or the setting's checked dates (lunar dates checked with Intl zh-CN-u-ca-chinese). Your lines are epilogue.mine, deeds and echoes. The picture (`art`) is an inn room at night; the act's situation map reads as out of place here. Display only.",
+    "title": "人情簿",
+    "art": "assets/era-1911/ledger-inn.jpg",
+    "today": "今日",
+    "year": "宣统三年",
+    "timelineTitle": "年表",
+    "peopleTitle": "人情",
+    "helped": "帮过",
+    "notHelped": "没帮",
+    "noPeople": "这一路还没在谁的事上停留。",
+    "back": "上一页",
+    "next": "下一页",
+    "close": "合上",
+    "world": [
+      [
+        "九月十八",
+        "安徽宣布独立"
+      ],
+      [
+        "九月十九",
+        "广东宣布独立"
+      ],
+      [
+        "九月廿一",
+        "福建宣布独立"
+      ],
+      [
+        "九月廿一",
+        "江浙联军在镇江成立司令部"
+      ],
+      [
+        "九月廿三",
+        "山东宣布独立"
+      ],
+      [
+        "十月初三",
+        "江浙联军进攻南京"
+      ]
+    ]
+  },
+  "sights": {
+    "note": "见闻录 (film pages like the epilogue): historical scenes seen, kept across runs by window.KGameSights. A contents page over `cover`, then one page per sight seen with its `art` filling the frame. `when` names the page that records a sight: [intro, act], [passage, id], [paper, id], [event, key], [epilogue-day, date], [epilogue-person, chain-help|chain-not], [epilogue-closing, \"\"]. No gameplay effect.",
+    "title": "见闻录",
+    "lead": "一路走来，亲眼见过的时局。",
+    "cover": "assets/era-1911/sights-cover.jpg",
+    "count": "{全}件里见过{见}件",
+    "none": "一件也还没见过。",
+    "unseen": "还没见过",
+    "back": "上一页",
+    "next": "下一页",
+    "close": "合上",
+    "items": [
+      {
+        "id": "shijiazhuang",
+        "title": "石家庄的消息",
+        "date": "九月十七",
+        "place": "石家庄",
+        "text": "第六镇统制吴禄贞在石家庄车站遇刺。那夜旧营清洗，老陈从后门放你走。",
+        "art": "assets/era-1911/era-map-act1.jpg",
+        "when": [
+          "intro",
+          1
+        ]
+      },
+      {
+        "id": "yuan",
+        "title": "袁宫保进京",
+        "date": "九月廿三",
+        "place": "京师",
+        "text": "兵把路两边站得严严实实，人人望着袁宫保的车驾。你混在人群里出了城门。",
+        "art": "assets/era-1911/head-street.jpg",
+        "when": [
+          "passage",
+          2
+        ]
+      },
+      {
+        "id": "seals",
+        "title": "十四省的红印",
+        "date": "九月廿四",
+        "place": "津门",
+        "text": "时局图上，宣布独立的省份都盖了朱印，到这时已有十四省。",
+        "art": "assets/era-1911/era-map-act2.jpg",
+        "when": [
+          "intro",
+          2
+        ]
+      },
+      {
+        "id": "peng",
+        "title": "站台上的年轻军官",
+        "date": "九月廿四",
+        "place": "津门",
+        "text": "他在站台上对着单子点验军需。良弼在北京遇炸那天，掷弹殉难的彭家珍就是他。",
+        "art": "assets/era-1911/sight-platform.jpg",
+        "when": [
+          "epilogue-day",
+          "十二月初八"
+        ]
+      },
+      {
+        "id": "dagongbao",
+        "title": "当天的《大公报》",
+        "date": "九月廿七",
+        "place": "天津",
+        "text": "头条登着：袁内阁昨日成立，山东宣告独立，江浙联军在镇江设了司令部，图攻南京。",
+        "art": "assets/era-1911/sight-dagongbao.jpg",
+        "when": [
+          "paper",
+          "2"
+        ]
+      },
+      {
+        "id": "palace",
+        "title": "宫里流出来的物件",
+        "date": "",
+        "place": "晓市",
+        "text": "天不亮的鬼市上，摊主说都是宫里流出来的老物件；看着眼熟，漆光釉彩却透着新。",
+        "art": "assets/journey/scene-backdrops-20261129/night-street.jpg",
+        "when": [
+          "event",
+          "FAKE_MERCHANT"
+        ]
+      },
+      {
+        "id": "caravan",
+        "title": "驮队捎来的便条",
+        "date": "",
+        "place": "西山驼道",
+        "text": "铁路一通，驮煤的驼队一年比一年少。老陈那张便条，是骆把头的驮队从西山一程一程捎出来的。",
+        "art": "assets/era-1911/sight-caravan.jpg",
+        "when": [
+          "epilogue-person",
+          "transport-help"
+        ]
+      },
+      {
+        "id": "hanyang",
+        "title": "汉阳失守",
+        "date": "十月初七",
+        "place": "汉阳",
+        "text": "往南的路上人人在传：北军攻陷汉阳，民军退守武昌。",
+        "art": "assets/era-1911/era-map-act3.jpg",
+        "when": [
+          "intro",
+          3
+        ]
+      },
+      {
+        "id": "nanjing",
+        "title": "隔江看南京换旗",
+        "date": "十月十二",
+        "place": "浦口江边",
+        "text": "送完卷，你在江北望见对岸城头换了旗。南京光复。",
+        "art": "assets/journey/ending-gpt4k-20261110/scroll-delivered.png",
+        "when": [
+          "epilogue-day",
+          "十月十二"
+        ]
+      },
+      {
+        "id": "abdication",
+        "title": "逊位诏书",
+        "date": "十二月廿五",
+        "place": "京师",
+        "text": "清帝颁下逊位诏书。同一天，追缉处的卷宗封存，追你的人收了差事。",
+        "art": "assets/era-1911/epilogue-archive.jpg",
+        "when": [
+          "epilogue-closing",
+          ""
+        ]
+      }
+    ]
+  }
+}

@@ -17,13 +17,13 @@
 
 运行时使用 `assets/` 的图像、字体、音频，以及 `systems/music-library.js` 等资源模块。它们必须与当前源码匹配，只有代码不能完整运行游戏。
 
-从源码仓库下载后，先安装 Python 3.11 或更新版本，再运行 `npm run assets:setup`，按固定哈希下载并恢复 1.5.0 的配套运行资源。已有本版正式APK时可用 `python scripts/setup-assets.py --archive <APK路径>`；检查现有资源用 `python scripts/setup-assets.py --verify-only`。已有文件若不匹配会报告错误，不会覆盖。
+从源码仓库下载后，先安装 Python 3.11 或更新版本，再运行 `npm run assets:setup`，按固定哈希下载并恢复 1.8.0 的配套运行资源。已有本版正式APK时可用 `python scripts/setup-assets.py --archive <APK路径>`；检查现有资源用 `python scripts/setup-assets.py --verify-only`。已有文件若不匹配会报告错误，不会覆盖。
 
-旧发行版 1.0.58 的资源清单不适用于 1.5.0。配套资源从本版正式APK中恢复，无需另下载独立资源包；单项素材仍遵守各自许可。
+旧发行版 1.0.58、1.5.0 的资源清单不适用于 1.8.0。配套资源从本版正式APK中恢复，无需另下载独立资源包；单项素材仍遵守各自许可。
 
 ## 检查
 
-`npm test` 顺序执行 11 组检查。规则宿主编译到独立验证目录，浏览器检查使用系统 Chrome、隔离资料和静音后台模式，输出位于 `output/verification/`。
+`npm test` 先查见闻录的存储，再顺序执行 11 组检查。规则宿主编译到独立验证目录，浏览器检查使用系统 Chrome、隔离资料和静音后台模式，输出位于 `output/verification/`。
 
 共享规则库位于 `vendor/sts2-emulator/src/Sts2Emulator`；其测试项目位于同级 `Sts2Emulator.Tests`。项目来源及固定版本见 `vendor/sts2-emulator/upstream-manifest.json`。
 

@@ -1,23 +1,43 @@
 .onboarding-layer{position:absolute;inset:0;pointer-events:none;z-index:14}
 .onboarding-layer[hidden],.onboarding-focus[hidden]{display:none}
 .onboarding-focus{position:absolute;box-sizing:border-box;border:1px solid #c4aa73;outline:1px solid #191b17;outline-offset:2px;box-shadow:0 0 0 3px #c4aa7317;pointer-events:none}
-.onboarding-coach{position:absolute;box-sizing:border-box;padding:13px 17px 14px;border-left:3px solid #8d4434;background:linear-gradient(100deg,#181d19f5,#181d19d9);color:#e1d2b3;box-shadow:0 3px 12px #0003;font-family:"KGame Song","SimSun",serif;pointer-events:none}
-.onboarding-heading{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:7px}
-#onboarding-layer h2{font:500 clamp(17px,1.65vw,22px)/1.35 "KGame Song","SimSun",serif;margin:0;color:#ecd3a4;letter-spacing:.04em}
-#onboarding-layer p{font:400 clamp(15px,1.42vw,18px)/1.65 "KGame Song","SimSun",serif;margin:0;color:#e1d2b3}
-#onboarding-layer .onboarding-close{pointer-events:auto;flex-shrink:0;font:400 13px/1.4 "KGame Song","SimSun",serif;color:#c7b894;border:0;border-bottom:1px solid #8a765b80;background:transparent;padding:7px 0;min-height:34px;cursor:pointer}
+/* The coach stands between the two fighters and scales with the canvas: onboarding.js sets its
+   font-size from the canvas width, and everything inside is in em. Same dark slip, a little more see-through. */
+.onboarding-coach{position:absolute;box-sizing:border-box;font-size:16px;padding:.72em 1em .78em;border:1px solid #aa8e5999;border-left:.25em solid #a15138;background:linear-gradient(100deg,#19211beb,#1b211cd4);color:#e1d2b3;box-shadow:0 .2em .75em #0004;font-family:"KGame Song","SimSun",serif;pointer-events:none}
+.onboarding-heading{display:flex;gap:.75em;align-items:center;justify-content:space-between;margin-bottom:.35em}
+#onboarding-layer h2{font:600 1.4em/1.3 "KGame Song","SimSun",serif;margin:0;color:#f1d9a8;letter-spacing:.04em}
+#onboarding-layer p{font:400 1em/1.5 "KGame Song","SimSun",serif;margin:0;color:#d3c8b0}#onboarding-layer p span{display:inline-block}/* lines break between clauses, not inside 架势 */
+#onboarding-layer .onboarding-close{pointer-events:auto;flex-shrink:0;font:400 .82em/1.4 "KGame Song","SimSun",serif;color:#c7b894;border:0;border-bottom:1px solid #8a765b80;background:transparent;padding:.35em .15em;min-height:2.6em;cursor:pointer}
 #onboarding-layer .onboarding-close:focus-visible{outline:2px solid #dfbd81;outline-offset:3px}
+@media(pointer:coarse){#onboarding-layer .onboarding-close{min-height:40px;min-width:44px;margin:-9px -6px -9px 0}}
+/* Phones and short windows: same parts, tighter. */
+.onboarding-coach.compact{padding:.5em .8em .58em}
+.onboarding-coach.compact .onboarding-heading{margin-bottom:.1em;gap:.5em}
+#onboarding-layer .onboarding-coach.compact h2{font-size:1.25em}
+#onboarding-layer .onboarding-coach.compact p{line-height:1.42}
+.onboarding-coach.compact .lesson-figure{font-size:.8em;min-height:5.4em;gap:.6em;padding:.2em 0 .45em}
+/* The defect's 招路 bar sits close under the coach on short screens: there the sample card is drawn smaller (onboarding.js adds .tight). */
+.onboarding-coach.tight .lesson-figure{min-height:4.4em}.onboarding-coach.tight .lesson-sample{width:3.3em;flex-basis:3.3em}
+/* Lesson figures: the coach and 行路手册 share them. In em, so 16px reproduces the earlier pixel sizes. */
+.lesson-figure{display:flex;align-items:center;gap:.85em;min-height:6.4em;padding:.35em 0 .6em;position:relative;color:#eed4a2}.lesson-figure strong{color:#f2d59b}
+.lesson-sample{width:4.3em;flex:0 0 4.3em;rotate:-6deg}.lesson-sample .reference-card-tile{padding:0!important;border:0!important;margin:0!important;box-shadow:0 4px 8px #0008;background:none!important;width:100%!important;min-height:0!important;height:auto!important}.lesson-sample canvas{width:100%;height:auto;display:block}
+.lesson-arrow{font:400 2.4em/1 Georgia,serif;color:#cbad75;display:block;flex-shrink:0}
+.lesson-payment{margin-left:auto;align-self:center;display:flex;flex-direction:column;gap:.3em;max-width:6.6em;min-width:0}.lesson-payment strong{font-size:1.45em;color:#e9bd69;white-space:nowrap}.lesson-payment small{font-size:.75em;line-height:1.5;color:#b8ad96;overflow-wrap:anywhere;white-space:pre-line}.lesson-payment+.lesson-payment{margin-left:0}
+.lesson-badge{min-width:4em;display:flex;flex-direction:column;align-items:center;gap:.2em;text-align:center}.lesson-badge svg{width:1.9em;height:2.1em;fill:none;stroke:#c6b68f;stroke-width:1.6}.lesson-badge strong{font-size:1.45em;line-height:1.2;white-space:nowrap}.lesson-badge small{font-size:.8em;color:#c8bea6}.lesson-badge.enemy svg{stroke:#d38c6c}.lesson-badge.shield svg{stroke:#a6c4b3}.lesson-badge.star svg{stroke:#e2bc6e}.lesson-badge.up svg{stroke:#c6b68f}
+.lesson-queue{padding:.75em;border:1px solid #9a8158;display:flex;flex-direction:column;text-align:center;gap:.25em}.lesson-queue strong{font-size:1.8em}.lesson-queue small{font-size:.875em}
+.lesson-change{border-left:2px solid #8fa593;padding:.35em .65em;flex:1;display:flex;flex-direction:column;gap:.3em;min-width:0}.lesson-change small{font-size:.875em;color:#bdc4b1}.lesson-change strong{font-size:1.55em;white-space:nowrap}.lesson-change:last-child{border-color:#b47254}.lesson-change:last-child strong{color:#e1aa80}
+@media(prefers-reduced-motion:no-preference){#onboarding-layer[data-lesson=cost] .lesson-arrow{animation:lesson-drag 1.8s ease-in-out infinite}@keyframes lesson-drag{0%,100%{translate:-5px 0;opacity:.55}50%{translate:5px 0;opacity:1}}}
+/* 行路手册 */
 .onboarding-reading .onboarding-handbook{display:grid;gap:16px}
 .onboarding-handbook section{padding:14px 0;border-top:1px solid #75694e55}
 .onboarding-handbook h3{margin:0 0 8px;font-size:21px}
 .onboarding-handbook p{margin:0;line-height:1.7}
 .onboarding-handbook-actions{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0 20px}
 .onboarding-handbook-actions button{font:inherit;min-height:42px}
-.onboarding-coach{border:1px solid #aa8e59;border-left:4px solid #a15138;background:linear-gradient(100deg,#19211bf7,#1b211cec);padding:12px 16px}
-#onboarding-layer h2{font-weight:600;font-size:23px;color:#f1d9a8}#onboarding-layer p{font-size:16px;line-height:1.5;color:#d3c8b0}
-.lesson-figure{display:flex;align-items:center;gap:14px;min-height:112px;padding:6px 0 10px;position:relative;color:#eed4a2}.lesson-figure strong{color:#f2d59b}.lesson-sample{width:69px;flex:0 0 69px;rotate:-6deg}.lesson-sample .reference-card-tile{padding:0!important;border:0!important;margin:0!important;box-shadow:0 4px 8px #0008;background:none!important;width:100%!important}.lesson-sample canvas{width:100%;height:auto;display:block}.lesson-arrow{font:400 38px/1 Georgia,serif;color:#cbad75;display:block;flex-shrink:0}.lesson-payment{margin-left:auto;align-self:center;display:flex;flex-direction:column;gap:5px;max-width:105px}.lesson-payment strong{font-size:23px;color:#e9bd69}.lesson-payment small{font-size:12px;line-height:1.5;color:#b8ad96}.lesson-badge{min-width:65px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}.lesson-badge svg{width:30px;height:34px;fill:none;stroke:#c6b68f;stroke-width:1.6}.lesson-badge strong{font-size:23px;line-height:1.2;white-space:nowrap}.lesson-badge small{font-size:13px;color:#c8bea6}.lesson-badge.enemy svg{stroke:#d38c6c}.lesson-badge.shield svg{stroke:#a6c4b3}.lesson-badge.star svg{stroke:#e2bc6e}.lesson-queue{padding:12px;border:1px solid #9a8158;display:flex;flex-direction:column;text-align:center;gap:4px}.lesson-queue strong{font-size:29px}.lesson-queue small{font-size:14px}.lesson-change{border-left:2px solid #8fa593;padding:6px 10px;flex:1;display:flex;flex-direction:column;gap:5px;min-width:0}.lesson-change small{font-size:14px;color:#bdc4b1}.lesson-change strong{font-size:27px;white-space:nowrap}.lesson-change:last-child{border-color:#b47254}.lesson-change:last-child strong{color:#e1aa80}
-.lesson-payment+.lesson-payment{margin-left:0}.onboarding-handbook{grid-template-columns:1fr 1fr!important;gap:16px 26px!important}.onboarding-handbook section{padding:12px 0!important}.onboarding-handbook section p{font-size:15px!important;line-height:1.6!important;color:#bdb5a0!important}.onboarding-handbook section .lesson-figure{min-height:100px}.onboarding-handbook section h3{font-size:21px!important;color:#e6c798!important}.onboarding-handbook-actions{margin:4px 0 10px!important}.onboarding-handbook-actions button{font-size:15px!important;padding:7px 12px!important}
-@media(prefers-reduced-motion:no-preference){#onboarding-layer[data-lesson=cost] .lesson-arrow{animation:lesson-drag 1.8s ease-in-out infinite}@keyframes lesson-drag{0%,100%{translate:-5px 0;opacity:.55}50%{translate:5px 0;opacity:1}}}
-@media(max-height:500px){.onboarding-coach{padding:8px 11px}.onboarding-heading{margin-bottom:2px;gap:8px}#onboarding-layer h2{font-size:19px}#onboarding-layer p{font-size:14px;line-height:1.4}#onboarding-layer .onboarding-close{font-size:12px;min-height:40px}.lesson-figure{min-height:82px;gap:10px;padding:3px 0 7px}.lesson-sample{width:51px;flex-basis:51px}.lesson-badge{min-width:52px}.lesson-badge svg{width:23px;height:26px}.lesson-badge strong{font-size:20px}.lesson-badge small{font-size:12px}.lesson-arrow{font-size:29px}.lesson-payment strong{font-size:20px}.lesson-payment small{font-size:11px}.lesson-payment{max-width:90px}.lesson-change{padding:4px 6px}.lesson-change strong{font-size:21px}.lesson-change small{font-size:12px}.lesson-queue{padding:7px}.lesson-queue strong{font-size:22px}.lesson-queue small{font-size:12px}.onboarding-handbook section p{font-size:14px!important}.onboarding-handbook section h3{font-size:18px!important}}
-@media(max-width:650px){.onboarding-handbook{grid-template-columns:1fr!important}}
-.lesson-sample .reference-card-tile{min-height:0!important;height:auto!important}.lesson-payment{min-width:0}.lesson-payment small{overflow-wrap:anywhere}
+.onboarding-handbook{grid-template-columns:1fr 1fr!important;gap:16px 26px!important}.onboarding-handbook section{padding:12px 0!important}.onboarding-handbook section p{font-size:15px!important;line-height:1.6!important;color:#bdb5a0!important}.onboarding-handbook section .lesson-figure{min-height:100px}.onboarding-handbook section h3{font-size:21px!important;color:#e6c798!important}.onboarding-handbook-actions{margin:4px 0 10px!important}.onboarding-handbook-actions button{font-size:15px!important;padding:7px 12px!important}
+/* 「路上」 spans both columns; one line per kind of stop. */
+.onboarding-handbook .handbook-road{grid-column:1/-1}.handbook-road-lines{display:grid;grid-template-columns:1fr 1fr;gap:4px 26px}.handbook-road-lines p strong{color:#d9bf92;font-weight:600;margin-right:.4em}
+/* A lesson left alone in its row just before 「路上」 (收下新招 on a reward page, a seventh lesson in a fight) takes the whole row. */
+.onboarding-handbook>section:nth-child(odd):has(+.handbook-road){grid-column:1/-1}
+@media(max-height:500px){.onboarding-handbook section .lesson-figure{font-size:.8em;min-height:82px}.onboarding-handbook section p{font-size:14px!important}.onboarding-handbook section h3{font-size:18px!important}}
+@media(max-width:650px){.onboarding-handbook,.handbook-road-lines{grid-template-columns:1fr!important}}

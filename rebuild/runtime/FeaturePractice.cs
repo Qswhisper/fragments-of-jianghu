@@ -36,7 +36,7 @@ public sealed class FeaturePractice : IPractice
     }
     Session Fresh()
     {
-        var s = new Session(Character, "PRACTICE" + Course.ToUpperInvariant(), WuxiaRules.Version); s.Engine.Reset(s.Seed); return s;
+        var s = new Session(Character, "PRACTICE" + Course.ToUpperInvariant(), WuxiaRules.EighthVersion); s.Engine.Reset(s.Seed); return s;
     }
     void Setup(List<CardInstance> hand, List<CardInstance>? draw = null)
     {

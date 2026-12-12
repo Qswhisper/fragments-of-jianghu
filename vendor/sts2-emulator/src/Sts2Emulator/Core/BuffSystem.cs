@@ -4,7 +4,7 @@ public static class BuffSystem
 {
     public static void Apply(List<BuffState> buffs, BuffId id, int magnitude)
     {
-        if (WuxiaRules.Active && id == BuffId.Intangible) id = BuffId.AttackEvasion;
+        if (WuxiaRules.Mechanics && id == BuffId.Intangible) id = BuffId.AttackEvasion;
         if (magnitude == 0)
         {
             return;
@@ -22,7 +22,7 @@ public static class BuffSystem
         if (idx >= 0)
         {
             int newVal = buffs[idx].Magnitude + magnitude;
-            if (newVal == 0 && !(WuxiaRules.Active && id == BuffId.HardenedShell))
+            if (newVal == 0 && !(WuxiaRules.Mechanics && id == BuffId.HardenedShell))
             {
                 buffs.RemoveAt(idx);
             }
@@ -50,7 +50,7 @@ public static class BuffSystem
     /// </remarks>
     private static int IndexOf(List<BuffState> buffs, BuffId id)
     {
-        if (WuxiaRules.Active && id == BuffId.Intangible) id = BuffId.AttackEvasion;
+        if (WuxiaRules.Mechanics && id == BuffId.Intangible) id = BuffId.AttackEvasion;
         for (int i = 0; i < buffs.Count; i++)
         {
             if (buffs[i].Id == id)
@@ -72,7 +72,7 @@ public static class BuffSystem
 
     public static void Remove(List<BuffState> buffs, BuffId id)
     {
-        if (WuxiaRules.Active && id == BuffId.Intangible) id = BuffId.AttackEvasion;
+        if (WuxiaRules.Mechanics && id == BuffId.Intangible) id = BuffId.AttackEvasion;
         for (int i = buffs.Count - 1; i >= 0; i--)
         {
             if (buffs[i].Id == id)
@@ -363,7 +363,7 @@ public static class BuffSystem
     /// intangible creature announces 2 and lands two ones.
     /// </remarks>
     public static int CapIncomingDamage(int damage, List<BuffState> defenderBuffs, bool hostileAttack = true) =>
-        (!WuxiaRules.Active || hostileAttack) && Get(defenderBuffs, BuffId.Intangible) > 0 ? Math.Min(damage, 1) : damage;
+        (!WuxiaRules.Mechanics || hostileAttack) && Get(defenderBuffs, BuffId.Intangible) > 0 ? Math.Min(damage, 1) : damage;
 
     /// <summary>
     /// <c>IntangiblePower.ModifyHpLostAfterOsty</c>: any HP loss of 1 or more becomes 1.
@@ -377,7 +377,7 @@ public static class BuffSystem
     /// <c>Hook.ModifyDamage(..., All, ...)</c>, but either way the answer is 1.
     /// </remarks>
     public static int CapHpLoss(int hpLoss, List<BuffState> defenderBuffs) =>
-        !WuxiaRules.Active && Get(defenderBuffs, BuffId.Intangible) > 0 ? Math.Min(hpLoss, 1) : hpLoss;
+        !WuxiaRules.Mechanics && Get(defenderBuffs, BuffId.Intangible) > 0 ? Math.Min(hpLoss, 1) : hpLoss;
 
     public static int IncomingBlock(int baseBlock, List<BuffState> buffs, bool isDefend = false)
     {

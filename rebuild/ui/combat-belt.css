@@ -26,5 +26,7 @@
   #combat-belt .potion .belt-seal{font-size:1.8cqw}
   #combat-belt .belt-more .belt-seal{font-size:1.6cqw}
   #combat-belt .belt-count{font-size:1.2cqw}
+  /* Each piece answers 44px tall around its middle; widths stay as drawn, the pieces sit close. */
+  #combat-belt .belt-item::before{content:'';position:absolute;left:0;right:0;top:50%;height:max(100%,44px);transform:translateY(-50%)}
 }
 @media (prefers-reduced-motion:reduce){#combat-belt .belt-item{transition:none}#combat-belt .belt-item:hover{transform:none}}

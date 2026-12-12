@@ -4392,7 +4392,7 @@ public static class EnemyAI
             unblocked -= toOsty;
         }
 
-        if (WuxiaRules.Active) unblocked = WuxiaRules.DefendPlayerAttack(state, unblocked);
+        if (WuxiaRules.Mechanics) unblocked = WuxiaRules.DefendPlayerAttack(state, unblocked);
         if (unblocked > 0)
         {
             state.UnblockedDamageHitCount++;
@@ -4400,7 +4400,7 @@ public static class EnemyAI
 
         int actualLoss = Math.Min(state.PlayerHp, unblocked);
         state.PlayerHp = Math.Max(0, state.PlayerHp - unblocked);
-        if (WuxiaRules.Active) { state.UnblockedDamageThisTurn += actualLoss; state.PlayerHpLostThisTurn += actualLoss; }
+        if (WuxiaRules.Mechanics) { state.UnblockedDamageThisTurn += actualLoss; state.PlayerHpLostThisTurn += actualLoss; }
 
         // TheGambitPower.AfterDamageReceived: any unblocked powered attack removes the
         // power and kills the owner outright. Modelling it as a lesser debuff would tell
@@ -4499,7 +4499,7 @@ public static class EnemyAI
             return;
         }
 
-        if (WuxiaRules.Active) { Effects.CardEffects.DealUnpoweredDamageToEnemy(state, enemy, flameBarrier); return; }
+        if (WuxiaRules.Mechanics) { Effects.CardEffects.DealUnpoweredDamageToEnemy(state, enemy, flameBarrier); return; }
         int barrier = BuffSystem.CapIncomingDamage(flameBarrier, enemy.Buffs);
         int absorbed = Math.Min(enemy.Block, barrier);
         enemy.Block -= absorbed;
@@ -4528,7 +4528,7 @@ public static class EnemyAI
             return;
         }
 
-        if (WuxiaRules.Active) { Effects.CardEffects.DealUnpoweredDamageToEnemy(state, enemy, blocked); return; }
+        if (WuxiaRules.Mechanics) { Effects.CardEffects.DealUnpoweredDamageToEnemy(state, enemy, blocked); return; }
         int spikes = BuffSystem.CapIncomingDamage(blocked, enemy.Buffs);
         int absorbed = Math.Min(enemy.Block, spikes);
         enemy.Block -= absorbed;
@@ -4543,7 +4543,7 @@ public static class EnemyAI
             return;
         }
 
-        if (WuxiaRules.Active) { Effects.CardEffects.DealUnpoweredDamageToEnemy(state, enemy, thorns); return; }
+        if (WuxiaRules.Mechanics) { Effects.CardEffects.DealUnpoweredDamageToEnemy(state, enemy, thorns); return; }
         int spikes = BuffSystem.CapIncomingDamage(thorns, enemy.Buffs);
         int absorbed = Math.Min(enemy.Block, spikes);
         enemy.Block -= absorbed;

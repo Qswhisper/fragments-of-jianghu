@@ -2,7 +2,11 @@
 window.KGameCausality = (() => {
   const roots={family:'THIS_OR_THAT',school:'BRAIN_LEECH',transport:'JUNGLE_MAZE_ADVENTURE',informer:'POTION_COURIER'};
   const carriers={30:'POTION_COURIER',39:'THIS_OR_THAT',27:'CRYSTAL_SPHERE',11:'SELF_HELP_BOOK',38:'THE_FUTURE_OF_POTIONS',37:'TEA_MASTER'};
-  const fmt=(s,v={})=>String(s||'').replace(/\{([^{}]+)\}/g,(_,k)=>v[k==='站'?'floor':k]??'');
+  // A recorded act and run-wide floor reads as the station within that act, the way the map, the
+  // ledger's header and the pursuit record count it; app.js hands in that reading (stationAt). Without it, the floor.
+  let stationOf=(act,floor)=>floor;
+  const fmt=(s,v={})=>String(s||'').replace(/\{([^{}]+)\}/g,(_,k)=>k==='站'||k==='floor'?(v.floor==null?'':Number.isInteger(v.act)?stationOf(v.act,v.floor):v.floor):v[k]??'');
+  const useStation=fn=>{if(typeof fn==='function')stationOf=fn;};
   const options=(base,key)=>base.events?.[key]?.options.filter(o=>!/(?:^|_)LOCKED$/.test(o.id))||[];
   function fact(f,words,base,ui,other=false){
     const event=words.events['root:'+f.chain],o=options(base,roots[f.chain])[f.choice];
@@ -68,5 +72,5 @@ window.KGameCausality = (() => {
     return [{title:ledger.progress,lines:progress},{title:ledger.relationships,lines:relationships.length?relationships:[ledger.noRelationships]},{title:ledger.fights,lines:fights.length?fights:[ledger.noFights]}];
   }
   function history(e,words){return [e.preparation?fmt(words.ui.historyPrior,{type:words.types[e.preparation]||words.ui.sourceUnknown}):words.ui.historyNoPrior,e.lastCard?fmt(words.ui.historyObserved,{type:words.types[e.memory]||words.ui.sourceUnknown}):words.ui.historyNoNewPlay,...(e.disrupted?[words.ui.historyDisrupted]:[])];}
-  return {fmt,origin,recollection,priorChoices,support,relationships,relationshipMemories,reportSections,history};
+  return {fmt,useStation,origin,recollection,priorChoices,support,relationships,relationshipMemories,reportSections,history};
 })();

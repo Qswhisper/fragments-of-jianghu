@@ -47,7 +47,7 @@ window.KGameSceneAdapter = function(hooks){
   }
   function base(v,scene){
     const deck=v.deck.map((c,i)=>{const d=card(c,i);if(d.canUpgrade)d.referenceUpgrade=upgrade(c);return d;});
-    return {referenceView:true,referenceRules:v.rules,referenceRewardArt:G.render.journeyArt.rewardArt(v),referenceCurrencyLabel:v.rules==='kgame-wuxia-0.107.1-r8'?hooks.currency?.():undefined,scene,timeMs:performance.now(),settings:{volume:0,quality:'high'},player:{hp:v.hp,maxHp:v.maxHp,gold:v.gold,chosenStyle:v.character==='defect'?'combo':v.character==='regent'?'iron':v.character==='silent'?'dirty':'blade',masterDeckNames:deck.map(c=>c.name),deckSize:deck.length,relics:v.relics.map(r=>good('relics',r.defId,-1).id)},map:{actNumber:v.act===3?5:v.act},combat:{actNumber:v.act===3?5:v.act,nodeType:'street',enemies:[],hand:[]},nemesis:{pool:[]},deckEntries:deck};
+    return {referenceView:true,referenceRules:v.rules,referenceRewardArt:G.render.journeyArt.rewardArt(v),referenceCurrencyLabel:window.KGameRules?.modern(v.rules)?hooks.currency?.():undefined,scene,timeMs:performance.now(),settings:{volume:0,quality:'high'},player:{hp:v.hp,maxHp:v.maxHp,gold:v.gold,chosenStyle:v.character==='defect'?'combo':v.character==='regent'?'iron':v.character==='silent'?'dirty':'blade',masterDeckNames:deck.map(c=>c.name),deckSize:deck.length,relics:v.relics.map(r=>good('relics',r.defId,-1).id)},map:{actNumber:v.act===3?5:v.act},combat:{actNumber:v.act===3?5:v.act,nodeType:'street',enemies:[],hand:[]},nemesis:{pool:[]},deckEntries:deck};
   }
   function hit(label,b,fn,disabled=false,id,inspect){controls.push({label,b,fn,disabled,id,inspect});}
   function action(label,b,fn,disabled=false){extras.push(ctx=>M.action(ctx,b,label,{enabled:!disabled}));hit(label,b,fn,disabled);}
@@ -68,7 +68,7 @@ window.KGameSceneAdapter = function(hooks){
     if(kind==='reward'&&state.reward.referenceAncient&&!state.reviewPanel)G.render.referencePolish.ancientContent(layer,state.reward,i=>{if(!hooks.busy())change(()=>state.reward.reviewSelectedIndex=i);},(i,held)=>{if(!hooks.busy())hooks.details(state.reward.options[i],G.render.referencePolish.choiceBox(state.reward,i),held);});
     if(kind==='event'){
       const e=state.event,L=G.render.journeyStory.eventLayout(e.choices.length,e.referenceChoiceTop!=null?e.choices:null,e.referenceChoiceTop,e.referencePaged),p=document.createElement('div');p.id='reference-event-prose';p.tabIndex=0;p.textContent=state.event.body;p.ariaLabel='事件正文';Object.assign(p.style,{left:L.eventPanel.x/12.8+'%',top:(L.bodyTop??190)/7.2+'%',width:L.eventPanel.width/12.8+'%',height:(L.choiceBoxes[0].y-12-(L.bodyTop??190))/7.2+'%',fontSize:G.render.journeyStory.choiceType(!!window.KGAME_MOBILE).body/12.8+'cqw'});layer.append(p);
-      // 2026-12-01: a long passage steps its type down (to a floor) until it fits above the options, rather than scroll.
+      // A long passage steps its type down (to a floor) until it fits above the options, rather than scroll.
       for(let size=G.render.journeyStory.choiceType(!!window.KGAME_MOBILE).body,floor=window.KGAME_MOBILE?24:19;p.scrollHeight>p.clientHeight+6&&size>floor;)p.style.fontSize=--size/12.8+'cqw';
     }
     if(kind==='map'||kind==='reward'&&!state.reviewReceipt&&(state.reward.referenceContact||!(state.reward.referenceUpgrade&&Number.isInteger(state.reward.reviewSelectedIndex)))){
@@ -120,6 +120,7 @@ window.KGameSceneAdapter = function(hooks){
     hit('残灯练招',L.upgrade,()=>change(()=>r.reviewChoice='upgrade'),!model.actions.includes(1));
     if(r.reviewChoice)hit(r.reviewChoice==='heal'?'就此疗伤':'挑选招式',R.boxes.restConfirm,()=>hooks.commit(r.reviewChoice==='heal'?0:1));
     hit('继续赶路',L.back,()=>hooks.commit(3),!model.actions.includes(3));
+    const paper=window.KGameEra?.restPaper(model);if(paper)action(paper.label,paper.box,paper.open);
     const extra=model.actions.filter(a=>![0,1,3].includes(a));if(extra.length)action('其他歇脚选项',box(750,592,280,44),()=>hooks.options('歇脚',extra.map(a=>({label:({2:hooks.words?.().restClone||'复制附有分身的招式',4:'练力',5:'探寻旧物',6:hooks.words?.().restTraining||'照料',7:'舍去两张牌',8:'添灯'})[a]||'继续',run:()=>hooks.commit(a)}))));
   }
   // Goods stand on the wall shelf three at a time: relics on one page, medicine on the next.
@@ -175,7 +176,7 @@ window.KGameSceneAdapter = function(hooks){
     if(!r.referenceDirect&&!(r.referenceContact&&r.referenceUpgrade))hit(r.referenceConfirmLabel,r.referenceAncient?G.render.referencePolish.confirm:R.boxes.confirm,()=>eventData.pick(r.options[r.reviewSelectedIndex]),r.referenceGroup?!model.actions.includes(2):r.reviewSelectedIndex==null);
     if(eventData.skip)hit(r.referenceSkipLabel,G.scenes.reward.getLayout(r.options.length).skip,eventData.skip);
     if(!r.referenceContact)hit('翻看行囊',R.boxes.deck,openBook);
-    if(eventData.pages>1){action('前一叠',box(444,610,170,48),()=>eventData.turn(-1),page===0);action('后一叠',box(650,610,170,48),()=>eventData.turn(1),page+1>=eventData.pages);}
+    if(eventData.pages>1){const d=M.rewardDrop?.('body',r)||0;action('前一叠',box(444,610+d,170,48),()=>eventData.turn(-1),page===0);action('后一叠',box(650,610+d,170,48),()=>eventData.turn(1),page+1>=eventData.pages);}
     eventData.extras?.forEach((e,i)=>action(e.label,box(444+i*240,r.referenceSpoilsOverview?668:658,224,42),e.run));
   }
   function eventControls(){
@@ -217,12 +218,17 @@ window.KGameSceneAdapter = function(hooks){
     activate(v,'reward');page=0;const all=cards?cards.map((c,i)=>({...card(c,i),referenceUpgrade:compareUpgrade?upgrade(c):null,action:c.referenceAction??i,enabled:group||v.actions.includes(c.referenceAction??i)})):goods;
     // Direct choices take effect on the press itself, like spoils and card drafts in the reference game.
     direct=direct&&!group&&!compareUpgrade&&!ancient;
-    if(direct){choiceLabel??=cards?'点牌即收':'点选即收';selectionHint??=cards?'点一张收入牌组；不合适可以本次不收。':'点一下即可收下。';}
-    const set=()=>{state.reward={mode:cards?'card':'relic',referenceDirect:direct,referenceDecisionDraft:battleDraft,referenceExtras:extra.map(item=>item.label),referenceStablePlacement:battleDraft||v.rules==='kgame-wuxia-0.107.1-r8'&&!cards,referenceAncient:ancient,referenceContact:contact,referenceUpgrade:compareUpgrade,options:all.slice(page*4,page*4+4),goldAward:0,reviewSelectedIndex:null,referenceHeading:title,referenceLead:lead,referenceProseOverlay:true,referenceSpoilsOverview:overview,referenceBaseConfirmLabel:confirm,referenceChoiceLabel:choiceLabel||(group?'整组三式':cards?'点选招式':'点选一件'),referenceSelectionHint:selectionHint,referenceConfirmLabel:confirm,referenceSkipLabel:skipLabel,referenceHideSkip:!skip,referenceGroup:group,referenceGroupSelected:group&&v.bundle.selected>=0};eventData={pick,skip,pages:Math.ceil(all.length/4),turn:delta=>{page+=delta;set();},extras:extra};buildControls();};set();return true;
+    // One instruction per page: the row above the choices says how to choose; a title that already
+    // says it (选择…的招式) leaves the row empty. Touch adds the long-press reading here instead of a second line
+    // over the art. Nothing is repeated under the choices until one is picked (已选 · …).
+    choiceLabel??=group?'整组三式':direct?(cards?'点牌即收':'点选即收'):/^选择/.test(title)?'':cards?'点选一张':'点选一件';
+    if(window.KGAME_MOBILE)choiceLabel=choiceLabel?choiceLabel+'，长按细读':'长按牌面细读';
+    selectionHint??='';
+    const set=()=>{state.reward={mode:cards?'card':'relic',referenceDirect:direct,referenceDecisionDraft:battleDraft,referenceExtras:extra.map(item=>item.label),referenceStablePlacement:battleDraft||!!window.KGameRules?.modern(v.rules)&&!cards,referenceAncient:ancient,referenceContact:contact,referenceUpgrade:compareUpgrade,options:all.slice(page*4,page*4+4),goldAward:0,reviewSelectedIndex:null,referenceHeading:title,referenceLead:lead,referenceProseOverlay:true,referenceSpoilsOverview:overview,referenceBaseConfirmLabel:confirm,referenceChoiceLabel:choiceLabel,referenceSelectionHint:selectionHint,referenceConfirmLabel:confirm,referenceSkipLabel:skipLabel,referenceHideSkip:!skip,referenceGroup:group,referenceGroupSelected:group&&v.bundle.selected>=0};eventData={pick,skip,pages:Math.ceil(all.length/4),turn:delta=>{page+=delta;set();},extras:extra};buildControls();};set();return true;
   }
   function event(v,{title,body,options,eventId,context,art}){
     activate(v,'event');page=0;if(storyStage.event(v,{title,body,options,eventId,context,art})){state.event={eventId,title,body,mode:'choice',choices:options.map(o=>({label:o.label,detail:o.detail}))};buildControls();return;}
-    // 2026-12-01: the page size follows the measured option heights (render/journey-story.js eventPlan).
+    // The page size follows the measured option heights (render/journey-story.js eventPlan).
     const plan=G.render.journeyStory.eventPlan?.(options.map(o=>({detail:o.detail||''}))),per=plan?plan.per:options.some(o=>o.detail?.length>35)?2:3;
     const set=()=>{const currentOptions=options.slice(page*per,page*per+per);state.event={eventId:eventId||'reference-'+v.eventInfo.key,actNumber:state.map.actNumber,actTitle:'第 '+v.act+' 程',title,body,referenceBodyOverlay:true,referenceChoiceTop:plan?plan.top:null,referencePaged:Math.ceil(options.length/per)>1,mode:'choice',choices:currentOptions.map(o=>({label:o.label,detail:o.detail||''}))};eventData={currentOptions,pages:Math.ceil(options.length/per),turn:delta=>{page+=delta;set();}};buildControls();};set();
   }
@@ -232,7 +238,7 @@ window.KGameSceneAdapter = function(hooks){
     const m=state.map,scale=Math.min(window.innerWidth/1280,window.innerHeight/720);
     const touch=window.KGAME_MOBILE?Math.ceil(44/scale)+2:0;
     // A second press on the already previewed, reachable node travels there; the confirm button stays.
-    m.nodes.forEach(n=>{const w=Math.max(62,touch);hit(n.referenceLabel+' · 第 '+n.tier+' 站',box(n.x-w/2,n.y-25,w,Math.max(76,touch)),()=>{if(m.previewNodeId===n.id&&m.reachableNodeIds.includes(n.id))hooks.commit(n.action);else change(()=>m.previewNodeId=n.id);},false,'route-'+n.id);});
+    m.nodes.forEach(n=>{const w=Math.max(62,touch);hit(n.referenceLabel+' · 第 '+n.tier+' 站'+(n.referenceSpoilsMark?' · 暗图藏银':''),box(n.x-w/2,n.y-25,w,Math.max(76,touch)),()=>{if(m.previewNodeId===n.id&&m.reachableNodeIds.includes(n.id))hooks.commit(n.action);else change(()=>m.previewNodeId=n.id);},false,'route-'+n.id);});
     const n=m.nodes.find(n=>n.id===m.previewNodeId);if(n&&m.reachableNodeIds.includes(n.id)){const b=G.scenes.map.getPreviewConfirmBox(),h=Math.max(b.height,touch);hit('前往此处',{...b,y:b.y+b.height-h,height:h},()=>hooks.commit(n.action),false,'route-confirm');}
     const nav=(label,name,x,fn,disabled)=>{const b=box(x,650,84,52),h=Math.max(b.height,touch);extras.push(ctx=>M.action(ctx,b,label,{enabled:!disabled}));hit(name,{...b,y:Math.min(720-h,b.y+(b.height-h)/2),height:h},fn,disabled);};
     nav('前段','前一段',40,()=>eventData.turn(-1),page===0);
@@ -245,9 +251,9 @@ window.KGameSceneAdapter = function(hooks){
     const atlas=G.render.referenceAtlas,stride=atlas.stride,positions=atlas.positions(v.map,v.act);
     const routes=v.routes.filter(r=>r.x!=null&&v.actions.includes(r.action)),maxRow=Math.max(...v.map.map(n=>n.y)),pages=Math.max(1,Math.ceil(maxRow/stride));const currentPage=Math.min(pages-1,Math.floor(Math.max(0,(routes[0]?.y??v.position.y)-1)/stride));page=currentPage;
     const descriptions={1:firstFight,5:'领取途中藏物。',8:'查看本程会面与选择。',...(pursuit?{2:pursuit}:{})};
-    const set=()=>{const nodes=atlas.page(v.map,v.act,page,positions).map(n=>({id:n.x+':'+n.y,x:n.screenX,y:n.screenY,tier:n.y,type:types[n.type]?.[0]||'event',referenceLabel:types[n.type]?.[1]||'奇遇',referenceDescription:descriptions[n.type],referencePursuit:!!pursuit&&n.type===2,nextIds:n.edges.map(e=>e.x+':'+e.y),action:routes.find(r=>r.x===n.x&&r.y===n.y)?.action}));state.map={...state.map,nodes,actTitle:'第 '+v.act+' 程',referenceGoal:lead,referenceOrder:order,referenceProseOverlay:true,referenceProgress:'本程 '+v.position.y+' / '+maxRow+' 站',referenceStatus:'',reachableNodeIds:routes.map(n=>n.x+':'+n.y),visitedNodeIds:visited,currentNodeId:v.position.x+':'+v.position.y,previewNodeId:null,completed:false};eventData={maxRow,pages,currentPage,turn:delta=>{page=Math.max(0,Math.min(pages-1,page+delta));set();}};buildControls();};set();
+    const set=()=>{const nodes=atlas.page(v.map,v.act,page,positions).map(n=>({id:n.x+':'+n.y,x:n.screenX,y:n.screenY,tier:n.y,type:types[n.type]?.[0]||'event',referenceLabel:types[n.type]?.[1]||'奇遇',referenceDescription:descriptions[n.type],referencePursuit:!!pursuit&&n.type===2,referenceSpoilsMark:n.spoilsMark===true,nextIds:n.edges.map(e=>e.x+':'+e.y),action:routes.find(r=>r.x===n.x&&r.y===n.y)?.action}));state.map={...state.map,nodes,actTitle:'第 '+v.act+' 程',referenceGoal:lead,referenceOrder:order,referenceProseOverlay:true,referenceProgress:'本程 '+v.position.y+' / '+maxRow+' 站',referenceStatus:'',reachableNodeIds:routes.map(n=>n.x+':'+n.y),visitedNodeIds:visited,currentNodeId:v.position.x+':'+v.position.y,previewNodeId:null,completed:false};eventData={maxRow,pages,currentPage,turn:delta=>{page=Math.max(0,Math.min(pages-1,page+delta));set();}};buildControls();};set();
   }
-  function passage(v,{title,body,button='继续',next,art,id}){activate(v,'passage');state.referencePassage={act:v.act,title,body,button,readingShade:!art&&v.act===2,art:art||(v.act===2?G.render.journeyArt.places['act2-street'].path:G.render.journeyStory.paths.arrival)};state.mission={storyRevision:v.continuity?v.revision+':'+title:v.revision};eventData={next};storyStage.passage(v,{title,body,button,next,art:state.referencePassage.art,id});buildControls();}
+  function passage(v,{title,body,button='继续',next,art,id,era}){activate(v,'passage');state.referencePassage={act:v.act,title,body,button,readingShade:!art&&v.act===2,art:art||(v.act===2?G.render.journeyArt.places['act2-street'].path:G.render.journeyStory.paths.arrival),era:era||null};state.mission={storyRevision:v.continuity?v.revision+':'+title:v.revision};eventData={next};storyStage.passage(v,{title,body,button,next,art:state.referencePassage.art,id,date:era?.date?era.date+'　'+era.place:''});buildControls();}
   function renderReward(ctx){
     const r=state.reward,selected=r.options[r.reviewSelectedIndex];
     if(r.referenceAncient){G.render.referencePolish.ancient(state,ctx);return;}

@@ -18,6 +18,10 @@
 .story-stage-prose,.story-stage-effects{font:400 clamp(18px,1.75cqw,25px)/1.85 'KGame Sans',sans-serif;overflow:auto;min-height:0;scrollbar-width:thin;scrollbar-color:#ad9970 #181b1840;white-space:pre-wrap;line-break:strict;overscroll-behavior:contain;text-shadow:0 1px 3px #0005}
 .story-stage-prose p,.story-stage-effects p{margin:0 0 .75em;text-align:justify}
 .story-stage-prose p:last-child,.story-stage-effects p:last-child{margin-bottom:0}
+/* Shown only while an event's reading box has more below (story-stage.js more()); the same voice as
+   the opening passages' 向下阅读 hint (product-entry.css .product-prose-hint). It sits at the left of the footer row. */
+.story-stage-more{margin-right:auto;font:600 clamp(11px,1.05cqw,15px)/1.2 'KGame Song',serif;color:#d8c19b;text-shadow:0 1px 3px #000;pointer-events:none;white-space:nowrap}
+.story-stage-more[hidden]{display:none}
 .story-stage-content footer{flex-shrink:0;display:flex;align-items:center;justify-content:flex-end;gap:14px;margin-top:24px;min-height:48px}
 #reference-story-stage button{border:0;border-radius:0;box-shadow:none;background:transparent;color:#e1d4bb;min-height:48px;padding:8px 2px;font:400 clamp(18px,1.65cqw,24px)/1.5 'KGame Sans',sans-serif;touch-action:manipulation;filter:none;transition:color .15s,background .15s}
 #reference-story-stage button:hover{color:#fff6e6}
@@ -36,7 +40,7 @@
 .story-stage-consequence h2,.story-stage-prose h2{font-size:clamp(18px,1.75cqw,26px);font-weight:500;line-height:1.55;margin:0 0 16px;color:#eed3a0}
 .story-stage-effects{font-size:clamp(17px,1.5cqw,22px);line-height:1.85}
 .story-stage-receipt{font-size:clamp(16px,1.4cqw,20px);color:#ecd09c;margin-top:20px!important}
-/* 2026-11-30: 人情 roots, a small seal beside the choices the road will remember (real stamp texture). */
+/* 人情 roots, a small seal beside the choices the road will remember (real stamp texture). */
 #reference-story-stage .story-stage-remember{float:right;display:inline-flex;align-items:center;gap:.5em;margin-left:1.2em;font-size:.64em;line-height:2.3;letter-spacing:.08em;color:#c9a27a;pointer-events:none}
 #reference-story-stage .story-stage-remember i{font-style:normal;display:inline-grid;place-items:center;width:2em;height:2em;line-height:1;background:url('../../assets/ui/combat_card_red_stamp_gpt4ovip_transparent_02_cropped.png') center/contain no-repeat;color:#f1e0cc;font-family:'KGame Ink','KGame Song',serif;font-size:1.05em;transform:rotate(-6deg)}
 .story-stage-good{margin-top:18px;font-size:clamp(16px,1.4cqw,20px);color:#e9dcc2}
@@ -202,3 +206,8 @@
 @media(prefers-reduced-motion:reduce){
   #reference-story-stage.fire-decision-scene .story-stage-option { transition:none; }
 }
+/* The closing ledger sits over the last passage. On a wide desktop its title, words and
+   「翻看尾声」 showed beside the ledger; the art and shade stay, dimmed by the dialog. */
+body:has(#journey-dialog[data-panel="runReport"][open]) #reference-story-stage>:not(.story-stage-art):not(.story-stage-shade){visibility:hidden}
+/* A scrolled reading box fades along its top edge instead of cutting a line's glyphs there. */
+.story-stage-prose.story-stage-scrolled{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 1.15em);mask-image:linear-gradient(180deg,transparent 0,#000 1.15em)}

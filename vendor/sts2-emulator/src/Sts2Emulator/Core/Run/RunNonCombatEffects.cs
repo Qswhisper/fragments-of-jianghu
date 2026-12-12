@@ -473,6 +473,13 @@ public static class RunNonCombatEffects
                 // the map the run is standing on is REPLACED, not the next one.
                 state.GoldenPathAct = state.CurrentActIndex;
                 RunMapGenerator.GenerateActMap(state);
+                if (WuxiaRules.SpoilsRedemption)
+                {
+                    for (int i = 0; i < state.SpoilsMaps.Count; i++)
+                        if (state.SpoilsMaps[i].ActIndex == state.CurrentActIndex)
+                            state.SpoilsMaps[i] = new(state.CurrentActIndex);
+                    SpoilsMapRules.AfterMapGenerated(state);
+                }
                 break;
 
             case RunConstants.RelicFurCoat:
@@ -1263,6 +1270,10 @@ public static class RunNonCombatEffects
 
     public static void EnterEvent(RunState state)
     {
+        // Observe every real event room, including New Leaf and fallback branches
+        // that do not call ChooseEvent. Observation never changes their priority.
+        if(state.CurrentActIndex>0 && BalanceSimulationProfile.EchoObserver is { } observer)
+            observer(JourneyContinuityRules.ObserveEchoOpportunity(state));
         state.EventValue0 = null;
         state.EventValue1 = null;
         state.EventPage = 0;
@@ -1442,7 +1453,7 @@ public static class RunNonCombatEffects
     {
         // r6 is a three-act run. Preserve the old first-act-only filter for replay,
         // but let current-act pools use their own eligibility in new journeys.
-        if(WuxiaRules.Continuity)
+        if(WuxiaRules.Continuity || BalanceSimulationProfile.SourceFixes || BalanceSimulationProfile.ActEventEligibility)
             return (!ActTwoAndLaterEvents.Contains(eventId)||state.CurrentActIndex>0)
                 &&(!LaterActPoolEvents.Contains(eventId)||state.EventSequence.Contains(eventId))
                 &&IsEventAllowedForRun(state,eventId);
@@ -1491,6 +1502,8 @@ public static class RunNonCombatEffects
             RunConstants.EventWarHistorianRepy => false,
             RunConstants.EventSelfHelpBook => state.Deck.Any(CardCanReceiveSelfHelpBookEnchantment),
             RunConstants.EventTheLegendsWereTrue => state.PlayerHp >= 10
+                && !(WuxiaRules.SpoilsRedemption && state.Acts.Count > 0
+                    && state.CurrentActIndex >= state.Acts.Count - 1)
                 && state.Deck.Any(card => card.DefId != RunConstants.SpoilsMapCard),
             RunConstants.EventCrystalSphere => state.Gold >= 100,
             RunConstants.EventRanwidTheElder => state.Gold >= 100
@@ -2131,6 +2144,12 @@ public static class RunNonCombatEffects
         }
 
         var candidates = Enumerable.Range(0, ColorfulPhilosopherPoolOrder.Length).ToList();
+        if (BalanceSimulationProfile.SourceFixes || WuxiaRules.PhilosophersRestored)
+        {
+            string player = RunProfile.Current.Kind.ToString().ToUpperInvariant();
+            candidates.RemoveAll(i => ColorfulPhilosopherPoolKeys[i] == player
+                || WuxiaRules.PhilosophersRestored && ColorfulPhilosopherPoolKeys[i] == "NECROBINDER");
+        }
         var rng = EventRng(state, "COLORFUL_PHILOSOPHERS");
         while (candidates.Count > 3)
         {
@@ -2145,8 +2164,12 @@ public static class RunNonCombatEffects
     /// The four pools the event can offer an Ironclad, in `CardPoolColorOrder` minus
     /// Ironclad's own.
     /// </summary>
-    public static int[][] ColorfulPhilosopherPoolOrder =>
-        [
+    public static string[] ColorfulPhilosopherPoolKeys => BalanceSimulationProfile.SourceFixes || WuxiaRules.PhilosophersRestored
+        ? ["NECROBINDER", "IRONCLAD", "REGENT", "SILENT", "DEFECT"] : ["NECROBINDER", "REGENT", "SILENT", "DEFECT"];
+    public static int[][] ColorfulPhilosopherPoolOrder => BalanceSimulationProfile.SourceFixes || WuxiaRules.PhilosophersRestored
+        ? [GeneratedData.CardPools.Necrobinder.ToArray(), GeneratedData.CardPools.Ironclad.ToArray(),
+            GeneratedData.CardPools.Regent.ToArray(), GeneratedData.CardPools.Silent.ToArray(), GeneratedData.CardPools.Defect.ToArray()]
+        : [
             GeneratedData.CardPools.Necrobinder.ToArray(),
             GeneratedData.CardPools.Regent.ToArray(),
             GeneratedData.CardPools.Silent.ToArray(),
@@ -2386,7 +2409,7 @@ public static class RunNonCombatEffects
     /// </summary>
     public static void Decipher(RunState state)
     {
-        if (WuxiaRules.Active && state.EventPage >= 4) throw new InvalidOperationException("No further training at this page");
+        if (WuxiaRules.Active && !BalanceSimulationProfile.OriginalEvents && state.EventPage >= 4) throw new InvalidOperationException("No further training at this page");
         int cost = TabletOfTruthCost(state);
         bool lethal = cost >= state.PlayerMaxHp;
         LoseMaxHp(state, lethal ? state.PlayerMaxHp - 1 : cost);
@@ -2628,13 +2651,13 @@ public static class RunNonCombatEffects
     /// </summary>
     public static List<int> DollRoomOffer(RunState state, int count)
     {
-        if(RunProfile.Current.ReferenceMode && state.EventRandomOffer.Length>0) return state.EventRandomOffer.Take(count).ToList();
+        if(BalanceSimulationProfile.SourceEventOffers && state.EventRandomOffer.Length>0) return state.EventRandomOffer.Take(count).ToList();
         var dolls = DollRoomDolls
             .Select(ResolveRelic)
             .OrderBy(id => GeneratedData.Relics.Get(id).Entry, StringComparer.Ordinal)
             .ToList();
         EventRng(state, "DOLL_ROOM").Shuffle(dolls);
-        if(RunProfile.Current.ReferenceMode) state.EventRandomOffer=dolls.Take(count).ToArray();
+        if(BalanceSimulationProfile.SourceEventOffers) state.EventRandomOffer=dolls.Take(count).ToArray();
         return dolls.Take(count).ToList();
     }
 
@@ -2905,7 +2928,7 @@ public static class RunNonCombatEffects
             RunConstants.AncientPael => PaelOptions(state, rng),
             RunConstants.AncientTezcatara => TezcataraOptions(state, rng),
             RunConstants.AncientNonupeipe or RunConstants.AncientTanx or RunConstants.AncientVakuu
-                when RunProfile.Current.AdaptationRevision >= 3 => ThirdActOptions(state, ancient, rng),
+                when RunProfile.Current.AdaptationRevision >= 3 || BalanceSimulationProfile.SourceFixes => ThirdActOptions(state, ancient, rng),
             _ => [],
         };
     }
@@ -2913,7 +2936,7 @@ public static class RunNonCombatEffects
     // r3 fills the missing third-act entrances. Pool membership is frozen 0.107.1
     // data; thresholds/shuffle structure were cross-checked against 0.99.1 and
     // 0.111.0 sources. This is not an official-client RNG equivalence claim.
-    // Ancient-page handling follows the preserved source definition.
+    // Ancient offers follow the source-game relic acquisition hooks.
     private static int[] ThirdActOptions(RunState state, string ancient, GameRng rng)
     {
         int[] Pick(int[] members, int count)

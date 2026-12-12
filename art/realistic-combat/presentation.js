@@ -119,7 +119,7 @@
     const baseline=(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2;
     if(mechanics)G.render.ui.drawMechanicText(ctx,s,dx,baseline,G.render.ui.mechanicPalette.dark);else ctx.fillText(s,dx,baseline);ctx.restore();
   }
-  // Match the user's 战斗页 (1–3), not the later carved-block experiments.
+  // A plain, light plaque: the fight stays the subject.
   const uiAssets = ['assets/ui/combat_panel_rotten_wood_plank_gpt4ovip_01.png',
     'assets/ui/combat_health_bamboo_ledger_gpt4ovip_transparent_01.png',
     'assets/ui/combat_health_blood_brush_gpt4ovip_transparent_02_cropped.png'];
@@ -130,7 +130,7 @@
     ctx.strokeRect(b.x+4.5,b.y+4.5,b.width-9,b.height-9);
   }
   function roundPlaque(ctx,state) {
-    // 2026-12-01: the encounter line under it is gone; the plaque itself opens 战况, so it lifts a little on hover.
+    // The encounter line under it is gone; the plaque itself opens 战况, so it lifts a little on hover.
     const b={x:578,y:27,width:124,height:34}, turn=String(Math.max(1,state.combat.turn||1)),hover=!!state.referenceView&&W.hovered(b);
     ctx.save();ctx.fillStyle=hover?'rgba(24,21,17,.92)':'rgba(7,8,8,.86)';ctx.fillRect(b.x,b.y,b.width,b.height);
     thinFrame(ctx,b,hover?'rgba(184,147,91,.45)':'rgba(119,112,95,.19)');
@@ -182,14 +182,14 @@
       else{ctx.beginPath();ctx.arc(cx,16,19,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.beginPath();ctx.arc(cx,16,16.5,.15,5.95);ctx.stroke();}
       ink(ctx,value,cx,16,16,active?'#dfd2b9':'#817663','center',600);ctx.restore();
     }
-    // 2026-12-01: 体力 has its own larger seal beside the draw pile. This row keeps 余势 (外家横练) and shows
+    // 体力 has its own larger seal beside the draw pile. This row keeps 余势 (外家横练) and shows
     // 架势 only while there is some.
     let slot=0;
     if(Number.isInteger(p.stars)){ink(ctx,p.starLabel||'余势',0,16,12,'#aa987d','left',600);seal(55,p.stars,p.stars>0,false);slot=122;}
     if(p.block>0){ink(ctx,'架势',slot,16,12,'#aa987d','left',600);seal(slot+(slot?62:55),p.block,true,true);}
     ctx.restore();
   }
-  // 2026-12-01: 体力 as a larger seal beside the draw pile, in the bronze-rimmed socket the belt's medicine uses
+  // 体力 as a larger seal beside the draw pile, in the bronze-rimmed socket the belt's medicine uses
   // (assets/ui/belt-20261128/potion-socket.png). Labelled and aligned like the piles; dim when spent.
   const socketPath='assets/ui/belt-20261128/potion-socket.png';A.getImageEntry(socketPath);
   function energySeal(ctx,b,p) {

@@ -1,7 +1,7 @@
 /* Current-r8 card identity. Presentation only: native types and synergy flags. */
 (() => {
   'use strict';
-  const RULES='kgame-wuxia-0.107.1-r8',root='assets/ui/card-seals-v1/';
+  const root='assets/ui/card-seals-v1/';
   const types={
     attack:{label:'攻击',icon:'hand-fist-fill',fill:'#772e28'},
     skill:{label:'技法',icon:'scroll-fill',fill:'#443a2f'},
@@ -14,7 +14,7 @@
   const ready=Promise.all(paths.map(p=>G.render.assets.getImageEntry(p).image.decode().catch(()=>null)));
   function source(card){let c=card,depth=0;while(c?.sourceCard&&c.sourceCard!==c&&depth++<4)c=c.sourceCard;return c||{};}
   function meta(card){
-    const c=source(card);if((c.referenceRules||card?.referenceRules)!==RULES)return null;
+    const c=source(card);if(!window.KGameRules?.modern(c.referenceRules||card?.referenceRules))return null;
     const kind=String(c.type||card.type||'').toLowerCase(),type=types[kind];
     if(!type)return null;
     const tags=[...(c.referenceSynergyTags||card.referenceSynergyTags||[])];

@@ -9,7 +9,7 @@ G.render.referenceComposition={
       const touch=Math.ceil(44/Math.min(innerWidth/1280,innerHeight/720))+2;
       L.combatDetails={x:pile.x+pile.width+12,y:pile.y,width:Math.max(140,touch*2+10),height:pile.height};
     }
-    // 2026-12-01: the 战况 and 旧物 plaques are retired. 旧物 open from the belt's relics and 战况 from the
+    // The 战况 and 旧物 plaques are retired. 旧物 open from the belt's relics and 战况 from the
     // round plaque; their corner beside the draw pile now holds a larger 体力 seal.
     const d=L.combatDetails;delete L.combatStatus;delete L.combatRelics;
     L.energySeal=window.KGAME_MOBILE?{x:d.x,y:d.y,width:112,height:d.height}:{x:108,y:596,width:84,height:84};

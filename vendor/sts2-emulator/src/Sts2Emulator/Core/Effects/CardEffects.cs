@@ -1698,7 +1698,7 @@ public static class CardEffects
                 // target is whichever enemy the play was aimed at.
                 var aim = FirstEnemy(state);
                 state.AutoPlayTargetIndex = aim is null ? -1 : state.Enemies.IndexOf(aim);
-                state.AutoPlayTargetMemberSerial = WuxiaRules.Active ? aim?.MemberSerial ?? -1 : -1;
+                state.AutoPlayTargetMemberSerial = WuxiaRules.Mechanics ? aim?.MemberSerial ?? -1 : -1;
                 foreach (var shiv in trapped)
                 {
                     // `CardCmd.Upgrade(item)` happens before the play, so an upgraded trap
@@ -2503,7 +2503,7 @@ public static class CardEffects
                 // PotionFactory.CreateRandomPotionInCombat reads
                 // Rng.CombatPotionGeneration, not the combat rng.
                 state.PotionSlots[i] = ReferencePotions.Active ? ReferencePotions.Roll(state, rng) : (state.PotionGenerationRng ?? rng).Next(1, 64);
-                if (WuxiaRules.Active) state.PotionReserve--;
+                if (WuxiaRules.Active && Run.BalanceSimulationProfile.PotionQuota) state.PotionReserve--;
                 break;
             }
         }
@@ -3627,10 +3627,10 @@ public static class CardEffects
         amount = BuffSystem.CapIncomingDamage(amount, state.PlayerBuffs, hostileAttack);
         int absorbed = Math.Min(state.PlayerBlock, amount);
         state.PlayerBlock -= absorbed;
-        int hpLoss = WuxiaRules.Active && !hostileAttack ? amount - absorbed : RelicEffects.ModifyHpLost(state, amount - absorbed);
+        int hpLoss = WuxiaRules.Mechanics && !hostileAttack ? amount - absorbed : RelicEffects.ModifyHpLost(state, amount - absorbed);
         if (hpLoss > 0)
         {
-            int buffer = WuxiaRules.Active && !hostileAttack ? 0 : BuffSystem.Get(state.PlayerBuffs, BuffId.Buffer);
+            int buffer = WuxiaRules.Mechanics && !hostileAttack ? 0 : BuffSystem.Get(state.PlayerBuffs, BuffId.Buffer);
             if (buffer > 0)
             {
                 if (buffer == 1)
@@ -3649,7 +3649,7 @@ public static class CardEffects
             state.PlayerHpLostThisTurn += hpLoss;
             state.TookUnblockedDamage = true;
             // Beating Remnant measures its 20-per-turn cap against what actually landed.
-            if (!WuxiaRules.Active || hostileAttack) state.UnblockedDamageThisTurn += hpLoss;
+            if (!WuxiaRules.Mechanics || hostileAttack) state.UnblockedDamageThisTurn += hpLoss;
             // Hook.AfterDamageReceived does not care who dealt the damage, so a card that
             // hits its own owner arms Centennial Puzzle and Self-Forming Clay too.
             RelicEffects.ApplyAfterUnblockedDamageReceived(state, unblocked: hpLoss);
@@ -4249,7 +4249,7 @@ public static class CardEffects
     {
         // Spans cannot live in an array, so the four pools are added one at a time.
         var pool = new List<int>();
-        if (Run.RunProfile.Current.ReferenceMode) pool.AddRange(CombatGenerationPool(Run.RunProfile.Current.OtherCards, CardType.Attack));
+        if (Run.RunProfile.Current.ReferenceMode && !Run.BalanceSimulationProfile.OriginalCards) pool.AddRange(CombatGenerationPool(Run.RunProfile.Current.OtherCards, CardType.Attack));
         else {
         pool.AddRange(CombatGenerationPool(GeneratedData.CardPools.Silent, CardType.Attack));
         pool.AddRange(CombatGenerationPool(GeneratedData.CardPools.Defect, CardType.Attack));
@@ -4611,12 +4611,12 @@ public static class CardEffects
         }
 
         int cap = BuffSystem.Get(target.Buffs, BuffId.HardToKill);
-        if (!WuxiaRules.Active && cap > 0)
+        if (!WuxiaRules.Mechanics && cap > 0)
         {
             damage = Math.Min(damage, cap);
         }
 
-        if (WuxiaRules.Active) damage = BuffSystem.CapIncomingDamage(damage, target.Buffs);
+        if (WuxiaRules.Mechanics) damage = BuffSystem.CapIncomingDamage(damage, target.Buffs);
         totalDamage = damage;
         // One `DamageReceivedEntry` per hit, which is what Beat Into Shape counts.
         target.PoweredHitsThisTurn++;
@@ -4640,7 +4640,7 @@ public static class CardEffects
         // fully blocked hit into damage, and it does not lower a bigger one.
         hpLoss = RelicEffects.BootDamageFloor(state, hpLoss);
 
-        if (WuxiaRules.Active) hpLoss = WuxiaRules.DefendEnemyAttack(target, hpLoss);
+        if (WuxiaRules.Mechanics) hpLoss = WuxiaRules.DefendEnemyAttack(target, hpLoss);
         else
         {
         int hardened = BuffSystem.Get(target.Buffs, BuffId.HardenedShell);
@@ -5074,7 +5074,7 @@ public static class CardEffects
     public static void LoseHp(CombatState state, int amount)
     {
         int hpBefore = state.PlayerHp;
-        int buffer = WuxiaRules.Active ? 0 : BuffSystem.Get(state.PlayerBuffs, BuffId.Buffer);
+        int buffer = WuxiaRules.Mechanics ? 0 : BuffSystem.Get(state.PlayerBuffs, BuffId.Buffer);
         if (amount > 0 && buffer > 0)
         {
             if (buffer == 1)
@@ -8603,11 +8603,11 @@ public static class CardEffects
         int idx = state.TargetEnemyIndex;
         if (idx >= 0 && idx < state.Enemies.Count && EnemyAI.IsTargetable(state.Enemies[idx]))
         {
-            if (WuxiaRules.Active && state.TargetMemberSerial >= 0 && state.Enemies[idx].MemberSerial != state.TargetMemberSerial) return null;
+            if (WuxiaRules.Mechanics && state.TargetMemberSerial >= 0 && state.Enemies[idx].MemberSerial != state.TargetMemberSerial) return null;
             return state.Enemies[idx];
         }
 
-        if (WuxiaRules.Active && idx >= 0) return null; // An aimed hit never transfers to a new person.
+        if (WuxiaRules.Mechanics && idx >= 0) return null; // An aimed hit never transfers to a new person.
         return state.Enemies.FirstOrDefault(EnemyAI.IsTargetable);
     }
 
@@ -8814,6 +8814,10 @@ public static class CardEffects
         int count = 0;
         for (int i = pile.Count - 1; i >= 0; i--)
         {
+            // Exhaust hooks can draw from this same pile (BR8000033: Joss Paper).
+            // Keep the old traversal unless that draw made the next index invalid.
+            if (i >= pile.Count) i = pile.Count - 1;
+            if (i < 0) break;
             if (GeneratedData.Cards.Get(pile[i].DefId).Type != CardType.Status)
             {
                 continue;
@@ -9428,7 +9432,7 @@ public static class CardEffects
 
     private static void TriggerInfernoAfterPlayerSelfDamage(CombatState state, int unblockedDamage)
     {
-        if (WuxiaRules.Active) return; // Accumulated once by the actual loss hook.
+        if (WuxiaRules.Mechanics) return; // Accumulated once by the actual loss hook.
         int inferno = BuffSystem.Get(state.PlayerBuffs, BuffId.Inferno);
         if (!state.PlayerTurn || unblockedDamage <= 0 || inferno <= 0)
         {
@@ -9576,7 +9580,7 @@ public static class CardEffects
 
         if (WuxiaRules.Active && hostileAttack && state != null) CombatEngine.ReferenceObserver?.Invoke("player-derived-before", state, target);
         int damage = BuffSystem.CapIncomingDamage(Math.Max(0, amount), target.Buffs, hostileAttack);
-        int cap = WuxiaRules.Active ? 0 : BuffSystem.Get(target.Buffs, BuffId.HardToKill);
+        int cap = WuxiaRules.Mechanics ? 0 : BuffSystem.Get(target.Buffs, BuffId.HardToKill);
         if (cap > 0)
         {
             damage = Math.Min(damage, cap);
@@ -9585,8 +9589,8 @@ public static class CardEffects
         int absorbed = unblockable ? 0 : Math.Min(target.Block, damage);
         target.Block -= absorbed;
         int hpLoss = damage - absorbed;
-        if (WuxiaRules.Active && hostileAttack) hpLoss = WuxiaRules.DefendEnemyAttack(target, hpLoss);
-        else if (!WuxiaRules.Active && BuffSystem.Get(target.Buffs, BuffId.Slippery) > 0 && hpLoss > 0)
+        if (WuxiaRules.Mechanics && hostileAttack) hpLoss = WuxiaRules.DefendEnemyAttack(target, hpLoss);
+        else if (!WuxiaRules.Mechanics && BuffSystem.Get(target.Buffs, BuffId.Slippery) > 0 && hpLoss > 0)
         {
             hpLoss = 1;
             BuffSystem.Apply(target.Buffs, BuffId.Slippery, -1);

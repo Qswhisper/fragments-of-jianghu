@@ -1054,6 +1054,7 @@ public static class RelicEffects
             {
                 // DamageVar(9m, ValueProp.Unpowered) — Strength does not raise it.
                 CardEffects.DealUnpoweredDamageToAll(state, 9);
+                CombatEngine.ObserveBalanceTurnDeaths(state, "relic:FestivePopper");
             }
         }
 
@@ -1159,6 +1160,7 @@ public static class RelicEffects
         if (HasRelic(state, MrStruggles))
         {
             CardEffects.DealUnpoweredDamageToAll(state, turnNumber);
+            CombatEngine.ObserveBalanceTurnDeaths(state, "relic:157:MrStruggles");
         }
 
         if (CountTowards(state, Pendulum, period: 3))

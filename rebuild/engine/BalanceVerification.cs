@@ -16,7 +16,7 @@ internal static class BalanceVerification
         foreach (var seed in new[] { "BALDET0001", "BALDET0002", "BALDET0003" })
         {
             using var profile = RunProfile.Use(RunProfile.For(character, 8));
-            var session = new KGame.Runtime.Session(character, seed, WuxiaRules.Version);
+            var session = new KGame.Runtime.Session(character, seed, WuxiaRules.NinthVersion);
             session.Engine.Reset(seed);
             var rows = new List<object>();
             for (int step = 0; step < 300; step++)
@@ -26,7 +26,7 @@ internal static class BalanceVerification
                 var clone = session.Engine.Clone().State;
                 object Streams(object owner) => owner.GetType().GetProperties().Where(p => p.PropertyType == typeof(GameRng))
                     .Select(p => { var r = (GameRng)p.GetValue(owner)!; return new { name = p.Name, r.RawSeed, r.CallCount, next = r.NextInt() }; }).ToArray();
-                var save = new { schema = 1, rules = WuxiaRules.Version, character, seed, actions = session.Actions.ToArray() };
+                var save = new { schema = 1, rules = WuxiaRules.NinthVersion, character, seed, actions = session.Actions.ToArray() };
                 rows.Add(new { view, save, rng = Streams(clone.Rng), playerRng = Streams(clone.PlayerRng) });
                 if (session.Engine.State.Phase == RunPhase.Complete) break;
                 var mask = new int[RunConstants.MaxActions]; session.Engine.WriteActionMask(mask);

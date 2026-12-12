@@ -513,7 +513,7 @@ public static class RunConstants
     /// Only the DRAW matters — the chosen character brands a relic the emulator does not
     /// model — but skipping it would shift every pool pick after it.
     /// </summary>
-    public static int OtherCharacterCount => RunProfile.Current.ReferenceMode ? RunProfile.Current.OtherProfessionCount : 4;
+    public static int OtherCharacterCount => RunProfile.Current.ReferenceMode && !BalanceSimulationProfile.OriginalCards ? RunProfile.Current.OtherProfessionCount : 4;
 
     /// <summary>
     /// The characters Orobas may brand a Sea Glass with, in the order it draws over them:
@@ -522,7 +522,7 @@ public static class RunConstants
     /// that is these four, in this order.
     /// </summary>
     public static ReadOnlySpan<int> OtherCharacterPoolFor(int index) =>
-        RunProfile.Current.ReferenceMode ? RunProfile.Current.AdaptationRevision>=7 ? RunProfile.Current.OtherPool(index) : RunProfile.Current.OtherCards : index switch
+        RunProfile.Current.ReferenceMode && !BalanceSimulationProfile.OriginalCards ? RunProfile.Current.AdaptationRevision>=7 ? RunProfile.Current.OtherPool(index) : RunProfile.Current.OtherCards : index switch
         {
             0 => GeneratedData.CardPools.Silent,
             1 => GeneratedData.CardPools.Regent,

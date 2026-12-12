@@ -14,5 +14,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Sts2Emulator\Sts2Emulator.csproj" />
+    <ProjectReference Include="..\..\..\..\rebuild\runtime\KGame.Runtime.csproj" />
   </ItemGroup>
 </Project>

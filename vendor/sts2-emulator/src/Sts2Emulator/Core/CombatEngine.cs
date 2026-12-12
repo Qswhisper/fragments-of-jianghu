@@ -92,7 +92,7 @@ public static partial class CombatEngine
         state.AutoPlayTargetIndex = -1;
         state.AutoPlayTargetMemberSerial = -1;
 
-        if (WuxiaRules.Active && result.Terminal) state.InfernoReserve.Clear();
+        if (WuxiaRules.Mechanics && result.Terminal) state.InfernoReserve.Clear();
         ReferenceObserver?.Invoke("end",state,null);
         return result;
     }
@@ -1041,7 +1041,7 @@ public static partial class CombatEngine
         if (!extraTurn)
         {
             // ── Enemy turns ───────────────────────────────────────────────────────
-            if (WuxiaRules.Active) state.InfernoReserve.Clear();
+            if (WuxiaRules.Mechanics) state.InfernoReserve.Clear();
         state.PlayerTurn = false;
 
             // SkittishPower.AfterSideTurnEnd fires for the side that is NOT its owner's, so
@@ -1325,6 +1325,7 @@ public static partial class CombatEngine
         }
 
         // ── Start of next player turn ─────────────────────────────────────────
+        BeginBalanceTurnDeaths(state);
         state.Turn++;
         Effects.RelicEffects.TickPaelsLegionCooldown(state);
         // `PollinousCore.BeforeSideTurnStart` bumps its counter; the hand draw below reads
@@ -1451,6 +1452,7 @@ public static partial class CombatEngine
         }
 
         Effects.RelicEffects.ApplyStartOfPlayerTurnShared(state, state.Turn + 1, rng);
+        ObserveBalanceTurnDeaths(state, "relic:151:MercuryHourglass");
         Effects.RelicEffects.ApplyStartOfPlayerTurnRares(state, state.Turn + 1, rng);
         Effects.RelicEffects.RefreshBeltBuckle(state);
 
@@ -1505,6 +1507,7 @@ public static partial class CombatEngine
         }
 
         Effects.RelicEffects.ApplyStartOfPlayerTurn(state, rng);
+        ObserveBalanceTurnDeaths(state, "relic:157:MrStruggles");
 
         int loop = BuffSystem.Get(state.PlayerBuffs, BuffId.Loop);
         for (int i = 0; i < loop; i++)
@@ -1512,6 +1515,7 @@ public static partial class CombatEngine
             Effects.CardEffects.TriggerOrbPassive(state, 0, rng);
         }
 
+        ObserveBalanceTurnDeaths(state, "status:Loop");
         int prepTime = BuffSystem.Get(state.PlayerBuffs, BuffId.PrepTimePower);
         if (prepTime > 0)
         {
@@ -1562,6 +1566,7 @@ public static partial class CombatEngine
             BuffSystem.Apply(state.PlayerBuffs, BuffId.RollingBoulderPower, 5);
         }
 
+        ObserveBalanceTurnDeaths(state, "status:RollingBoulderPower");
         int crimsonDmg = BuffSystem.Get(state.PlayerBuffs, BuffId.CrimsonMantleSelfDamage);
         if (crimsonDmg > 0)
         {
@@ -1885,8 +1890,20 @@ public static partial class CombatEngine
 
         // `Bombardment.AfterAutoPrePlayPhaseEnteredEarly` -- EARLY, so ahead of Mayhem's
         // hook, which is the plain `AfterAutoPrePlayPhaseEntered`.
+        ObserveBalanceTurnDeaths(state, "turn-start:draw-and-powers");
         AutoPlayBombardmentsFromExhaust(state, rng);
         AutoPlayMayhemCards(state, rng);
+
+        // Settle pending turn-start deaths with the same hooks used by card kills.
+        FinishBalanceTurnDeaths(state, rng);
+        foreach (var enemy in state.Enemies)
+        {
+            // Laboratory-only replay of the 1.6.5 narrow behavior.
+            if (!Run.BalanceSimulationProfile.BroadTurnDeaths && enemy.DefId == KE.TestSubject && enemy.Hp <= 0
+                && BuffSystem.Get(enemy.Buffs, BuffId.Adaptable) > 0
+                && BuffSystem.Get(enemy.Buffs, BuffId.Reviving) <= 0)
+                TryRespawnTestSubject(enemy);
+        }
 
         // Enemies choose their next intent.
         EnemyAI.ChooseIntents(state.Enemies, state.Turn, rng, state.AiRng, state.AscensionLevel);
@@ -3061,6 +3078,7 @@ public static partial class CombatEngine
                 continue;
             }
 
+            turnDeathAudit?.Handled.Add(state.Enemies[i]);
             // GremlinHorn.AfterDeath: EnergyVar(1) and CardsVar(1) for any creature that
             // dies on the other side. It checks only the SIDE -- not the
             // wasRemovalPrevented flag it is handed -- so it pays out even for a death
@@ -4701,7 +4719,7 @@ public static partial class CombatEngine
 
     private static void FinishWuxiaAttack(CombatState state, CardDef def, Random rng)
     {
-        if (!WuxiaRules.Active || def.Type != CardType.Attack) return;
+        if (!WuxiaRules.Mechanics || def.Type != CardType.Attack) return;
         int[] packets = state.InfernoReserve.ToArray();
         state.InfernoReserve.Clear(); // Atomic snapshot: secondary losses cannot recurse.
         if (state.PlayerHp <= 0 || NoPrimaryEnemyLeft(state)) return;

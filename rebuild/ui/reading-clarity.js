@@ -53,27 +53,46 @@
       body.append(section);
     }
   }
-  function prepared(body,queue,legacy,plain){
+  function prepared(body,queue,legacy){
     setup(body);
-    const copy=words.prepared;
-    body.append(paragraph(copy.summary,'reading-lead'),paragraph('已布置 '+queue.queue.length+' / '+queue.capacity+' 路 · 熟练 '+queue.focus,'reading-current'));
-    const basics=el('details',null,'reading-basics');basics.append(el('summary','招路怎么使用：布置、自动发动、激发'));
-    for(const section of copy.sections)basics.append(block(section));body.append(basics);
+    const copy=words.prepared,used=queue.queue.length;
+    const top=el('div',null,'route-tally'),slots=el('div',null,'route-slots');
+    top.append(el('span','已布置 '+used+' / '+queue.capacity+' 路'),slots);
+    const focus=el('details',null,'route-focus');
+    focus.append(el('summary','熟练 '+(queue.focus>0?'+':'')+queue.focus),paragraph(copy.focus));
+    for(const section of copy.exceptions)focus.append(block(section));
     const grid=el('div',null,'prepared-list');
+    const head=el('div',null,'route-labels');
+    head.append(el('span','入列次序'),el('span','每回合自动发动'),el('span','激发后移出'));
+    const describe=(text,n)=>{
+      const line=el('p'),[left,right]=text.split('{value}');
+      line.append(document.createTextNode(left),el('b',String(n)),document.createTextNode(right||''));
+      return line;
+    };
     for(let i=0;i<queue.capacity;i++){
-      const orb=queue.queue[i],part=el('section',null,'prepared-detail');part.dataset.order=String(i+1);
-      part.append(rich(el('h3'),(i+1)+' · '+(orb?legacy.orbs[orb.type].name:legacy.emptyLabel)+(orb&&i===0?' · 先入':orb&&i===queue.queue.length-1?' · 后入':'')));
-      if(orb){
-        const wording=copy.orbs[orb.type],p=String(orb.passive),e=String(orb.evoke);
-        part.dataset.passive=p;part.dataset.evoke=e;
-        part.append(paragraph(wording.timing+'自动发动','reading-trigger'),paragraph(wording.passiveText.replaceAll('{value}',p)));
-        part.append(paragraph('激发 '+e+' · 用后移出','reading-trigger'),paragraph(wording.evokeText.replaceAll('{value}',e)));
-      }else part.append(el('p','这里还没有招路。','reading-empty'));
-      grid.append(part);
+      const orb=queue.queue[i],socket=el('span',null,'route-socket');
+      if(orb)socket.classList.add('filled');
+      else{socket.classList.add('prepared-detail');socket.title=legacy.emptyLabel;socket.dataset.order=String(i+1);}
+      slots.append(socket);
+      if(!orb)continue;
+      const part=el('section',null,'prepared-detail route-row'),wording=copy.orbs[orb.type];
+      part.dataset.order=String(i+1);part.dataset.passive=String(orb.passive);part.dataset.evoke=String(orb.evoke);
+      const name=el('h3'),img=el('img');img.alt='';img.src='assets/ui/prepared-20261214/'+orb.type+'.webp';
+      name.append(img,el('span',legacy.orbs[orb.type].name));
+      if(!i)name.append(el('small','先入'));
+      const auto=el('div',null,'route-auto'),evoke=el('div',null,'route-evoke');
+      const passive=orb.type==='Dark'?'蓄伤增加 {value} 点':wording.passiveText;
+      auto.append(el('small',wording.timing==='回合开始'?'回初':'回末'),describe(passive,orb.passive));
+      evoke.append(describe(wording.evokeText,orb.evoke));
+      part.append(name,auto,evoke);grid.append(part);
     }
-    body.append(grid);
-    const focus=el('details',null,'reading-basics');focus.append(el('summary','熟练如何改变招路数值'),paragraph(copy.focus));
-    for(const section of copy.exceptions)focus.append(block(section));body.append(focus);
+    body.append(top,focus);
+    if(used)body.append(head,grid);
+    else body.append(el('p',queue.capacity?'尚未布招，先入的一路会排在最前。':'暂无可用的招路位置。','route-empty'));
+    const basics=el('details',null,'route-explain');
+    basics.append(el('summary','布置、自动发动与激发'));
+    for(const section of copy.sections)basics.append(block(section));
+    body.append(basics);
   }
   window.KGameReadingClarity={configure,active:rules=>!!window.KGameRules?.modern(rules),ranges,rich,item,definitions,resource,prepared,getCopy:()=>structuredClone(words),palette};
 })();

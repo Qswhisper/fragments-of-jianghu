@@ -318,7 +318,8 @@ public static class CombatFactory
         int nicheSkipCount = 0,
         Random? aiRng = null,
         int completedCombatRoomsBeforeCurrent = -1,
-        IReadOnlyList<RelicInstance>? runRelics = null
+        IReadOnlyList<RelicInstance>? runRelics = null,
+        bool? eliteRoom = null
     )
     {
         if (DefectContent.Enabled)
@@ -330,6 +331,8 @@ public static class CombatFactory
         state.PotionReserve = -1;
         state.InfernoReserve.Clear();
         state.GoopyGrowth.Clear();
+        state.EscapedWithCards = null;
+        state.GeneticAlgorithmGrowth = null;
         state.PlayerMaxHp = Math.Max(1, playerMaxHp);
         state.PlayerHp = Math.Clamp(playerHp, 0, state.PlayerMaxHp);
         state.PlayerGold = Math.Max(0, playerGold);
@@ -354,8 +357,9 @@ public static class CombatFactory
         state.StatusCardsDrawnThisTurn = 0;
         state.ResolvingDefendCard = false;
         state.PlayedCardCostForCombat = int.MinValue;
-        state.PotionSlots = new int[RunConstants.PotionSlotCapacity];
-        for (int i = 0; i < Math.Min(state.PotionSlots.Length, potionIds.Length); i++)
+        state.PotionSlots = new int[RunConstants.PotionStorageSize(state.MaxPotionSlots)];
+        int slots = WuxiaRules.Revision13 ? state.UsablePotionSlotCount : state.PotionSlots.Length;
+        for (int i = 0; i < Math.Min(slots, potionIds.Length); i++)
         {
             state.PotionSlots[i] = potionIds[i];
         }
@@ -394,7 +398,9 @@ public static class CombatFactory
             ? (ActOneEncounter)encounterId.Value
             : SelectFirstCombatEncounter(rng);
         state.EncounterId = (int)encounter;
-        state.IsEliteCombat = IsEliteEncounter(encounter);
+        // Later acts reuse the same room mechanics. The run knows the room
+        // before opening relics fire. Standalone fights retain encounter lookup.
+        state.IsEliteCombat = eliteRoom ?? IsEliteEncounter(encounter);
         // Use state.NicheHpRng (set by caller) as the dedicated HP RNG matching
         // RunState.Rng.Niche.  Null falls back to the main combat rng.
         _currentAscension = state.AscensionLevel;
@@ -439,7 +445,7 @@ public static class CombatFactory
             5 + RelicEffects.ExtraOpeningHandDraw(state)
         );
 
-        for (int i = 0; i < handDraw && state.DrawPile.Count > 0; i++)
+        for (int i = 0; i < handDraw && state.DrawPile.Count > 0 && !state.AtHardHandLimit; i++)
         {
             // Through the same rolls the ordinary draw path uses: the opening hand IS a
             // draw, so a Slither-enchanted card in it costs what the stream says rather
@@ -491,10 +497,22 @@ public static class CombatFactory
 
         QueueCombatStartAutoPlays(state);
         RelicEffects.ApplyAfterPlayerHpChanged(state);
+
+        // Later opening relics may have filled the last slot after Toolbox rolled.
+        // Its choice can no longer deliver a card, but the mulligan still can.
+        if (state.AtHardHandLimit && state.PendingSelection?.Kind == CardSelectionKind.GeneratedCardToHand)
+        {
+            state.PendingSelection = null;
+            if (state.GamblingChipOwed)
+            {
+                state.GamblingChipOwed = false;
+                CombatEngine.OpenGamblingChipScreenForCombatStart(state);
+            }
+        }
     }
 
     /// <summary>The game's <c>CardPile.MaxCardsInHand</c>.</summary>
-    private const int MaxCardsInHand = 10;
+    private const int MaxCardsInHand = CardEffects.MaxCardsInHand;
 
     /// <summary>
     /// Port of the game's turn-1 draw-pile reorder (decompiled
@@ -1451,14 +1469,37 @@ public static class CombatFactory
                 DecimillipedeIntent(moveIndex),
                 moveIndex
             );
-            MakeDecimillipedeHpEvenAndUnique(enemy, enemies);
+            if (!WuxiaRules.Revision14) MakeDecimillipedeHpEvenAndUnique(enemy, enemies);
             // AfterAddedToRoom applies ReattachPower at 25 to every segment: a dead
             // segment spends a turn as DEAD_MOVE and then heals back, and the fight is
             // only won by emptying all three inside one window.
             BuffSystem.Apply(enemy.Buffs, BuffId.Reattach, RunConstants.DecimillipedeReattachHeal);
             enemies.Add(enemy);
         }
+        if (WuxiaRules.Revision14)
+            FitDecimillipedeHp(enemies, _currentAscension);
         return enemies;
+    }
+
+    // Keep legal rolls in their original slots. Only odd or duplicate values
+    // need a vacant even number. Never draw again or cross the difficulty band.
+    internal static void FitDecimillipedeHp(List<EnemyState> enemies, int ascension)
+    {
+        var band = GeneratedData.Enemies.Get(KE.DecimillipedeSegment).HpBand(ascension);
+        int first = (band.Min + 1) & ~1, last = band.Max & ~1;
+        var free = Enumerable.Range(0, (last - first) / 2 + 1).Select(n => first + n * 2).ToList();
+        var adjust = new List<EnemyState>();
+        foreach (var enemy in enemies)
+        {
+            if (free.Remove(enemy.MaxHp)) enemy.Hp = enemy.MaxHp;
+            else adjust.Add(enemy);
+        }
+        foreach (var enemy in adjust)
+        {
+            int n = free.OrderBy(value => Math.Abs(value - enemy.MaxHp)).ThenByDescending(value => value).First();
+            enemy.MaxHp = enemy.Hp = n;
+            free.Remove(n);
+        }
     }
 
     /// <summary>
@@ -2127,8 +2168,7 @@ public static class CombatFactory
     private static EnemyState CreateSkulkingColony(Random rng)
     {
         var enemy = CreateEnemy(KE.SkulkingColony, rng, new Intent(IntentType.Attack, 16));
-        enemy.Hp = 80;
-        enemy.MaxHp = 80;
+        if (!WuxiaRules.Revision14) enemy.Hp = enemy.MaxHp = 80;
         BuffSystem.Apply(enemy.Buffs, BuffId.HardenedShell, 20);
         return enemy;
     }

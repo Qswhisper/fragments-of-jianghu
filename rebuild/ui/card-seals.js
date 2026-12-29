@@ -11,7 +11,8 @@
     quest:{label:'任务',icon:'flag-fill',fill:'#47412d'}
   };
   const paths=Object.values(types).map(t=>root+t.icon+'.svg');
-  const ready=Promise.all(paths.map(p=>G.render.assets.getImageEntry(p).image.decode().catch(()=>null)));
+  let pending;
+  function prepare(){return pending??=Promise.all(paths.map(p=>G.render.assets.getImageEntry(p).image.decode().catch(()=>null)));}
   function source(card){let c=card,depth=0;while(c?.sourceCard&&c.sourceCard!==c&&depth++<4)c=c.sourceCard;return c||{};}
   function meta(card){
     const c=source(card);if(!window.KGameRules?.modern(c.referenceRules||card?.referenceRules))return null;
@@ -46,5 +47,5 @@
     ctx.strokeStyle='rgba(62,43,24,.48)';ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(b.x+4,mid);ctx.lineTo(left-4,mid);ctx.moveTo(left+width+4,mid);ctx.lineTo(b.x+b.width-4,mid);ctx.stroke();
     G.render.ui.drawLabel(ctx,value,b.x+b.width/2,mid,{size:10.5,color:'#302319',align:'center',weight:'700',shadow:false,fontFamily:'"KGame Song",serif'});ctx.restore();
   }
-  window.KGameCardSeals={meta,seal,tags,ready,paths,types};
+  window.KGameCardSeals={meta,seal,tags,get ready(){return prepare();},paths,types};
 })();

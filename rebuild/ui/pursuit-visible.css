@@ -4,11 +4,14 @@
 
 
 .pursuit-slip{position:absolute;z-index:3;pointer-events:none;container-type:size;background:url('../../assets/ui/combat_card_torn_rice_paper_gpt4ovip_transparent_01.png') center/100% 100% no-repeat;filter:drop-shadow(0 .3cqw .7cqw #0009);transform:rotate(2deg);color:#2b1d11;font-family:'KGame Song','Noto Serif SC',serif;animation:pursuit-slip-in .24s ease-out both}
-.pursuit-slip-text{position:absolute;inset:17% 15% 13% 15%;writing-mode:vertical-rl;font-size:8.6cqw;line-height:1.7;letter-spacing:.06em}
+/* Leave two complete columns for a station number, the order and its headcount. */
+.pursuit-slip-text{position:absolute;inset:16% 15% 14%;writing-mode:vertical-rl;font-size:min(8.3cqw,5cqh);line-height:1.65;letter-spacing:.05em}
 .pursuit-slip-title{display:block;margin-left:3cqw;font:400 12cqw/1 'KGame Ink','KGame Song',serif;letter-spacing:.2em;color:#24160c}
-.pursuit-slip-sign{display:block;margin-right:3cqw;text-align:end;font-size:8cqw;color:#3a2716}
-.pursuit-slip-seal,.pursuit-slip-cut{position:absolute;display:grid;place-items:center;background:url('../../assets/ui/combat_card_red_stamp_gpt4ovip_transparent_02_cropped.png') center/contain no-repeat;color:#f4e5d3;font-family:'KGame Ink','KGame Song',serif;line-height:1;mix-blend-mode:multiply}
-.pursuit-slip-seal{left:9%;top:7%;width:26%;height:14%;font-size:13cqw;transform:rotate(-7deg)}
-.pursuit-slip-cut{left:3%;top:4%;width:36%;height:20%;font-size:19cqw;transform:rotate(14deg);filter:grayscale(1) brightness(.32) contrast(1.4);opacity:.86}
+.pursuit-slip-sign{display:block;margin-right:3cqw;padding-bottom:4cqw;text-align:end;font-size:8cqw;color:#3a2716}
+.pursuit-slip-seal,.pursuit-slip-cut{position:absolute;display:grid;place-items:center;color:#f4e5d3;font-family:'KGame Ink','KGame Song',serif;line-height:1;text-shadow:0 1px 2px #411e11}
+.pursuit-slip-seal::before,.pursuit-slip-cut::before{content:"";position:absolute;inset:0;z-index:-1;background:url('../../assets/ui/combat_card_red_stamp_gpt4ovip_transparent_02_cropped.png') center/contain no-repeat;filter:brightness(.66)}
+.pursuit-slip-seal{left:12%;top:11%;width:22%;height:14%;font-size:13cqw;transform:rotate(-7deg)}
+.pursuit-slip-cut{left:10%;top:10%;width:26%;height:16%;font-size:16cqw;transform:rotate(14deg)}
+.pursuit-slip-cut::before{filter:grayscale(1) brightness(.54) contrast(1.1)}
 @keyframes pursuit-slip-in{from{opacity:0;translate:0 -.5cqw}to{opacity:1;translate:0 0}}
 @media (prefers-reduced-motion:reduce){.pursuit-slip{animation:none}}

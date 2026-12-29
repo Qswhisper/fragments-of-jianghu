@@ -2,7 +2,7 @@
 window.KGAME_ART_REVISION = {
   "rewardPlaces": {
     "act4-gate": "assets/journey/art-refresh-20261013/reward-act4-gate.png",
-    "act1-street": "assets/journey/art-refresh-20261013/reward-act1-street.png",
+    "act1-street": "assets/journey/street-film-20261214/spoils.webp",
     "act1-gate": "assets/journey/art-refresh-20261013/reward-act1-gate.png",
     "act2-street": "assets/journey/art-refresh-20261013/reward-act2-street.png",
     "act2-gate": "assets/journey/art-refresh-20261013/reward-act2-gate.png",

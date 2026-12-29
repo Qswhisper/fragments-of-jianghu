@@ -247,13 +247,13 @@ G.scenes = G.scenes || {};
       leaveButton: { x: 1044, y: 625, width: 176, height: 54, rotation: 0 },
       footer: { x: 344, y: 454, width: 592, height: 38 },
       removeFooter: { x: 348, y: 616, width: 520, height: 60 },
-      removePrev: { x: 104, y: window.KGAME_MOBILE?644:618, width: 150, height: window.KGAME_MOBILE?70:44 },
-      removeNext: { x: 756, y: window.KGAME_MOBILE?644:618, width: 150, height: window.KGAME_MOBILE?70:44 },
-      browsePrev: {x:64,y:635,width:166,height:70},
-      browseNext: {x:672,y:635,width:166,height:70},
+      removePrev: { x: 104, y: window.KGAME_MOBILE?644:642, width: 150, height: window.KGAME_MOBILE?70:56 },
+      removeNext: { x: 756, y: window.KGAME_MOBILE?644:642, width: 150, height: window.KGAME_MOBILE?70:56 },
+      browsePrev: {x:window.KGAME_PRODUCT_MODE&&!window.KGAME_MOBILE?166:64,y:window.KGAME_MOBILE?635:650,width:166,height:window.KGAME_MOBILE?70:56},
+      browseNext: {x:window.KGAME_PRODUCT_MODE&&!window.KGAME_MOBILE?568:672,y:window.KGAME_MOBILE?635:650,width:166,height:window.KGAME_MOBILE?70:56},
       removeConfirm: { x: 896, y: 538, width: 230, height: 52 },
       removeCancel: { x: 652, y: 538, width: 208, height: 52 },
-      backButton: { x: 928, y: window.KGAME_MOBILE?644:608, width: 220, height: 68, rotation: -0.018 }
+      backButton: { x: 928, y: window.KGAME_MOBILE?644:636, width: 220, height: 68, rotation: -0.018 }
     };
   }
 
@@ -291,8 +291,12 @@ G.scenes = G.scenes || {};
  
       return [0,1,2,3,4].map(function(i){var slot=i-page*3,hidden=slot<0||slot>2;return {x:hidden?-10000:79+slot*264,y:246+[0,6,-2][Math.max(0,Math.min(2,slot))],width:220,height:327,rotation:hidden?0:[-.016,.012,-.01][slot],hidden: hidden,priceOffsetY:6,priceWidth:220,priceHeight:34};});
     }
+    if (G.render.journeyRedesign && window.KGameSceneAdapter) return [0,1,2,3].map(function (i) {
+      return {x:64+i*190,y:[311,318,311,319][i],width:174,height:268,rotation:[-.032,.018,-.014,.025][i],scale:1,priceOffsetY:8,priceWidth:174,priceHeight:34};
+    });
+    // The classic counter has no desktop pager.
     if (G.render.journeyRedesign) return [0,1,2,3,4].map(function (i) {
-      return {x:64+i*166,y:[316,340,322,345,326][i],width:146,height:224,rotation:[-.045,.025,-.015,.04,-.03][i],scale:1,priceOffsetY:8,priceWidth:146,priceHeight:38};
+      return {x:64+i*166,y:[316,340,322,345,326][i],width:146,height:224,rotation:[-.045,.025,-.015,.04,-.03][i],scale:1,priceOffsetY:8,priceWidth:146,priceHeight:34};
     });
     return [0,1,2,3,4].map(function (index) {
       return { x: 74 + index * 224, y: 151, width: 168, height: 232, rotation: 0, scale: 1, priceOffsetY: 6, priceWidth: 168, priceHeight: 36 };
@@ -320,23 +324,18 @@ G.scenes = G.scenes || {};
     };
   }
 
-  function getBrowseCardHitOrder() {
-    return [0, 1, 2, 3, 4];
-  }
-
   function findBrowseCardHit(point, layout) {
     var cardBoxes = getBrowseCardBoxes(layout);
-    var hitOrder = getBrowseCardHitOrder();
     var i = 0;
     var cardBox = null;
     var priceBox = null;
 
-    for (i = 0; i < hitOrder.length; i += 1) {
-      cardBox = cardBoxes[hitOrder[i]];
+    for (i = 0; i < cardBoxes.length; i += 1) {
+      cardBox = cardBoxes[i];
       if (cardBox.hidden) continue;
       priceBox = getBrowseCardPriceBox(cardBox);
       if (isInsideRotatedRect(point, cardBox) || isInsideRotatedRect(point, priceBox)) {
-        return hitOrder[i];
+        return i;
       }
     }
 
@@ -356,17 +355,15 @@ G.scenes = G.scenes || {};
     return -1;
   }
 
-  // 【彻底重写】让撤去纸片更加混乱、物理、不规则地散布
-  function getRemovePageSize() { return G.render.journeyRedesign ? (window.KGAME_MOBILE ? 3 : 5) : 16; }
+  function getRemovePageSize() { return G.render.journeyRedesign ? (window.KGAME_MOBILE ? 3 : 4) : 16; }
 
   function getRemoveCardBoxes(deckEntries, layout, page) {
     var pageSize = getRemovePageSize();
     var currentPage = Math.max(0, Math.min(Math.ceil(deckEntries.length / pageSize) - 1, Number(page) || 0));
     var visible = deckEntries.slice(currentPage * pageSize, (currentPage + 1) * pageSize);
-    var columns = Math.min(4, Math.max(1, deckEntries.length));
     return visible.map(function (entry, index) {
-      if (G.render.journeyRedesign && window.KGAME_MOBILE) return {index:entry.index,x:104+index*260,y:238+[0,8,-3][index],width:234,height:348,rotation:[-.016,.012,-.01][index]};
-      if (G.render.journeyRedesign) return {index:entry.index,x:104+index*165,y:295+[0,15,-5,12,0][index],width:146,height:224,rotation:[-.035,.02,0,-.02,.035][index]};
+      if (G.render.journeyRedesign && window.KGAME_MOBILE) return {index:entry.index,x:104+index*260,y:230+[0,6,-3][index],width:234,height:348,rotation:[-.016,.012,-.01][index]};
+      if (G.render.journeyRedesign) return {index:entry.index,x:85+index*211,y:270+[0,6,-2,4][index],width:194,height:296,rotation:[-.021,.015,0,-.018][index]};
       return { index: entry.index, x: 82 + index % 8 * 139, y: 156 + Math.floor(index / 8) * 205, width: 112, height: 166, rotation: 0 };
     });
   }

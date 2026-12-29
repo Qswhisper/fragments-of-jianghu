@@ -60,6 +60,7 @@ public class Pack18Tests(ITestOutputHelper output)
     }
     [Theory]
     [InlineData("kgame-wuxia-0.107.1-r8")] [InlineData("kgame-wuxia-0.107.1-r9")]
+    [InlineData(WuxiaRules.TenthVersion)] [InlineData(WuxiaRules.Version)]
     public void ApiRetainsRulesOnSaveReplay(string rules)
     {
         var api=new KGame.Runtime.RunApi();
@@ -69,6 +70,6 @@ public class Pack18Tests(ITestOutputHelper output)
         var again=api.Handle("POST","run",request);Assert.Equal(200,again.Status);
         var x=System.Text.Json.Nodes.JsonNode.Parse(first.Json)!.AsObject();var y=System.Text.Json.Nodes.JsonNode.Parse(again.Json)!.AsObject();
         x.Remove("id");y.Remove("id");Assert.Equal(x.ToJsonString(),y.ToJsonString());
-        Assert.Equal(400,api.Handle("POST","run",request.Replace(rules,"kgame-wuxia-0.107.1-r11")).Status);
+        Assert.Equal(400,api.Handle("POST","run",request.Replace(rules,$"kgame-wuxia-0.107.1-r{WuxiaRules.Revision(WuxiaRules.Version)+1}")).Status);
     }
 }

@@ -50,6 +50,8 @@
  .story-stage-heading{left:54%;right:3.5%;top:6%}.story-stage-heading h1{font-size:26px;margin-top:4px}.story-stage-act{font-size:11px}.story-stage-status{left:54%;top:23%;font-size:12px}
  .story-stage-content{left:54%;right:3.5%;top:30%;bottom:3%}.story-stage.passage .story-stage-content{top:28%;bottom:4%}
  .story-stage-prose{font-size:17px;line-height:1.65}.story-stage-effects{font-size:16px;line-height:1.6}
+ /* Keep the fourth line of a reunion offer above the 44px confirmation row. */
+ .story-stage[data-story-event^="echo_"].has-selection .story-stage-effects p{line-height:1.6}
  .story-stage-content footer{margin-top:9px;min-height:44px;gap:10px}#reference-story-stage button{min-height:44px;font-size:17px;padding:5px 2px}
  #reference-story-stage .story-stage-forward,#reference-story-stage .story-stage-confirm{min-height:44px;padding:5px 3px}
  #reference-story-stage .story-stage-back{font-size:13px}.story-stage-page{font-size:11px}
@@ -211,3 +213,44 @@
 body:has(#journey-dialog[data-panel="runReport"][open]) #reference-story-stage>:not(.story-stage-art):not(.story-stage-shade){visibility:hidden}
 /* A scrolled reading box fades along its top edge instead of cutting a line's glyphs there. */
 .story-stage-prose.story-stage-scrolled{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 1.15em);mask-image:linear-gradient(180deg,transparent 0,#000 1.15em)}
+.story-stage-memory{margin:0 0 .75em;padding:.25em 0 .55em;border-bottom:1px solid #ccb28952;color:#ddc49a;font:600 clamp(15px,1.42cqw,21px)/1.55 'KGame Song',serif;max-height:27%;overflow:auto;scrollbar-width:thin}
+.story-stage-decision:has(.story-stage-memory) .story-stage-options{gap:clamp(5px,1.4cqh,14px)}
+.story-memory-brief {display:none}
+/* At 320px high the previous encounter, three study choices and the
+   voluntary exit cannot share one column of 44px targets. Keep 离开
+   beside 重读此事. It remains a choice with a separate confirmation. */
+@container (max-height: 420px) {
+  .story-memory-brief {display:inline}
+  .story-memory-full {display:none}
+  .story-stage-memory {
+    margin-bottom:4px;
+    padding:0 0 3px;
+    line-height:1.3;
+  }
+  .story-stage-decision:has(.story-stage-memory) .story-stage-options {
+    gap:3px;
+    padding-block:0;
+  }
+  .story-stage-decision:has(.story-stage-memory) footer {margin-top:auto}
+  #reference-story-stage .story-stage-decision:has(.story-stage-memory) .story-stage-option {
+    padding-block:4px;
+    min-height:44px;
+  }
+  #reference-story-stage .story-stage-decision:has(.story-stage-memory) [data-reference-action="event-3"] {
+    position:absolute;
+    bottom:0;
+    right:0;
+    z-index:1;
+    min-width:76px;
+    padding:4px 8px;
+    border-left:0;
+    text-align:right;
+  }
+  /* The fire scene keeps its chosen row and its return button. Give the
+     cost and the card preview the space occupied by the other two rows. */
+  .story-stage.fire-decision-scene .fire-panel:not(.fire-reading) {top:32%}
+  .story-stage.fire-decision-scene .fire-options {max-height:calc(100% - 50px)}
+  #reference-story-stage.fire-decision-scene.has-selection .fire-options .story-stage-option[aria-pressed=false] {
+    display:none;
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "manifests": [
+    "art/audio-elevenlabs/strike-20261217-1906-places/manifest.json",
+    "art/audio-elevenlabs/strike-20261217-1906-air/manifest.json",
+    "art/audio-elevenlabs/strike-20261217-1906-shore/manifest.json"
+  ],
+  "recipe": "art/audio-elevenlabs/strike-20261217-1906-places/rooms.py",
+  "layers": {
+    "ashes": {
+      "path": "art/audio-elevenlabs/strike-20261217-1906-places/originals/ashes.mp3",
+      "sha256": "05bf07687f425cc245bee7f71d824dbef2854884da236f80b00cfad0b26c62a6"
+    },
+    "bank": {
+      "path": "art/audio-elevenlabs/strike-20261217-1906-shore/originals/bank.mp3",
+      "sha256": "2c3a4f8819896fa69f818fa1692793369adaca73209df2a1412737f2d6f60b02"
+    },
+    "bazaar": {
+      "path": "art/audio-elevenlabs/strike-20261217-1906-air/originals/bazaar.mp3",
+      "sha256": "e6ec9d420c09a984ceb7e3015d36c4eeb8f9aa962161a64be6122d7bc2492026"
+    },
+    "boughs": {
+      "path": "art/audio-elevenlabs/strike-20261217-1906-shore/originals/boughs.mp3",
+      "sha256": "e785fb2d7a660318399c798db6859cea5e71787e2c0e1781d78aa9fe92af978e"
+    },
+    "coals": {
+      "path": "assets/audio/sfx/journey-foley-v1/coals.ogg",
+      "sha256": "d09d8ac9c4d4fa1975728d522aceea3272308d635f7f909dacafa3da9f188c09"
+    },
+    "courtyard": {
+      "path": "art/audio-elevenlabs/strike-20261217-1906-air/originals/courtyard.mp3",
+      "sha256": "a10d2432e5ae863aeac8aa1045c065d4165b189301a831f2cb92fb11db7404f3"
+    },
+    "eaves": {
+      "path": "assets/audio/sfx/journey-foley-v1/eaves.ogg",
+      "sha256": "e01ee6a959c99a3bd988a1f8c43312972a832116d34d27dd2c5795d526b1e979"
+    },
+    "gale": {
+      "path": "art/audio-elevenlabs/strike-20261217-1906-air/originals/gale.mp3",
+      "sha256": "0c268ac27c99f084c1f1473bfe2c1cb2d9e9175357fee4d5ce2b8429f418d725"
+    },
+    "rafters": {
+      "path": "art/audio-elevenlabs/strike-20261217-1906-air/originals/rafters.mp3",
+      "sha256": "aa8634f1a353522bc0436ecb9b4d931f1f01d4be80584f1421f85b11888ba053"
+    },
+    "river": {
+      "path": "art/audio-elevenlabs/strike-20261217-1906-places/originals/river.mp3",
+      "sha256": "33d409d643d20ea834334da94466334f8bf2df73ab3b13bb59b730a32399e3a5"
+    },
+    "street": {
+      "path": "assets/audio/sfx/journey-foley-v1/street.ogg",
+      "sha256": "21486f03dea26eb6b66532782d6877e7820b6f883cce9087d3a6c1d643813209"
+    },
+    "wake": {
+      "path": "art/audio-elevenlabs/strike-20261217-1906-air/originals/wake.mp3",
+      "sha256": "c606bfeb8e00231bad36ef81015f1654ba4267235a3fb58c13c0375f625f97d0"
+    }
+  },
+  "excluded": [
+    "drops",
+    "pines",
+    "reeds",
+    "shop"
+  ],
+  "assets": [
+    {
+      "file": "stalls.ogg",
+      "layers": [
+        "bazaar",
+        "rafters",
+        "street"
+      ],
+      "seconds": 21,
+      "peak": -8.4,
+      "rms": -20.0,
+      "edgeDelta": 0.00707,
+      "sha256": "64b434f7863f86cca39066c87b3e70b77b247f223ef5f25d68de24989b2e947c"
+    },
+    {
+      "file": "temple.ogg",
+      "layers": [
+        "eaves",
+        "ashes",
+        "rafters",
+        "coals"
+      ],
+      "seconds": 21,
+      "peak": -7.7,
+      "rms": -20.0,
+      "edgeDelta": 0.00972,
+      "sha256": "c226038492d8b74a6c2d4bb9986cd1c7722709d6742e582cac31c7be32c5c8a6"
+    },
+    {
+      "file": "cinders.ogg",
+      "layers": [
+        "gale",
+        "ashes",
+        "street"
+      ],
+      "seconds": 21,
+      "peak": -8.9,
+      "rms": -20.0,
+      "edgeDelta": 9e-05,
+      "sha256": "384549f2be0497b2b2c3b493412e7e9d5faf52778d10ab1856e3bba17854d399"
+    },
+    {
+      "file": "ford.ogg",
+      "layers": [
+        "bank",
+        "street",
+        "rafters",
+        "courtyard"
+      ],
+      "seconds": 21,
+      "peak": -5.2,
+      "rms": -20.1,
+      "edgeDelta": 0.00142,
+      "sha256": "4e8aee70fcface6cb409664e382470b1471cd2752db60ab417e4aa51bdb38bd1"
+    },
+    {
+      "file": "pier.ogg",
+      "layers": [
+        "wake",
+        "gale",
+        "river",
+        "street"
+      ],
+      "seconds": 21,
+      "peak": -8.5,
+      "rms": -20.0,
+      "edgeDelta": 0.00442,
+      "sha256": "53a1ba0d90ea8ccd2dd9a8b69013bdfab75522e0ea4d17ad7d01092f177d7568"
+    },
+    {
+      "file": "woodland.ogg",
+      "layers": [
+        "courtyard",
+        "rafters",
+        "boughs"
+      ],
+      "seconds": 21,
+      "peak": -6.5,
+      "rms": -20.0,
+      "edgeDelta": 0.00061,
+      "sha256": "8f475c1853644f19f38640604cc60679e0bcb270071a2fc56583cd5d29bde69b"
+    },
+    {
+      "file": "ridge.ogg",
+      "layers": [
+        "gale",
+        "rafters"
+      ],
+      "seconds": 21,
+      "peak": -8.3,
+      "rms": -20.0,
+      "edgeDelta": 0.00213,
+      "sha256": "0aa816b25a9c9123dcc5065f28cf62c66005bbd4e24a0f665e881e5debd00ae3"
+    },
+    {
+      "file": "attic.ogg",
+      "layers": [
+        "rafters",
+        "coals",
+        "eaves"
+      ],
+      "seconds": 21,
+      "peak": -6.7,
+      "rms": -20.0,
+      "edgeDelta": 0.00466,
+      "sha256": "1c03cf9656e1f018740718bc070b07d7c82357eaed5e38ee24b565b4ee7d616d"
+    },
+    {
+      "file": "canal.ogg",
+      "layers": [
+        "eaves",
+        "river",
+        "rafters",
+        "courtyard"
+      ],
+      "seconds": 21,
+      "peak": -7.7,
+      "rms": -20.1,
+      "edgeDelta": 0.00347,
+      "sha256": "f0f6424de43a913c0bd4360f4df4520864b5b14d5b5b470e660a2188dccb67ca"
+    }
+  ]
+}

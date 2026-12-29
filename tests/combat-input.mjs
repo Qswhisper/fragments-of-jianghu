@@ -1,3 +1,4 @@
+import { BASE_VIEWPORT, canvasMouse } from './desktop-viewport.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import { chromium } from 'playwright';
@@ -13,18 +14,19 @@ catch (error) {
 }
 const checks = [], errors = [];
 try {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+  const page = await browser.newPage({ viewport: BASE_VIEWPORT });
   page.on('pageerror', e => errors.push(e.message));
   page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
   await page.goto(new URL('../index.html', import.meta.url).href);
   await page.waitForFunction(() => window.G?.main);
   const settle = () => page.evaluate(() => advanceTime(400));
   const state = () => page.evaluate(() => G.main.getState());
-  const click = async (x, y, options = {}) => { await page.mouse.click(x, y, { delay: 60, ...options }); await settle(); };
+  const mouse = await canvasMouse(page);
+  const click = async (x, y, options = {}) => { await mouse.click(x, y, { delay: 60, ...options }); await settle(); };
   await page.evaluate(() => { G.storage.clearAll(); reset_game_state(); });
   await click(1060, 214); await click(1040, 619);
   const opening = await state();
-  const reset = async () => { await page.mouse.move(640, 80); await page.evaluate(s => replace_game_state(s), opening); await settle(); };
+  const reset = async () => { await mouse.move(640, 80); await page.evaluate(s => replace_game_state(s), opening); await settle(); };
   const cardPoint = name => page.evaluate(name => {
     const s = G.main.getState();
     const card = s.combat.hand.find(c => c.name === name);
@@ -33,19 +35,19 @@ try {
   }, name);
   const startDrag = async name => {
     const p = await cardPoint(name);
-    await page.mouse.move(p.x, p.y); await page.mouse.down(); await settle();
-    await page.mouse.move(640, 420, { steps: 5 }); await settle();
+    await mouse.move(p.x, p.y); await page.mouse.down(); await settle();
+    await mouse.move(640, 420, { steps: 5 }); await settle();
   };
-  const drop = async (x, y) => { await page.mouse.move(x, y, { steps: 6 }); await settle(); await page.mouse.up(); await settle(); };
+  const drop = async (x, y) => { await mouse.move(x, y, { steps: 6 }); await settle(); await page.mouse.up(); await settle(); };
   let p = await cardPoint('抹脖子');
-  await page.mouse.move(p.x, p.y); await settle();
+  await mouse.move(p.x, p.y); await settle();
   assert.equal((await state()).combat.inspectCardId, null);
   await page.evaluate(() => advanceTime(1050));
   assert.equal((await state()).combat.inspectCardId, p.id);
   assert.equal((await state()).combat.selectedCardId, null);
   assert.equal((await state()).player.energy, 3);
   await page.screenshot({ path: new URL('hover.png', output).pathname.replace(/^\//, '') });
-  await page.mouse.move(640, 80); await settle();
+  await mouse.move(640, 80); await settle();
   assert.equal((await state()).combat.inspectCardId, null);
   checks.push('Hover waits over one second before reading without selecting or spending; leaving closes preview');
   for (const method of ['right', 'Escape']) {
@@ -71,7 +73,7 @@ try {
   for (const cancel of ['Escape', 'right', 'blur', 'pointercancel']) {
     await reset(); await startDrag('抹脖子');
     if (cancel === 'Escape') await page.keyboard.press('Escape');
-    else if (cancel === 'right') { await page.mouse.move(1000, 260); await page.mouse.click(1000, 260, { button: 'right' }); }
+    else if (cancel === 'right') { await mouse.move(1000, 260); await mouse.click(1000, 260, { button: 'right' }); }
     else await page.evaluate(kind => {
       if (kind === 'blur') window.dispatchEvent(new Event('blur'));
       else G.main.getCanvas().dispatchEvent(new PointerEvent('pointercancel', { pointerId: 1 }));
@@ -97,11 +99,11 @@ try {
   assert.equal((await state()).player.block, 0);
   checks.push('Self-only card rejects enemy target');
   await reset(); p = await cardPoint('抹脖子');
-  await page.mouse.move(p.x - 35, p.y); await page.mouse.down(); await settle();
-  await page.mouse.move(p.x - 30, p.y); await settle(); await page.mouse.up(); await settle();
+  await mouse.move(p.x - 35, p.y); await page.mouse.down(); await settle();
+  await mouse.move(p.x - 30, p.y); await settle(); await page.mouse.up(); await settle();
   assert.equal((await state()).combat.selectedCardId, p.id);
   checks.push('Small off-center pointer movement stays a click');
-  await page.mouse.move(1000, 260); await settle();
+  await mouse.move(1000, 260); await settle();
   await page.screenshot({ path: new URL('target.png', output).pathname.replace(/^\//, '') });
   await reset();
   await page.evaluate(() => { const s = G.main.getState(); s.player.energy = 0; replace_game_state(G.deck.refreshHandPlayability(s)); });
@@ -125,9 +127,9 @@ try {
   assert.equal(multiple.combat.enemies[1].hp, 16);
   checks.push('Two-enemy fixture: drag damages only the selected enemy');
   await reset(); p = await cardPoint('抹脖子');
-  await page.mouse.move(p.x, p.y); await page.mouse.down(); await settle();
-  await page.mouse.move(640, 420); await settle();
-  await page.mouse.move(p.x, p.y); await page.mouse.up(); await settle();
+  await mouse.move(p.x, p.y); await page.mouse.down(); await settle();
+  await mouse.move(640, 420); await settle();
+  await mouse.move(p.x, p.y); await page.mouse.up(); await settle();
   assert.equal((await state()).combat.selectedCardId, null);
   assert.equal((await state()).player.energy, 3);
   checks.push('Dragging back onto hand does not synthesize a selection click');

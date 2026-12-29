@@ -41,10 +41,11 @@ public static partial class CombatEngine
         var d=GeneratedData.Cards.Get(card.DefId);
         if (RelicEffects.BlocksFurtherCardPlays(s)||!WuxiaRules.CardExecutable(s,d))
         { DisposeWuxiaCard(s,card,d,rng,false,0,false);return; }
-        int target=s.AutoPlayTargetIndex;
-        if(target<0 && d.Target==CardTarget.AnyEnemy)
+        var range=WuxiaCardResolution.EffectiveTarget(d,s);
+        int target=range==d.Target?s.AutoPlayTargetIndex:-1;
+        if(target<0 && range==CardTarget.AnyEnemy)
         { var e=CardEffects.RandomLivingEnemy(s,rng);if(e!=null)target=s.Enemies.IndexOf(e); }
-        if(d.Target==CardTarget.AnyEnemy && (target<0||target>=s.Enemies.Count||!EnemyAI.IsTargetable(s.Enemies[target])||s.AutoPlayTargetMemberSerial>=0&&s.Enemies[target].MemberSerial!=s.AutoPlayTargetMemberSerial))
+        if(range==CardTarget.AnyEnemy && (target<0||target>=s.Enemies.Count||!EnemyAI.IsTargetable(s.Enemies[target])||s.AutoPlayTargetMemberSerial>=0&&s.Enemies[target].MemberSerial!=s.AutoPlayTargetMemberSerial))
         { DisposeWuxiaCard(s,card,d,rng,false,0,false);return; }
         int old=s.TargetEnemyIndex,member=s.TargetMemberSerial;
         s.TargetEnemyIndex=target;s.TargetMemberSerial=target>=0?s.Enemies[target].MemberSerial:-1;
@@ -55,6 +56,7 @@ public static partial class CombatEngine
 
     private static StepResult BeginWuxiaPlay(CombatState s,CardInstance card,CardDef d,Random rng,bool auto,int energy)
     {
+        card=TrackReturningCopy(s,card);
         int repeats=card.ReplayCount+WuxiaCardResolution.EnchantedRepeats(card);
         // Modifiers are captured and consumed before any effect, for every entry path.
         foreach(var (buff,eligible) in new[]{(BuffId.Burst,d.Type==CardType.Skill),(BuffId.Duplication,true),(BuffId.OneTwoPunch,d.Type==CardType.Attack),(BuffId.SignalBoost,d.Type==CardType.Power)})
@@ -157,7 +159,8 @@ public static partial class CombatEngine
             if(BuffSystem.Get(s.PlayerBuffs,BuffId.Gigantification)>0)BuffSystem.Apply(s.PlayerBuffs,BuffId.Gigantification,-1);
             s.AttackCardsPlayedThisTurn++;
             if(s.AttackCardsPlayedThisTurn==3)
-                for(int i=0;i<BuffSystem.Get(s.PlayerBuffs,BuffId.Juggling);i++)s.Hand.Add(new(f.Card.DefId,f.Card.Upgraded));
+                for (int i = 0; i < BuffSystem.Get(s.PlayerBuffs, BuffId.Juggling) && !s.AtHardHandLimit; i++)
+                    s.Hand.Add(new(f.Card.DefId, f.Card.Upgraded));
             int rage=BuffSystem.Get(s.PlayerBuffs,BuffId.Rage);if(rage>0)CardEffects.GainBlock(s,rage,rng);
             int calamity=BuffSystem.Get(s.PlayerBuffs,BuffId.CalamityPower);if(calamity>0)CardEffects.AddRandomAttackCardsToHand(s,calamity,rng);
         }
@@ -186,7 +189,13 @@ public static partial class CombatEngine
         card=card with{FreeUntilPlayed=false,FreeThisTurn=false};
         if(d.Type==CardType.Power)return;
         if(exhaust||ShouldExhaustAfterPlay(d,card)){CardEffects.ExhaustCard(s,card,rng:rng);return;}
-        if(feral){s.Hand.Add(card);BuffSystem.Apply(s.PlayerBuffs,BuffId.FeralUsed,1);return;}
+        if (feral)
+        {
+            // The first qualifying play spends the trigger even if its other effects filled the hand.
+            BuffSystem.Apply(s.PlayerBuffs, BuffId.FeralUsed, 1);
+            if (!s.AtHardHandLimit) { s.Hand.Add(card); return; }
+            // Fall through to normal disposal. The played original must not disappear.
+        }
         if(top){s.TopDeck(card);return;}
         if(ReturnsToHandAfterPlay(d)&&s.Hand.Count<CardEffects.MaxCardsInHand){s.Hand.Add(card);return;}
         s.DiscardPile.Add(card with{SlyForCombat=card.SlyForCombat||MasterPlannerMarks(s,d)});

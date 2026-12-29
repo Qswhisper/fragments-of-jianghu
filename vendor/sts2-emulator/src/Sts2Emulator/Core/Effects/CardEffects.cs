@@ -45,7 +45,7 @@ public static class CardEffects
             // matching each newly generated one to the same count. So they escalate
             // together, and the level lives on the Aeonglass rather than the card.
             case ST.Wither:
-                DealDamageToPlayer(state, def.BaseDamage + 3 * WitherIntensity(state));
+                DealDamageToPlayer(state, WitherDamage(state));
                 break;
 
             // Beckon and Bad Luck lose HP directly -- Unblockable and Unpowered, so block
@@ -250,7 +250,7 @@ public static class CardEffects
                     // Block is what actually landed plus overkill, not the printed number
                     // -- so a Vulnerable target pays out more and a blocked one less.
                     int dealt = DealDamageToEnemy(state, target, Dmg(state, def, upgraded, card));
-                    GainBlock(state, dealt, rng);
+                    GainBlock(state, CalculatedBlock(dealt, card), rng);
                 }
 
                 break;
@@ -350,7 +350,7 @@ public static class CardEffects
             {
                 var t = FirstEnemy(state);
                 int vuln = t != null ? BuffSystem.Get(t.Buffs, BuffId.Vulnerable) : 0;
-                DealDamage(state, DmgFrom(state, 4 + (upgraded ? 3 : 2) * vuln, def, card));
+                DealDamage(state, DmgFrom(state, BullyDamage(vuln, upgraded), def, card));
                 break;
             }
 
@@ -607,7 +607,7 @@ public static class CardEffects
                         int defId = ironcladPool[
                             CardGenerationRng(state, rng).Next(ironcladPool.Count)
                         ];
-                        state.Hand.Add(new CardInstance(defId, upgraded));
+                        AddCreatedCardToHand(state, new CardInstance(defId, upgraded));
                     }
                 }
                 break;
@@ -651,7 +651,7 @@ public static class CardEffects
                 // DamageVar by DynamicVar("Increase", 5m), OnUpgrade +4. The growth lives
                 // on the copy, so it survives into the discard pile and comes back around
                 // with it; a second Rampage in the deck grows on its own schedule.
-                DealDamage(state, Dmg(state, def, upgraded, card) + card.BonusDamage);
+                DealDamage(state, GrownDamage(state, def, upgraded, card));
                 state.PlayedCardBonusDamage += upgraded ? 9 : 5;
                 break;
 
@@ -663,11 +663,9 @@ public static class CardEffects
             }
 
             case IC.Thrash: // 1-cost, 4/6 dmg × 2, then EAT a random Attack from hand
-                // `+ card.BonusDamage` for the same reason Rampage's call site has it: the
-                // field is growth this COPY has banked, and Dmg only reads it for Momentum.
                 DealDamageMultiHit(
                     state,
-                    Dmg(state, def, upgraded, card) + card.BonusDamage,
+                    GrownDamage(state, def, upgraded, card),
                     2,
                     rng
                 );
@@ -862,7 +860,7 @@ public static class CardEffects
                     // harmlessly until something reads every card's NAME (Melancholy's
                     // death hook, Kingly's draw hook) and `Cards.Get(0)` aborts the
                     // process. The other two PlayNestedCard call sites already pass it.
-                    PlayNestedCard(topDef, top.Upgraded, state, rng, top);
+                    top = PlayNestedCard(topDef, top.Upgraded, state, rng, top);
                     ExhaustCard(state, top, rng: rng);
                 }
                 break;
@@ -888,7 +886,7 @@ public static class CardEffects
 
             case IC.SecondWind: // 1-cost, exhaust non-Attacks, gain 5/7 block per
             {
-                int blockEach = upgraded ? 7 : 5;
+                int blockEach = WuxiaRules.Revision14 ? Blk(def, upgraded, card) : (upgraded ? 7 : 5);
                 var nonAtk = state
                     .Hand.Where(c => GeneratedData.Cards.Get(c.DefId).Type != CardType.Attack)
                     .ToList();
@@ -1764,9 +1762,8 @@ public static class CardEffects
                 // guess at what that averages to.
                 GainBlock(
                     state,
-                    state
-                        .Enemies.Where(e => e.Hp > 0)
-                        .Sum(e => BuffSystem.Get(e.Buffs, BuffId.Poison)),
+                    CalculatedBlock(state.Enemies.Where(e => e.Hp > 0)
+                        .Sum(e => BuffSystem.Get(e.Buffs, BuffId.Poison)), card),
                     rng
                 );
                 break;
@@ -2001,7 +1998,7 @@ public static class CardEffects
                 DiscardFirstCardsFromHand(state, count);
                 for (int i = 0; i < count && state.Hand.Count < MaxCardsInHand; i++)
                 {
-                    state.Hand.Add(new CardInstance(SI.Shiv, upgraded, FreeThisTurn: true));
+                    AddCreatedCardToHand(state, new CardInstance(SI.Shiv, upgraded, FreeThisTurn: true));
                 }
                 break;
             }
@@ -2243,7 +2240,7 @@ public static class CardEffects
             case 212: // GammaBlast
             case 214: // GatherLight
             case 215: // Genesis
-            case 216: // GeneticAlgorithm
+            case GeneticAlgorithmId: // GeneticAlgorithm
             case 217: // GiantRock
             case 218: // Glacier
             case 219: // Glasswork
@@ -2496,7 +2493,7 @@ public static class CardEffects
     private static void ProcureRandomPotion(CombatState state, Random rng)
     {
         if (!WuxiaRules.CanReplenish(state)) return;
-        for (int i = 0; i < state.MaxPotionSlots; i++)
+        for (int i = 0; i < state.UsablePotionSlotCount; i++)
         {
             if (state.PotionSlots[i] == 0)
             {
@@ -2560,7 +2557,7 @@ public static class CardEffects
             // the DRAW PILE. The emulator used to draw it anyway and put the overflow in the
             // discard, which is a different card in a different place: a live Prophesize
             // drew five of its six and left the sixth on top of the pile.
-            if (state.Hand.Count >= MaxCardsInHand)
+            if (state.HandFull)
             {
                 break;
             }
@@ -2568,6 +2565,8 @@ public static class CardEffects
             if (state.DrawPile.Count == 0)
             {
                 ShuffleDiscardIntoDraw(state, rng);
+                // Stratagem can fill the last slot during the shuffle.
+                if (state.AtHardHandLimit) break;
             }
             if (state.DrawPile.Count == 0)
             {
@@ -2707,32 +2706,34 @@ public static class CardEffects
         int iteration = BuffSystem.Get(state.PlayerBuffs, BuffId.Iteration);
         if (iteration > 0 && state.StatusCardsDrawnThisTurn == 1)
         {
-            DrawCards(state, iteration, rng);
+            // Keep the original draw order and cost rolls. The status that started
+            // this nested draw has already left the pile and still needs its slot.
+            if (!WuxiaRules.Revision16)
+            {
+                DrawCards(state, iteration, rng);
+                return;
+            }
+            state.ReservedHandSlots++;
+            try { DrawCards(state, iteration, rng); }
+            finally { state.ReservedHandSlots--; }
         }
     }
 
     /// <summary>
-    /// `RocketPunch.AfterCardGeneratedForCombat`: a Status card generated by its owner
-    /// makes every Rocket Punch they hold cost nothing UNTIL PLAYED.
+    /// Callers decide capacity before drawing a random card. These direct sources
+    /// used to bypass generation entirely. Preserve that behaviour on old runs.
     /// </summary>
-    /// <remarks>
-    /// Hooked at `AddGeneratedStatusToDiscard`, the same chokepoint `SmokestackPower`
-    /// already fires from -- so the two agree about what "a Status was generated" means,
-    /// which is the whole reason to have a chokepoint. Statuses that arrive anywhere but
-    /// the discard pile reach neither, and that is a shared gap rather than a new one.
-    /// </remarks>
+    internal static void AddCreatedCardToHand(CombatState state, CardInstance card)
+    {
+        if (state.AtHardHandLimit) return;
+        state.Hand.Add(card);
+        if (WuxiaRules.Revision15) NoteGeneratedCard(state);
+    }
+
     /// <summary>
-    /// `Hook.AfterCardGeneratedForCombat`, for the powers that count generated cards
-    /// whatever they are and wherever they land -- today `ArsenalPower`, which pays its
-    /// owner Strength for each one.
+    /// Report player-created cards once they enter combat. Picks, draws and returns
+    /// are not new cards. Resolve one at a time so each gain can trigger its own effects.
     /// </summary>
-    /// <remarks>
-    /// Called from each of the emulator's generation helpers rather than from one place,
-    /// because card generation is not a single chokepoint here: Statuses go through
-    /// AddGeneratedStatusToDiscard, Souls through AddSoulsToDrawPile, and the rest through
-    /// the two AddGeneratedCard helpers. A generator that reaches none of those -- Shivs
-    /// made inline, say -- does not pay, and that is a known gap rather than a claim.
-    /// </remarks>
     internal static void NoteGeneratedCard(CombatState state, int count = 1)
     {
         if (count <= 0)
@@ -2781,7 +2782,8 @@ public static class CardEffects
         bool anyLive =
             state.Hand.Any(c => c.DefId == SovereignBladeId)
             || state.DrawPile.Any(c => c.DefId == SovereignBladeId)
-            || state.DiscardPile.Any(c => c.DefId == SovereignBladeId);
+            || state.DiscardPile.Any(c => c.DefId == SovereignBladeId)
+            || (WuxiaRules.Revision14 && state.AutoPlayQueue.Any(c => c.DefId == SovereignBladeId));
         if (!anyLive)
         {
             AddGeneratedCardToHand(state, SovereignBladeId);
@@ -2802,18 +2804,7 @@ public static class CardEffects
             }
         }
 
-        foreach (
-            var pile in new[] { state.Hand, state.DrawPile, state.DiscardPile, state.ExhaustPile }
-        )
-        {
-            for (int i = 0; i < pile.Count; i++)
-            {
-                if (pile[i].DefId == SovereignBladeId)
-                {
-                    pile[i] = pile[i] with { BonusDamage = pile[i].BonusDamage + amount };
-                }
-            }
-        }
+        GrowOwnedCopies(state, SovereignBladeId, amount);
     }
 
     /// <summary>
@@ -2948,9 +2939,22 @@ public static class CardEffects
     /// </remarks>
     private static void GrowEveryCopy(CombatState state, int defId, int amount)
     {
-        foreach (
-            var pile in new[] { state.Hand, state.DrawPile, state.DiscardPile, state.ExhaustPile }
-        )
+        GrowOwnedCopies(state, defId, amount);
+        // The Maul being played is already out of its pile.
+        state.PlayedCardBonusDamage += amount;
+    }
+
+    private static void GrowOwnedCopies(CombatState state, int defId, int amount)
+    {
+        // Distilled Chaos has moved these actual cards out of the draw pile.
+        // Future copies and references to cards due back in hand aren't extra cards.
+        Grow(state.Hand);
+        Grow(state.DrawPile);
+        Grow(state.DiscardPile);
+        Grow(state.ExhaustPile);
+        if (WuxiaRules.Revision14) Grow(state.AutoPlayQueue);
+
+        void Grow(List<CardInstance> pile)
         {
             for (int i = 0; i < pile.Count; i++)
             {
@@ -2960,10 +2964,6 @@ public static class CardEffects
                 }
             }
         }
-
-        // The copy being played is not in any pile right now; its growth rides the same
-        // field the play path writes back.
-        state.PlayedCardBonusDamage += amount;
     }
 
     /// <summary>
@@ -3330,6 +3330,7 @@ public static class CardEffects
         }
     }
 
+    /// <summary>Owner-generated statuses in discard make Rocket Punch free until played.</summary>
     private static void PrimeRocketPunches(CombatState state)
     {
         foreach (var pile in new[] { state.Hand, state.DrawPile, state.DiscardPile })
@@ -3356,9 +3357,12 @@ public static class CardEffects
     internal static void DealUnpoweredDamage(CombatState state, EnemyState target, int amount) =>
         DealUnpoweredDamageToEnemy(state, target, amount);
 
-    /// <summary>Murder: `CalculationBase(1)` plus `ExtraDamage(1)` per card drawn this combat.</summary>
+    private static int BullyDamage(int vulnerable, bool upgraded) =>
+        4 + (upgraded ? 3 : 2) * vulnerable;
+
+    // The upgrade lowers the cost only. Preserve the old extra point on replay.
     internal static int MurderDamage(CombatState state, bool upgraded) =>
-        (upgraded ? 2 : 1) + state.CardsDrawnThisCombat;
+        (upgraded && !WuxiaRules.Revision14 ? 2 : 1) + state.CardsDrawnThisCombat;
 
     private static void PoisonAllForCorrosiveWave(CombatState state, Random rng)
     {
@@ -3615,6 +3619,9 @@ public static class CardEffects
     /// the living creature: a dead Aeonglass stops upgrading, and the Withers already out
     /// keep the level they were handed.
     /// </summary>
+    internal static int WitherDamage(CombatState state) =>
+        GeneratedData.Cards.Get(ST.Wither).BaseDamage + 3 * WitherIntensity(state);
+
     private static int WitherIntensity(CombatState state) =>
         state
             .Enemies.Where(enemy => enemy.Hp > 0)
@@ -3795,7 +3802,7 @@ public static class CardEffects
                 break;
 
             case CardType.Skill:
-                GainBlock(state, SkillBlock, rng);
+                GainBlock(state, CalculatedBlock(SkillBlock, card), rng);
                 break;
 
             case CardType.Power:
@@ -3847,26 +3854,31 @@ public static class CardEffects
                 {
                     var pool = CombatGenerationPool(Run.RunProfile.Current.Cards);
                     int defId = pool[CardGenerationRng(state, rng).Next(pool.Count)];
-                    state.Hand.Add(new CardInstance(defId, false, FreeThisTurn: true));
+                    AddCreatedCardToHand(state, new CardInstance(defId, false, FreeThisTurn: true));
                 }
 
                 break;
         }
     }
 
-    private static void PlayNestedCard(
+    private static CardInstance PlayNestedCard(
         CardDef def,
         bool upgraded,
         CombatState state,
         Random rng,
-        CardInstance card = default
+        CardInstance card
     )
     {
         bool wasAutoPlaying = state.AutoPlaying;
         state.AutoPlaying = true;
         try
         {
+            // Havoc and Uproar resolve an attack inline rather than through
+            // AutoPlayQueue. Its growth and return belong to this exact card.
+            if (WuxiaRules.Revision14 && def.Type == CardType.Attack)
+                return CombatEngine.ResolveInlineAttack(state, card, def, rng);
             Apply(def, upgraded, state, rng, card);
+            return card;
         }
         finally
         {
@@ -3917,6 +3929,10 @@ public static class CardEffects
         bool skippable = false
     )
     {
+        if (state.AtHardHandLimit && kind is CardSelectionKind.DrawPileToHand
+            or CardSelectionKind.DiscardToHand or CardSelectionKind.DualWield
+            or CardSelectionKind.CloneColorlessInHand)
+            return;
         if (candidates.Count == 0)
         {
             return;
@@ -4106,7 +4122,7 @@ public static class CardEffects
         for (int i = 0; i < count && state.Hand.Count < MaxCardsInHand; i++)
         {
             int id = pool[(rng as Random ?? new Random(0)).Next(pool.Length)];
-            state.Hand.Add(new CardInstance(id, upgraded));
+            AddCreatedCardToHand(state, new CardInstance(id, upgraded));
         }
     }
 
@@ -4270,9 +4286,10 @@ public static class CardEffects
         }
 
         var options = pool.Take(3).ToList();
+        if (state.AtHardHandLimit) return;
         if (state.AutoPlaying)
         {
-            state.Hand.Add(new CardInstance(options[0], upgraded, FreeThisTurn: true));
+            AddCreatedCardToHand(state, new CardInstance(options[0], upgraded, FreeThisTurn: true));
             return;
         }
 
@@ -4296,17 +4313,23 @@ public static class CardEffects
     )
     {
         var generationRng = CardGenerationRng(state, rng);
+        var pool = EligibleCombatOptions(_colorlessPool);
+        if (pool.Length == 0) return;
         var options = new List<int>();
         for (int attempt = 0; attempt < optionCount * 8 && options.Count < optionCount; attempt++)
         {
-            int defId = _colorlessPool[generationRng.Next(_colorlessPool.Length)];
+            int defId = pool[generationRng.Next(pool.Length)];
             if (!options.Contains(defId))
             {
                 options.Add(defId);
             }
         }
 
-        if (options.Count == 0)
+        // A pathological run of duplicate rolls must not erase a choice.
+        if (WuxiaRules.Revision13 && options.Count < optionCount)
+            options.AddRange(pool.Except(options).Take(optionCount - options.Count));
+
+        if (options.Count == 0 || state.AtHardHandLimit)
         {
             return;
         }
@@ -4315,7 +4338,7 @@ public static class CardEffects
         {
             if (state.Hand.Count < MaxCardsInHand)
             {
-                state.Hand.Add(new CardInstance(options[0], false, FreeThisTurn: true));
+                AddCreatedCardToHand(state, new CardInstance(options[0], false, FreeThisTurn: true));
             }
 
             return;
@@ -4404,13 +4427,17 @@ public static class CardEffects
     {
         foreach (var card in cards)
         {
+            // Hidden Daggers creates its Shivs after the discard choice. Overflow
+            // still creates a card in discard, unlike a skipped hand-only roll.
             if (state.Hand.Count >= MaxCardsInHand)
             {
                 state.DiscardPile.Add(card);
-                continue;
+                if (WuxiaRules.Revision15) NoteGeneratedCard(state);
             }
-
-            state.Hand.Add(card);
+            else
+            {
+                AddCreatedCardToHand(state, card);
+            }
         }
     }
 
@@ -4574,6 +4601,73 @@ public static class CardEffects
         }
     }
 
+    // Shared with the first-hit readout. No thorns, random draws, counters,
+    // armor removal or later hits belong to this calculation.
+    private static int HitBeforeBlock(CombatState state, EnemyState target, int amount, bool first)
+    {
+        int lethality = BuffSystem.Get(state.PlayerBuffs, BuffId.Lethality);
+        float lethalMultiplier = lethality > 0 && first ? 1f + lethality / 100f : 1f;
+        int damage = BuffSystem.IncomingDamage(
+            amount, state.PlayerBuffs, target.Buffs, lethalMultiplier,
+            vulnerableDelta: RelicEffects.VulnerableMultiplierDeltaAgainstEnemies(state)
+        );
+        int slowCount = BuffSystem.Get(target.Buffs, BuffId.SlowCount);
+        if (BuffSystem.Get(target.Buffs, BuffId.Slow) > 0 && slowCount > 0)
+            damage = (int)(damage * (1f + 0.1f * slowCount));
+        int cap = BuffSystem.Get(target.Buffs, BuffId.HardToKill);
+        if (!WuxiaRules.Mechanics && cap > 0) damage = Math.Min(damage, cap);
+        return WuxiaRules.Mechanics ? BuffSystem.CapIncomingDamage(damage, target.Buffs) : damage;
+    }
+
+    // Only the five attacks whose live per-copy values we expose. This is the
+    // current first hit against each visible target, not simulated card play.
+    internal static int[]? GrowthAttackForecast(CombatState state, CardInstance card)
+    {
+        var def = GeneratedData.Cards.Get(card.DefId);
+        if (def.Entry is not ("RAMPAGE" or "KINGLY_PUNCH" or "THRASH" or "MAUL" or "MURDER"))
+            return null;
+        // Pen Nib counts the attack about to be played. Never arm the real relic.
+        if (state.Relics.Any(r => r.DefId == RelicEffects.PenNib))
+        {
+            state = state.Clone();
+            RelicEffects.BeforeCardPlayedRelics(state, def);
+        }
+        int amount = def.Id == SI.Murder
+            ? DmgFrom(state, MurderDamage(state, card.Upgraded), def, card)
+            : GrownDamage(state, def, card.Upgraded, card);
+        bool first = state.AttackCardsPlayedThisTurn == 0;
+        bool skull = state.Relics.Any(r => r.DefId == RelicEffects.RedSkull);
+        int Against(EnemyState e)
+        {
+            if (e.Hp <= 0) return 0;
+            if (!skull || BuffSystem.Get(e.Buffs, BuffId.Thorns) <= 0)
+                return HitBeforeBlock(state, e, amount, first);
+
+            // Thorns can change Strength between computing the attack base
+            // and hitting this opponent. Do not read a draw pile, roll a
+            // random target, or let one opponent's effects reach the next.
+            var scratch = new CombatState
+            {
+                PlayerHp = state.PlayerHp, PlayerMaxHp = state.PlayerMaxHp,
+                PlayerTurn = state.PlayerTurn, PlayerBlock = state.PlayerBlock,
+                PlayerBuffs = [.. state.PlayerBuffs], Relics = [.. state.Relics],
+                UnblockedDamageThisTurn = state.UnblockedDamageThisTurn,
+                BlockGainsThisTurn = state.BlockGainsThisTurn,
+                VambraceSpent = state.VambraceSpent, PaelsLegionCooldown = state.PaelsLegionCooldown,
+            };
+            int energy = CombatEngine.EffectiveCost(card, state);
+            if (energy >= 2)
+            {
+                RelicEffects.ApplyBeforeCardPlayedRares(scratch, energy, null);
+                int danse = BuffSystem.Get(scratch.PlayerBuffs, BuffId.DanseMacabre);
+                if (danse > 0) GainBlock(scratch, danse, (Random?)null);
+            }
+            TriggerEnemyThorns(scratch, e);
+            return HitBeforeBlock(scratch, e, amount, first);
+        }
+        return state.Enemies.Select(Against).ToArray();
+    }
+
     private static int DealDamageToEnemy(CombatState state, EnemyState target, int amount) =>
         DealDamageToEnemy(state, target, amount, out _);
 
@@ -4592,31 +4686,7 @@ public static class CardEffects
         if (WuxiaRules.Active) CombatEngine.ReferenceObserver?.Invoke("player-attack-before", state, target);
         TriggerEnemyThorns(state, target);
 
-        // `LethalityPower.ModifyDamageMultiplicative` is `1 + Amount/100`, and only for the
-        // turn's first Attack card -- the flag the play set.
-        int lethality = BuffSystem.Get(state.PlayerBuffs, BuffId.Lethality);
-        float lethalMultiplier =
-            lethality > 0 && state.LethalAttackPlay ? 1f + lethality / 100f : 1f;
-        int damage = BuffSystem.IncomingDamage(
-            amount,
-            state.PlayerBuffs,
-            target.Buffs,
-            lethalMultiplier,
-            vulnerableDelta: RelicEffects.VulnerableMultiplierDeltaAgainstEnemies(state)
-        );
-        int slowCount = BuffSystem.Get(target.Buffs, BuffId.SlowCount);
-        if (BuffSystem.Get(target.Buffs, BuffId.Slow) > 0 && slowCount > 0)
-        {
-            damage = (int)(damage * (1f + 0.1f * slowCount));
-        }
-
-        int cap = BuffSystem.Get(target.Buffs, BuffId.HardToKill);
-        if (!WuxiaRules.Mechanics && cap > 0)
-        {
-            damage = Math.Min(damage, cap);
-        }
-
-        if (WuxiaRules.Mechanics) damage = BuffSystem.CapIncomingDamage(damage, target.Buffs);
+        int damage = HitBeforeBlock(state, target, amount, state.LethalAttackPlay);
         totalDamage = damage;
         // One `DamageReceivedEntry` per hit, which is what Beat Into Shape counts.
         target.PoweredHitsThisTurn++;
@@ -5232,9 +5302,12 @@ public static class CardEffects
         TriggerOrbPassiveOnce(state, index, rng);
     }
 
+    // Detached ledger replay only. Normal traces and forecasts keep their original frame boundaries.
+    [ThreadStatic] public static Action<CombatState, OrbType, bool, bool>? ReviewOrb;
     private static void TriggerOrbPassiveOnce(CombatState state, int index, Random rng)
     {
         var orb = state.Orbs[index];
+        ReviewOrb?.Invoke(state, orb.Type, false, true);
         switch (orb.Type)
         {
             case OrbType.Lightning:
@@ -5273,6 +5346,7 @@ public static class CardEffects
                 break;
             }
         }
+        ReviewOrb?.Invoke(state, orb.Type, false, false);
     }
 
     public static void TriggerAllOrbBeforeTurnEndPassives(CombatState state, Random rng)
@@ -5327,7 +5401,11 @@ public static class CardEffects
     /// </summary>
     internal static void OpenToolboxSelection(CombatState state, Random rng)
     {
-        var pool = WuxiaRules.Active ? GeneratedData.CardPools.Colorless.ToArray().Where(WuxiaRules.CardAllowed).ToArray() : GeneratedData.CardPools.Colorless.ToArray();
+        var pool = GeneratedData.CardPools.Colorless.ToArray();
+        if (WuxiaRules.Revision13)
+            pool = EligibleCombatOptions(pool);
+        else if (WuxiaRules.Active)
+            pool = pool.Where(WuxiaRules.CardAllowed).ToArray();
         if (pool.Length == 0)
         {
             return;
@@ -5345,6 +5423,9 @@ public static class CardEffects
                 offer.Add(id);
             }
         }
+        if (WuxiaRules.Revision13 && offer.Count < 3)
+            offer.AddRange(pool.Except(offer).Take(3 - offer.Count));
+        if (state.AtHardHandLimit) return;
 
         state.PendingSelection = new PendingCardSelection
         {
@@ -5367,7 +5448,7 @@ public static class CardEffects
     )
     {
         var offer = DistinctColorlessForCombat(state, 3, rng);
-        if (offer.Count == 0)
+        if (offer.Count == 0 || state.AtHardHandLimit)
         {
             return;
         }
@@ -5386,18 +5467,27 @@ public static class CardEffects
     internal static void AddRandomPoolCardToHand(CombatState state, Random rng)
     {
         var pool = Run.RunProfile.Current.Cards;
+        if (WuxiaRules.Revision13)
+            pool = EligibleCombatOptions(pool.ToArray());
         if (pool.Length == 0 || state.Hand.Count >= MaxCardsInHand)
         {
             return;
         }
 
         int id = pool[(state.CardGenerationRng ?? rng).Next(pool.Length)];
-        state.Hand.Add(new CardInstance(id, false, FreeThisTurn: true));
+        AddCreatedCardToHand(state, new CardInstance(id, false, FreeThisTurn: true));
     }
 
-    public static void AddRandomDefectPowerCardsToHand(CombatState state, int count, Random rng)
+    // Filter combat offers before rolling. Keep their original
+    // order and random streams, and retain every legacy index for old runs.
+    private static int[] EligibleCombatOptions(int[] table) =>
+        WuxiaRules.Revision13
+            ? CombatGenerationPool(table).Where(Run.RunRewardGenerator.IsAllowedSolo).ToArray()
+            : table;
+
+    public static void AddRandomDefectPowerCardsToHand(CombatState state, int count, Random rng, bool freeThisTurn = false)
     {
-        int[] powers =
+        int[] powers = EligibleCombatOptions(
         [
             39, // BiasedCognition
             63, // Buffer
@@ -5412,15 +5502,19 @@ public static class CardEffects
             467, // Storm
             507, // Thunder
             515, // TrashToTreasure
-        ];
+        ]);
+        if (powers.Length == 0) return;
 
         for (int i = 0; i < count && state.Hand.Count < MaxCardsInHand; i++)
         {
-            state.Hand.Add(new CardInstance(powers[rng.Next(powers.Length)], false));
+            var card = new CardInstance(powers[rng.Next(powers.Length)], false, FreeThisTurn: freeThisTurn);
+            AddCreatedCardToHand(state, card);
         }
     }
 
     // ── Private helpers ───────────────────────────────────────────────────────
+
+    internal const int GeneticAlgorithmId = 216;
 
     private static bool ApplyDefectCard(
         CardDef def,
@@ -5840,18 +5934,21 @@ public static class CardEffects
                 BuffSystem.Apply(state.PlayerBuffs, BuffId.TemporaryFocus, upgraded ? 2 : 1);
                 return true;
             case "GeneticAlgorithm":
-                // `BlockVar(CurrentBlock)` where CurrentBlock STARTS AT 1 and rises by
-                // `IntVar("Increase", 3m)` on every play -- permanently, on the card. The
-                // extractor reads 0 for the base because the var is a property rather than
-                // a literal, so the 1 is written out here.
-                //
-                // The growth rides on the copy, as Rampage's damage does. The game also
-                // buffs `base.DeckVersion`, so a Genetic Algorithm that grew in one fight
-                // starts the NEXT one bigger -- that half is run state and is not modelled;
-                // combat builds its card list fresh from the deck.
-                GainBlock(state, 1 + card.BonusBlock, rng);
-                state.PlayedCardBonusBlock += upgraded ? 4 : 3;
+            {
+                // The generated definition has zero for this dynamic base. Each
+                // resolution gains the current amount before growing the instance.
+                GainBlock(state, CalculatedBlock(1 + card.BonusBlock, card), rng);
+                int increment = upgraded ? 4 : 3;
+                state.PlayedCardBonusBlock += increment;
+                // Repeats resolve this same card again. Generated copies keep
+                // their combat growth but have no run-deck slot to credit.
+                if (WuxiaRules.Revision13 && card.DefId == GeneticAlgorithmId && card.DeckOrigin >= 0)
+                {
+                    var gains = state.GeneticAlgorithmGrowth ??= [];
+                    gains[card.DeckOrigin] = gains.GetValueOrDefault(card.DeckOrigin) + increment;
+                }
                 return true;
+            }
             case "Hailstorm":
                 BuffSystem.Apply(state.PlayerBuffs, BuffId.Hailstorm, upgraded ? 8 : 6);
                 return true;
@@ -5986,8 +6083,9 @@ public static class CardEffects
                 return true;
             }
             case "WhiteNoise":
-                AddRandomDefectPowerCardsToHand(state, 1, rng);
-                if (state.Hand.Count > 0)
+                AddRandomDefectPowerCardsToHand(state, 1, rng, freeThisTurn: WuxiaRules.Revision15);
+                // Replays through r14 granted the last card free even if no space was available.
+                if (!WuxiaRules.Revision15 && state.Hand.Count > 0)
                 {
                     state.Hand[^1] = state.Hand[^1] with { FreeThisTurn = true };
                 }
@@ -6560,7 +6658,7 @@ public static class CardEffects
                 // only if the copy is recovered -- but `BuffFromPlay` is also called on
                 // `DeckVersion`, so the growth is meant to persist for the whole RUN.
                 // Combat does not write back to the deck here, so that half is still owed.
-                DealDamage(state, DmgFrom(state, 13, def, card) + card.BonusDamage);
+                DealDamage(state, GrownDamage(state, def, upgraded, card, 13));
                 state.PlayedCardBonusDamage += upgraded ? 5 : 4;
                 return true;
             case "TimesUp":
@@ -7224,7 +7322,7 @@ public static class CardEffects
                 // 8/10 printed, plus whatever this COPY has grown by from being drawn --
                 // see GrowKinglyCardOnDraw. The emulator scaled it by the cards played this
                 // combat, which is a player-wide counter on a per-copy effect.
-                DealDamage(state, Dmg(state, def, upgraded, card) + card.BonusDamage);
+                DealDamage(state, GrownDamage(state, def, upgraded, card));
                 return true;
             case "KnockoutBlow":
             {
@@ -7354,7 +7452,7 @@ public static class CardEffects
                 // is why this cannot ride `PlayedCardBonusDamage` alone.
                 DealDamageMultiHit(
                     state,
-                    Dmg(state, def, upgraded, card) + card.BonusDamage,
+                    GrownDamage(state, def, upgraded, card),
                     2,
                     rng
                 );
@@ -7477,7 +7575,7 @@ public static class CardEffects
                 // and AnyEnemy otherwise -- the retarget lives on the SHIV, read from the
                 // power, rather than in anything Fan of Knives does when it is played.
                 int shivDamage = ShivDamage(state, def, upgraded, card);
-                if (BuffSystem.Get(state.PlayerBuffs, BuffId.FanOfKnives) > 0)
+                if (WuxiaCardResolution.HitsAllEnemies(def, state))
                 {
                     DealDamageToAll(state, shivDamage);
                 }
@@ -7497,8 +7595,8 @@ public static class CardEffects
                 //
                 // The emulator hit once for the printed ten and then DOUBLED the player's
                 // block, which is not an effect this card has.
-                int bladeDamage = Dmg(state, def, upgraded, card) + card.BonusDamage;
-                if (BuffSystem.Get(state.PlayerBuffs, BuffId.SeekingEdge) > 0)
+                int bladeDamage = GrownDamage(state, def, upgraded, card);
+                if (WuxiaCardResolution.HitsAllEnemies(def, state))
                 {
                     // `ConquerorPower.ModifyDamageMultiplicative` is gated on
                     // `cardSource is SovereignBlade`, so it lives here rather than in
@@ -7573,7 +7671,10 @@ public static class CardEffects
             return;
         }
 
-        ApplyBaseDamageAndBlock(def, upgraded, state, card, rng);
+        // These two compute their own block below. Applying a generic +2
+        // first would double Nimble under Entrench or pay Dexterity twice.
+        if (!WuxiaRules.Revision14 || def.Name is not ("Entrench" or "Stack"))
+            ApplyBaseDamageAndBlock(def, upgraded, state, card, rng);
 
         switch (def.Name)
         {
@@ -7999,7 +8100,7 @@ public static class CardEffects
                 // does not apply to the doubling. It was going through the powered path,
                 // which paid Dexterity twice on a card whose whole point is the block you
                 // already have.
-                GainUnpoweredBlock(state, state.PlayerBlock, rng);
+                GainUnpoweredBlock(state, CalculatedBlock(state.PlayerBlock, card), rng);
                 break;
             case "Envenom":
                 BuffSystem.Apply(state.PlayerBuffs, BuffId.Envenom, 1);
@@ -8021,7 +8122,7 @@ public static class CardEffects
             case "Stack":
                 GainBlock(
                     state,
-                    upgraded ? state.DiscardPile.Count + 3 : state.DiscardPile.Count,
+                    CalculatedBlock(state.DiscardPile.Count + (upgraded ? 3 : 0), card),
                     rng
                 );
                 break;
@@ -8479,7 +8580,35 @@ public static class CardEffects
     /// lists and not a card.
     /// </remarks>
     private static int Dmg(CombatState state, CardDef def, bool upgraded, CardInstance card) =>
-        DmgFrom(state, upgraded ? def.BaseDamage + def.UpgradeDamage : def.BaseDamage, def, card);
+        DmgFrom(state, PrintedDamage(def, upgraded), def, card);
+
+    private static int PrintedDamage(CardDef def, bool upgraded) =>
+        def.BaseDamage + (upgraded ? def.UpgradeDamage : 0);
+
+    // Per hit, before a particular target or its defenses have been selected.
+    internal static int InstanceDamage(CardDef def, CardInstance card, CombatState? state)
+    {
+        if (WuxiaRules.Revision14)
+        {
+            if (def.Id == ST.Wither && state is not null) return WitherDamage(state);
+            if (def.Id == SI.Murder) return (state is null ? 1 : MurderDamage(state, card.Upgraded)) + card.BonusDamage;
+        }
+        return PrintedDamage(def, card.Upgraded) + card.BonusDamage;
+    }
+
+    // A copy banks both its own increases and Momentum in one field. They
+    // belong to this attack's damage before the current card's multipliers.
+    // DmgFrom already uses that field for Momentum. Earlier journeys added
+    // growth after multipliers, even a second time for a Momentum card.
+    private static int GrownDamage(CombatState state, CardDef def, bool upgraded, CardInstance card,
+        int? basis = null, bool absorbed = false)
+    {
+        int printed = basis ?? PrintedDamage(def, upgraded);
+        if (!WuxiaRules.Revision14)
+            return DmgFrom(state, printed, def, card) + card.BonusDamage;
+        int banked = card.Enchantment == Enchantment.Momentum ? 0 : card.BonusDamage;
+        return DmgFrom(state, printed + banked, def, card, absorbed);
+    }
 
     /// <summary>
     /// Everything <see cref="Dmg" /> adds on top of a printed damage number, applied to a
@@ -8494,7 +8623,7 @@ public static class CardEffects
     /// straight to <c>DealDamage</c>, which skipped the lot: a Sharp Body Slam hit for
     /// its block and nothing more.
     /// </remarks>
-    private static int DmgFrom(CombatState state, int baseDamage, CardDef def, CardInstance card)
+    private static int DmgFrom(CombatState state, int baseDamage, CardDef def, CardInstance card, bool absorbed = false)
     {
         int damage = baseDamage + card.EnchantedWith(Enchantment.Sharp);
 
@@ -8551,7 +8680,10 @@ public static class CardEffects
         {
             damage += RelicEffects.EnchantedCardDamageBonus(state);
         }
-        damage *= RelicEffects.CardDamageMultiplier(state, def);
+        // The active attack can spend a one-shot multiplier. A card it
+        // consumes does not bank that multiplier for every subsequent play.
+        damage *= RelicEffects.CardDamageMultiplier(state, def, includeTemporary: !absorbed);
+        if (absorbed) return damage;
 
         // `GigantificationPower.ModifyDamageMultiplicative` returns 3 for the next powered
         // ATTACK card. LAST, because it is multiplicative and so lands on the total every
@@ -8573,6 +8705,9 @@ public static class CardEffects
 
         return damage;
     }
+
+    private static int CalculatedBlock(int amount, CardInstance card) =>
+        WuxiaRules.Revision14 ? amount + card.EnchantedWith(Enchantment.Nimble) : amount;
 
     /// <summary>
     /// The card's block, including the Nimble enchantment.
@@ -8663,6 +8798,8 @@ public static class CardEffects
     {
         var def = GeneratedData.Cards.Get(eaten.DefId);
         int? calculated = CalculatedAttackDamage(state, def, eaten);
+        if (WuxiaRules.Revision14)
+            return GrownDamage(state, def, eaten.Upgraded, eaten, calculated, absorbed: true);
         return calculated is { } value
             ? DmgFrom(state, value, def, eaten)
             : Dmg(state, def, eaten.Upgraded, eaten);
@@ -8676,16 +8813,15 @@ public static class CardEffects
     /// These formulas also appear in the cards' own `case` bodies. That duplication is
     /// deliberate and narrow: the play path computes the value with the target in hand
     /// and this one has to answer for a card being EATEN, out of any play context. Where
-    /// a formula reads the target it cannot be answered here at all, and those return
-    /// null and fall back to the printed number -- Bully off the target's Vulnerable is
-    /// the case that matters, and Thrash eating one is rare enough to leave low rather
-    /// than guess.
+    /// a formula reads the target, the meal has none. Bully supplies its own
+    /// base four, with no multiplier from the opponent hit by Thrash.
     /// </remarks>
     private static int? CalculatedAttackDamage(CombatState state, CardDef def, CardInstance card)
     {
         bool up = card.Upgraded;
         return def.Id switch
         {
+            IC.Bully when WuxiaRules.Revision14 => BullyDamage(0, up),
             IC.BodySlam => state.PlayerBlock,
             IC.AshenStrike => 6 + state.ExhaustPile.Count * (up ? 4 : 3),
             IC.PerfectedStrike => 6
@@ -8900,7 +9036,7 @@ public static class CardEffects
         int index = candidates[shuffle.Next(candidates.Count)];
         var chosen = state.DrawPile[index];
         state.RemoveFromDrawPileAt(index);
-        PlayNestedCard(GeneratedData.Cards.Get(chosen.DefId), chosen.Upgraded, state, rng, chosen);
+        chosen = PlayNestedCard(GeneratedData.Cards.Get(chosen.DefId), chosen.Upgraded, state, rng, chosen);
 
         // `CardCmd.AutoPlay` moves the card to the Play pile and then to its result pile, so
         // an auto-played card ends up somewhere. This one was taken out of the draw pile and
@@ -8938,7 +9074,7 @@ public static class CardEffects
         var card = state.DrawPile[index];
         state.RemoveFromDrawPileAt(index);
         var def = GeneratedData.Cards.Get(card.DefId);
-        PlayNestedCard(def, card.Upgraded, state, rng, card);
+        card = PlayNestedCard(def, card.Upgraded, state, rng, card);
         if (card.IsExhaust())
         {
             ExhaustCard(state, card, rng: rng);
@@ -9221,6 +9357,7 @@ public static class CardEffects
         }
 
         var options = pool.Take(count).ToList();
+        if (state.AtHardHandLimit) return;
         if (state.AutoPlaying)
         {
             state.Hand.Add(new CardInstance(options[0], false) { RetainForCombat = true });
@@ -9499,7 +9636,7 @@ public static class CardEffects
             (options[i], options[j]) = (options[j], options[i]);
         }
 
-        state.Hand.Add(new CardInstance(options[0], false, FreeThisTurn: true));
+        AddCreatedCardToHand(state, new CardInstance(options[0], false, FreeThisTurn: true));
     }
 
     /// <summary>
@@ -9610,6 +9747,7 @@ public static class CardEffects
 
     private static void EvokeOrb(CombatState state, OrbState orb, Random? rng)
     {
+        ReviewOrb?.Invoke(state, orb.Type, true, true);
         switch (orb.Type)
         {
             case OrbType.Lightning:
@@ -9664,6 +9802,7 @@ public static class CardEffects
                 break;
             }
         }
+        ReviewOrb?.Invoke(state, orb.Type, true, false);
     }
 
     /// <summary>
@@ -10138,6 +10277,9 @@ public static class CardEffects
         var taken = attacks.Take(count).OrderByDescending(index => index).ToList();
         foreach (int index in taken)
         {
+            // Old runs removed even the attacks that did not fit. Keep the
+            // selection stream and the order of successful picks unchanged.
+            if (state.AtHardHandLimit) break;
             var card = state.DiscardPile[index];
             state.DiscardPile.RemoveAt(index);
             if (state.Hand.Count >= MaxCardsInHand)
@@ -10162,7 +10304,7 @@ public static class CardEffects
 
             var attackPool = InfernalBladePool();
             int defId = attackPool[CardGenerationRng(state, rng).Next(attackPool.Count)];
-            state.Hand.Add(new CardInstance(defId, false));
+            AddCreatedCardToHand(state, new CardInstance(defId, false));
         }
     }
 
@@ -10294,7 +10436,7 @@ public static class CardEffects
     /// </remarks>
     internal static void ApplyInkyOnPlay(CombatState state, CardDef def, Random rng)
     {
-        if (def.Target == CardTarget.AllEnemies)
+        if (WuxiaCardResolution.EffectiveTarget(def, state) == CardTarget.AllEnemies)
         {
             ApplyAllEnemyDebuff(state, BuffId.Weak, 1, rng);
             return;
@@ -10369,6 +10511,8 @@ public static class CardEffects
 
     private static void AddRandomColorlessCardsToHand(CombatState state, int count, Random rng)
     {
+        var pool = EligibleCombatOptions(_colorlessPool);
+        if (pool.Length == 0) return;
         for (int i = 0; i < count; i++)
         {
             if (state.Hand.Count >= MaxCardsInHand)
@@ -10376,8 +10520,8 @@ public static class CardEffects
                 break;
             }
 
-            int defId = _colorlessPool[CardGenerationRng(state, rng).Next(_colorlessPool.Length)];
-            state.Hand.Add(new CardInstance(defId, false));
+            int defId = pool[CardGenerationRng(state, rng).Next(pool.Length)];
+            AddCreatedCardToHand(state, new CardInstance(defId, false));
         }
     }
 
@@ -10629,7 +10773,7 @@ public static class CardEffects
         int stratagem = BuffSystem.Get(state.PlayerBuffs, BuffId.StratagemPower);
         for (int i = 0; i < stratagem && state.DrawPile.Count > 0; i++)
         {
-            if (state.Hand.Count >= MaxCardsInHand)
+            if (state.HandFull)
             {
                 return;
             }

@@ -8,6 +8,8 @@ internal sealed class BalanceFight
     public int Floor { get; set; }
     public int Station { get; set; }
     public string Type { get; set; } = "";
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? BossOrdinal { get; set; }
     public int Encounter { get; set; }
     public int ScheduledEncounter { get; set; }
     public string Preparation { get; set; } = "";
@@ -30,6 +32,12 @@ internal sealed record BalanceDecision(string Phase, string Context, string[] Op
 internal sealed class BalanceRun
 {
     public int Schema { get; set; } = 1;
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Rules { get; set; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Strategy { get; set; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? Started { get; set; }
     public int Ascension { get; set; }
     public string Ablation { get; set; } = "none";
     public bool BroadDeaths { get; set; }

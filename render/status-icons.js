@@ -13,11 +13,17 @@
   // The round tokens keep a square, upright panel for the engraved character, so player techniques use the bronze one too.
   const TOKENS = {buff: 'token-buff', debuff: 'token-debuff', power: 'token-buff'};
   const file = name => root + name + '.png';
-  const all = [...new Set([...Object.values(ICONS), ...Object.values(TOKENS)])];
-  all.forEach(name => A.getImageEntry(file(name)));
+  const requested = new Map();
+  function image(name) {
+    const entry = A.getImageEntry(file(name));
+    requested.set(name, entry);
+    return entry;
+  }
+  if(!window.KGAME_PRODUCT_MODE)[...Object.values(ICONS), ...Object.values(TOKENS)].forEach(image);
   const serif = () => G.render.ui.getBodyFontFamily();
   // Cached HUD layers include this, so a layer painted before the icons decoded is repainted once they are ready.
-  function stamp() { let n = 0; for (const name of all) if (A.getImageEntry(file(name)).loaded) n++; return n; }
+  // A cache lookup must never start a download for a status nobody has.
+  function stamp() { let n = 0; for (const entry of requested.values()) if (entry.loaded) n++; return n; }
 
   function layout(list, x, y, {size = 24, gap = 3, width = 200, rows = 1, align = 'left'} = {}) {
     const step = size + gap, perRow = Math.max(1, Math.floor((width + gap) / step)), room = perRow * rows;
@@ -46,13 +52,13 @@
     ctx.fillStyle = negative ? '#f09a86' : '#f4e7cc'; ctx.fillText(text, x, y); ctx.restore();
   }
   function icon(ctx, s, b) {
-    const name = ICONS[s.id], art = name && A.getImageEntry(file(name));
+    const name = ICONS[s.id], art = name && image(name);
     ctx.save();
     // A soft contact shadow keeps the object sitting on the plate instead of floating.
     ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.beginPath(); ctx.ellipse(b.x + b.width / 2, b.y + b.height * .9, b.width * .38, b.height * .1, 0, 0, Math.PI * 2); ctx.fill();
     if (art?.loaded) ctx.drawImage(art.image, b.x, b.y, b.width, b.height);
     else {
-      const kind = s.kind || 'buff', token = A.getImageEntry(file(TOKENS[kind] || TOKENS.buff));
+      const kind = s.kind || 'buff', token = image(TOKENS[kind] || TOKENS.buff);
       if (token.loaded) ctx.drawImage(token.image, b.x, b.y, b.width, b.height);
       else { ctx.fillStyle = kind === 'debuff' ? '#3a2a24' : '#4a3a24'; ctx.strokeStyle = '#a58a5c'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(b.x + b.width / 2, b.y + b.height / 2, b.width * .42, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
       engrave(ctx, String(s.label || '?').slice(0, 1), b, kind);
@@ -61,7 +67,7 @@
     ctx.restore();
   }
   function moreChip(ctx, b) {
-    const token = A.getImageEntry(file('token-power'));
+    const token = image('token-power');
     ctx.save();
     if (token.loaded) { ctx.globalAlpha = .9; ctx.drawImage(token.image, b.x, b.y, b.width, b.height); ctx.globalAlpha = 1; }
     ctx.font = '800 ' + Math.round(b.width * .42) + 'px ' + serif(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';

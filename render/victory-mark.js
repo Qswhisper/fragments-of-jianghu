@@ -5,7 +5,8 @@
   const clamp=n=>Math.max(0,Math.min(1,n));let mark=null;
   // A small opening pair, then the large verdict. Original ink shapes remain.
   const composition=[{x:573,y:205,size:126,tone:'#b5a58a'},{x:700,y:205,size:126,tone:'#b5a58a'},{x:527,y:378,size:274,tone:'#e3d2af'},{x:765,y:375,size:290,tone:'#e3d2af'}];
-  A.getImageEntry(path);G.render.realisticCombat.assetPaths.push(path);
+  if(!window.KGAME_PRODUCT_MODE)A.getImageEntry(path);
+  G.render.realisticCombat.assetPaths.push(path);
   const defeatPath='assets/ui/defeat-ink-v1/atlas.png';
   // Tight bounds of the four original brush shapes in the approved 1254² sheet.
   const defeatGlyphs=[
@@ -60,7 +61,10 @@
     if(s.combat.result!=='victory')return;
     if(!mark&&G.scenes.combat.feedback.isBusy())return;
     const reduced=M.disabled(),age=mark?.age??600,depart=s.combat.presentation?.transitionMs??520;
-    const fade=G.scenes.combat.feedback.isBusy()?1:clamp(depart/150),ready=reduced||!mark;
+    // The last hit can finish one frame before the reward clock starts.
+    // During that gap transitionMs is still its initial zero.
+    const waiting=s.referenceView&&s.combat.presentation?.pendingScene!=='reward';
+    const fade=waiting||G.scenes.combat.feedback.isBusy()?1:clamp(depart/150),ready=reduced||!mark;
     c.save();const wash=c.createRadialGradient(640,350,90,640,350,510);wash.addColorStop(0,'#080c1058');wash.addColorStop(.65,'#080c1030');wash.addColorStop(1,'#080c1000');c.globalAlpha=fade;c.fillStyle=wash;c.fillRect(0,0,1280,720);
     for(let i=0;i<4;i++){
       const t=ready?1:clamp((age-i*98)/115);if(!t)continue;

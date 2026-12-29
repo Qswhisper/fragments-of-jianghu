@@ -4,7 +4,8 @@
   const reward=G.scenes.reward,rest=G.scenes.rest,S=G.scenes.restShared,A=G.render.assets;
   const base={rewardUpdate:reward.update,restUpdate:rest.update,restPrepare:rest.prepareState,rewardLayout:reward.getLayout,restLayout:S.getLayout};
   const copy=x=>JSON.parse(JSON.stringify(x)),box=(x,y,width,height)=>({x,y,width,height}),root='assets/journey/material-light-20261002/';
-  const art={background:root+'rest-background.png',rewardBackground:root+'reward-background.png',idle:root+'rest-idle.png',heal:root+'rest-heal.png',practice:root+'rest-practice.png',blade:root+'reward-blade.png',dirty:root+'reward-dirty.png',unarmed:root+'reward-unarmed.png'};
+  const temple='assets/journey/north-20261215/';
+  const art={study:temple+'study.webp',background:temple+'idle.webp',rewardBackground:root+'reward-background.png',idle:temple+'idle.webp',heal:temple+'heal.webp',lift:temple+'lift.webp',practice:temple+'practice.webp'};
   const contains=(p,b)=>!!p&&!!b&&p.x>=b.x&&p.x<=b.x+b.width&&p.y>=b.y&&p.y<=b.y+b.height,active=()=>!!G.render.realisticJourney;
   const actionContains=(p,b)=>G.render.canvasUtils.containsAction(p,b);
   // Keep the full journey's native pause control clear at every viewport scale.
@@ -38,9 +39,16 @@
   const stackBoxes=S.getUpgradeStackBoxes;
   function upgradeBoxes(state){const page=state.rest.reviewUpgradePage||0;return S.buildUpgradeStacks(state.rest.deckEntries).slice(page*4,page*4+4).map((s,i)=>({...s,...box(592,214+i*82,608,76)}));}
   reward.getLayout=rewardLayout;S.getLayout=restLayout;
-  const assetPaths=[...Object.values(art),'assets/ui/combat_card_torn_rice_paper_gpt4ovip_transparent_01.png',...Object.keys(G.relics.definitions).map(id=>G.render.assets.getRelicPath(id))];
+  const assetPaths=[...new Set(Object.values(art)),'assets/ui/combat_card_torn_rice_paper_gpt4ovip_transparent_01.png',...Object.keys(G.relics.definitions).map(id=>G.render.assets.getRelicPath(id))];
   let cancelRequested=false,restChoiceGuard=null;
-  window.addEventListener('keydown',e=>{if(e.key==='Escape'&&active()&&['reward','rest'].includes(G.main?.getState().scene)){e.preventDefault();cancelRequested=true;}});
+  window.addEventListener('keydown',e=>{
+    // Escape belongs to the topmost dialog. Cancelling the key here also
+    // suppresses the browser's native cancel on a ledger above the pause menu.
+    if(e.key!=='Escape'||e.defaultPrevented||e.isComposing||document.querySelector('dialog[open]'))return;
+    if(active()&&['reward','rest'].includes(G.main?.getState()?.scene)){
+      e.preventDefault();cancelRequested=true;
+    }
+  });
   window.addEventListener('contextmenu',e=>{if(e.target.id==='game-canvas'&&active()&&['reward','rest'].includes(G.main?.getState().scene)){e.preventDefault();cancelRequested=true;}});
   function invoke(fn,state,input,clicks){const consume=G.main.consumeClicks;G.main.consumeClicks=()=>{const q=clicks;clicks=[];return q;};try{return fn(state,input);}finally{G.main.consumeClicks=consume;}}
   function text(ctx,value,x,y,size=18,color='#d9c9ad',align='left'){
@@ -77,7 +85,8 @@
   }
   function combatCard(ctx,entry,b,skipMotion=false){
     const {c}=resolvedCard(entry),scale=b.width/150;ctx.save();ctx.translate(b.x,b.y);ctx.scale(scale,scale);
-    G.render.woodcut.card(ctx,{...c,sourceCard:c,x:0,y:0,width:150,height:b.height/scale,layoutMode:'detail',playable:true,disableBaseShadow:true,skipMotion,shadowBlur:3,shadowOffsetX:2,shadowOffsetY:3});ctx.restore();
+    G.render.woodcut.card(ctx,{...c,sourceCard:c,x:0,y:0,width:150,height:b.height/scale,layoutMode:'detail',
+      readingScale:c.referenceCard?(G.render.journeyBook?.readingScale??1):1,faceDensity:Math.max(1,scale),playable:true,disableBaseShadow:true,skipMotion,shadowBlur:3,shadowOffsetX:2,shadowOffsetY:3});ctx.restore();
   }
   function paper(ctx,b){
     ctx.save();ctx.beginPath();ctx.moveTo(b.x+5,b.y+2);ctx.lineTo(b.x+b.width*.31,b.y);ctx.lineTo(b.x+b.width*.34,b.y+2);ctx.lineTo(b.x+b.width-4,b.y+1);
@@ -114,56 +123,57 @@
     if(state.reviewReceipt?.title==='伤口已裹好')return 'heal';
     return state.rest?.reviewChoice==='heal'?'heal':state.rest?.reviewChoice==='upgrade'?'practice':'idle';
   }
-  function stage(ctx,state,kind=state.scene){
-    const scene=kind==='reward'?'reward':'rest',background=scene==='reward'?art.rewardBackground:art.background;
-    G.render.worldViewport?.restore(background);
+  // Hold the lamp and the ruin still while the two seated poses dissolve.
+  function templeStage(ctx,state){
+    const idle=A.getImageEntry(art.idle),pose=restPose(state);
+    if(!idle.loaded){ctx.fillStyle='#11161a';ctx.fillRect(0,0,1280,720);return;}
+    const motion=G.render.journeyMotion,ready=p=>A.getImageEntry(art[p]).loaded;
+    const layers=motion?motion.layers(pose,ready):[{pose,alpha:1}];
+    ctx.save();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+    const opacity=ctx.globalAlpha;
+    ctx.drawImage(idle.image,0,0,1280,720);
     const density=G.render.canvasUtils.density(ctx);
-    if(!backgroundCache[scene]||backgroundCache[scene].renderScale!==density||backgroundCache[scene].worldViewportSignature!==(G.render.worldViewport?.signature||'')){
+    for(const [i,layer] of layers.entries()){
+      if(!i&&layer.pose==='idle')continue;
+      const entry=A.getImageEntry(art[layer.pose]);if(!entry.loaded)continue;
+      // Keep the idle architecture and bundle fixed. The upper-body poses
+      // share a softly feathered region, including the hand on the step.
+      const area=G.render.canvasUtils.cachedLayer('temple:'+art[layer.pose],700,600,density,c=>{
+        c.save();
+        c.beginPath();c.moveTo(12,590);c.lineTo(14,431);c.lineTo(108,369);
+        c.lineTo(135,276);c.lineTo(159,170);c.lineTo(258,125);
+        c.lineTo(287,28);c.lineTo(533,28);c.lineTo(554,175);
+        c.lineTo(639,240);c.lineTo(673,405);c.lineTo(593,490);
+        c.lineTo(334,546);c.lineTo(257,589);c.closePath();
+        c.fillStyle='#fff';c.filter='blur('+Math.round(7*density)+'px)';c.fill();
+        c.filter='none';c.globalCompositeOperation='source-in';
+        c.imageSmoothingQuality='high';c.drawImage(entry.image,0,0,1280,720);c.restore();
+      });
+      ctx.globalAlpha=opacity*(i?layer.alpha:1);ctx.drawImage(area,0,0,700,600);
+    }
+    ctx.restore();
+  }
+  function upgradeBackdrop(){return art.study;}
+  function stage(ctx,state,kind=state.scene){
+    const scene=kind==='reward'?'reward':'rest',background=scene==='reward'?upgradeBackdrop():art.background;
+    G.render.worldViewport?.restore(background);
+    if(scene==='rest'){templeStage(ctx,state);return;}
+    const density=G.render.canvasUtils.density(ctx);
+    if(backgroundCache[scene]?.imagePath!==background||backgroundCache[scene].renderScale!==density||backgroundCache[scene].worldViewportSignature!==(G.render.worldViewport?.signature||'')){
       const entry=A.getImageEntry(background);if(!entry.loaded){ctx.fillStyle='#11161a';ctx.fillRect(0,0,1280,720);return;}
       const layer=G.render.canvasUtils.createLayer(1280,720,density);
       const c=layer.getContext('2d');c.imageSmoothingQuality='high';
-      // Quiet the distant detail, while keeping the figure and real card art crisp.
-      c.filter=scene==='reward'?'saturate(.65) brightness(.80) blur(.6px)':'saturate(.65) brightness(.85) blur(.6px)';
-      A.drawImageCover(c,background,0,0,1280,720);c.filter='none';
-      if(scene==='rest'){
-        // Courtyard shadow begins below the roof; the roof and lamp-lit left stones retain their light.
-        const shade=document.createElement('canvas');shade.width=1280;shade.height=720;
-        const s=shade.getContext('2d'),vertical=s.createLinearGradient(0,190,0,460);
-        vertical.addColorStop(0,'rgba(4,8,11,0)');vertical.addColorStop(1,'rgba(4,8,11,.24)');
-        s.fillStyle=vertical;s.fillRect(500,190,780,530);s.globalCompositeOperation='destination-in';
-        const lateral=s.createLinearGradient(500,0,780,0);lateral.addColorStop(0,'rgba(0,0,0,0)');lateral.addColorStop(1,'rgba(0,0,0,1)');
-        s.fillStyle=lateral;s.fillRect(0,0,1280,720);c.drawImage(shade,0,0);
-      }
+      // Both the list and comparison use one in-camera portrait. Leave
+      // the face outside the four-card row and the top travel bar.
+      const image=entry.image;
+      c.drawImage(image,0,image.height*.125,image.width*.755,image.height*.755,0,0,1280,720);
+      const shade=c.createLinearGradient(335,0,770,0);
+      shade.addColorStop(0,'rgba(5,8,10,0)');shade.addColorStop(1,'rgba(5,8,10,.42)');
+      c.fillStyle=shade;c.fillRect(0,0,1280,720);
+      layer.imagePath=background;
       layer.worldViewportSignature=G.render.worldViewport?.signature||'';backgroundCache[scene]=layer;
     }
     ctx.drawImage(backgroundCache[scene],0,0,1280,720);
-    const style=state.player.chosenStyle,pose=scene==='reward'?(style==='blade'?'blade':style==='dirty'?'dirty':'unarmed'):restPose(state),foreground=A.getImageEntry(art[pose]);
-    // These menu layers have their own subdued scene light; combat presentation stays independent.
-    if(foreground.loaded||scene==='rest'){const motion=G.render.journeyMotion,draw=()=>{
-      for(const layer of (scene==='rest'&&motion?motion.layers(pose,p=>A.getImageEntry(art[p]).loaded):[{pose,alpha:1}])){const image=A.getImageEntry(art[layer.pose]);if(!image.loaded)continue;ctx.save();ctx.globalAlpha*=layer.alpha;ctx.imageSmoothingQuality='high';
-        const filtered=G.render.canvasUtils.cachedLayer('journey-figure:'+scene+':'+art[layer.pose],1280,720,density,c=>{
-          c.filter=scene==='reward'?'saturate(.75) brightness(.86)':'saturate(.55) brightness(.88)';
-          if(scene==='reward')c.drawImage(image.image,8,51,1189,669);else c.drawImage(image.image,0,0,1280,720);
-        });ctx.drawImage(filtered,0,0,1280,720);ctx.restore();}
-    };if(motion)motion.pose(ctx,draw);else draw();
-      if(scene==='rest'){
-        // Let the small flame keep its source brightness, without re-lighting the entire robe.
-        ctx.save();ctx.beginPath();ctx.ellipse(102,426,24,34,0,0,Math.PI*2);ctx.clip();
-        // Only this small ellipse can be seen. Snap its padded buffer to the
-        // same backing grid; retain the original image transform/filter.
-        const x=Math.floor(74*density)/density,y=Math.floor(388*density)/density,w=Math.ceil((130-x)*density)/density,h=Math.ceil((464-y)*density)/density;
-        const lit=G.render.canvasUtils.cachedLayer('journey-flame:'+art[pose],w,h,density,c=>{
-          const full=G.render.canvasUtils.createLayer(1280,720,density),brush=full.getContext('2d');
-          brush.filter='saturate(.65) brightness(.96)';brush.drawImage(foreground.image,0,0,1280,720);
-          c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(full,Math.round(x*density),Math.round(y*density),c.canvas.width,c.canvas.height,0,0,c.canvas.width,c.canvas.height);c.restore();
-          full.width=full.height=0;
-        });
-        const t=ctx.getTransform();
-        if(!t.b&&!t.c&&!t.e&&!t.f&&Math.abs(t.a-density)<.00001&&Math.abs(t.d-density)<.00001){ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(lit,Math.round(x*density),Math.round(y*density));ctx.restore();}
-        else ctx.drawImage(lit,x,y,w,h);
-        ctx.restore();
-      }
-    }
     const edge=ctx.createLinearGradient(0,660,0,720);edge.addColorStop(0,'rgba(5,8,10,0)');edge.addColorStop(1,'rgba(5,8,10,.32)');ctx.fillStyle=edge;ctx.fillRect(0,660,1280,60);
   }
   function stats(ctx,state){if(G.render.journeyMaterials){G.render.journeyMaterials.ledger(ctx,state);return;}const p=state.player,b=box(42,648,308,34);A.drawCombatPanelSurface(ctx,b.x,b.y,b.width,b.height,{overlayAlpha:.44,stroke:'rgba(137,111,76,.3)',highlight:'rgba(180,144,93,.04)',hideNails:true});text(ctx,'气血 '+p.hp+'/'+p.maxHp+'  ·  大洋 '+p.gold+'  ·  行囊 '+p.masterDeckNames.length+' 张',b.x+12,b.y+17,13,'#c9bba3');}
@@ -222,7 +232,8 @@
   function renderReceipt(ctx,state){
     const r=state.reviewReceipt,place=G.render.placeMotion;
     const restCard=r.kind==='rest'&&state.referenceView&&r.cardName;
-    const entry=r.cardName&&(restCard&&(place?.receiptCard(state)||state.deckEntries?.find(card=>card.name===r.cardName))||G.cards.getCardByName(r.cardName));
+    const exact=restCard&&Number.isInteger(r.cardIndex)&&state.deckEntries?.find(card=>card.index===r.cardIndex&&card.name===r.cardName);
+    const entry=r.cardName&&(restCard&&(exact||place?.receiptCard(state)||state.deckEntries?.find(card=>card.name===r.cardName))||G.cards.getCardByName(r.cardName));
     stage(ctx,state,r.kind==='reward'?'reward':'rest');
     const reward= r.kind==='reward'&&G.render.journeyMaterials;
     if(reward)rewardDecisionWash(ctx);
@@ -233,8 +244,7 @@
       const current=place.current(),settle=current?.kind==='rest-confirm'?current:null,age=settle?.age??485;
       const reached=settle?.progress??1,fadeOld=1-place.ramp(age,0,128);
       place.layer(ctx,'oldComparison',fadeOld*place.ramp(reached,.53,.94),()=>{
-        heading(ctx,'再练一式','只精进一张，此次不疗伤。',614,150);
-        text(ctx,'原有招式',614,210,14,'#b2a48f');text(ctx,'精进之后',908,210,14,'#b2a48f');
+        if(settle?.entry)comparisonHeading(ctx,state,settle.entry,settle.entry.referenceUpgrade);
       });
       if(settle)paintRestOriginal(ctx,place,settle.entry,settle.row,reached,fadeOld);
       place.layer(ctx,'oldRestButtons',(1-place.ramp(age,0,90))*place.ramp(reached,.68,1),()=>{
@@ -369,14 +379,70 @@
     button(ctx,B.confirm,r.mode==='relic'?'收下这件旧物':'取 · 带走此式',!!selected,true);
     button(ctx,B.deck,'翻看行囊');button(ctx,L.skip,r.mode==='relic'?'不取旧物':'不取招式');stats(ctx,state);
   }
+  // Quote only changes that can be matched to the same clause on the two printed faces.
+  function upgradeChanges(before,after){
+    const tags={exhaust:'消耗',ethereal:'虚无',retain:'保留',innate:'固有',sly:'巧变'};
+    const active=Object.keys(tags).filter(k=>typeof before[k]==='boolean'&&typeof after[k]==='boolean');
+    const known=new Set(active.map(k=>tags[k]));
+    const split=card=>(card.referenceFaceText||card.text||'').split(/[。；;，\n·]/).map(x=>x.replace(/\s+/g,'').replace(/下一张/g,'下1张')).filter(x=>x&&!known.has(x));
+    const a=split(before),b=split(after),lines=[];
+    for(const k of active)if(before[k]!==after[k])lines.push((after[k]?'新增':'移除')+tags[k]);
+    if(before.cost!==after.cost)lines.push('体力　'+before.cost+' → '+after.cost);
+    const key=s=>s.replace(/\d+/g,'#');
+    // Match repeated effects by order only when both texts use the same sentence structure.
+    const aligned=a.length===b.length&&a.every((s,i)=>key(s)===key(b[i]));
+    b.forEach((next,index)=>{
+      const old=aligned?a[index]:a.find(s=>key(s)===key(next));
+      if(!aligned&&a.includes(next)&&b.filter(s=>s===next).length>a.filter(s=>s===next).length&&next.length<=18){
+        lines.push('额外　'+next);return;
+      }
+      if(next===old||(!aligned&&a.includes(next)))return;
+      if(!old){
+        if(['消耗','固有','保留','虚无','巧变'].includes(next))lines.push('新增'+next);
+        else if(next.includes('X+1')&&a.includes(next.replaceAll('X+1','X')))lines.push('X → X+1');
+        else if(/\+(?!\d)/.test(next)&&a.includes(next.replace('+','')))lines.push('生成的招式已精进');
+        else if(/已升[阶级]的/.test(next)&&next.includes('选择'))lines.push('可选招式已精进');
+        else if(next.length<=20&&!/^（耗费变为/.test(next))lines.push('精进后　'+next);
+        return;
+      }
+      if(!aligned&&(a.filter(s=>key(s)===key(next)).length!==1||b.filter(s=>key(s)===key(next)).length!==1))return;
+      const nums=old.match(/\d+/g)||[];
+      let i=0;
+      const diff=next.replace(/\d+/g,v=>{const prev=nums[i++];return prev===v?v:prev+' → '+v;});
+      const plain=diff.match(/^(?:造成|获得)(\d+ → \d+)点(伤害|架势)$/);
+      if(plain){
+        const hasBonus=plain[2]==='架势'?(before.enchantment==='Goopy'&&before.enchantAmount>1||before.enchantment==='Nimble'):before.enchantment==='Sharp';
+        lines.push((hasBonus?'基础':'')+plain[2]+'　'+plain[1]);
+      }
+      else if(diff.length<=26)lines.push(diff);
+    });
+    for(const tag of ['消耗','虚无','保留','固有','巧变'])if(a.includes(tag)&&!b.includes(tag))lines.push('移除'+tag);
+    return [...new Set(lines)];
+  }
+  function upgradeSummary(before,after){
+    const changes=upgradeChanges(before,after);
+    const width=s=>Array.from(s).reduce((n,c)=>n+(/[0-9]/.test(c)?.64:c===' '?.36:1),0);
+    const line=changes.join('　·　');
+    const keyword=changes.find(change=>/^(?:新增|移除)(?:固有|保留|虚无|消耗|巧变)$/.test(change));
+    const summary=width(line)<=24?line:keyword||changes[0];
+    return {summary,size:summary?Math.min(32,Math.floor(522/width(summary))):0};
+  }
+  function comparisonHeading(ctx,state,entry,up,subtitle='只精进一张，此次不疗伤。',contact=false){
+    const {summary,size}=state.referenceView?upgradeSummary(entry,up):{};
+    const title=contact?'精进招式':'再练一式';
+    if(summary){
+      text(ctx,title,614,112,30,'#e6dcc8');
+      if(!contact&&state.scene==='rest')text(ctx,subtitle,774,113,17,'#cbb893');
+      text(ctx,summary,879,165,size,'#f2c177','center');
+    }else if(contact)text(ctx,title,614,150,30,'#e6dcc8');
+    else heading(ctx,title,subtitle,614,150);
+    text(ctx,'原有招式',614,207,18,'#c5b399');text(ctx,'精进之后',908,207,18,'#edce98');
+  }
   // The comparison uses the same original cards and geometry in every scene.
   function renderUpgradeComparison(ctx,state,entry,up,{subtitle='只精进一张，此次不疗伤。',contact=false}={}){
     if(!contact)stats(ctx,state);
-    const labelSize=contact?20:14;
     paintPanel(ctx,()=>{
-      if(contact)text(ctx,'精进招式',614,150,30,'#e6dcc8');
-      else heading(ctx,'再练一式',subtitle,614,150);
-      text(ctx,'原有招式',614,210,labelSize,'#b2a48f');text(ctx,'精进之后',908,210,labelSize,'#b2a48f');
+      comparisonHeading(ctx,state,entry,up,subtitle,contact);
       combatCard(ctx,entry,box(614,224,236,346));combatCard(ctx,up,box(908,224,236,346));
       if(!contact)button(ctx,B.restDeck,'翻看行囊');
       button(ctx,B.cancel,'再想想');button(ctx,B.accept,'确认精进',true,true);
@@ -388,7 +454,7 @@
       heading(ctx,'残灯练招','点选招式，比较原式与精进效果。',592,150);
       const rows=upgradeBoxes(state);if(omitArt===null&&state.referenceView&&G.render.placeMotion)prepareRestRows(ctx,rows);
       rows.forEach(row=>{const b=row,hover=r.reviewHoveredStack===row.deckIndex;
-        ctx.save();ctx.fillStyle=hover?'#25302a99':'#10191b66';ctx.fillRect(b.x,b.y,b.width,b.height-3);ctx.restore();if(row.deckIndex!==omitArt)originalArt(ctx,row.entry,box(b.x+8,b.y+9,74,56));text(ctx,row.entry.name,b.x+100,b.y+20,22,hover?'#eee1c6':'#ded2bb');
+        ctx.save();ctx.fillStyle=hover?'#25302a99':'#10191b66';ctx.fillRect(b.x,b.y,b.width,b.height-3);ctx.restore();if(row.deckIndex!==omitArt)originalArt(ctx,row.entry,box(b.x+8,b.y+9,74,56));text(ctx,row.label||row.entry.name,b.x+100,b.y+20,22,hover?'#eee1c6':'#ded2bb');
         text(ctx,'体力 '+row.entry.cost+' · ×'+row.count,b.x+b.width-8,b.y+20,16,'#b6a991','right');wrap(ctx,row.entry.text,b.x+100,b.y+36,b.width-116,16,'#cec5b5',2);if(hover){ctx.fillStyle='#a04435';ctx.fillRect(b.x,b.y+20,3,20);}});
       const focused=r.reviewHoverMs>1000&&rows.find(row=>row.deckIndex===r.reviewHoveredStack);
       if(focused&&omitArt===null)combatCard(ctx,focused.entry,box(378,218,192,324));
@@ -419,7 +485,8 @@
   const originalRest=box(614,224,236,346),improvedRest=box(908,224,236,346),receiptRest=box(614,234,218,326);
   // Match the artwork window of the detail card in its 150px logical coordinates.
   const detailScale=originalRest.width/150;
-  const artwork=box(9*detailScale,9*detailScale,132*detailScale,Math.floor(originalRest.height/detailScale*.4)*detailScale);
+  // The standalone combat sample loads this scene without the journey book.
+  const artwork=box(9*detailScale,9*detailScale,132*detailScale,Math.floor(originalRest.height/detailScale*.4)*detailScale*(G.render.journeyBook?.readingArtRatio??1));
   function cardAroundArt(b){
     const scaleX=b.width/artwork.width,scaleY=b.height/artwork.height;
     return box(b.x-artwork.x*scaleX,b.y-artwork.y*scaleY,originalRest.width*scaleX,originalRest.height*scaleY);
@@ -469,8 +536,7 @@
     const improved=restImprovedAlpha(sample,p);
     sample.layer(ctx,'restImproved',improved,()=>movingRestCard(ctx,up,improvedRest),8*(1-improved));
     sample.layer(ctx,'restLabels',sample.ramp(p,.53,.94),()=>{
-      heading(ctx,'再练一式','只精进一张，此次不疗伤。',614,150);
-      text(ctx,'原有招式',614,210,14,'#b2a48f');text(ctx,'精进之后',908,210,14,'#b2a48f');
+      comparisonHeading(ctx,state,entry,up);
     });
     sample.layer(ctx,'restButtons',sample.ramp(p,.68,1),()=>{
       button(ctx,B.cancel,'再想想');button(ctx,B.accept,'确认精进',true,true);
@@ -487,17 +553,19 @@
     if(paintRestSelection(ctx,state,L))return;
     if(Number.isInteger(r.reviewUpgradeIndex)){
       const entry=r.deckEntries[r.reviewUpgradeIndex],up=entry.referenceUpgrade||G.cards.getCardByName(G.cards.upgradeDeckCardAt([entry.deckName],0).upgradedName);
-      renderUpgradeComparison(ctx,state,entry,up);return;
+      renderUpgradeComparison(ctx,state,entry,up,r.camp?.tent?{subtitle:r.camp.healed?'已裹好伤，还可精进一张。':'只精进一张，仍可回帐歇息。'}:{});return;
     }
     if(r.mode==='upgrade'){
       renderUpgradeList(ctx,state,r,L,stacks);return;
     }
+    const camp=r.camp;
+    const extra=camp?.canDraft&&camp.canCollect?'选招、取药':camp?.canDraft?'另可选招':camp?.canCollect?'另可取药':'';
     const heal=Math.min(r.healAmount,state.player.maxHp-state.player.hp),phone=!!window.KGAME_MOBILE,M=G.render.journeyMaterials;
     text(ctx,'破庙暂歇',750,168,38,'#e6dcc8');
     wrap(ctx,r.note&&!/^破庙风冷/.test(r.note)?r.note:'夜深路远，今夜只做一件事。',750,198,474,phone?23:20,'#c3b59e',2);stats(ctx,state);
     const choices=[
-      {id:'heal',b:L.heal,seal:'息',title:'温酒裹伤',flavor:'喝口烈酒，裹紧新伤。',value:heal?'恢复 '+heal+' 气血':'气血已满',detail:heal?state.player.hp+' → '+(state.player.hp+heal)+' / '+state.player.maxHp:'无需再疗伤',enabled:heal>0},
-      {id:'upgrade',b:L.upgrade,seal:'练',title:'残灯练招',flavor:'灯火未尽，再磨一式。',value:stacks.length?'精进 1 张招式':'无可精进招式',detail:'本次不疗伤',enabled:stacks.length>0}
+      {id:'heal',b:L.heal,seal:'息',title:'温酒裹伤',flavor:'喝口烈酒，裹紧新伤。',value:camp?.healed?'此处已裹伤':heal?'恢复 '+heal+' 气血':state.player.hp===state.player.maxHp?'气血已满':'此处不可疗伤',detail:camp?.healed?'已用':extra||(heal?state.player.hp+' → '+(state.player.hp+heal)+' / '+state.player.maxHp:''),enabled:!camp?.healed&&(heal>0||!!extra)},
+      {id:'upgrade',b:L.upgrade,seal:'练',title:'残灯练招',flavor:'灯火未尽，再磨一式。',value:camp?.trained?'此处已练招':stacks.length?'精进 1 张招式':'无可精进招式',detail:camp?.trained?'已用':camp?.tent?'':'本次不疗伤',enabled:stacks.length>0}
     ];
     choices.forEach(c=>{
       const selected=r.reviewChoice===c.id,hover=c.enabled&&contains(G.main.getPointer(),c.b),frame=box(c.b.x-22,c.b.y-16,492,144);
@@ -519,5 +587,5 @@
     });
     button(ctx,B.restDeck,'翻看行囊');button(ctx,L.back,'继续赶路');
   }
-  G.render.realisticJourney={renderReward,renderRest,warmRestEntry,renderUpgradeComparison,assetPaths,boxes:B,deckRows,upgradeBoxes,cardBox,restPose,art,stage,reset:()=>{cancelRequested=false;restChoiceGuard=null;}};
+  G.render.realisticJourney={restLamp:{x:57,y:232},renderReward,renderRest,warmRestEntry,renderUpgradeComparison,assetPaths,boxes:B,deckRows,upgradeBoxes,cardBox,restPose,art,stage,upgradeBackdrop,reset:()=>{cancelRequested=false;restChoiceGuard=null;}};
 })();

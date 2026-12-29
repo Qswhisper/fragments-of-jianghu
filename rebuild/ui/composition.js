@@ -3,7 +3,13 @@
 G.render.referenceComposition={
   layout(L){if(!G.main?.getLayoutState?.().referenceCombat)return L;
     // The resting hand belongs to the lower edge; selected cards come fully up.
-    L.handY=window.KGAME_MOBILE?474:574;
+    L.handY=window.KGAME_MOBILE?474:535;
+    if(!window.KGAME_MOBILE){
+      // Keep the full seven-card fan and reserve a separate lane for the turn control.
+      L.endTurn={x:1046,y:572,width:140,height:86};
+      L.handSpreadLimit=636;
+      L.limitHandAlways=true;
+    }
     if(window.KGAME_MOBILE){
       const pile=L.drawPile;
       const touch=Math.ceil(44/Math.min(innerWidth/1280,innerHeight/720))+2;
@@ -21,9 +27,62 @@ G.render.referenceComposition={
     L.handStraightSelected=true;
     return L;
   },
-  player(b,s){if(s?.referencePincer)return {...b,x:b.x+285,y:b.y+20,width:340,height:332};return s?.referenceView&&s.combat.enemies.length>3?{...b,x:b.x-120}:b;},
+  // Fixed to the middle of the formation, independent of attack motion,
+  // recoil, facing, hand size and the number of surviving opponents.
+  pincerVitals(){
+    const mobile=!!window.KGAME_MOBILE;
+    const frame=mobile?{x:444,y:348,width:352,height:66}:{x:486,y:432,width:268,height:48};
+    const bar=mobile?{x:frame.x+16,y:frame.y+43,width:192,height:9}:
+      {x:frame.x+12,y:frame.y+32,width:148,height:6};
+    return {frame,bar};
+  },
+  inspectBox(box,foes){
+    // Keep the card on the player's side, between the flanks when surrounded.
+    let left=16,right=1264;
+    for(const b of foes){
+      if(b.enemy.refSide==='left')left=Math.max(left,b.baseX+b.width+16);
+      else right=Math.min(right,b.baseX-16);
+    }
+    const center=Math.max(left+box.width/2,Math.min(640,right-box.width/2));
+    const strip=document.querySelector('#prepared-actions:not([hidden])');
+    let top=110,available=box.width;
+    if(strip){
+      const belt=strip.getBoundingClientRect(),canvas=document.querySelector('#game-canvas').getBoundingClientRect();
+      if(canvas.width&&canvas.height){
+        const gap=Math.max((belt.left-canvas.left)*1280/canvas.width-center,center-(belt.right-canvas.left)*1280/canvas.width);
+        // Narrow the card by a few pixels for a close fit. For a wide queue use the space below it.
+        if(gap>=box.width*.46+6)available=Math.min(box.width,Math.floor((gap-6)*2));
+        else top=Math.max(top,Math.ceil((belt.bottom-canvas.top)*720/canvas.height)+10);
+      }
+    }
+    // Leave the player's health line and the raised hand clear as well.
+    const bottom=foes.some(b=>b.enemy.refSide)?G.render.referenceComposition.pincerVitals().frame.y-14:
+      center-box.width/2<262?454:520;
+    const height=Math.min(Math.round(box.height*available/box.width),bottom-top),width=Math.round(box.width*height/box.height);
+    return {...box,x:Math.round(center-width/2),y:Math.max(top,Math.min(box.y,bottom-height)),width,height};
+  },
+  player(b,s){
+    if(s?.referencePincer){
+      // Leave the upper centre free for a prepared sequence when present.
+      const queue=s.player?.chosenStyle==='combo'||s.referencePrepared?.capacity>0;
+      const mobile=!!window.KGAME_MOBILE;
+      // On short screens the queue and the strip leave room for a closer crop.
+      // Portrait placement never changes the original area for dropping a card.
+      const offset=mobile?(queue?24:-62):(queue?-6:-20);
+      return {...b,x:b.x+285,y:b.y+offset,width:340,height:mobile&&queue?260:332,preparedAbove:queue,
+        hitY:b.y+20,hitHeight:332};
+    }
+    return s?.referenceView&&s.combat.enemies.length>3?{...b,x:b.x-120}:b;
+  },
   playerFlip(s,original){return s?.referencePincer&&s.referenceFacing===2?!original:original;},
-  pincerEnemy(e,s){if(!e.refSide)return null;const x=e.refSide==='left'?128:876,height=window.KGAME_MOBILE?342:382;return {x,y:100,width:280,height,z:100+height,hitX:x,hitY:62,hitWidth:280,hitHeight:420,captionWidth:230,intentY:66,slotRole:'front'};},
+  pincerEnemy(e){
+    if(!e.refSide)return null;
+    // Keep the top of the left intent below the belt and the bottom status above the player's HP.
+    const mobile=!!window.KGAME_MOBILE,x=e.refSide==='left'?128:876;
+    const y=mobile?131:100,height=mobile?276:348,intentY=mobile?121:66;
+    return {x,y,width:280,height,z:y+height,hitX:x,hitY:intentY-6,hitWidth:280,
+      hitHeight:y+height-intentY+6,captionWidth:230,intentY,slotRole:'front'};
+  },
   enemies(count){
     const mobile=!!window.KGAME_MOBILE;
     // Unequal scale and ground planes form foreground pairs and a quieter rear
@@ -152,7 +211,7 @@ window.KGameSceneHandoff=(()=>{
       returnPaper.style.maskImage=`linear-gradient(169deg,#000 ${edge}%,transparent ${edge+54}%)`;
     }).then(()=>{if(token===serial)cancel();});
   }
-  function revealBattlefield(map,battle){
+  function revealBattlefield(map,battle,commit){
     const selected=map?.nodes?.find(node=>node.id===map.previewNodeId);
     if(!selected||!battle?.combat||!G.render.assets.getImageEntry(G.render.journeyArt.place(battle).path).loaded)return false;
     const here=map.nodes.find(node=>node.id===map.currentNodeId);
@@ -167,8 +226,7 @@ window.KGameSceneHandoff=(()=>{
       width:screen.width+'px',height:screen.height+'px'});
     paper.className='reference-map-paper';
     paper.style.transformOrigin=(selected.x/width*100)+'% '+(selected.y/height*100)+'%';
-    const buffers=G.render.canvasUtils,street=buffers.createLayer(width,height,1),sheet=buffers.createLayer(width,height,1);
-    G.render.realisticCombat.stage(street.getContext('2d'),battle,{lighting:false});
+    const sheet=G.render.canvasUtils.createLayer(width,height,1);
     sheet.getContext('2d').drawImage(canvas,0,0,width,height);
     paper.append(sheet);
     const prose=shell.querySelector('#reference-scene-prose.map-prose');
@@ -181,34 +239,34 @@ window.KGameSceneHandoff=(()=>{
       paper.append(note);
       note.scrollTop=prose.scrollTop;
     }
-    overlay.append(street,paper);
+    overlay.append(paper);
     shell.append(overlay);
     const goesLeft=selected.x<=(here?.x??width/2);
-    const angle=goesLeft?125:235,direction=goesLeft?1:-1;
+    // The real battlefield paints once, at its final density, under the retiring
+    // map. Its entrance runs alongside the paper, including on slower WebViews.
+    phase='commit';
+    try{commit();}catch(error){overlay.remove();throw error;}
     phase='paper';
     return new Promise(resolve=>{
-      const start=performance.now(),duration=186;
-      let frame,timer;
+      const duration=186;
+      const lift=paper.animate([{opacity:1,transform:'none'},
+        {opacity:0,transform:'translate('+(goesLeft?4.7:-4.7)+'%,2.6%) scale(1.045)'}],
+        {duration,easing:'ease-in-out',fill:'forwards'});
+      let timer,done=false;
       const settle=()=>{
+        if(done)return;
+        done=true;
         finishPaper=null;
         clearTimeout(timer);
-        cancelAnimationFrame(frame);
+        lift.cancel();
         overlay.remove();
         removeEventListener('resize',settle);
         resolve(true);
       };
       finishPaper=settle;
       addEventListener('resize',settle,{once:true});
-      function draw(now){
-        if(now-start>=duration||reduced()){settle();return;}
-        const t=smooth((now-start)/duration),edge=t*130-8;
-        paper.style.maskImage=`linear-gradient(${angle}deg, transparent ${edge-11}%, #000 ${edge+5}%)`;
-        paper.style.transform=`translate(${direction*t*4.7}%, ${t*2.6}%) scale(${1+t*.045})`;
-        street.style.filter=`brightness(${1+.24*(1-t)})`;
-        frame=requestAnimationFrame(draw);
-      }
       timer=setTimeout(settle,duration+100);
-      draw(start);
+      lift.finished.then(settle,settle);
     });
   }
   function beginSpoils(source){
@@ -309,10 +367,11 @@ window.KGameSceneHandoff=(()=>{
         }
         await fade(0,shade,cover,easing,eventDip?focal(from):undefined);
       }else if(options.sceneMotion&&!reduced()){
-        const movedPaper=from==='Map'&&to==='Combat'&&await revealBattlefield(options.map,incoming);
+        const movedPaper=from==='Map'&&to==='Combat'&&await revealBattlefield(options.map,incoming,commit);
         if(token!==serial)return;
+        if(movedPaper){phase='idle';return;}
         const blendsSpoils=from==='Combat'&&to==='RelicReward'&&beginSpoils(options.spoils);
-        if(movedPaper||blendsSpoils)phase='commit';
+        if(blendsSpoils)phase='commit';
       }
       if(token!==serial)return;
       if(staged)phase='commit';

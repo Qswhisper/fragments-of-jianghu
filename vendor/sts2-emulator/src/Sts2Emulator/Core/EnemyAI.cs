@@ -27,12 +27,36 @@ public static class EnemyAI
         }
     }
 
+    public static CardInstance? HeldCard(EnemyState enemy) =>
+        WuxiaRules.Revision14 && enemy.DefId == KE.ThievingHopper && enemy.Hp > 0
+        && !enemy.Escaped && BuffSystem.Has(enemy.Buffs, BuffId.Swipe)
+            ? enemy.StolenCard : null;
+
+    internal static void ReleaseHeldCard(EnemyState enemy)
+    {
+        enemy.StolenCard = null;
+        BuffSystem.Remove(enemy.Buffs, BuffId.Swipe);
+    }
+
+    // Only the final, publicly visible tick of Escape Artist announces escape.
+    public static bool EscapeAnnounced(EnemyState enemy) =>
+        HeldCard(enemy) is not null && enemy.MoveIndex >= 4
+        && BuffSystem.Get(enemy.Buffs, BuffId.EscapeArtist) == 1
+        && !BuffSystem.Has(enemy.Buffs, BuffId.Stunned)
+        && !BuffSystem.Has(enemy.Buffs, BuffId.Reviving);
+
     public static void UpdateSecondaryIntents(IEnumerable<EnemyState> enemies)
     {
         foreach (var enemy in enemies)
         {
             enemy.SecondaryIntent = SecondaryIntentFor(enemy);
         }
+    }
+
+    private static void HealFromMove(EnemyState enemy, CombatState state, int amount)
+    {
+        if (state.Forecast is {} capture) capture.Healing = amount;
+        enemy.Hp = Math.Min(enemy.MaxHp, enemy.Hp + amount);
     }
 
     public static void ExecuteIntent(EnemyState enemy, CombatState state, Random rng)
@@ -332,7 +356,8 @@ public static class EnemyAI
 
                 if (enemy.DefId == KE.ThievingHopper && enemy.MoveIndex == 0)
                 {
-                    StealDrawOrDiscardCard(state, rng, enemy);
+                    if (state.Forecast is {} capture) capture.AttemptsTheft = true;
+                    else StealDrawOrDiscardCard(state, rng, enemy);
                 }
 
                 // WEB_CANNON_MOVE's Frail, and only its: POUNCE_MOVE is
@@ -428,7 +453,7 @@ public static class EnemyAI
                 // is why a flat 3 showed up as a growing error rather than a fixed one.
                 if (enemy.DefId == KE.KnowledgeDemon && KnowledgeDemonPhase(enemy.MoveIndex) == 3)
                 {
-                    enemy.Hp = Math.Min(enemy.MaxHp, enemy.Hp + 30);
+                    HealFromMove(enemy, state, 30);
                     BuffSystem.Apply(
                         enemy.Buffs,
                         BuffId.Strength,
@@ -746,6 +771,12 @@ public static class EnemyAI
         // same turn by construction -- five moves, a timer that starts at five.
         if (enemy.DefId == KE.ThievingHopper && enemy.MoveIndex >= 4 && !enemy.Escaped)
         {
+            if (WuxiaRules.Revision14 && HeldCard(enemy) is { } taken)
+            {
+                if (taken.DeckOrigin >= 0)
+                    (state.EscapedWithCards ??= []).Add(taken);
+                ReleaseHeldCard(enemy);
+            }
             enemy.Hp = 0;
             enemy.Escaped = true;
         }
@@ -782,6 +813,10 @@ public static class EnemyAI
                 enemy.Buffs
             );
         }
+
+        // The declared move ends here. Plating, Ritual, restored Strength and duration
+        // ticks belong to the turn, and must not be attributed to this move.
+        if (state.Forecast is not null) return;
 
         if (enemy.DefId == KE.TwoTailedRat && enemy.CurrentIntent.Type != IntentType.Buff)
         {
@@ -3990,7 +4025,7 @@ public static class EnemyAI
                 }
                 else
                 {
-                    enemy.Hp = Math.Min(enemy.MaxHp, enemy.Hp + enemy.CurrentIntent.Magnitude);
+                    HealFromMove(enemy, state, enemy.CurrentIntent.Magnitude);
                     BuffSystem.Apply(enemy.Buffs, BuffId.SteamEruption, 3);
                 }
 
@@ -4337,11 +4372,11 @@ public static class EnemyAI
         int baseDamage
     ) => DealAttackDamage(enemy, state, baseDamage);
 
-    private static bool DealAttackDamage(
+    /// <summary>The amount of one hit before block and all reactions to damage.</summary>
+    internal static int IncomingHit(
         EnemyState enemy,
         CombatState state,
-        int baseDamage,
-        bool triggerSuck = true
+        int baseDamage
     )
     {
         int damage = BuffSystem.IncomingDamage(
@@ -4371,6 +4406,24 @@ public static class EnemyAI
         )
         {
             damage /= 2;
+        }
+        return damage;
+    }
+
+    private static bool DealAttackDamage(
+        EnemyState enemy,
+        CombatState state,
+        int baseDamage,
+        bool triggerSuck = true
+    )
+    {
+        int damage = IncomingHit(enemy, state, baseDamage);
+        if (state.Forecast is {} capture)
+        {
+            // Only declared hits count. No HP loss, retaliation, on-hit draws or
+            // conditional unblocked-hit rewards are resolved by a preview.
+            capture.Hits.Add(damage);
+            return false;
         }
         int absorbed = Math.Min(state.PlayerBlock, damage);
         state.PlayerBlock -= absorbed;
@@ -4611,13 +4664,17 @@ public static class EnemyAI
             candidates.Add((false, i));
         }
 
+        CardInstance Card((bool FromDraw, int Index) c) =>
+            c.FromDraw ? state.DrawPile[c.Index] : state.DiscardPile[c.Index];
+        // Removal-proof run cards cannot be wagered. Generated cards are still
+        // valid combat targets, but they never create a run-deck obligation.
+        if (WuxiaRules.Revision14)
+            candidates.RemoveAll(c => Card(c) is { DeckOrigin: >= 0 } card && !Run.RunNonCombatEffects.Removable(card));
         if (candidates.Count == 0)
         {
             return;
         }
 
-        CardInstance Card((bool FromDraw, int Index) c) =>
-            c.FromDraw ? state.DrawPile[c.Index] : state.DiscardPile[c.Index];
         bool NotImbued((bool FromDraw, int Index) c) => Card(c).Enchantment != Enchantment.Imbued;
         CardRarity Rarity((bool FromDraw, int Index) c) =>
             GeneratedData.Cards.Get(Card(c).DefId).Rarity;
@@ -4783,7 +4840,7 @@ public static class EnemyAI
 
     private static void AddStatusToHand(CombatState state, int cardId, int count)
     {
-        for (int i = 0; i < count; i++)
+        for (int i = 0; i < count && !state.AtHardHandLimit; i++)
         {
             state.Hand.Add(new CardInstance(cardId, false));
         }

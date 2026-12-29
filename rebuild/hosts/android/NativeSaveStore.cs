@@ -14,20 +14,37 @@ sealed class NativeSaveStore(string file)
     void Read()
     {
         if (loaded) return;
-        if (File.Exists(file))
+        bool partial = false;
+        // File.Exists also returns false on permission and I/O errors. Read
+        // those as faults so a retry can still recover the original file.
+        try
         {
-            try
+            using var stream = File.OpenRead(file);
+            if (stream.Length > MaxFile) throw new InvalidDataException("Save file too large");
+            using var reader = new StreamReader(stream, Encoding.UTF8);
+            using var doc = JsonDocument.Parse(reader.ReadToEnd());
+            if (doc.RootElement.ValueKind != JsonValueKind.Object) throw new InvalidDataException("Invalid save dictionary");
+            values = new();
+            foreach (var field in doc.RootElement.EnumerateObject())
             {
-                if (new FileInfo(file).Length > MaxFile) throw new InvalidDataException("Save file too large");
-                values = JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(file));
-                if (values is null || values.Any(v => !ValidKey(v.Key) || v.Value is null || v.Value.Length > MaxValue)) throw new InvalidDataException("Invalid save dictionary");
+                if (ValidKey(field.Name) && field.Value.ValueKind == JsonValueKind.String &&
+                    field.Value.GetString() is { Length: <= MaxValue } text) values[field.Name] = text;
+                else partial = true;
             }
-            catch (Exception ex) when (ex is JsonException or InvalidDataException)
-            {
-                File.Move(file, file + ".invalid-" + Guid.NewGuid().ToString("N"));
-                values = null;
-                recovery = "保存文件无法读取，已另存留查。可以开始新行程。";
-            }
+            if (partial && values.Count == 0) throw new InvalidDataException("Invalid save dictionary");
+        }
+        catch (FileNotFoundException) { values = null; }
+        catch (Exception ex) when (ex is JsonException or InvalidDataException)
+        {
+            File.Move(file, file + ".invalid-" + Guid.NewGuid().ToString("N"));
+            values = null;
+            recovery = "保存文件无法读取，已另存留查。可以开始新行程。";
+        }
+        if (partial && values is not null)
+        {
+            File.Copy(file, file + ".invalid-" + Guid.NewGuid().ToString("N"));
+            Persist(values);
+            recovery = "部分记录无法读取，原件已另存。其余记录仍可使用。";
         }
         loaded = true;
     }
@@ -42,12 +59,17 @@ sealed class NativeSaveStore(string file)
         Read();
         var next = values is null ? new Dictionary<string, string>() : new Dictionary<string, string>(values);
         if (value is null) next.Remove(key); else next[key] = value;
+        Persist(next);
+        values = next;
+        Trace("commit", key, value);
+        return "{\"ok\":true}";
+    }
+    void Persist(Dictionary<string, string> next)
+    {
         var bytes = JsonSerializer.SerializeToUtf8Bytes(next);
         if (bytes.Length > MaxFile) throw new InvalidDataException("Save file too large");
         using (var stream = new FileStream(file + ".next", FileMode.Create, FileAccess.Write, FileShare.None)) { stream.Write(bytes); stream.Flush(true); }
-        File.Move(file + ".next", file, true);values = next;
-        Trace("commit", key, value);
-        return "{\"ok\":true}";
+        File.Move(file + ".next", file, true);
     }
     // Opt-in native storage diagnostics for isolated upgrade verification. No save
     // contents or seeds are logged, and the shipping WebView has no debug socket.

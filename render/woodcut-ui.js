@@ -102,8 +102,47 @@ G.render = G.render || {};
     if(tintScratch.width<raster.width||tintScratch.height<raster.height){tintScratch.width=Math.max(tintScratch.width,raster.width);tintScratch.height=Math.max(tintScratch.height,raster.height);}
     const c=tintScratch.getContext('2d');c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.filter='none';
     c.globalCompositeOperation='source-over';c.clearRect(0,0,raster.width,raster.height);c.drawImage(raster,0,0);
-    c.globalCompositeOperation='source-in';c.fillStyle=color;c.fillRect(0,0,raster.width,raster.height);c.globalCompositeOperation='source-over';
+    c.globalCompositeOperation='source-in';c.fillStyle=color;
+    if(figureOverlay.side){
+      // The overlay is drawn in source coordinates. Let the impact catch the near sleeve and shoulder.
+      const sign=figureOverlay.side*(lastFigure.flip?-1:1);
+      const x=raster.width*(.5-sign*.15),y=raster.height*.43;
+      const g=c.createRadialGradient(x,y,0,x,y,raster.height*.43);
+      g.addColorStop(0,color);g.addColorStop(.45,'rgba(255,236,203,.58)');g.addColorStop(1,'rgba(255,230,190,0)');
+      c.fillStyle=g;
+    }
+    c.fillRect(0,0,raster.width,raster.height);c.globalCompositeOperation='source-over';
     return tintScratch;
+  }
+  // The combat art ends above the feet. Break up the lower edge in the cached
+  // alpha only, keeping portrait bounds and pointer geometry unchanged.
+  function groundMatte(matte,role,start){
+    const {width:w,height:h}=matte.canvas;
+    matte.save();matte.setTransform(1,0,0,1,0,0);
+    matte.globalCompositeOperation='source-atop';
+    const shade=matte.createLinearGradient(0,h*.71,0,h);
+    shade.addColorStop(0,'rgba(9,10,12,0)');shade.addColorStop(1,'rgba(9,10,12,.70)');
+    matte.fillStyle=shade;matte.fillRect(0,0,w,h);
+    matte.globalCompositeOperation='destination-out';
+    const fade=matte.createLinearGradient(0,h*Math.min(.8,start-.04),0,h);
+    fade.addColorStop(0,'rgba(0,0,0,0)');fade.addColorStop(.42,'rgba(0,0,0,.24)');
+    fade.addColorStop(.76,'rgba(0,0,0,.81)');fade.addColorStop(1,'#000');
+    matte.fillStyle=fade;
+    // Work in physical pixels so adjacent bands cannot leave seams at fractional density.
+    for(let x=0;x<w;x++){
+      const t=x/w,drift=role==='hero'?1-t:t;
+      const lift=Math.round(h*(.021+.032*drift+.014*Math.sin(13*t)+.006*Math.cos(43*t)));
+      matte.setTransform(1,0,0,1,x,-lift);
+      matte.fillRect(0,lift,1,h);
+    }
+    matte.restore();
+  }
+  function contactShade(ctx,x,y,w,h,role){
+    ctx.save();ctx.translate(x+w*.48,y+h*.9);ctx.transform(w*.49,-h*.018,0,h*.112,0,0);
+    const g=ctx.createRadialGradient(.08,0,0,0,0,1);
+    g.addColorStop(0,'rgba(6,7,9,.83)');g.addColorStop(.54,'rgba(6,7,9,.4)');g.addColorStop(1,'rgba(6,7,9,0)');
+    ctx.globalAlpha*=role==='rear'?.72:.93;
+    ctx.fillStyle=g;ctx.fillRect(-1,-1,2,2);ctx.restore();
   }
   function figure(ctx, name, b, flip = false) {
     const path = name.includes('/') ? name : root + name + '.png', entry = G.render.assets.getImageEntry(path);
@@ -113,11 +152,16 @@ G.render = G.render || {};
     // instead of allocating a fresh portrait/matte for every animation frame.
     const rasterScale=b.moving?310/height:1,rasterWidth=Math.ceil(width*rasterScale),rasterHeight=Math.ceil(height*rasterScale);
     if(!imageIds.has(entry.image))imageIds.set(entry.image,++nextImageId);
-    const cached=G.render.canvasUtils.cachedLayer('figure:'+path+':'+imageIds.get(entry.image)+':'+filter+':'+JSON.stringify(frame||{}),rasterWidth,rasterHeight,G.render.canvasUtils.density(ctx),brush=>{
+    const cached=G.render.canvasUtils.cachedLayer('figure:'+path+':'+imageIds.get(entry.image)+':'+filter+':'+(b.ground||'')+':'+JSON.stringify(frame||{}),rasterWidth,rasterHeight,G.render.canvasUtils.density(ctx),brush=>{
       // Build the alpha matte on the destination raster grid. A source-sized
       // mask retained tens of MiB per portrait and added large raster work.
       const layer=G.render.canvasUtils.createLayer(rasterWidth,rasterHeight,G.render.canvasUtils.density(ctx));
       const matte=layer.getContext('2d');matte.drawImage(entry.image,0,top,entry.image.width,bottom-top,0,0,rasterWidth,rasterHeight);
+      if(b.ground){
+        groundMatte(matte,b.ground,frame?.fadeStart??.78);
+        brush.filter=filter;brush.drawImage(layer,0,0,rasterWidth,rasterHeight);
+        return;
+      }
       const fade = matte.createLinearGradient(0,0,0,rasterHeight);
       const fadeStart=frame?.fadeStart??.78;
       fade.addColorStop(0,'rgba(0,0,0,1)');fade.addColorStop(fadeStart,'rgba(0,0,0,1)');
@@ -133,7 +177,9 @@ G.render = G.render || {};
     // Where the last figure landed (local coordinates, image crop), for effects that follow its silhouette.
     lastFigure={path,x:b.x+(b.width-width)/2,y:b.y,width,height,top:top/entry.image.height,bottom:bottom/entry.image.height,flip,fadeStart:frame?.fadeStart??.78};
     ctx.save(); if (flip) { ctx.translate(b.x * 2 + b.width,0); ctx.scale(-1,1); }
-    ctx.filter='none';ctx.drawImage(cached,b.x + (b.width - width) / 2,b.y,width,height);
+    ctx.filter='none';
+    if(b.ground)contactShade(ctx,geometry.x,b.y,width,height,b.ground);
+    ctx.drawImage(cached,geometry.x,b.y,width,height);
     if(figureOverlay){ctx.globalAlpha*=Math.min(1,figureOverlay.alpha);ctx.drawImage(tintRaster(cached,figureOverlay.color),0,0,cached.width,cached.height,b.x + (b.width - width) / 2,b.y,width,height);}
     ctx.restore(); return true;
   }
@@ -191,7 +237,8 @@ G.render = G.render || {};
     const fixedAlpha=card.cacheFixedAlpha===true;
     const entryGroup=ctx.canvas.id==='game-canvas'&&G.render.sceneEntry?.cacheGroups&&G.render.sceneEntry.inPart();
     if (config.skipCache || (!fixedAlpha&&!card.cacheAnimatedAlpha&&typeof card.alpha==='number'&&card.alpha!==1) || (!entryGroup&&ctx.globalAlpha!==1) || document.fonts?.status === 'loading' || (ctx.filter && ctx.filter !== 'none')) { readableCard(ctx,card); return; }
-    const utils=G.render.canvasUtils,density=utils.density(ctx),transformed=!!(card.rotation||card.scale);
+    // A travel-book card uses a 150-unit local face even on the larger contact desk.
+    const utils=G.render.canvasUtils,density=utils.density(ctx)*(config.faceDensity||1),transformed=!!(card.rotation||card.scale);
     const originX=transformed?-card.width/2:card.x,originY=transformed?-card.height/2:card.y;
     const padding=Math.max(32,(card.shadowBlur||8)*2+Math.abs(card.shadowOffsetX||2)+Math.abs(card.shadowOffsetY||4),(card.glowBlur||12)*2+4);
     const local={...card,x:originX,y:originY,rotation:0,scale:1,alpha:fixedAlpha?card.alpha:1};
@@ -228,7 +275,7 @@ G.render = G.render || {};
       const danger=enemy.intent==='attack';
       const mark=danger?(d.firearm?'枪':'攻'):
         ({defend:'守',buff:'蓄',debuff:'扰',summon:'援',heal:'疗',sleep:'眠'})[enemy.intent]||'势';
-      return {title,mark,note:enemy.intent==='summon'?'召援':'',danger};
+      return {title,mark,note:d.ifEndNow?'若此刻收势':enemy.intent==='summon'?'召援':'',danger};
     }
     if(enemy.behavior==='nemesis'&&d.firearm){
       const threat=G.nemesis.getFirearmThreat(enemy),stepsUntilShot=Math.max(0,threat.steps.length-1-(enemy.ai?.cycleIndex||0));
@@ -269,6 +316,7 @@ G.render = G.render || {};
   G.render.woodcut.getFigureCacheDebug = () => ({sourceLayers:0,sourceBytes:0,rasterCache:G.render.canvasUtils.getLayerCacheDebug()});
   G.render.ui.drawCardSlot = card;
   G.render.ui.drawHandTray = function () {};
+  if(window.KGAME_PRODUCT_MODE)return;
   ['assets/ui/title_menu_background_gpt4ovip_01.png','assets/ui/combat_panel_rotten_wood_plank_gpt4ovip_01.png','assets/ui/combat_card_torn_rice_paper_gpt4ovip_transparent_01.png','assets/ui/combat_end_turn_rosewood_block_gpt4ovip_01.png','assets/ui/combat_health_blood_brush_gpt4ovip_transparent_02_cropped.png','assets/ui/combat_intent_seal_circle_gpt4ovip_01.png','assets/ui/combat_card_red_stamp_gpt4ovip_transparent_02_cropped.png'].forEach(path => G.render.assets.getImageEntry(path));
   ['background-gate','background-market','background-temple','player-blade','player-iron','player-dirty','player-combo'].forEach(name => G.render.assets.getImageEntry(root + name + '.png'));
   ['player-blade-rear-v3','player-iron-rear-v3','player-dirty-rear-v3','player-combo-rear-v3','enemy-blade-front-v3','enemy-rifle-front-v3','enemy-rifle-reload-v3','enemy-rifle-bayonet-v3','enemy-boxer-front-v3'].forEach(name => G.render.assets.getImageEntry(root + name + '.png'));

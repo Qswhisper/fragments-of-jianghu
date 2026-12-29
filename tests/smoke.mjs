@@ -1,3 +1,4 @@
+import { BASE_VIEWPORT, HD_VIEWPORT, canvasMouse } from './desktop-viewport.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -32,7 +33,7 @@ const summary = { channel, entry, checks, errors, limitations: [
   'Side scenes use isolated state fixtures; their complete interactions are not verified.'
 ] };
 try {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+  const page = await browser.newPage({ viewport: BASE_VIEWPORT });
   page.on('pageerror', error => errors.push(error.stack));
   page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
   page.on('requestfailed', request => {
@@ -48,7 +49,8 @@ try {
     await settle();
     await page.screenshot({ path: path.join(output, `${name}.png`) });
   };
-  const click = async (x, y) => { await page.mouse.click(x, y, { delay: 50 }); await settle(); };
+  const mouse = await canvasMouse(page);
+  const click = async (x, y) => { await mouse.click(x, y, { delay: 50 }); await settle(); };
   const begin = async index => {
     await page.evaluate(() => { G.storage.clearAll(); reset_game_state(); });
     await click(1060, 214);
@@ -146,10 +148,10 @@ try {
   assert.equal((await state()).title.mode, 'report');
   await capture('fixture-report');
   checks.push('Run report: fixture preparation and rendering');
-  await page.setViewportSize({ width: 960, height: 540 });
+  await page.setViewportSize(HD_VIEWPORT);
   const box = await page.locator('#game-canvas').boundingBox();
-  assert.ok(box.width <= 960 && box.height <= 540);
-  checks.push('Canvas fits 960x540 viewport');
+  assert.ok(box.width <= HD_VIEWPORT.width && box.height <= HD_VIEWPORT.height);
+  checks.push('Canvas fits 1920x1080 viewport');
   assert.deepEqual(errors, []);
   summary.passed = true;
 } catch (error) {

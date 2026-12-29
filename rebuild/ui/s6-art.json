@@ -533,13 +533,13 @@
     },
     "130": {
       "key": "DEFEND_DEFECT",
-      "path": "assets/cards/march-revival-20261128/130-defend-defect.png",
-      "family": "march-revival-20261128"
+      "path": "assets/cards/guard-20261216/combo.webp",
+      "family": "guard-20261216"
     },
     "131": {
       "key": "DEFEND_IRONCLAD",
-      "path": "assets/cards/march-revival-20261128/131-defend-ironclad.png",
-      "family": "march-revival-20261128"
+      "path": "assets/cards/guard-trial-20261229/blade.png",
+      "family": "guard-trial-20261229"
     },
     "133": {
       "key": "DEFEND_REGENT",
@@ -549,8 +549,8 @@
     },
     "134": {
       "key": "DEFEND_SILENT",
-      "path": "assets/cards/march-revival-20261128/134-defend-silent.png",
-      "family": "march-revival-20261128"
+      "path": "assets/cards/guard-20261216/dirty.webp",
+      "family": "guard-20261216"
     },
     "136": {
       "key": "DEFLECT",
@@ -1070,8 +1070,8 @@
     },
     "271": {
       "key": "JACKPOT",
-      "path": "assets/cards/s7c-repair-20261113-c2/403-royalties.png",
-      "family": "s7c-universal-403"
+      "path": "assets/cards/legibility-20261215/jackpot.png",
+      "family": "legibility-20261215-jackpot"
     },
     "272": {
       "key": "JUGGERNAUT",
@@ -1145,8 +1145,8 @@
     },
     "291": {
       "key": "MACHINE_LEARNING",
-      "path": "assets/cards/march-revival-20261128/291-machine-learning.png",
-      "family": "march-revival-20261128"
+      "path": "assets/cards/legibility-20261215/training.png",
+      "family": "legibility-20261215-training"
     },
     "293": {
       "key": "MAKE_IT_SO",
@@ -2125,8 +2125,8 @@
     },
     "545": {
       "key": "ZAP",
-      "path": "assets/cards/march-revival-20261128/545-zap.png",
-      "family": "march-revival-20261128"
+      "path": "assets/cards/legibility-20261215/lead-hand.png",
+      "family": "legibility-20261215-lead-hand"
     },
     "546": {
       "key": "CASCADE",
@@ -2150,8 +2150,8 @@
     },
     "10008": {
       "key": "INFECTION",
-      "path": "assets/cards/s7c-repair-20261113-c3/10021-injury.png",
-      "family": "s7c-universal-10021-injury"
+      "path": "assets/cards/legibility-20261215/festering.png",
+      "family": "legibility-20261215-festering"
     },
     "10009": {
       "key": "BURN",
@@ -2160,8 +2160,8 @@
     },
     "10010": {
       "key": "DISINTEGRATION",
-      "path": "assets/cards/s7c-repair-20261113-c3/10021-injury.png",
-      "family": "s7c-universal-10021-injury"
+      "path": "assets/cards/legibility-20261215/rupture.png",
+      "family": "legibility-20261215-rupture"
     },
     "10011": {
       "key": "WOUND",
@@ -2180,8 +2180,8 @@
     },
     "10021": {
       "key": "BAD_LUCK",
-      "path": "assets/cards/s7c-repair-20261113-c3/10021-injury.png",
-      "family": "s7c-universal-10021-injury"
+      "path": "assets/cards/legibility-20261215/inner-pain.png",
+      "family": "legibility-20261215-inner-pain"
     },
     "10022": {
       "key": "BYRDONIS_EGG",
@@ -2200,13 +2200,13 @@
     },
     "10025": {
       "key": "DEBT",
-      "path": "assets/cards/s7c-repair-20261113-c2/403-royalties.png",
-      "family": "s7c-universal-403"
+      "path": "assets/cards/legibility-20261215/debt.png",
+      "family": "legibility-20261215-debt"
     },
     "10026": {
       "key": "DECAY",
-      "path": "assets/cards/s7c-repair-20261113-c3/10021-injury.png",
-      "family": "s7c-universal-10021-injury"
+      "path": "assets/cards/legibility-20261215/festering.png",
+      "family": "legibility-20261215-festering"
     },
     "10027": {
       "key": "DOUBT",
@@ -2220,8 +2220,8 @@
     },
     "10029": {
       "key": "GREED",
-      "path": "assets/cards/s7c-repair-20261113-c2/403-royalties.png",
-      "family": "s7c-universal-403"
+      "path": "assets/cards/legibility-20261215/greed.png",
+      "family": "legibility-20261215-greed"
     },
     "10030": {
       "key": "GUILTY",
@@ -3874,7 +3874,7 @@
     },
     "9": {
       "key": "CLARITY",
-      "path": "assets/items-20261128/potion-9-clarity.png",
+      "path": "assets/items-20261128/potion-9-clarity-20261215.png",
       "family": "items-20261128"
     },
     "30": {

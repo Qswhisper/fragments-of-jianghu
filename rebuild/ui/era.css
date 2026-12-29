@@ -1,13 +1,18 @@
 /* 1911 presentation: date lines, the situation map on act openings,
    the day's newspaper and the epilogue. Display only. */
 
-/* Date line: a small line above the title on canvas pages, under the title on staged pages. */
+/* Keep the date and act number above the title, out of the reading area. */
 #entry-ui .era-date{
   display:flex;align-items:flex-end;pointer-events:none;white-space:nowrap;
   font:600 clamp(11px,1.25cqw,19px)/1.2 'KGame Song',serif;color:#cfb98d;letter-spacing:.22em;text-shadow:0 1px 3px #000d;
 }
+.story-stage-heading:has(.story-stage-date){
+  display:grid;grid-template-columns:max-content 1fr;align-items:baseline;column-gap:clamp(8px,1.4cqw,20px);
+}
+.story-stage-heading:has(.story-stage-date) h1{grid-column:1/-1;grid-row:2}
 .story-stage-heading .story-stage-date{
-  margin:.75em 0 0;font:600 clamp(12px,1.2cqw,18px)/1.4 'KGame Song',serif;color:#cfb98d;letter-spacing:.22em;
+  grid-row:1;grid-column:2;white-space:nowrap;margin:0;
+  font:600 clamp(11px,1.2cqw,18px)/1.35 'KGame Song',serif;color:#cfb98d;letter-spacing:.08em;
 }
 
 /* The newspaper, offered at the right end of the title row. */
@@ -85,7 +90,7 @@ dialog.era-film[open]{overflow:visible}
 .era-epilogue-content{position:absolute;z-index:2;left:60%;right:4.5%;top:33%;bottom:8%;display:flex;flex-direction:column;min-height:0}
 .era-epilogue-body{flex:1 1 auto;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#ad9970 #181b1840;outline:none;text-shadow:0 1px 3px #0005}
 .era-epilogue-body:focus-visible{outline:1px solid #d4b57d;outline-offset:3px}
-dialog.era-epilogue[data-page=closing] .era-epilogue-body{display:flex;flex-direction:column;justify-content:center}
+dialog.era-epilogue[data-page=closing] .era-epilogue-body{display:flex;flex-direction:column;justify-content:safe center}
 /* The day column is sized from the day's own type, so five-character days (十一月十三) keep clear of the lines. */
 .era-row{display:grid;grid-template-columns:calc(5.5 * clamp(13px,1.3cqw,20px)) minmax(0,1fr);gap:0 1.2em;padding:.55em 0;border-bottom:1px solid #b99c6922}
 .era-row:first-child{padding-top:0}
@@ -171,3 +176,28 @@ dialog.era-epilogue button.sight-open:hover .sight-name{color:#fff6e6;text-decor
   .sight-day{font-size:12px;line-height:1.55}.sight-name{font-size:15px;line-height:1.45}.sight-place{font-size:12px;line-height:1.55}
   .sight-caption{font-size:15.5px;line-height:1.62}
 }
+dialog.era-epilogue .sight-open.sight-delivery{min-height:44px;align-items:center}
+@media(max-height:350px){
+  dialog.era-epilogue[data-page=closing] .era-closing p:not(.era-final){line-height:1.5}
+  dialog.era-epilogue[data-page=closing] .era-final{margin-top:.35em}
+}
+/* The delivery painting remains behind the sealed record, without the old controls. */
+#game-shell.sealed-passage :is(#reference-story-stage.passage,#entry-ui.cinematic-passage) :is(.story-stage-heading,.story-stage-content,.cinematic-heading,.cinematic-story-body,.entry-start,.product-prose-hint),
+#game-shell.sealed-passage #open-pause {visibility:hidden!important;pointer-events:none}
+dialog.era-epilogue .era-timeline-toggle{position:absolute;right:0;bottom:0;pointer-events:auto;min-height:35px;padding:3px 0 3px 10px;color:#e3c48d;font:600 clamp(15px,1.36cqw,21px)/1.4 'KGame Song',serif;text-decoration:underline;text-underline-offset:.32em;text-decoration-color:#c2a57380}
+dialog.era-epilogue .era-timeline-toggle:hover{color:#fff3d8}
+/* While the first painting is decoding the existing menu stays on screen. */
+dialog.era-film.era-preparing[open],
+dialog.era-film.era-preparing[open]::backdrop{animation:none;background:transparent;box-shadow:none;border:0}
+dialog.era-film.era-preparing[open]>*{display:none}
+dialog.era-film.era-preparing[open],dialog.era-film[aria-busy=true]{cursor:progress}
+/* The ending replaces a full-screen reading on the same frame. A dialog
+   animation from zero opacity would expose the empty bank behind it. */
+dialog.era-ending[open],dialog.era-ending[open]::backdrop{animation:none}
+
+/* The opening menu remains visible until the decoded book has ink on it. */
+dialog.era-film:is(.era-sights,.era-ledger)[open],
+dialog.era-film:is(.era-sights,.era-ledger)[open]::backdrop { animation:none }
+dialog.era-film:is(.era-sights,.era-ledger)[open]::backdrop { background:transparent }
+dialog.era-film.era-closing[open] > * { pointer-events:none }
+

@@ -1,0 +1,748 @@
+{
+  "recipe": "art/audio-elevenlabs/feedback-20261221-1315/mix.py",
+  "receipts": "art/audio-elevenlabs/round-20261221-1108/manifest.json",
+  "sources": {
+    "i:sting": {
+      "src": "art/audio-elevenlabs/impact-20261220-2352/originals/sting.mp3",
+      "sha256": "f4ef477c3e721e274027bce389bf5d08ec0e79f7b713f35e2d654f8477922d57"
+    },
+    "n:cork": {
+      "src": "art/audio-elevenlabs/round-20261221-1108/originals/cork.mp3",
+      "sha256": "3a6d0c053e6863ab323c7f265fdda81965433a095d69dfd716074432daa24069"
+    },
+    "i:point": {
+      "src": "art/audio-elevenlabs/impact-20261220-2352/originals/point.mp3",
+      "sha256": "dc83fb897c5d01a6ec0a9fb81f115185c8561677873251c1c345e29454a88c0a"
+    },
+    "c:hilt": {
+      "src": "art/audio-elevenlabs/strike-20261217-1906-contact/originals/hilt.mp3",
+      "sha256": "793ca8c898d3890a29e47889a90590a52542f9dd1c0d989ec6bff8ca747120f5"
+    },
+    "dirty-actions-v1/needle-1": {
+      "src": "assets/audio/sfx/dirty-actions-v1/needle-1.wav",
+      "sha256": "085944450f8234300f3e448ab774805ee7b2f3fea85a3d49d250b6ce1c1d508e"
+    },
+    "i:faint": {
+      "src": "art/audio-elevenlabs/impact-20261220-2352/originals/faint.mp3",
+      "sha256": "04fdad7b29c4e354fb62079edd0eaf677c04743ed1bd84648dfff80d380aced5"
+    },
+    "dirty-actions-v1/needle-2": {
+      "src": "assets/audio/sfx/dirty-actions-v1/needle-2.wav",
+      "sha256": "7e5d3c838db4471435692922e2ea52bb5c3ebc222e3aaaac3a4d5f56839a16b5"
+    },
+    "dirty-actions-v1/needle-3": {
+      "src": "assets/audio/sfx/dirty-actions-v1/needle-3.wav",
+      "sha256": "f72bd540686ee48795e5eef2d588c8a8dda46d971643ee45b84bdcb46120e385"
+    },
+    "i:mark": {
+      "src": "art/audio-elevenlabs/impact-20261220-2352/originals/mark.mp3",
+      "sha256": "4801db6a66f22026944aef913e165354d3db5c71029e8af6736628785ef9a1a3"
+    },
+    "f:chime": {
+      "src": "art/audio-elevenlabs/foley-20261218-2112/originals/chime.mp3",
+      "sha256": "4a21acc8964944cb12607dddddf79b9aa0040235803d45669dfa013b33978485"
+    },
+    "p:cotton": {
+      "src": "art/audio-elevenlabs/strike-20261217-1906-cloth/originals/cotton.mp3",
+      "sha256": "a95eef2a911ac54f0bd0e740a22e0657387c398e21aaf4ac5ed1259ebb65396a"
+    },
+    "i:wooden": {
+      "src": "art/audio-elevenlabs/impact-20261220-2352/originals/wooden.mp3",
+      "sha256": "a8833ed4bc1872ff98dfe0ac69ffa8ef795677dddf3c874e62a1577bf6703e5f"
+    },
+    "i:return": {
+      "src": "art/audio-elevenlabs/impact-20261220-2352/originals/return.mp3",
+      "sha256": "3438a108e8d33d91e93c3e23072cdb781d7223f2dd16d54f4caa7d22b63836da"
+    },
+    "journey-foley-v1/coins": {
+      "src": "assets/audio/sfx/journey-foley-v1/coins.wav",
+      "sha256": "2d4600380be548e6d72007fd2a9a09f4ad711eebf9cff7eb81bb45a2851e1e6e"
+    },
+    "i:silk": {
+      "src": "art/audio-elevenlabs/impact-20261220-2352/originals/silk.mp3",
+      "sha256": "f804535a1c8a9ef031214a9c685d908fb9fcc5c88e628020dabc2d653e02d38b"
+    },
+    "i:glass": {
+      "src": "art/audio-elevenlabs/impact-20261220-2352/originals/glass.mp3",
+      "sha256": "fe823a61e546a3a497d356bd047166a5888a4fe5e9a8bd267ba5ce1241e8dd83"
+    },
+    "journey-foley-v1/stamp": {
+      "src": "assets/audio/sfx/journey-foley-v1/stamp.wav",
+      "sha256": "ffdc6b5d8ff1457799a8d5b5c2b6b04e31158f95f3f0b2fb95e87485c038620b"
+    },
+    "schools-road-v2/iron": {
+      "src": "assets/audio/sfx/schools-road-v2/iron.wav",
+      "sha256": "616d420a1f97f71aa897b6b5be98798deb3bd0b1ff00e7526e330e944e6b4485"
+    },
+    "schools-road-v2/blade": {
+      "src": "assets/audio/sfx/schools-road-v2/blade.wav",
+      "sha256": "2fd0732f06b0291dc4acd8d36cd343636f76cd03303ca276598b4d22a3e1d024"
+    },
+    "schools-road-v2/combo": {
+      "src": "assets/audio/sfx/schools-road-v2/combo.wav",
+      "sha256": "106c317c284cd1d3b0e390ce1e69e220ea032bc898c6a3d87fd3c9ff20649349"
+    },
+    "technique-v1/pins": {
+      "src": "assets/audio/sfx/technique-v1/pins.wav",
+      "sha256": "7d0bae5bf7bc1f406943d706c31f0863d549c03ae604ab9553b88168fcff4a82"
+    },
+    "technique-v1/venom": {
+      "src": "assets/audio/sfx/technique-v1/venom.wav",
+      "sha256": "2d7071a2a7912aa7704b3afd0956e531771062573f8baca229c31988c22a7e2b"
+    },
+    "journey-foley-v1/fan": {
+      "src": "assets/audio/sfx/journey-foley-v1/fan.wav",
+      "sha256": "442450c1b585b17a33e017a6fbec547fd4a48b1c51433502ba0f1e957984a3eb"
+    },
+    "d:swoop": {
+      "src": "art/audio-elevenlabs/dart-20261221-1239/originals/swoop.mp3",
+      "sha256": "6198181e20003deead3d9620e8643176326cce1e2b2a4aaac276157a6240c88f"
+    },
+    "take:packet": {
+      "src": "art/audio-elevenlabs/feedback-20261221-1315/originals/packet.mp3",
+      "sha256": "23a89f1066e7cb1ffeb6005056d9fe5cbc23a2c87feabdd67b307af2204ff9ff"
+    },
+    "take:thumb": {
+      "src": "art/audio-elevenlabs/feedback-20261221-1315/originals/thumb.mp3",
+      "sha256": "d5cf17ef2a83666c1f5666d4b1677d41f2c50a3a4b707b5e2f37f4f4e57aecfa"
+    },
+    "take:take": {
+      "src": "art/audio-elevenlabs/feedback-20261221-1315/originals/take.mp3",
+      "sha256": "93c9d5f3bfb480730d5edfb32946b6e13f1708a92cf9c8a975e46f7bf13b1856"
+    },
+    "take:click": {
+      "src": "art/audio-elevenlabs/feedback-20261221-1315/originals/click.mp3",
+      "sha256": "036c0d5cf02eda4e4592ac0b009ac4831a3c48e73cf0eaffc68f3ae784021ed0"
+    },
+    "take:plate": {
+      "src": "art/audio-elevenlabs/feedback-20261221-1315/originals/plate.mp3",
+      "sha256": "8aa7acf6fec8d25a97d436ec7e0062ac1f024fdd9f67cc5898fc4daefef6ca91"
+    },
+    "take:anvil": {
+      "src": "art/audio-elevenlabs/feedback-20261221-1315/originals/anvil.mp3",
+      "sha256": "74030cf07a3db28c1b3d709c144b2bd3bde436f412c2f12195c9c348a0bacbba"
+    },
+    "take:rebuff": {
+      "src": "art/audio-elevenlabs/feedback-20261221-1315/originals/rebuff.mp3",
+      "sha256": "ff1ad9899661ea558b1435f4c375b2cc93f658814ced99b6523dc59572839948"
+    },
+    "take:split": {
+      "src": "art/audio-elevenlabs/feedback-20261221-1315/originals/split.mp3",
+      "sha256": "85fbff0f1aa2edc8255962a6806be7dd59f4f35e81363158aee85ef761d7471c"
+    },
+    "take:crunch": {
+      "src": "art/audio-elevenlabs/feedback-20261221-1315/originals/crunch.mp3",
+      "sha256": "3ec57b1816af88f7344cfb4d449b3a953e4a98ead6252abc97b94e61cd6b1edc"
+    },
+    "take:chopblock": {
+      "src": "art/audio-elevenlabs/feedback-20261221-1315/originals/chopblock.mp3",
+      "sha256": "e7f825d285ebb64645a76ee7fdcf16dd370c3dc871a85b6753db290e049aedc8"
+    },
+    "take:cutlet": {
+      "src": "art/audio-elevenlabs/feedback-20261221-1315/originals/cutlet.mp3",
+      "sha256": "a78862e56cde08434065af19ac6bba4416af34aa77c18098244d6a71134d0db3"
+    },
+    "take:upper": {
+      "src": "art/audio-elevenlabs/feedback-20261221-1315/originals/upper.mp3",
+      "sha256": "5a4bb0c5357a868a82a8de3c62f65cde2bf7fd390c704876460e85ebd69a545b"
+    },
+    "take:slam": {
+      "src": "art/audio-elevenlabs/feedback-20261221-1315/originals/slam.mp3",
+      "sha256": "7100bc12396c15507fed6f5aab7baa220772715f0d3f50c59bbd6590962b2871"
+    },
+    "take:knock": {
+      "src": "art/audio-elevenlabs/feedback-20261221-1315/originals/knock.mp3",
+      "sha256": "119170b445c846ffd98a486e142586338731dbd05ea8070cec8119316f36623e"
+    },
+    "take:hook": {
+      "src": "art/audio-elevenlabs/feedback-20261221-1315/originals/hook.mp3",
+      "sha256": "40fefe95e3703f5a35672fca6ddc6390e9ab0e6df9171b8c7addf11678bf7c35"
+    },
+    "take:ribs": {
+      "src": "art/audio-elevenlabs/feedback-20261221-1315/originals/ribs.mp3",
+      "sha256": "0138dd244abeb6ee76eadc6de039ed96dcb924aed55e277a3112b8e5ca052a5f"
+    },
+    "take:straight": {
+      "src": "art/audio-elevenlabs/feedback-20261221-1315/originals/straight.mp3",
+      "sha256": "629a002cd3f7db84a9d150ad8b9df55f6532cc9b7f5433098b6583f3a61512ec"
+    },
+    "take:slide": {
+      "src": "art/audio-elevenlabs/feedback-20261221-1315/originals/slide.mp3",
+      "sha256": "1df23a7f16f6cdb624e4bff7c31c17557d33f6774e93fd3d9f4852ff638a4bc1"
+    },
+    "take:medal": {
+      "src": "art/audio-elevenlabs/feedback-20261221-1315/originals/medal.mp3",
+      "sha256": "c3e4f9bdbd1bbd8efdb11ebbe75accd43123139e160bda230e0a1037e4df17ed"
+    }
+  },
+  "assets": {
+    "dart.wav": {
+      "seconds": 0.4301,
+      "dBTP": -3.1,
+      "hot20msDb": -16.22,
+      "layers": [
+        "d:swoop"
+      ],
+      "sha256": "2c7ffd7f96d258220e844e059bdb6fcc3f1642cada457c679f96c20fe0537da0"
+    },
+    "release.wav": {
+      "seconds": 0.2165,
+      "dBTP": -3.1,
+      "hot20msDb": -15.57,
+      "layers": [
+        "d:swoop"
+      ],
+      "sha256": "266d8e50e4ba4dcd7e2da3f28e63b6441050f6bdedafbe58ab9a3659ef4ee2e5"
+    },
+    "needle-1.wav": {
+      "seconds": 0.23,
+      "dBTP": -2.6,
+      "hot20msDb": -11.82,
+      "layers": [
+        "c:hilt",
+        "dirty-actions-v1/needle-1",
+        "i:point",
+        "i:sting",
+        "n:cork"
+      ],
+      "sha256": "84ea82fa6dd16de8114dc0e9bc6ff4a3fca92ff124691d2ed385fbc60f185a3b"
+    },
+    "fist-1.wav": {
+      "seconds": 0.16599,
+      "dBTP": -2.6,
+      "hot20msDb": -13.8,
+      "layers": [
+        "take:upper"
+      ],
+      "trimMs": [
+        119,
+        285
+      ],
+      "highpassHz": 70,
+      "lowpassHz": 0,
+      "fadeMs": 26,
+      "offsetMs": 0,
+      "levelDb": -7.37,
+      "sha256": "a7d54ed042bc08080e02839eb0580b21d502372603c71a50e06d935c50e0b493"
+    },
+    "heavy-1.wav": {
+      "seconds": 0.328,
+      "dBTP": -3.08,
+      "hot20msDb": -10.0,
+      "layers": [
+        "take:hook"
+      ],
+      "trimMs": [
+        0,
+        328
+      ],
+      "highpassHz": 57,
+      "lowpassHz": 0,
+      "fadeMs": 26,
+      "offsetMs": 0,
+      "levelDb": -8.43,
+      "sha256": "62798f187d220e2b9166e2d05749a54c702d2dbbc15275e08a1a4892230fe9cf"
+    },
+    "needle-2.wav": {
+      "seconds": 0.23,
+      "dBTP": -2.85,
+      "hot20msDb": -11.8,
+      "layers": [
+        "c:hilt",
+        "dirty-actions-v1/needle-2",
+        "i:point",
+        "i:sting",
+        "n:cork"
+      ],
+      "sha256": "4e94fee8e064ccd6751b150e2ac4f267caf5ec79cf0a5b8924f5d27b6a5f01ea"
+    },
+    "fist-2.wav": {
+      "seconds": 0.17399,
+      "dBTP": -2.6,
+      "hot20msDb": -14.57,
+      "layers": [
+        "take:slam"
+      ],
+      "trimMs": [
+        0,
+        174
+      ],
+      "highpassHz": 75,
+      "lowpassHz": 0,
+      "fadeMs": 26,
+      "offsetMs": 0,
+      "levelDb": -6.42,
+      "sha256": "a7598f1b50ef05912adae5f2b09f8ebe257ded8bdf9d2c879694ae0e49d68eaf"
+    },
+    "heavy-2.wav": {
+      "seconds": 0.279,
+      "dBTP": -2.6,
+      "hot20msDb": -10.89,
+      "layers": [
+        "take:ribs"
+      ],
+      "trimMs": [
+        0,
+        279
+      ],
+      "highpassHz": 66,
+      "lowpassHz": 5600,
+      "fadeMs": 26,
+      "offsetMs": 0,
+      "levelDb": -2.22,
+      "sha256": "0aa196812fe125e58e5c89235aeda0d78600b93226c6fc747423e404a0bbc02c"
+    },
+    "needle-3.wav": {
+      "seconds": 0.23,
+      "dBTP": -2.6,
+      "hot20msDb": -11.87,
+      "layers": [
+        "c:hilt",
+        "dirty-actions-v1/needle-3",
+        "i:point",
+        "i:sting",
+        "n:cork"
+      ],
+      "sha256": "faaa7647fc203703b37a05c7ea4ce22635c48d351c43dc341ed984003a27a15a"
+    },
+    "fist-3.wav": {
+      "seconds": 0.16,
+      "dBTP": -2.6,
+      "hot20msDb": -12.92,
+      "layers": [
+        "take:knock"
+      ],
+      "trimMs": [
+        11,
+        171
+      ],
+      "highpassHz": 62,
+      "lowpassHz": 0,
+      "fadeMs": 26,
+      "offsetMs": 0,
+      "levelDb": -5.9,
+      "sha256": "4e864253c6981cbf00d79be86bc312cd50d145772de27627c8b8e93028e1bcd9"
+    },
+    "heavy-3.wav": {
+      "seconds": 0.23501,
+      "dBTP": -2.87,
+      "hot20msDb": -10.6,
+      "layers": [
+        "take:straight"
+      ],
+      "trimMs": [
+        0,
+        235
+      ],
+      "highpassHz": 65,
+      "lowpassHz": 5300,
+      "fadeMs": 26,
+      "offsetMs": 0,
+      "levelDb": 10.96,
+      "sha256": "ee17adeee57bcda8fdbadf06bcc7d4716df792341a64c5269ddabc143e6d774b"
+    },
+    "bite-1.wav": {
+      "seconds": 0.192,
+      "dBTP": -4.08,
+      "hot20msDb": -12.3,
+      "layers": [
+        "take:chopblock"
+      ],
+      "trimMs": [
+        112,
+        304
+      ],
+      "highpassHz": 74,
+      "lowpassHz": 5500,
+      "fadeMs": 26,
+      "offsetMs": 0,
+      "levelDb": -8.98,
+      "sha256": "7f397741e7f37e2dbba170df3d35bcd60ac14120e8474d35c3b6b71805c20867"
+    },
+    "ward-1.wav": {
+      "seconds": 0.45501,
+      "dBTP": -6.5,
+      "hot20msDb": -14.0,
+      "layers": [
+        "take:plate"
+      ],
+      "trimMs": [
+        12,
+        467
+      ],
+      "highpassHz": 90,
+      "lowpassHz": 3700,
+      "fadeMs": 129,
+      "offsetMs": 0,
+      "levelDb": -10.17,
+      "sha256": "a6b4d269a3f2608568296862c7f1c03fe074394857fa313c88ee46b87a929e81"
+    },
+    "bite-2.wav": {
+      "seconds": 0.17401,
+      "dBTP": -2.6,
+      "hot20msDb": -13.41,
+      "layers": [
+        "take:cutlet"
+      ],
+      "trimMs": [
+        82,
+        256
+      ],
+      "highpassHz": 80,
+      "lowpassHz": 5200,
+      "fadeMs": 26,
+      "offsetMs": 0,
+      "levelDb": -8.77,
+      "sha256": "e7bc036c37f946c42ca5f01488a450081ebdfa3e85a28cac1b012d0d69df3d51"
+    },
+    "ward-2.wav": {
+      "seconds": 0.5,
+      "dBTP": -5.12,
+      "hot20msDb": -14.0,
+      "layers": [
+        "take:anvil"
+      ],
+      "trimMs": [
+        0,
+        500
+      ],
+      "highpassHz": 90,
+      "lowpassHz": 4000,
+      "fadeMs": 133,
+      "offsetMs": 0,
+      "levelDb": 10.61,
+      "sha256": "a54d3bb63401a6416232b3b798d548fdba309307d97783400f528d0710820753"
+    },
+    "break.wav": {
+      "seconds": 0.302,
+      "dBTP": -2.6,
+      "hot20msDb": -14.58,
+      "layers": [
+        "take:crunch"
+      ],
+      "trimMs": [
+        8,
+        310
+      ],
+      "highpassHz": 95,
+      "lowpassHz": 4280,
+      "fadeMs": 44,
+      "offsetMs": 0,
+      "levelDb": -4.72,
+      "sha256": "8ef656582e0e27cff93c0f914af7b1ca41e197d1003cc7f73c8998a7fddf99eb"
+    },
+    "down.wav": {
+      "seconds": 0.66698,
+      "dBTP": -6.89,
+      "hot20msDb": -16.5,
+      "layers": [
+        "take:medal"
+      ],
+      "trimMs": [
+        0,
+        465
+      ],
+      "highpassHz": 124,
+      "lowpassHz": 3100,
+      "fadeMs": 214,
+      "offsetMs": 202,
+      "levelDb": 22.41,
+      "sha256": "1bce36ce2dcb85f9fc619389e1d446f37ae3ea9727ffdf9c33176a31b3be2e31"
+    },
+    "fall.wav": {
+      "seconds": 0.625,
+      "dBTP": -4.74,
+      "hot20msDb": -11.5,
+      "layers": [
+        "i:faint",
+        "p:cotton"
+      ],
+      "sha256": "38d4bbafd8d3a356bc5da7cd00c08539dde55df3ed9ca7ab67a4486ed836052e"
+    },
+    "press.wav": {
+      "seconds": 0.135,
+      "dBTP": -2.6,
+      "hot20msDb": -13.22,
+      "layers": [
+        "i:mark",
+        "i:wooden"
+      ],
+      "sha256": "0d78007d897c4cf3577b97118f5c985eaccfba061e7318508539558dcd11bdd6"
+    },
+    "accept.wav": {
+      "seconds": 0.18,
+      "dBTP": -2.6,
+      "hot20msDb": -14.24,
+      "layers": [
+        "i:mark",
+        "i:wooden"
+      ],
+      "sha256": "9b2e922d1468ddd165c7b009f7ff7ed2e804f7feb34a14ec09f78f86bbe5f665"
+    },
+    "back.wav": {
+      "seconds": 0.21,
+      "dBTP": -2.6,
+      "hot20msDb": -13.6,
+      "layers": [
+        "i:mark",
+        "p:cotton"
+      ],
+      "sha256": "9c54d3136a6bc42aeb3e8073b083b2fa0b16760bce6a1705790b148d44f38586"
+    },
+    "deny.wav": {
+      "seconds": 0.307,
+      "dBTP": -2.6,
+      "hot20msDb": -14.36,
+      "layers": [
+        "i:mark"
+      ],
+      "sha256": "13079762c97254c6d156af0894ba43c49bdf25936fcb5498e99250b707f8c0b7"
+    },
+    "switch.wav": {
+      "seconds": 0.144,
+      "dBTP": -5.11,
+      "hot20msDb": -13.8,
+      "layers": [
+        "i:mark",
+        "i:wooden"
+      ],
+      "sha256": "c473512fe6a992e1809ac72983a00b88936233772330ea0d8de81ca839b67f8a"
+    },
+    "lift.wav": {
+      "seconds": 0.272,
+      "dBTP": -2.6,
+      "hot20msDb": -15.46,
+      "layers": [
+        "take:thumb"
+      ],
+      "trimMs": [
+        321,
+        593
+      ],
+      "highpassHz": 87,
+      "lowpassHz": 5700,
+      "fadeMs": 26,
+      "offsetMs": 0,
+      "levelDb": 0.46,
+      "sha256": "97047d35fa780aa38f3dd4a5500b8386696138e7b660a91dea89d5b6c4ee5965"
+    },
+    "tuck.wav": {
+      "seconds": 0.3,
+      "dBTP": -4.93,
+      "hot20msDb": -13.4,
+      "layers": [
+        "i:mark",
+        "i:return"
+      ],
+      "sha256": "33b283742bcecbac05e7ffc894df0339b3e5b9b8c8bf7fedd5728e825fc1e27d"
+    },
+    "deal.wav": {
+      "seconds": 0.73601,
+      "dBTP": -2.73,
+      "hot20msDb": -14.1,
+      "layers": [
+        "take:packet"
+      ],
+      "trimMs": [
+        73,
+        809
+      ],
+      "highpassHz": 82,
+      "lowpassHz": 5450,
+      "fadeMs": 46,
+      "offsetMs": 0,
+      "levelDb": -5.91,
+      "sha256": "9f744c33e0a28bcb47df9a7e87033290143e60356411754066feb10791804ec3"
+    },
+    "coins.wav": {
+      "seconds": 0.668,
+      "dBTP": -3.7,
+      "hot20msDb": -14.81,
+      "layers": [
+        "i:silk",
+        "i:wooden",
+        "journey-foley-v1/coins"
+      ],
+      "sha256": "ad616922353ffc7a4b0c023cfad62320e2beaaa05150427dd0385d478d30ff9c"
+    },
+    "bottle.wav": {
+      "seconds": 0.435,
+      "dBTP": -2.6,
+      "hot20msDb": -17.1,
+      "layers": [
+        "i:glass",
+        "i:mark"
+      ],
+      "sha256": "9be76ec209ba96ee23f328e7f3240ed894320bb1a2e1d18674942ef6634f6956"
+    },
+    "temper.wav": {
+      "seconds": 0.75,
+      "dBTP": -5.71,
+      "hot20msDb": -13.1,
+      "layers": [
+        "c:hilt",
+        "f:chime",
+        "i:wooden"
+      ],
+      "sha256": "6b86f4b5a3fc36f14de55eeeddb8042cf6f5c23bd0603bf64ed637dbb4074979"
+    },
+    "seal.wav": {
+      "seconds": 0.416,
+      "dBTP": -2.6,
+      "hot20msDb": -14.69,
+      "layers": [
+        "i:mark",
+        "journey-foley-v1/stamp"
+      ],
+      "sha256": "2f11f3ced55b7bbd2495cb4749b2aaa1824eda3447a45763d9147fbfa0038317"
+    },
+    "iron.wav": {
+      "seconds": 1.37,
+      "dBTP": -5.51,
+      "hot20msDb": -12.7,
+      "layers": [
+        "schools-road-v2/iron"
+      ],
+      "sha256": "1e7b31879661d47bc1ad2f1d144bfaa0db8866f8ddb77b33e7d5e38a66d39355"
+    },
+    "blade.wav": {
+      "seconds": 1.22,
+      "dBTP": -4.61,
+      "hot20msDb": -12.6,
+      "layers": [
+        "schools-road-v2/blade"
+      ],
+      "sha256": "ad62774fa78012744ed55b38f3ddb4df53ccced8069e8e3be96ca9300192fa84"
+    },
+    "combo.wav": {
+      "seconds": 1.02,
+      "dBTP": -4.16,
+      "hot20msDb": -11.6,
+      "layers": [
+        "schools-road-v2/combo"
+      ],
+      "sha256": "b9b01bd0ceb53fd7a093e1864a8097e09a3ebc9e847195cb6a4ddc6aeba5586f"
+    },
+    "pins.wav": {
+      "seconds": 0.5249,
+      "dBTP": -5.94,
+      "hot20msDb": -14.3,
+      "layers": [
+        "technique-v1/pins"
+      ],
+      "sha256": "3f04cc9c4e4eabaab08aa0d0872f3389cdaa1b66616a4cd3e4f5b4535473bdf1"
+    },
+    "venom.wav": {
+      "seconds": 0.5207,
+      "dBTP": -7.05,
+      "hot20msDb": -15.5,
+      "layers": [
+        "technique-v1/venom"
+      ],
+      "sha256": "e8ac76e53124e9e883c96d8bf5aff6030b4b5e7d16146ffb6d1441b63c6a8adf"
+    },
+    "fan.wav": {
+      "seconds": 0.545,
+      "dBTP": -8.01,
+      "hot20msDb": -15.1,
+      "layers": [
+        "journey-foley-v1/fan"
+      ],
+      "sha256": "20c4f22e9040156a1fd1ef34f8fc92e7f9d47ca6fa27295ddad388baeb777ab7"
+    },
+    "flick.wav": {
+      "seconds": 0.16501,
+      "dBTP": -2.6,
+      "hot20msDb": -15.03,
+      "layers": [
+        "take:take"
+      ],
+      "trimMs": [
+        101,
+        266
+      ],
+      "highpassHz": 75,
+      "lowpassHz": 4650,
+      "fadeMs": 26,
+      "offsetMs": 0,
+      "levelDb": -1.82,
+      "sha256": "be1ee4482f563fafeca5f3f31490c804f56efc638fb02623febd7d48c65bf2a9"
+    },
+    "lock.wav": {
+      "seconds": 0.16,
+      "dBTP": -2.74,
+      "hot20msDb": -15.6,
+      "layers": [
+        "take:click"
+      ],
+      "trimMs": [
+        159,
+        319
+      ],
+      "highpassHz": 95,
+      "lowpassHz": 4150,
+      "fadeMs": 21,
+      "offsetMs": 0,
+      "levelDb": 0.77,
+      "sha256": "d2f0416fd28775e14ac19a27467c02235be09047d12d916c247df6bced601f69"
+    },
+    "stopped-1.wav": {
+      "seconds": 0.27,
+      "dBTP": -2.85,
+      "hot20msDb": -12.0,
+      "layers": [
+        "take:rebuff"
+      ],
+      "trimMs": [
+        0,
+        270
+      ],
+      "highpassHz": 88,
+      "lowpassHz": 3550,
+      "fadeMs": 63,
+      "offsetMs": 0,
+      "levelDb": -6.96,
+      "sha256": "a319e2de49ad971660270c278d09b7efccad2f602fdbac219eb360c6aa10b061"
+    },
+    "stopped-2.wav": {
+      "seconds": 0.232,
+      "dBTP": -4.01,
+      "hot20msDb": -12.8,
+      "layers": [
+        "take:split"
+      ],
+      "trimMs": [
+        0,
+        232
+      ],
+      "highpassHz": 100,
+      "lowpassHz": 3450,
+      "fadeMs": 72,
+      "offsetMs": 0,
+      "levelDb": 10.34,
+      "sha256": "61c77bf0011ad513c14043158ae5df4b6374c9bcacb7ac1831537ed854ff59e4"
+    },
+    "finish.wav": {
+      "seconds": 0.30601,
+      "dBTP": -2.6,
+      "hot20msDb": -12.71,
+      "layers": [
+        "take:slide"
+      ],
+      "trimMs": [
+        0,
+        306
+      ],
+      "highpassHz": 61,
+      "lowpassHz": 5000,
+      "fadeMs": 26,
+      "offsetMs": 0,
+      "levelDb": -7.14,
+      "sha256": "2cf48ed139760c68ebb71054033ccaece39dde8ccbd0f5d0c894246fa9f2f3c8"
+    }
+  },
+  "baseRecipe": "art/audio-elevenlabs/round-20261221-1108/mix.py",
+  "dartReceipts": "art/audio-elevenlabs/dart-20261221-1239/manifest.json",
+  "dartRecipe": "art/audio-elevenlabs/dart-20261221-1239/mix.py",
+  "feedbackReceipts": "art/audio-elevenlabs/feedback-20261221-1315/manifest.json"
+}

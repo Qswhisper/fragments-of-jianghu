@@ -1,0 +1,333 @@
+{
+  "manifests": [
+    "art/audio-elevenlabs/strike-20261217-1906-blows/manifest.json",
+    "art/audio-elevenlabs/strike-20261217-1906-contact/manifest.json",
+    "art/audio-elevenlabs/strike-20261217-1906-cloth/manifest.json"
+  ],
+  "recipe": "art/audio-elevenlabs/strike-20261217-1906-contact/forge.py",
+  "layers": {
+    "bag": {
+      "path": "art/audio-elevenlabs/strike-20261217-1906-blows/originals/bag.mp3",
+      "sha256": "d4e2812bf99f8e2b692f92e44c4a31fcde5ea6deb2d4b0ad1f3cfa6e9f45d88d"
+    },
+    "bind": {
+      "path": "art/audio-elevenlabs/strike-20261217-1906-contact/originals/bind.mp3",
+      "sha256": "9c96fd0ff27d77829e45a25e4af6ceae01c7b5d4b92ba1efed23a3beee846dd2"
+    },
+    "blade-1": {
+      "path": "assets/audio/sfx/selected-v1/blade-1.wav",
+      "sha256": "a22d16140acdc48c7804f13c8bc22c41db5a852089b12f3a7b93efb8a1ccced1"
+    },
+    "blade-2": {
+      "path": "assets/audio/sfx/selected-v1/blade-2.wav",
+      "sha256": "bc2ee81bc4129919c669ee2d4d61c8a140ecdd2bf63161735fbf5047a760f0de"
+    },
+    "brace": {
+      "path": "art/audio-elevenlabs/strike-20261217-1906-contact/originals/brace.mp3",
+      "sha256": "e899fcfe72683eced2cdc7eaba05d9e599a36b4a9717651bccfa596b7a6ba74d"
+    },
+    "contact-1": {
+      "path": "assets/audio/sfx/selected-v1/contact-1.wav",
+      "sha256": "ac372e963ac7f4cf426d7015e2784468baf9a7d844b88384a59eb5c07c16968d"
+    },
+    "contact-2": {
+      "path": "assets/audio/sfx/selected-v1/contact-2.wav",
+      "sha256": "4cabf10d7585f4260e0d4c5eb3db316a3a51aa8227d5bf0a90d78f2b161c3711"
+    },
+    "contact-3": {
+      "path": "assets/audio/sfx/selected-v1/contact-3.wav",
+      "sha256": "8e5e54e341b63309ffa7abbf4e1fae69cfd6d38080ebf54871ce12536cb0b03d"
+    },
+    "cotton": {
+      "path": "art/audio-elevenlabs/strike-20261217-1906-cloth/originals/cotton.mp3",
+      "sha256": "a95eef2a911ac54f0bd0e740a22e0657387c398e21aaf4ac5ed1259ebb65396a"
+    },
+    "crack": {
+      "path": "art/audio-elevenlabs/strike-20261217-1906-contact/originals/crack.mp3",
+      "sha256": "526ea0ea2a20918e07543af553b58146556b9761ad8fd3a8660218a8816ddac3"
+    },
+    "cut": {
+      "path": "art/audio-elevenlabs/strike-20261217-1906-contact/originals/cut.mp3",
+      "sha256": "e67e3e64d681ad9d0cabb4c0ba0152f2f2dd763ed4a4b65002d2abcde5986828"
+    },
+    "fall": {
+      "path": "art/audio-elevenlabs/strike-20261217-1906-contact/originals/fall.mp3",
+      "sha256": "74a0a174820d34f0666f3df44408a35f6d93263f02662e46c03751e245932f5e"
+    },
+    "heavy-1": {
+      "path": "assets/audio/sfx/selected-v1/heavy-1.wav",
+      "sha256": "24122c2cff67785e386787e707db4c84cca44a3528ef95298224178c189b6aea"
+    },
+    "heavy-2": {
+      "path": "assets/audio/sfx/selected-v1/heavy-2.wav",
+      "sha256": "18ccb0a99895ffe5f82dc33a45037ce41511a1073cf671978ad80b26b4d14d3b"
+    },
+    "heavy-3": {
+      "path": "assets/audio/sfx/selected-v1/heavy-3.wav",
+      "sha256": "5f2b48fde57c36b2662f66e8ecf07db455dbd3fccdc64471bdb60870abd6223d"
+    },
+    "hilt": {
+      "path": "art/audio-elevenlabs/strike-20261217-1906-contact/originals/hilt.mp3",
+      "sha256": "793ca8c898d3890a29e47889a90590a52542f9dd1c0d989ec6bff8ca747120f5"
+    },
+    "parry-1": {
+      "path": "assets/audio/sfx/material-metal-v1/parry-1.wav",
+      "sha256": "87cfbe65041e82b78f897dc4b01707bc2315c4f26821196b5992362a48396cfb"
+    },
+    "parry-2": {
+      "path": "assets/audio/sfx/material-metal-v1/parry-2.wav",
+      "sha256": "dfaf52972eb1e8b7bb6231e4aaab0ccae44a989e5fc1ec6d6ab2913cebddf347"
+    },
+    "parry-3": {
+      "path": "assets/audio/sfx/material-metal-v1/parry-3.wav",
+      "sha256": "ab7056bbb14b90e73758e1c6c99eeef36f72e4d98a67e87ccc65ff42a6056b73"
+    },
+    "skid": {
+      "path": "art/audio-elevenlabs/strike-20261217-1906-cloth/originals/skid.mp3",
+      "sha256": "92eaac68a88bd09e98e8d62fc3a12fb661cf97584bfab08c52b0094c64d9d00c"
+    },
+    "sleeve": {
+      "path": "art/audio-elevenlabs/strike-20261217-1906-cloth/originals/sleeve.mp3",
+      "sha256": "b7d8ca1aedf26958078c4f1490555918971eb260904e1b779e802a4996bc38ac"
+    },
+    "slice": {
+      "path": "art/audio-elevenlabs/strike-20261217-1906-contact/originals/slice.mp3",
+      "sha256": "88be412db9482f01f5cb67ef95a601b9f2748211854cb3195fe71475a56961b6"
+    },
+    "thump": {
+      "path": "art/audio-elevenlabs/strike-20261217-1906-cloth/originals/thump.mp3",
+      "sha256": "b897ccff9050e77f23c3986748dd7a5282779d248994fc544913f5da3797cfbf"
+    },
+    "whip": {
+      "path": "art/audio-elevenlabs/strike-20261217-1906-cloth/originals/whip.mp3",
+      "sha256": "155ffaaf2ce74c4f59809f71c95e53a01e9cd04cd3abccc3e5aea236eda3ad26"
+    },
+    "wood": {
+      "path": "art/audio-elevenlabs/strike-20261217-1906-contact/originals/wood.mp3",
+      "sha256": "374793018d444da1af0bee5f862b518fb620be690041f2acdce28a03fcb595a6"
+    },
+    "wrap": {
+      "path": "art/audio-elevenlabs/strike-20261217-1906-contact/originals/wrap.mp3",
+      "sha256": "1ee55954a51e933feb112fdaf51a724a337cb8ae22a2439c46a04eef0575f6bf"
+    }
+  },
+  "excluded": [
+    "finish",
+    "guard",
+    "pad",
+    "palm",
+    "rush"
+  ],
+  "assets": [
+    {
+      "file": "hand-1.wav",
+      "layers": [
+        "contact-1",
+        "bag",
+        "thump"
+      ],
+      "seconds": 0.165,
+      "peak": -1.6,
+      "rms": -13.1,
+      "sha256": "9e2e7f28a9a6494137408c1231f2fbd7751ca32e849f91a4813c98d53cd856b9"
+    },
+    {
+      "file": "drive-1.wav",
+      "layers": [
+        "heavy-1",
+        "thump",
+        "fall",
+        "wood"
+      ],
+      "seconds": 0.272,
+      "peak": -1.5,
+      "rms": -13.1,
+      "sha256": "0ae65ad02d4cac26fe683a2716999a40377f1fa0d99b2f7b2085b4a0a2e37aa6"
+    },
+    {
+      "file": "hand-2.wav",
+      "layers": [
+        "contact-2",
+        "bag",
+        "thump"
+      ],
+      "seconds": 0.179,
+      "peak": -1.5,
+      "rms": -14.4,
+      "sha256": "5a17eb335037c925acb8ad49df0d4e09f634a7ca0e4e83b493d684ab6f5d174f"
+    },
+    {
+      "file": "drive-2.wav",
+      "layers": [
+        "heavy-2",
+        "thump",
+        "fall",
+        "wood"
+      ],
+      "seconds": 0.272,
+      "peak": -1.9,
+      "rms": -14.2,
+      "sha256": "b4b5d003aa0850465d13ff4457bc4346d4700ac72bc81c19983ab1215f799967"
+    },
+    {
+      "file": "hand-3.wav",
+      "layers": [
+        "contact-3",
+        "bag",
+        "thump"
+      ],
+      "seconds": 0.168,
+      "peak": -1.8,
+      "rms": -12.9,
+      "sha256": "5f64c88de9df344de340103320578a4a0d93c5adb59eaa216824dfcd88e293aa"
+    },
+    {
+      "file": "drive-3.wav",
+      "layers": [
+        "heavy-3",
+        "thump",
+        "fall",
+        "wood"
+      ],
+      "seconds": 0.272,
+      "peak": -1.8,
+      "rms": -13.8,
+      "sha256": "d3d79d6f678046952e9c1115250813be631245be7ca6258a7af1af812ca6c13a"
+    },
+    {
+      "file": "edge-1.wav",
+      "layers": [
+        "cut",
+        "blade-1",
+        "bag",
+        "slice"
+      ],
+      "seconds": 0.248,
+      "peak": -1.5,
+      "rms": -13.0,
+      "sha256": "44288495b773947f6dc1ef69eaf48bd39fd821330170f2bfdecbedee7e567867"
+    },
+    {
+      "file": "ward-1.wav",
+      "layers": [
+        "parry-1",
+        "bind",
+        "hilt"
+      ],
+      "seconds": 0.292,
+      "peak": -2.2,
+      "rms": -16.4,
+      "sha256": "a52746ec65cbe3ae1aa52cc260440cf2120d57ed7d9be157b92806ee484cae2d"
+    },
+    {
+      "file": "sweep-1.wav",
+      "layers": [
+        "whip",
+        "wrap"
+      ],
+      "seconds": 0.16,
+      "peak": -2.5,
+      "rms": -15.4,
+      "sha256": "e91465d3ba4472dbc5b74f25b0f694cd6150871ffcc20386b4aeebd06128ef53"
+    },
+    {
+      "file": "edge-2.wav",
+      "layers": [
+        "cut",
+        "blade-2",
+        "bag",
+        "slice"
+      ],
+      "seconds": 0.267,
+      "peak": -1.7,
+      "rms": -13.8,
+      "sha256": "54671e36688db6acf1ca63826d81e82ae859d5270f9f478b647f4951f6f20052"
+    },
+    {
+      "file": "ward-2.wav",
+      "layers": [
+        "parry-2",
+        "bind",
+        "hilt"
+      ],
+      "seconds": 0.341,
+      "peak": -2.4,
+      "rms": -16.9,
+      "sha256": "fd8f84638858b4064e1b99565c363aa5037d54270fa19634430e3df07aa1e151"
+    },
+    {
+      "file": "sweep-2.wav",
+      "layers": [
+        "whip",
+        "wrap"
+      ],
+      "seconds": 0.187,
+      "peak": -2.7,
+      "rms": -15.9,
+      "sha256": "163f91c3020908d7b962271917b73451f8c603f0f7f7b958f9eea864b19840ed"
+    },
+    {
+      "file": "split.wav",
+      "layers": [
+        "parry-3",
+        "wood",
+        "bind",
+        "crack"
+      ],
+      "seconds": 0.189,
+      "peak": -1.5,
+      "rms": -13.6,
+      "sha256": "bedc6164cdb5d3f53e9ce81427ca773537f365f4e76bd423d8a7cb04418acb9f"
+    },
+    {
+      "file": "brace.wav",
+      "layers": [
+        "cotton",
+        "brace",
+        "sleeve"
+      ],
+      "seconds": 0.234,
+      "peak": -2.5,
+      "rms": -14.4,
+      "sha256": "f1dd4cf42a5dff628216677a12b7de3ffee53dbd10dcc36286991cfac533e15b"
+    },
+    {
+      "file": "finish.wav",
+      "layers": [
+        "heavy-3",
+        "thump",
+        "bag",
+        "fall",
+        "skid"
+      ],
+      "seconds": 0.353,
+      "peak": -1.6,
+      "rms": -14.0,
+      "sha256": "74b3bec4c7bb32deb288562c72ce8ca1744b2c84615ba7aac5ca576dbfee6adf"
+    },
+    {
+      "file": "echo-1.wav",
+      "layers": [
+        "bag",
+        "fall",
+        "contact-1"
+      ],
+      "seconds": 0.138,
+      "peak": -1.4,
+      "rms": -14.1,
+      "sha256": "25e7c995cfc4e7cb29f0203159035d3a83be18ab3b47369860a909b16f170bec"
+    },
+    {
+      "file": "echo-2.wav",
+      "layers": [
+        "bag",
+        "fall",
+        "contact-2"
+      ],
+      "seconds": 0.168,
+      "peak": -1.5,
+      "rms": -14.9,
+      "sha256": "e61c754a5571197379684e4b9dd9df351647c9867c5cc82cead0b8396ce14c13"
+    }
+  ]
+}

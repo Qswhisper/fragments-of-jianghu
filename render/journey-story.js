@@ -6,10 +6,11 @@
   // Plain encounters use one backdrop per place (data/event-backdrops-20261129.js); act backdrops stay as the fallback.
   const places=window.KGAME_EVENT_BACKDROPS;
   const paths={arrival:places?.arrival?places.root+places.arrival:root+'arrival-gate.png',victory:root+'report-victory-v2.png',defeat,events:Array.from({length:5},(_,i)=>root+'event-act'+(i+1)+'.png')};
-  const placeFor=key=>{const place=places?.events?.[key];return place?places.root+place+'.jpg':null;};
+  const sceneFor=key=>places?.scenes?.[key];
+  const placeFor=key=>sceneFor(key)?.path|| (places?.events?.[key]?places.root+places.events[key]+'.jpg':null);
   const rainy=new RegExp('arrival-gate|event-act[145]|act1_river_shrine|act4_payroll_ruts|act1_child_in_embers|report-defeat'+(places?.rain?.length?'|'+places.rain.join('|'):''));
   const alley='assets/ui/combat_background_checkpoint_gpt15_01.png',soldier='assets/portraits/enemy_routed_qing_soldier_gpt4ovip_01.png';
-  const assetPaths=[paths.arrival,paths.victory,paths.defeat,...paths.events,alley,soldier];assetPaths.forEach(p=>A.getImageEntry(p));
+  const assetPaths=[paths.arrival,paths.victory,paths.defeat,...paths.events,alley,soldier];if(!window.KGAME_PRODUCT_MODE)assetPaths.forEach(p=>A.getImageEntry(p));
   const paper={x:708,y:98,width:500,height:572};
  
   const noteFont=size=>G.type?G.type.font(G.type.text('note',500,G.render.ui.getBodyFontFamily()),size):'500 '+size+'px '+G.render.ui.getBodyFontFamily();
@@ -94,10 +95,12 @@
     // Retain the act backdrop while the selected scene decodes; do not eagerly
     // decode fourteen full-screen images for every departure.
     if(e.eventId==="act2_bandit_dice_bowl"){ctx.save();ctx.translate(-128,36);ctx.translate(640,360);ctx.scale(1.2,1.2);ctx.translate(-640,-360);backdrop(ctx,A.getImageEntry(sceneArt).loaded?sceneArt:paths.events[act-1],s,false,'event');ctx.restore();}else backdrop(ctx,A.getImageEntry(sceneArt).loaded?sceneArt:paths.events[act-1],s,false,'event');
-    P.sceneHeading(ctx,'乱世奇遇',e.actTitle==='乱世奇遇'?'第'+['一','二','三','四','五'][act-1]+'卷 · 沿路见闻':e.actTitle);
+    const scene=e.eventId?.startsWith('reference-')&&sceneFor(e.eventId.slice(10));
+    if(scene)P.sceneHeading(ctx,e.title,e.actTitle+' · 乱世奇遇');
+    else P.sceneHeading(ctx,'乱世奇遇',e.actTitle==='乱世奇遇'?'第'+['一','二','三','四','五'][act-1]+'卷 · 沿路见闻':e.actTitle);
     const paperBox={x:x-34,y:94-L.lift,width:width+70,height:(phone?618:590)+L.lift};
     const paint=()=>{
-      P.sheet(ctx,paperBox,{tone:'#988b74'});P.ink(ctx,e.title,x,147-L.lift,phone?34:32,'#332b20');P.seal(ctx,x+width-22,143-L.lift,30,'闻',.6);
+      P.sheet(ctx,paperBox,{tone:'#988b74'});P.ink(ctx,scene?.place||e.title,x,147-L.lift,phone?34:32,'#332b20');P.seal(ctx,x+width-22,143-L.lift,30,'闻',.6);
       if(!e.referenceBodyOverlay)wrap(ctx,e.body,x,L.bodyTop,width,bodySize,'#392f23',e.choices.length===3?4:5);
       if(e.mode==='choice')e.choices.forEach((choice,i)=>{
         const b=L.choiceBoxes[i],hover=G.render.woodcut.hovered(b);
@@ -130,6 +133,6 @@
     });action(ctx,L.reportDetails,'查阅此行');L.reportButtons.forEach((b,i)=>action(ctx,b,r.buttons[i].label,i===1));
   }
   function eventBackground(e,act){return ({"act2_bandit_dice_bowl":"assets/journey/events-20261028/act2_bandit_dice_bowl.png","act1_teahouse_poison":"assets/journey/events-20261028/act1_teahouse_poison.png","act3_informer_confession":"assets/journey/events-20261028/act3_informer_confession.png","act2_overturned_caravan":"assets/journey/events-20261028/act2_overturned_caravan.png","act3_chapel_lantern":"assets/journey/events-20261028/act3_chapel_lantern.png","act4_field_hospital":"assets/journey/events-20261028/act4_field_hospital.png","act2_cinder_cistern":"assets/journey/events-20261028/act2_cinder_cistern.png","act5_arsenal_crate":"assets/journey/events-20261028/act5_arsenal_crate.png","act4_telegraph_station":"assets/journey/events-20261028/act4_telegraph_station.png","act4_rail_spikes":"assets/journey/events-20261028/act4_rail_spikes.png","act3_bridge_performance":"assets/journey/events-20261028/act3_bridge_performance.png","act1_execution_notice":"assets/journey/events-20261028/act1_execution_notice.png",act5_last_letter:'assets/journey/events-20261027/act5_last_letter.png',act1_river_shrine:'assets/journey/events-20261027/act1_river_shrine.png',act4_payroll_ruts:'assets/journey/events-20261027/act4_payroll_ruts.png',act1_child_in_embers:'assets/journey/events-20261027/act1_child_in_embers.png',act2_buried_flag:'assets/journey/events-20261027/act2_buried_flag.png'})[e?.eventId]||G.journeyEvents?.art[e?.eventId]||(String(e?.eventId||'').startsWith('reference-')&&placeFor(e.eventId.slice(10)))||paths.events[Math.max(1,Math.min(5,act||e?.actNumber||1))-1];}
-  G.render.journeyStory={paths,assetPaths,eventLayout,eventPlan,paperPager,choiceType,titleLayout,renderArrival,renderEvent,renderReport,eventBackground,placeFor};
+  G.render.journeyStory={paths,assetPaths,eventLayout,eventPlan,paperPager,choiceType,titleLayout,renderArrival,renderEvent,renderReport,eventBackground,placeFor,sceneFor};
 })();
 

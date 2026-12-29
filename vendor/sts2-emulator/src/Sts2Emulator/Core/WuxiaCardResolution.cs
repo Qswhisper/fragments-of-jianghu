@@ -4,6 +4,19 @@ namespace Sts2Emulator.Core;
 /// <summary>r4: one resolved play, including its instance-owned enchantment hooks.</summary>
 public static class WuxiaCardResolution
 {
+    // The attack effects already fanned out in historical runs. r14 also
+    // uses this range when accepting input, turning and choosing auto targets.
+    internal static bool HitsAllEnemies(CardDef def, CombatState state) => def.Entry switch
+    {
+        "SHIV" => BuffSystem.Get(state.PlayerBuffs, BuffId.FanOfKnives) > 0,
+        "SOVEREIGN_BLADE" => BuffSystem.Get(state.PlayerBuffs, BuffId.SeekingEdge) > 0,
+        _ => def.Target == CardTarget.AllEnemies,
+    };
+
+    public static CardTarget EffectiveTarget(CardDef def, CombatState? state) =>
+        WuxiaRules.Revision14 && state != null && HitsAllEnemies(def, state)
+            ? CardTarget.AllEnemies : def.Target;
+
     public static CardInstance Resolve(CombatState state, CardInstance card, CardDef def, Random rng)
         => FinishEnchantment(state, ResolveEffect(state, card, def, rng), def, rng);
 

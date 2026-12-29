@@ -1,11 +1,11 @@
 {
-  "version": "1.8.0",
-  "tag": "v1.8.0",
+  "version": "2.0.0",
+  "tag": "v2.0.0",
   "scope": "Runtime resources for the complete Fragments of Jianghu game; individual asset terms remain applicable.",
   "archive": {
-    "fileName": "Jianghu-1.8.0-Android.apk",
-    "bytes": 2045778917,
-    "sha256": "441f087baa415016cd5f59be75ace35ac1b1fe6027e2f9cd358653d7923ba65b",
+    "fileName": "Jianghu-2.0.0-Android.apk",
+    "bytes": 2063996288,
+    "sha256": "1f1bc936e7d40f4de01f406d02d349da6e799ce3fa9a8201b99cb4dbc417c0c7",
     "entryPrefix": "assets/game/"
   },
   "files": [
@@ -1130,6 +1130,61 @@
       "sha256": "45b4a53130c49de73eaf132b6274c8494a70a93a9886fa2f25ea47762ee61048"
     },
     {
+      "path": "assets/audio/sfx/contact-foley-v1/bamboo.wav",
+      "bytes": 19834,
+      "sha256": "fde7687289c180e0ca5c38455fb8a4f1405306fbb7f79856bceb1971fe5b7e4a"
+    },
+    {
+      "path": "assets/audio/sfx/contact-foley-v1/bound.wav",
+      "bytes": 33770,
+      "sha256": "e23e8606143e540ebeefc7fb48a776d8da880d01e934acfbb8920b1786112628"
+    },
+    {
+      "path": "assets/audio/sfx/contact-foley-v1/bronze.wav",
+      "bytes": 17982,
+      "sha256": "8fc37ca7fc1ce1a957db888bf4477fc6800479e58a3b7029067b69b55f64df0a"
+    },
+    {
+      "path": "assets/audio/sfx/contact-foley-v1/edge.wav",
+      "bytes": 22324,
+      "sha256": "ce237c22cb69b893b40fac1493ed4ae394d42a24b82cd4d7d1df526c9076d03f"
+    },
+    {
+      "path": "assets/audio/sfx/contact-foley-v1/flick.wav",
+      "bytes": 21026,
+      "sha256": "1da0773bec11630f79cac6b94fa3afec63989d222e4cc3f495e85c78c0a81a34"
+    },
+    {
+      "path": "assets/audio/sfx/contact-foley-v1/lead.wav",
+      "bytes": 28672,
+      "sha256": "ba7feffefb39798334671b736de1df62b85c1f7f9f6f08b11049c9bcd49c53ca"
+    },
+    {
+      "path": "assets/audio/sfx/contact-foley-v1/manual.wav",
+      "bytes": 66406,
+      "sha256": "cb8f5b5ffc1cbc0192dcfec6d3e33739bed7e155d8f37de9801be4adae6fbcee"
+    },
+    {
+      "path": "assets/audio/sfx/contact-foley-v1/step.wav",
+      "bytes": 81486,
+      "sha256": "8d59f9b8d0fa39485976e479e1cfa0d372309992a6a41c8c195699fc895504d1"
+    },
+    {
+      "path": "assets/audio/sfx/contact-foley-v1/stone.wav",
+      "bytes": 28830,
+      "sha256": "3e7e92d8a8fcafa2a65490f4b3308abecc8e4362afc37272b24b03f04345a217"
+    },
+    {
+      "path": "assets/audio/sfx/contact-foley-v1/tuck.wav",
+      "bytes": 46648,
+      "sha256": "64a5e36809f294a686cf7e863830f836b2fcd35e3f09fcc4a7ab288b5884f4eb"
+    },
+    {
+      "path": "assets/audio/sfx/contact-foley-v1/turn.wav",
+      "bytes": 43940,
+      "sha256": "42fd281048a44c8eb0828c47f6b82a109266fbd6ac32517c093261724cabed20"
+    },
+    {
       "path": "assets/audio/sfx/contact-presence-v1/contact-1.wav",
       "bytes": 9560,
       "sha256": "cf4b3b46d0e3f1edfe6cd986642ab18cc42d0038d095356a5f9f8b07c6545788"
@@ -1195,6 +1250,211 @@
       "sha256": "ce40cbd2590ce021b81ea48228051b8e2cdc4064947a989a9cf0dcf8db646d02"
     },
     {
+      "path": "assets/audio/sfx/impact-v3/accept.wav",
+      "bytes": 15920,
+      "sha256": "9b2e922d1468ddd165c7b009f7ff7ed2e804f7feb34a14ec09f78f86bbe5f665"
+    },
+    {
+      "path": "assets/audio/sfx/impact-v3/back.wav",
+      "bytes": 18566,
+      "sha256": "9c54d3136a6bc42aeb3e8073b083b2fa0b16760bce6a1705790b148d44f38586"
+    },
+    {
+      "path": "assets/audio/sfx/impact-v3/bite-1.wav",
+      "bytes": 16978,
+      "sha256": "7f397741e7f37e2dbba170df3d35bcd60ac14120e8474d35c3b6b71805c20867"
+    },
+    {
+      "path": "assets/audio/sfx/impact-v3/bite-2.wav",
+      "bytes": 15392,
+      "sha256": "e7bc036c37f946c42ca5f01488a450081ebdfa3e85a28cac1b012d0d69df3d51"
+    },
+    {
+      "path": "assets/audio/sfx/impact-v3/blade.wav",
+      "bytes": 215252,
+      "sha256": "ad62774fa78012744ed55b38f3ddb4df53ccced8069e8e3be96ca9300192fa84"
+    },
+    {
+      "path": "assets/audio/sfx/impact-v3/bottle.wav",
+      "bytes": 38412,
+      "sha256": "9be76ec209ba96ee23f328e7f3240ed894320bb1a2e1d18674942ef6634f6956"
+    },
+    {
+      "path": "assets/audio/sfx/impact-v3/break.wav",
+      "bytes": 26680,
+      "sha256": "8ef656582e0e27cff93c0f914af7b1ca41e197d1003cc7f73c8998a7fddf99eb"
+    },
+    {
+      "path": "assets/audio/sfx/impact-v3/coins.wav",
+      "bytes": 117880,
+      "sha256": "ad616922353ffc7a4b0c023cfad62320e2beaaa05150427dd0385d478d30ff9c"
+    },
+    {
+      "path": "assets/audio/sfx/impact-v3/combo.wav",
+      "bytes": 179972,
+      "sha256": "b9b01bd0ceb53fd7a093e1864a8097e09a3ebc9e847195cb6a4ddc6aeba5586f"
+    },
+    {
+      "path": "assets/audio/sfx/impact-v3/dart.wav",
+      "bytes": 75916,
+      "sha256": "2c7ffd7f96d258220e844e059bdb6fcc3f1642cada457c679f96c20fe0537da0"
+    },
+    {
+      "path": "assets/audio/sfx/impact-v3/deal.wav",
+      "bytes": 64960,
+      "sha256": "9f744c33e0a28bcb47df9a7e87033290143e60356411754066feb10791804ec3"
+    },
+    {
+      "path": "assets/audio/sfx/impact-v3/deny.wav",
+      "bytes": 27122,
+      "sha256": "13079762c97254c6d156af0894ba43c49bdf25936fcb5498e99250b707f8c0b7"
+    },
+    {
+      "path": "assets/audio/sfx/impact-v3/down.wav",
+      "bytes": 58872,
+      "sha256": "1bce36ce2dcb85f9fc619389e1d446f37ae3ea9727ffdf9c33176a31b3be2e31"
+    },
+    {
+      "path": "assets/audio/sfx/impact-v3/fall.wav",
+      "bytes": 55168,
+      "sha256": "38d4bbafd8d3a356bc5da7cd00c08539dde55df3ed9ca7ab67a4486ed836052e"
+    },
+    {
+      "path": "assets/audio/sfx/impact-v3/fan.wav",
+      "bytes": 48112,
+      "sha256": "20c4f22e9040156a1fd1ef34f8fc92e7f9d47ca6fa27295ddad388baeb777ab7"
+    },
+    {
+      "path": "assets/audio/sfx/impact-v3/finish.wav",
+      "bytes": 27034,
+      "sha256": "2cf48ed139760c68ebb71054033ccaece39dde8ccbd0f5d0c894246fa9f2f3c8"
+    },
+    {
+      "path": "assets/audio/sfx/impact-v3/fist-1.wav",
+      "bytes": 14684,
+      "sha256": "a7d54ed042bc08080e02839eb0580b21d502372603c71a50e06d935c50e0b493"
+    },
+    {
+      "path": "assets/audio/sfx/impact-v3/fist-2.wav",
+      "bytes": 15390,
+      "sha256": "a7598f1b50ef05912adae5f2b09f8ebe257ded8bdf9d2c879694ae0e49d68eaf"
+    },
+    {
+      "path": "assets/audio/sfx/impact-v3/fist-3.wav",
+      "bytes": 14156,
+      "sha256": "4e864253c6981cbf00d79be86bc312cd50d145772de27627c8b8e93028e1bcd9"
+    },
+    {
+      "path": "assets/audio/sfx/impact-v3/flick.wav",
+      "bytes": 14598,
+      "sha256": "be1ee4482f563fafeca5f3f31490c804f56efc638fb02623febd7d48c65bf2a9"
+    },
+    {
+      "path": "assets/audio/sfx/impact-v3/heavy-1.wav",
+      "bytes": 28974,
+      "sha256": "62798f187d220e2b9166e2d05749a54c702d2dbbc15275e08a1a4892230fe9cf"
+    },
+    {
+      "path": "assets/audio/sfx/impact-v3/heavy-2.wav",
+      "bytes": 24652,
+      "sha256": "0aa196812fe125e58e5c89235aeda0d78600b93226c6fc747423e404a0bbc02c"
+    },
+    {
+      "path": "assets/audio/sfx/impact-v3/heavy-3.wav",
+      "bytes": 20772,
+      "sha256": "ee17adeee57bcda8fdbadf06bcc7d4716df792341a64c5269ddabc143e6d774b"
+    },
+    {
+      "path": "assets/audio/sfx/impact-v3/iron.wav",
+      "bytes": 241712,
+      "sha256": "1e7b31879661d47bc1ad2f1d144bfaa0db8866f8ddb77b33e7d5e38a66d39355"
+    },
+    {
+      "path": "assets/audio/sfx/impact-v3/lift.wav",
+      "bytes": 24034,
+      "sha256": "97047d35fa780aa38f3dd4a5500b8386696138e7b660a91dea89d5b6c4ee5965"
+    },
+    {
+      "path": "assets/audio/sfx/impact-v3/lock.wav",
+      "bytes": 14156,
+      "sha256": "d2f0416fd28775e14ac19a27467c02235be09047d12d916c247df6bced601f69"
+    },
+    {
+      "path": "assets/audio/sfx/impact-v3/needle-1.wav",
+      "bytes": 20330,
+      "sha256": "84ea82fa6dd16de8114dc0e9bc6ff4a3fca92ff124691d2ed385fbc60f185a3b"
+    },
+    {
+      "path": "assets/audio/sfx/impact-v3/needle-2.wav",
+      "bytes": 20330,
+      "sha256": "4e94fee8e064ccd6751b150e2ac4f267caf5ec79cf0a5b8924f5d27b6a5f01ea"
+    },
+    {
+      "path": "assets/audio/sfx/impact-v3/needle-3.wav",
+      "bytes": 20330,
+      "sha256": "faaa7647fc203703b37a05c7ea4ce22635c48d351c43dc341ed984003a27a15a"
+    },
+    {
+      "path": "assets/audio/sfx/impact-v3/pins.wav",
+      "bytes": 46340,
+      "sha256": "3f04cc9c4e4eabaab08aa0d0872f3389cdaa1b66616a4cd3e4f5b4535473bdf1"
+    },
+    {
+      "path": "assets/audio/sfx/impact-v3/press.wav",
+      "bytes": 11952,
+      "sha256": "0d78007d897c4cf3577b97118f5c985eaccfba061e7318508539558dcd11bdd6"
+    },
+    {
+      "path": "assets/audio/sfx/impact-v3/release.wav",
+      "bytes": 19142,
+      "sha256": "266d8e50e4ba4dcd7e2da3f28e63b6441050f6bdedafbe58ab9a3659ef4ee2e5"
+    },
+    {
+      "path": "assets/audio/sfx/impact-v3/seal.wav",
+      "bytes": 36736,
+      "sha256": "2f11f3ced55b7bbd2495cb4749b2aaa1824eda3447a45763d9147fbfa0038317"
+    },
+    {
+      "path": "assets/audio/sfx/impact-v3/stopped-1.wav",
+      "bytes": 23858,
+      "sha256": "a319e2de49ad971660270c278d09b7efccad2f602fdbac219eb360c6aa10b061"
+    },
+    {
+      "path": "assets/audio/sfx/impact-v3/stopped-2.wav",
+      "bytes": 20506,
+      "sha256": "61c77bf0011ad513c14043158ae5df4b6374c9bcacb7ac1831537ed854ff59e4"
+    },
+    {
+      "path": "assets/audio/sfx/impact-v3/switch.wav",
+      "bytes": 12744,
+      "sha256": "c473512fe6a992e1809ac72983a00b88936233772330ea0d8de81ca839b67f8a"
+    },
+    {
+      "path": "assets/audio/sfx/impact-v3/temper.wav",
+      "bytes": 132344,
+      "sha256": "6b86f4b5a3fc36f14de55eeeddb8042cf6f5c23bd0603bf64ed637dbb4074979"
+    },
+    {
+      "path": "assets/audio/sfx/impact-v3/tuck.wav",
+      "bytes": 26504,
+      "sha256": "33b283742bcecbac05e7ffc894df0339b3e5b9b8c8bf7fedd5728e825fc1e27d"
+    },
+    {
+      "path": "assets/audio/sfx/impact-v3/venom.wav",
+      "bytes": 45974,
+      "sha256": "e8ac76e53124e9e883c96d8bf5aff6030b4b5e7d16146ffb6d1441b63c6a8adf"
+    },
+    {
+      "path": "assets/audio/sfx/impact-v3/ward-1.wav",
+      "bytes": 40176,
+      "sha256": "a6b4d269a3f2608568296862c7f1c03fe074394857fa313c88ee46b87a929e81"
+    },
+    {
+      "path": "assets/audio/sfx/impact-v3/ward-2.wav",
+      "bytes": 44144,
+      "sha256": "a54d3bb63401a6416232b3b798d548fdba309307d97783400f528d0710820753"
+    },
+    {
       "path": "assets/audio/sfx/imported/handgun-reload.wav",
       "bytes": 280620,
       "sha256": "091399145b174ac3b2e0df245b4712a13ce85df072e37256b0fc32658718be53"
@@ -1208,6 +1468,51 @@
       "path": "assets/audio/sfx/imported/sword-swing.wav",
       "bytes": 91950,
       "sha256": "0a3398245f61f7fe34b4af5756ab10ca8e754bd7f8616df39a30f5290f5367dd"
+    },
+    {
+      "path": "assets/audio/sfx/journey-foley-v1/clasp.wav",
+      "bytes": 61114,
+      "sha256": "01a673065219e3a7564c905996291ceefdfb07f209c77e1857e15f27f8235d72"
+    },
+    {
+      "path": "assets/audio/sfx/journey-foley-v1/coins.wav",
+      "bytes": 62700,
+      "sha256": "2d4600380be548e6d72007fd2a9a09f4ad711eebf9cff7eb81bb45a2851e1e6e"
+    },
+    {
+      "path": "assets/audio/sfx/journey-foley-v1/fan.wav",
+      "bytes": 48146,
+      "sha256": "442450c1b585b17a33e017a6fbec547fd4a48b1c51433502ba0f1e957984a3eb"
+    },
+    {
+      "path": "assets/audio/sfx/journey-foley-v1/fold.wav",
+      "bytes": 40208,
+      "sha256": "882cd842bd0c2f0c92d496cd31c2aa2bdd1a5954af8a7caf93f617149d4dfb37"
+    },
+    {
+      "path": "assets/audio/sfx/journey-foley-v1/page.wav",
+      "bytes": 40208,
+      "sha256": "282ecf31ac5a0821969aad8a9bd1284bb61cf36b18b8c63c43aed1c7286439d9"
+    },
+    {
+      "path": "assets/audio/sfx/journey-foley-v1/stamp.wav",
+      "bytes": 28214,
+      "sha256": "ffdc6b5d8ff1457799a8d5b5c2b6b04e31158f95f3f0b2fb95e87485c038620b"
+    },
+    {
+      "path": "assets/audio/sfx/journey-foley-v1/travel.wav",
+      "bytes": 101506,
+      "sha256": "e6deec3f3d32de90e7b5945f7d3f9d71d6d1c71ec9f40cd1d6f7773e0df64112"
+    },
+    {
+      "path": "assets/audio/sfx/journey-foley-v1/unfold.wav",
+      "bytes": 44972,
+      "sha256": "e8e7b2c3d3304bf7585d806ffb6fbb4aa8ff717994f72a5433002c3808ed9aff"
+    },
+    {
+      "path": "assets/audio/sfx/journey-foley-v1/vial.wav",
+      "bytes": 33330,
+      "sha256": "fccc308328a3c7b588e6938e716aef29be9b88db5d92624802840cd5d9c23c67"
     },
     {
       "path": "assets/audio/sfx/kenney-ui-two-v1/click1.ogg",
@@ -1320,6 +1625,306 @@
       "sha256": "bbd319e89c54eb8377d4a219c88ce7704c6891c34862477c8dd5faa977fa1c1f"
     },
     {
+      "path": "assets/audio/sfx/palette-v1/accept.wav",
+      "bytes": 23682,
+      "sha256": "c179e44a5bd7b676c9c740dc84fcfb476e9c8aeb12f1ed8e0bb4d0b7cd1de7f4"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/bamboo.wav",
+      "bytes": 14066,
+      "sha256": "29aa39689dc4ee74ff07f8b490e538b9a199ef7ed7d4317dbf17c9a075f84678"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/bolt.wav",
+      "bytes": 39204,
+      "sha256": "c1331b5a1c43e304fc15a4105624f1a65d3a765f9013fd417b916795907e79de"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/breech.wav",
+      "bytes": 48818,
+      "sha256": "f298f905304109385ed2763f441641ac34fdbd11dd2d91a2e2d461ea4ac93a2f"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/bronze.wav",
+      "bytes": 40792,
+      "sha256": "a770090c99297b7a3943143a8eac0746e1ecdf28996a4add85b958b49777def1"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/bundle.wav",
+      "bytes": 38234,
+      "sha256": "860e1451a5881a08d877b05a57b525c1f1608110b3eae60717dfdec4647f2c43"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/catch.wav",
+      "bytes": 26858,
+      "sha256": "bb59282316442395047a2dcdeca4fe412fa1d21714dd99ed645e8d464e9772e3"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/choose.wav",
+      "bytes": 15568,
+      "sha256": "b0667fbeee8c7f3019e4e41831c5425b9b2de72cd3f7c7abc384727e12183fd6"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/closebook.wav",
+      "bytes": 29944,
+      "sha256": "0cd155336a1975296fb4195255a4b9f8848271d82bd2c62121b64efbc60c10bd"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/cloth.wav",
+      "bytes": 32502,
+      "sha256": "ac498798b7d63fb327851da1911a9ef8cd7459c7735e641b2c7e9a575a8f6785"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/coins.wav",
+      "bytes": 46966,
+      "sha256": "db014c6cff7571ce432a2505f8c77fa9a419f20bce4d49c15a5a63c91167f21d"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/debuff.wav",
+      "bytes": 28180,
+      "sha256": "f232f22b0362a3c62c3c6cdc5654019b71c7a480886071c2a8456223b3092751"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/discard.wav",
+      "bytes": 15038,
+      "sha256": "5f30eab3ef4da574a29dd4c1d80b99b6d16ed7376193709ef6060d5c368bec36"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/dose.wav",
+      "bytes": 32766,
+      "sha256": "3291ef0aacf0872a6ef27cab2acdb8e35a8ec11686eb617eca7d5efc514321ef"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/edge-a.wav",
+      "bytes": 25622,
+      "sha256": "327d38100865a47a5d4c51b8ffbc8c3a9ebcdbd31e063ef747e2e89536c0e617"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/edge-b.wav",
+      "bytes": 23328,
+      "sha256": "f17e3567c5f0e058766387bc86fb354c30d0777c149056ba0becd6c0d05d3e92"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/endturn.wav",
+      "bytes": 16536,
+      "sha256": "18ef21e5f337df0c26ea1b2f0eb582b4ca2fb7c3d2e5460b0de7504f956ad788"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/fall.wav",
+      "bytes": 47320,
+      "sha256": "e91188a7df9165df42674db0266a7f2554d2484796de1745243714f51e6c4d9d"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/fan.wav",
+      "bytes": 67960,
+      "sha256": "4f6b71d66508e84344fb67df9f46c9c23a4c4a0884df9f28e1bd91f605c8e7e1"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/guard.wav",
+      "bytes": 19184,
+      "sha256": "67eef891dd1803237f28688671d0a56985a9dbdbde09186f09464bcd9092a433"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/hammer.wav",
+      "bytes": 18566,
+      "sha256": "eb1447eda192b476cb2a71b108a25ceb08dcbda067fc8e6fc53910973116c8dc"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/inspect.wav",
+      "bytes": 12392,
+      "sha256": "9c5b4ae8ee71ae59d6e07c2bc39d89e9b386f74a5062b91bae2955338c35e030"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/lead.wav",
+      "bytes": 33384,
+      "sha256": "408353b5474e1e7e15ced9de06de15a74c002d3cff8abe6436a3b1d985d6bb69"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/leaf-a.wav",
+      "bytes": 20948,
+      "sha256": "19eb58e10a2b0e9423796b2ce47458526a6398aa0e89f313ea6d6778c8ccb84e"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/leaf-b.wav",
+      "bytes": 23504,
+      "sha256": "055c6442cf7b251543c439a98b1cb14343fbe532298d8da981473597dc5cf169"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/lever.wav",
+      "bytes": 43702,
+      "sha256": "8ad3a6c1ae404bc71c5bcb88e1701468b074e8e445206c656c9eda8370eea9c3"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/manual.wav",
+      "bytes": 45556,
+      "sha256": "fc38968bc6dca66f89132f308c03aa7e9aa6d30c5f51784659d660075cd7521d"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/needle-a.wav",
+      "bytes": 14774,
+      "sha256": "26f1d1fd26ac39281f784c303ad2ba55557c807d26d7f6b668399e6ff7199211"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/needle-b.wav",
+      "bytes": 21388,
+      "sha256": "08ca38eeb3f513a3b6d2b583ee4476bd74f583479bbedf35b21b2aca71f7b61f"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/needle-c.wav",
+      "bytes": 15566,
+      "sha256": "b8f85037aa129a4db8f1a7de03549de9ce1c79ce5ea0f2a33db2841148e6bc5b"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/openbook.wav",
+      "bytes": 55434,
+      "sha256": "272a0f22f736678a4d9dd07e0399e22d452c530cc0d153899cc01a2061742fca"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/paper.wav",
+      "bytes": 25534,
+      "sha256": "3d59de9d3d2d11588cad0f0a65dd48f21d901ea629577000a331171e31f6551c"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/parcel.wav",
+      "bytes": 41146,
+      "sha256": "66c9b02b90ce2b4e042153e670e560939de9e62693456b646ce7d8c7ad482ff8"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/pins.wav",
+      "bytes": 47320,
+      "sha256": "8d6d3d45f294d46cb806b68afdac77b963ab2ec5027cfa02c4af89e009387ab5"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/plant.wav",
+      "bytes": 46084,
+      "sha256": "8af2135e795bd5221e438ba6e8f14957a520aba3048607e3029652505588f8c6"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/poison.wav",
+      "bytes": 19448,
+      "sha256": "160d8d136a92736a3b1c3b4fbe039335471a511acff61a2804f33f6c2eec5c58"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/powder-a.wav",
+      "bytes": 15744,
+      "sha256": "5b72f7e17a933d67c3fe5948f9d6befa4919b207dfd603bed66fa33f35487b4c"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/powder-b.wav",
+      "bytes": 32678,
+      "sha256": "490a369fadd655866b433e94d6b3dc5efdbb101e1fb1389d682a030f56b8dfe1"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/powder-c.wav",
+      "bytes": 24652,
+      "sha256": "e9ca627d005f14c01b3b60c50720bcd759da740121e8562d47192057f78c3e76"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/receive.wav",
+      "bytes": 20418,
+      "sha256": "a7dc467b9d4ec2c141a2a982be15c3a6c709716aa2dac787c57d322b19a76325"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/releasekey.wav",
+      "bytes": 18566,
+      "sha256": "e5d62395933d8d0548f7c248b5a638c13318701239438cf1244518f7de32b265"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/rest.wav",
+      "bytes": 91420,
+      "sha256": "12d8514c6e1808d3d5707b20e5fc355348ea5178e4c4f4c723d05da9b3813ff5"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/settle.wav",
+      "bytes": 32678,
+      "sha256": "7070d62c5fc2f804574dce485cf7379b5b89793a440d80b3c48aaf6c548859fe"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/sleeve.wav",
+      "bytes": 25886,
+      "sha256": "29c07549a4fbc8fc79d6ffe70226d7d5dd9d655794c0377cafff426b0200abe9"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/slide.wav",
+      "bytes": 45554,
+      "sha256": "f5ef41d19fc9fad2606b2a0dfe69043ac1438ad70419a8517dcd22556ba3308d"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/snip.wav",
+      "bytes": 13802,
+      "sha256": "9ee6100b8725ce220f67b7430cf2f7e7a8b4ca31ee5d5a9fbe7bc56d4b685c11"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/spend.wav",
+      "bytes": 65576,
+      "sha256": "cd3837829a58a74f40c0e25f43c872cf2fad3c4e1a1a667dff26e1709da48010"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/splash.wav",
+      "bytes": 33736,
+      "sha256": "a7458cf49014d25a9b7597435d4abc00fe5b25a36681ed5fe77ec3a344b52e44"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/stamp.wav",
+      "bytes": 17066,
+      "sha256": "a055f8a5f687e6b0a0e3217c27afeb3e9fb25da63d628857e380bd816be1cdcf"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/stance.wav",
+      "bytes": 35236,
+      "sha256": "deffbb3e442e1aaac0383e8da4aec8f41f2a4cdaa782a17bcb5a0d4528c4c367"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/step-a.wav",
+      "bytes": 79160,
+      "sha256": "634b8f945e60a0bc10ad12b42309f8a877788e22059516a258e93629d6a3cd88"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/step-b.wav",
+      "bytes": 76866,
+      "sha256": "16a7b5e87e5191c56a9b766323c68ffa20392c587a32c35d9b6faefdf9c02433"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/stone.wav",
+      "bytes": 13098,
+      "sha256": "b2eee351caab22748d6cf43692844487142b064ae289bff072f201e640362d7a"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/strain.wav",
+      "bytes": 28708,
+      "sha256": "f05ac7153cd73ac66eaa8e705abc6fe678de6ed1380f51d0ed88b9c6a1c4e715"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/temper.wav",
+      "bytes": 62314,
+      "sha256": "2c4ef95371f4c5c30180e63e143308f5b971ff350c5c49c32de351e1eee12d5b"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/toggle.wav",
+      "bytes": 11420,
+      "sha256": "dd21fce913256fcfa7ae6ceb75571997bbc5b1f38044e7520fa2ca84dc5c68c6"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/touch.wav",
+      "bytes": 21564,
+      "sha256": "03d6345c9599701fed2441fed618c1cb9add9cb5ccc6755daada3635bd0d60a5"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/toxin.wav",
+      "bytes": 47320,
+      "sha256": "85be18b7e1816a8924284318218e825c005388f9e7067f77eccf22cf84462cf7"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/tuck.wav",
+      "bytes": 34266,
+      "sha256": "70988601abdc5a2aa17643adcd4a0760f471669f283df40dbfa62caa6bb7199c"
+    },
+    {
+      "path": "assets/audio/sfx/palette-v1/vial.wav",
+      "bytes": 69988,
+      "sha256": "9dd457280657a6a43607ddebc5f0f1afa68810b820f9643095ab7d652e5ead5d"
+    },
+    {
       "path": "assets/audio/sfx/scene-results-v1/heal.wav",
       "bytes": 115244,
       "sha256": "d65a408979491600794004e3619d7efc8d1a62d4a83fc69877e6d08e594ea9ef"
@@ -1353,6 +1958,106 @@
       "path": "assets/audio/sfx/scene-results-v1/upgrade.wav",
       "bytes": 96044,
       "sha256": "8ccd3e56b5fe0b695341010deff2558bfd792f550466882c35d8111b246ba0c5"
+    },
+    {
+      "path": "assets/audio/sfx/schools-road-v2/attic.ogg",
+      "bytes": 424321,
+      "sha256": "492da280dfea7860ab566cc94f7cb6a75713584b3baf1c47d8824f7c30e8f114"
+    },
+    {
+      "path": "assets/audio/sfx/schools-road-v2/blade.wav",
+      "bytes": 215252,
+      "sha256": "2fd0732f06b0291dc4acd8d36cd343636f76cd03303ca276598b4d22a3e1d024"
+    },
+    {
+      "path": "assets/audio/sfx/schools-road-v2/canal.ogg",
+      "bytes": 464824,
+      "sha256": "8abbaed242fc248d148de2130b745952f2a56623984e7b0fb9b0c6838b774d94"
+    },
+    {
+      "path": "assets/audio/sfx/schools-road-v2/cinders.ogg",
+      "bytes": 590589,
+      "sha256": "b48e7ee4b1395b0eea327e608d214c01a58dfe9aa5f28bc8187c16e04542c343"
+    },
+    {
+      "path": "assets/audio/sfx/schools-road-v2/coals.ogg",
+      "bytes": 490995,
+      "sha256": "7aefe66a53b6fbce3b3453ca2a4f27ca8682a5595a2398ed0790a11ad0e16cdb"
+    },
+    {
+      "path": "assets/audio/sfx/schools-road-v2/combo.wav",
+      "bytes": 179972,
+      "sha256": "106c317c284cd1d3b0e390ce1e69e220ea032bc898c6a3d87fd3c9ff20649349"
+    },
+    {
+      "path": "assets/audio/sfx/schools-road-v2/dirty.wav",
+      "bytes": 185264,
+      "sha256": "83e294d6415cfe9de0395c7f82a15f5e88622e248aaeee4351235213957d9a06"
+    },
+    {
+      "path": "assets/audio/sfx/schools-road-v2/eaves.ogg",
+      "bytes": 559112,
+      "sha256": "6dde7bc09a1231506a1bc6a0122b28ad0a6bad57288e073c43837963531fea2c"
+    },
+    {
+      "path": "assets/audio/sfx/schools-road-v2/ford.ogg",
+      "bytes": 530999,
+      "sha256": "b345bf32b4bb9569071109b183e2a3c278971f9ef955abb8c9122e9693d18ef9"
+    },
+    {
+      "path": "assets/audio/sfx/schools-road-v2/iron.wav",
+      "bytes": 241712,
+      "sha256": "616d420a1f97f71aa897b6b5be98798deb3bd0b1ff00e7526e330e944e6b4485"
+    },
+    {
+      "path": "assets/audio/sfx/schools-road-v2/landing.ogg",
+      "bytes": 566635,
+      "sha256": "b1d5a9164790577b9d1ffd5f0d63bbf89793bf0c5a15a0de607a8e9fd4eea8c7"
+    },
+    {
+      "path": "assets/audio/sfx/schools-road-v2/lane.ogg",
+      "bytes": 495658,
+      "sha256": "e17a266563470dfbd851c1ad85cd73e92ae1bab28d734e07922c84da6fb2013a"
+    },
+    {
+      "path": "assets/audio/sfx/schools-road-v2/patrol.ogg",
+      "bytes": 501862,
+      "sha256": "f64ca0a628530d6c9c3801708153be22b1863e40c86fa05050351e0db6305f9f"
+    },
+    {
+      "path": "assets/audio/sfx/schools-road-v2/pier.ogg",
+      "bytes": 506835,
+      "sha256": "d7b932a860632dbae29f7e999ca76418e9f6523ebd4b76f1bae254361922def2"
+    },
+    {
+      "path": "assets/audio/sfx/schools-road-v2/postroad.ogg",
+      "bytes": 602639,
+      "sha256": "588c567be235b9e12bb3e91dedd7e1a1658dbb847bd145da5174556844443feb"
+    },
+    {
+      "path": "assets/audio/sfx/schools-road-v2/ridge.ogg",
+      "bytes": 557492,
+      "sha256": "6f7c5c526d69d1409d5e798315ee4eea57b732873855605e664969eed5597ba3"
+    },
+    {
+      "path": "assets/audio/sfx/schools-road-v2/stalls.ogg",
+      "bytes": 470234,
+      "sha256": "58498de90a70a3789c64aa628c4416b8e468bb261914b20d286d801971dc0c94"
+    },
+    {
+      "path": "assets/audio/sfx/schools-road-v2/street.ogg",
+      "bytes": 455319,
+      "sha256": "e45e8567e625d011b604ab6633fc92fb33639430a329fae144e8db2d0dcda688"
+    },
+    {
+      "path": "assets/audio/sfx/schools-road-v2/temple.ogg",
+      "bytes": 564747,
+      "sha256": "889db8ba0689ba8906064d3276fe3d067701925ed383dc16828e06a4cea1f493"
+    },
+    {
+      "path": "assets/audio/sfx/schools-road-v2/woodland.ogg",
+      "bytes": 550039,
+      "sha256": "a0c2ec0245a698069222a7288cf84fef19768c63a23cfd55914b2f41417526ef"
     },
     {
       "path": "assets/audio/sfx/selected-v1/blade-1.wav",
@@ -1448,6 +2153,136 @@
       "path": "assets/audio/sfx/selected-v1/swing-3.wav",
       "bytes": 34852,
       "sha256": "efc0e2cc9dd9c7491f8fe51aa8df6430911f51a9f865cff5346a7730d09dead2"
+    },
+    {
+      "path": "assets/audio/sfx/strike-v1/brace.wav",
+      "bytes": 20718,
+      "sha256": "f1dd4cf42a5dff628216677a12b7de3ffee53dbd10dcc36286991cfac533e15b"
+    },
+    {
+      "path": "assets/audio/sfx/strike-v1/drive-1.wav",
+      "bytes": 24068,
+      "sha256": "0ae65ad02d4cac26fe683a2716999a40377f1fa0d99b2f7b2085b4a0a2e37aa6"
+    },
+    {
+      "path": "assets/audio/sfx/strike-v1/drive-2.wav",
+      "bytes": 24068,
+      "sha256": "b4b5d003aa0850465d13ff4457bc4346d4700ac72bc81c19983ab1215f799967"
+    },
+    {
+      "path": "assets/audio/sfx/strike-v1/drive-3.wav",
+      "bytes": 24068,
+      "sha256": "d3d79d6f678046952e9c1115250813be631245be7ca6258a7af1af812ca6c13a"
+    },
+    {
+      "path": "assets/audio/sfx/strike-v1/echo-1.wav",
+      "bytes": 12282,
+      "sha256": "25e7c995cfc4e7cb29f0203159035d3a83be18ab3b47369860a909b16f170bec"
+    },
+    {
+      "path": "assets/audio/sfx/strike-v1/echo-2.wav",
+      "bytes": 14934,
+      "sha256": "e61c754a5571197379684e4b9dd9df351647c9867c5cc82cead0b8396ce14c13"
+    },
+    {
+      "path": "assets/audio/sfx/strike-v1/edge-1.wav",
+      "bytes": 21936,
+      "sha256": "44288495b773947f6dc1ef69eaf48bd39fd821330170f2bfdecbedee7e567867"
+    },
+    {
+      "path": "assets/audio/sfx/strike-v1/edge-2.wav",
+      "bytes": 23608,
+      "sha256": "54671e36688db6acf1ca63826d81e82ae859d5270f9f478b647f4951f6f20052"
+    },
+    {
+      "path": "assets/audio/sfx/strike-v1/finish.wav",
+      "bytes": 31216,
+      "sha256": "74b3bec4c7bb32deb288562c72ce8ca1744b2c84615ba7aac5ca576dbfee6adf"
+    },
+    {
+      "path": "assets/audio/sfx/strike-v1/hand-1.wav",
+      "bytes": 14630,
+      "sha256": "9e2e7f28a9a6494137408c1231f2fbd7751ca32e849f91a4813c98d53cd856b9"
+    },
+    {
+      "path": "assets/audio/sfx/strike-v1/hand-2.wav",
+      "bytes": 15892,
+      "sha256": "5a17eb335037c925acb8ad49df0d4e09f634a7ca0e4e83b493d684ab6f5d174f"
+    },
+    {
+      "path": "assets/audio/sfx/strike-v1/hand-3.wav",
+      "bytes": 14862,
+      "sha256": "5f64c88de9df344de340103320578a4a0d93c5adb59eaa216824dfcd88e293aa"
+    },
+    {
+      "path": "assets/audio/sfx/strike-v1/split.wav",
+      "bytes": 16776,
+      "sha256": "bedc6164cdb5d3f53e9ce81427ca773537f365f4e76bd423d8a7cb04418acb9f"
+    },
+    {
+      "path": "assets/audio/sfx/strike-v1/sweep-1.wav",
+      "bytes": 14222,
+      "sha256": "e91465d3ba4472dbc5b74f25b0f694cd6150871ffcc20386b4aeebd06128ef53"
+    },
+    {
+      "path": "assets/audio/sfx/strike-v1/sweep-2.wav",
+      "bytes": 16554,
+      "sha256": "163f91c3020908d7b962271917b73451f8c603f0f7f7b958f9eea864b19840ed"
+    },
+    {
+      "path": "assets/audio/sfx/strike-v1/ward-1.wav",
+      "bytes": 25872,
+      "sha256": "a52746ec65cbe3ae1aa52cc260440cf2120d57ed7d9be157b92806ee484cae2d"
+    },
+    {
+      "path": "assets/audio/sfx/strike-v1/ward-2.wav",
+      "bytes": 30124,
+      "sha256": "fd8f84638858b4064e1b99565c363aa5037d54270fa19634430e3df07aa1e151"
+    },
+    {
+      "path": "assets/audio/sfx/technique-v1/breath.wav",
+      "bytes": 37858,
+      "sha256": "c2679f38e6d67fdf22973f5f92dc89420cd2cb15200ebfd5d78aee2a66a5be7a"
+    },
+    {
+      "path": "assets/audio/sfx/technique-v1/knock.wav",
+      "bytes": 20044,
+      "sha256": "03436f03f03e857176b6c38a2c38222b781e110a825792ffebdc650a0cbf0a09"
+    },
+    {
+      "path": "assets/audio/sfx/technique-v1/pins.wav",
+      "bytes": 46374,
+      "sha256": "7d0bae5bf7bc1f406943d706c31f0863d549c03ae604ab9553b88168fcff4a82"
+    },
+    {
+      "path": "assets/audio/sfx/technique-v1/plant.wav",
+      "bytes": 32458,
+      "sha256": "4f591839d669a8a71da9a730f3c2ab13bb9120d2c1b73b079669dd2663bce963"
+    },
+    {
+      "path": "assets/audio/sfx/technique-v1/settle.wav",
+      "bytes": 52292,
+      "sha256": "6d792aaa2d7152304d1fa67ab0b21a14db77851f7629bfe00ea487c0699582c6"
+    },
+    {
+      "path": "assets/audio/sfx/technique-v1/sleeves.wav",
+      "bytes": 17378,
+      "sha256": "cac773133ddbab9e45808c02cdd1ee917079c7b3cb97714280eb111a75d70e61"
+    },
+    {
+      "path": "assets/audio/sfx/technique-v1/stance.wav",
+      "bytes": 36444,
+      "sha256": "ab119c916c16eeaa81c37253395ea948191cb113041f29123b4f485d6268c2e2"
+    },
+    {
+      "path": "assets/audio/sfx/technique-v1/strain.wav",
+      "bytes": 26136,
+      "sha256": "08792c111699d07c77f3698415421ffb8fcf1b487ce860d2a847f6ab9ca5a912"
+    },
+    {
+      "path": "assets/audio/sfx/technique-v1/venom.wav",
+      "bytes": 46008,
+      "sha256": "2d7071a2a7912aa7704b3afd0956e531771062573f8baca229c31988c22a7e2b"
     },
     {
       "path": "assets/audio/sfx/unarmed-contact-v2/contact-1.wav",
@@ -1610,6 +2445,26 @@
       "sha256": "09dd74fb3e43777256a927d85255c0e22af0a885029aa88403eef82dac54d477"
     },
     {
+      "path": "assets/cards/guard-20261216/blade.webp",
+      "bytes": 51840,
+      "sha256": "b7747137f60e96ed82d496c1e5635294a23aae07852cbb1a615e8c2875656523"
+    },
+    {
+      "path": "assets/cards/guard-20261216/combo.webp",
+      "bytes": 103458,
+      "sha256": "8d8c0544c54f46ca0cdccc56479616bb9c030dd62548af46df159c755eaead45"
+    },
+    {
+      "path": "assets/cards/guard-20261216/dirty.webp",
+      "bytes": 96882,
+      "sha256": "bfc6e8125d9d84a7da05c9edfc0bafcf09eb805c589712068941f4e14495129a"
+    },
+    {
+      "path": "assets/cards/guard-trial-20261229/blade.png",
+      "bytes": 1130380,
+      "sha256": "579d437767466b2d3d702f3bb6a94d151ba97a655ab3abf919fd78fd3f47cbd9"
+    },
+    {
       "path": "assets/cards/iron_bar_technique_20260330_v5.png",
       "bytes": 1026419,
       "sha256": "35720267b397a89fabc110ef99077c85c3dd3039e0b7ed98c618e9a0a5a36f71"
@@ -1628,6 +2483,46 @@
       "path": "assets/cards/iron_monument_hammer_technique_20260331_v6.png",
       "bytes": 1489457,
       "sha256": "72bdff6f9c9c284f88a2b073d29596176bd563ee288de1b414e9844d53b5b2bf"
+    },
+    {
+      "path": "assets/cards/legibility-20261215/debt.png",
+      "bytes": 154792,
+      "sha256": "4332091591bbf28ac68d6bacb2ad6eefdf2c71bc8851a4f0bfc7830b733148c8"
+    },
+    {
+      "path": "assets/cards/legibility-20261215/festering.png",
+      "bytes": 260715,
+      "sha256": "6595c3bcd9f85f6ddb7d2c853b2b7c06d08e3f648e15c76894666dd781a5e2c9"
+    },
+    {
+      "path": "assets/cards/legibility-20261215/greed.png",
+      "bytes": 218803,
+      "sha256": "72ab15a8cf05c712dcb4ba5264cb432e6d3d5c0173a1e227404b8fe30fbda7c0"
+    },
+    {
+      "path": "assets/cards/legibility-20261215/inner-pain.png",
+      "bytes": 353664,
+      "sha256": "fb74b43e4e3bbf2ac62657d8cb8956494f324383910b2675348953b106777345"
+    },
+    {
+      "path": "assets/cards/legibility-20261215/jackpot.png",
+      "bytes": 177347,
+      "sha256": "bf7ed4261bb841e56d8e69cf837e686b1a1118c7a6ead2c1bfda525eac3cb85e"
+    },
+    {
+      "path": "assets/cards/legibility-20261215/lead-hand.png",
+      "bytes": 151027,
+      "sha256": "c97dc157a1521c058a80d6919d82a47277fa851e4896c64d2da402a1a7721350"
+    },
+    {
+      "path": "assets/cards/legibility-20261215/rupture.png",
+      "bytes": 219189,
+      "sha256": "4989368ed4c1c22896e6c6904a5a97829976cbc41aa555f130525f12b4281817"
+    },
+    {
+      "path": "assets/cards/legibility-20261215/training.png",
+      "bytes": 248570,
+      "sha256": "9da97981150282b676bb45f5590d4683cee2f9304363ae06037e0918b5c41a92"
     },
     {
       "path": "assets/cards/march-revival-20261128/1-abrasive.png",
@@ -2268,11 +3163,6 @@
       "path": "assets/cards/march-revival-20261128/290-lunar-blast.png",
       "bytes": 346230,
       "sha256": "a36394365d75356b280795372c25cd302e21e76b43687682c74edaa21f59fe10"
-    },
-    {
-      "path": "assets/cards/march-revival-20261128/291-machine-learning.png",
-      "bytes": 280857,
-      "sha256": "cb1f99df5d4fe657f5e04210577018fe026d34411721cc5751d597befebc0e7e"
     },
     {
       "path": "assets/cards/march-revival-20261128/293-make-it-so.png",
@@ -3078,11 +3968,6 @@
       "path": "assets/cards/march-revival-20261128/544-wrought-in-war.png",
       "bytes": 387110,
       "sha256": "b6d2fa61ff341cc2a85f91460fb726df85e1c20fa8b27054017ed4f2edb4918a"
-    },
-    {
-      "path": "assets/cards/march-revival-20261128/545-zap.png",
-      "bytes": 248189,
-      "sha256": "22832b6990ce36ce947d91049fad956e89aec2f2515ab0b066682f4cf862a243"
     },
     {
       "path": "assets/cards/march-revival-20261128/546-cascade.png",
@@ -4555,9 +5440,9 @@
       "sha256": "45725954fd95ec8d7eb4e8f8ae74788f3b60a5be57dd0ad9eb19d3e212afd3e7"
     },
     {
-      "path": "assets/items-20261128/potion-9-clarity.png",
-      "bytes": 68151,
-      "sha256": "addfced32e632212fedbda1ece88b8cff4a58d091cdcac101efb507432aa0473"
+      "path": "assets/items-20261128/potion-9-clarity-20261215.png",
+      "bytes": 80699,
+      "sha256": "97b283f52793e18100a241cfc629ca41c005ebef9e9a80c0e9ad19884d6d4a4a"
     },
     {
       "path": "assets/items-20261128/ref-bronze-scale.png",
@@ -6040,6 +6925,16 @@
       "sha256": "e1f696ef3276bcd2646a6f03995e4d4306aeba4762acc24a76e8f4594a433285"
     },
     {
+      "path": "assets/journey/ambush-20261214/caravan.webp",
+      "bytes": 268648,
+      "sha256": "ce6cd9a11760caf25f0953f1581912e0b9e03af01908ba01decd887c9575f062"
+    },
+    {
+      "path": "assets/journey/ambush-20261214/kiln.webp",
+      "bytes": 175128,
+      "sha256": "bcb4d744adc427e8bfd971f3e28a3c64ed61473fd005f535ce7bdea3d1461688"
+    },
+    {
       "path": "assets/journey/art-feedback-20261014/echo_family_shelter.png",
       "bytes": 4733198,
       "sha256": "2527852c8bc506641d1519d427526670d7ec94f554e2a4f19153b1fbccdbeed6"
@@ -6145,14 +7040,44 @@
       "sha256": "7d41f2dd4d29970098bdd2dd4d7fc806b06de6f4f861d8a40393eccaaa86440c"
     },
     {
-      "path": "assets/journey/coin-tray-20261208/coin-tray.png",
-      "bytes": 590871,
-      "sha256": "022ce7018565e3dca477ef6684d46bc9824429fed05144a7d55f75e9d64546e9"
+      "path": "assets/journey/chapters-film-20261214/post.webp",
+      "bytes": 149150,
+      "sha256": "e425d6f070d9d3b67f7a1b0cd64f8b772993b943cb7e4d9a73feeb4dd3a15d6c"
+    },
+    {
+      "path": "assets/journey/chapters-film-20261214/tianjin.webp",
+      "bytes": 150610,
+      "sha256": "79dcecd1ff91f831066cd5208143d809791ea8294877997f13d455a6dabd74b5"
     },
     {
       "path": "assets/journey/defeat-20261121/rain-alley.png",
       "bytes": 2400639,
       "sha256": "661c43a0062b88c90d504bc7f81b4ca887ef39f5930253634891f3a3440c4874"
+    },
+    {
+      "path": "assets/journey/encounters-20261215/guildhall.jpg",
+      "bytes": 594372,
+      "sha256": "eecff46cd4b4e2a6a8d1d9724e91edaa91116cea9d23ddf70ff6c8a50c10d130"
+    },
+    {
+      "path": "assets/journey/encounters-20261215/ice-crossing.jpg",
+      "bytes": 889629,
+      "sha256": "0bc02b04cfa23977aa074ffb16cd8e1d11106070d8395ee250ef65eacb32996c"
+    },
+    {
+      "path": "assets/journey/encounters-20261215/ring.jpg",
+      "bytes": 649163,
+      "sha256": "28941d166b330948ff0c45a848bfb2e28e4a013d396ca730b783152c57a9b330"
+    },
+    {
+      "path": "assets/journey/encounters-20261216/study.webp",
+      "bytes": 123028,
+      "sha256": "86a3ff3289501d7956b1368952c548a53f373849097040e49b67538d48a0f51e"
+    },
+    {
+      "path": "assets/journey/encounters-20261216/tea.webp",
+      "bytes": 109320,
+      "sha256": "625d43868f1e69744613a56929808f1b71e224154f5bc192442bcd44a45f01c6"
     },
     {
       "path": "assets/journey/ending-gpt4k-20261110/scroll-delivered.png",
@@ -6168,6 +7093,11 @@
       "path": "assets/journey/entry-20261002/title-empty-v1.png",
       "bytes": 5291634,
       "sha256": "bba0f61bef6921bc6060e233954ca9e7cf188d036ee6fbca5bbac532e2b93594"
+    },
+    {
+      "path": "assets/journey/entry-20261002/title-preview-20261216.webp",
+      "bytes": 21232,
+      "sha256": "2604fac1ca5d2bd9dbace7d179138f5a343f005e0de78a0eb37b03f5f8c1a6b6"
     },
     {
       "path": "assets/journey/entry-20261115/street-preparation-clean.png",
@@ -6365,44 +7295,79 @@
       "sha256": "d3e25a169d5638362de689b964f09626d6bbbbfd89257d2b9450ba12bc2f79b4"
     },
     {
-      "path": "assets/journey/material-light-20261002/rest-background.png",
-      "bytes": 4866453,
-      "sha256": "a5c41d11d283107160bd5ac434fe9220d5dff4d89df0306d9dae4ade357a4fe3"
-    },
-    {
-      "path": "assets/journey/material-light-20261002/rest-heal.png",
-      "bytes": 1737023,
-      "sha256": "6b3af89da8b5fb87b2dd60493740d109b897dcd604243c1b3ada1f9d3aec368e"
-    },
-    {
-      "path": "assets/journey/material-light-20261002/rest-idle.png",
-      "bytes": 1723226,
-      "sha256": "696b90c01a3540291ac8923e0eab2a3aa101e962fe252543ecc69afbd4c59fed"
-    },
-    {
-      "path": "assets/journey/material-light-20261002/rest-practice.png",
-      "bytes": 1756185,
-      "sha256": "7aa0c1a84cb1f74c40abd6851a6b6636684e1a07675bb7092c4dc6bce1ca5043"
-    },
-    {
       "path": "assets/journey/material-light-20261002/reward-background.png",
       "bytes": 1992951,
       "sha256": "122acb42129fafbd5665d7068c38c60da47dbcac83becd64b6965a1370dc49fb"
     },
     {
-      "path": "assets/journey/material-light-20261002/reward-blade.png",
-      "bytes": 491710,
-      "sha256": "c91961cf10ed067ec4385feba2d9464206f42554a8b5f4680b37817755c49376"
+      "path": "assets/journey/north-20261215/arch.webp",
+      "bytes": 429848,
+      "sha256": "598d4fdd40710ef4efef8e0b34ea8bab4d9c4c327825f8993704636325046bfa"
     },
     {
-      "path": "assets/journey/material-light-20261002/reward-dirty.png",
-      "bytes": 449561,
-      "sha256": "5277dfa295caa979f44b3d139572332b46ee75cb6eb3839605ee49f38f79db50"
+      "path": "assets/journey/north-20261215/coins.webp",
+      "bytes": 35130,
+      "sha256": "b29df7ca30d1a2685c29c7388ff8bb9f9af05adbd303647cf1dff4c82c9279e4"
     },
     {
-      "path": "assets/journey/material-light-20261002/reward-unarmed.png",
-      "bytes": 442886,
-      "sha256": "f22c2cf36a611011aaa338de8a8df347d7a55ca245ea362a70721de53d93fc52"
+      "path": "assets/journey/north-20261215/folio.webp",
+      "bytes": 574972,
+      "sha256": "f0ea52c631876e8a9267e4ffd3e8991c7d03883cf1f0f7c652dab098feb1a679"
+    },
+    {
+      "path": "assets/journey/north-20261215/heal.webp",
+      "bytes": 288550,
+      "sha256": "a87b06cdee345a124ad18ca91ef47201dbddd6dc44bba4190710543a324ed265"
+    },
+    {
+      "path": "assets/journey/north-20261215/idle.webp",
+      "bytes": 285112,
+      "sha256": "687c84c10461addc696dc0606640a7c39059f4c11ec0c53b7a5ed957eee63f51"
+    },
+    {
+      "path": "assets/journey/north-20261215/kit.webp",
+      "bytes": 57600,
+      "sha256": "85d529b28555fc84a1bbbc33379f65f21cb9b68d9aedd3b2f992d7ef02e8d506"
+    },
+    {
+      "path": "assets/journey/north-20261215/lane.webp",
+      "bytes": 586842,
+      "sha256": "c7a0d22dd1543c5c93fb17192ff25beb9346afc83bfd303f8906722e568c89c0"
+    },
+    {
+      "path": "assets/journey/north-20261215/lift.webp",
+      "bytes": 248952,
+      "sha256": "00584b6c1b22c389da92d36f37906080aa31c630490d9da0fa4c71e691c7f2d5"
+    },
+    {
+      "path": "assets/journey/north-20261215/market.webp",
+      "bytes": 608936,
+      "sha256": "ed8616518b94e540349477d4dffd4b0e464cdbb70f23a5056bdcf1086724ff2d"
+    },
+    {
+      "path": "assets/journey/north-20261215/practice.webp",
+      "bytes": 304574,
+      "sha256": "4e12eae623d8718e155752b73013092e207621a3029acd3dba7bad58c4ad7855"
+    },
+    {
+      "path": "assets/journey/north-20261215/roll.webp",
+      "bytes": 432986,
+      "sha256": "d8c25c309affcea99f0e9139549dbd01db5d31b012080485f497615179bae77b"
+    },
+    {
+      "path": "assets/journey/north-20261215/satchel.webp",
+      "bytes": 430502,
+      "sha256": "c586e174af98e9e1adbe8a99fe0cc20f78965ef942736873a5d847637cb2a72b"
+    },
+    {
+      "path": "assets/journey/north-20261215/street.webp",
+      "bytes": 494532,
+      "sha256": "9f99ae2d9cd8fd6b8f3d2b10941a9ba7bf2b9c29cd6f6e9be3b2c5d280f61f28"
+    },
+    {
+      "path": "assets/journey/north-20261215/study.webp",
+      "bytes": 401168,
+      "sha256": "8aa147a85b0983643a0a6303858f82dd1729125ce70746fc284b04528f2e92f6"
     },
     {
       "path": "assets/journey/redesign-20261005/arrival-alley.png",
@@ -6620,9 +7585,29 @@
       "sha256": "fc788c3be2b7cb4aac8186b1e32af7b357feeb680bfbe32810ee66f82619dc27"
     },
     {
+      "path": "assets/journey/street-film-20261214/spoils.webp",
+      "bytes": 132724,
+      "sha256": "77cc8e03181f750a3add9654760fcf1887fb2f0457698e69a9bb5e6452111c2b"
+    },
+    {
       "path": "assets/journey/style-continuation-20261110/pursuit-folio.png",
       "bytes": 2255785,
       "sha256": "7b1bc15479168c165beb04daad1d3df2250c19a04435642d694aa1673cf24eba"
+    },
+    {
+      "path": "assets/portraits/ambush-20261214/deserter.webp",
+      "bytes": 195150,
+      "sha256": "c70210d46ff1ecf1c044e68717f2203da567ffae7a7e29688551e802dca5330a"
+    },
+    {
+      "path": "assets/portraits/ambush-20261214/scout-a.webp",
+      "bytes": 218782,
+      "sha256": "3d3c22acb5b77b77e34bd71122a808fc079b0e6668502855be6a215d0b08f8b6"
+    },
+    {
+      "path": "assets/portraits/ambush-20261214/scout-c.webp",
+      "bytes": 179338,
+      "sha256": "9b4c8ece3ad1dd9654221ef3349dda87da4e68152ffa2c12fdcf9229b4ba46b3"
     },
     {
       "path": "assets/portraits/art-refresh-20261013/act2_boss_reaper-rifle-aim-v2.png",
@@ -6728,6 +7713,11 @@
       "path": "assets/portraits/chief-rifle-ready-20261005-r2.png",
       "bytes": 1954323,
       "sha256": "9a7bb2799857702c50ff11e918ce61370d930021a68f36c2279670fa49872936"
+    },
+    {
+      "path": "assets/portraits/commissioner-20261226/act5_boss_final-carbine-aim.png",
+      "bytes": 2300043,
+      "sha256": "287e8fa2d3694b552d75452389b68f78de1d97d29e681a1868c8befc6c73fe4d"
     },
     {
       "path": "assets/portraits/enemy_act1_elite_mack_gpt15_02.png",
@@ -7575,9 +8565,29 @@
       "sha256": "b71d414c5263efc503b9afac699f7428e4bf10b0dff3337b66ad340bae0bf47f"
     },
     {
+      "path": "assets/portraits/river-20261215/boatman.webp",
+      "bytes": 391054,
+      "sha256": "4a4ea8c4c85742f1ef5936a7c6fe84f6ca381698f9d86e1c06002b9ab6d8ee5d"
+    },
+    {
       "path": "assets/portraits/street-boxer-20261005-r2.png",
       "bytes": 1859172,
       "sha256": "9b154fd4246f4a5cadda32525a2d3dcf472619fab473cab88afe663b950b535c"
+    },
+    {
+      "path": "assets/portraits/street-film-20261214/courier.webp",
+      "bytes": 195934,
+      "sha256": "b068dd84129961e4e33a0e948ee59c4038c3da8ec39c8767947e679743e449c0"
+    },
+    {
+      "path": "assets/portraits/street-film-20261214/scout-b.webp",
+      "bytes": 234518,
+      "sha256": "fd57993f60f1574a26a47e7277cb6b3db5945ff8c8426d7e66a0f37ccacf91de"
+    },
+    {
+      "path": "assets/portraits/street-film-20261214/scout-elder.webp",
+      "bytes": 249190,
+      "sha256": "7ff36d1b4b889f257e35e0af3e440597af2fb839fcbd37d5255cbacbcd650597"
     },
     {
       "path": "assets/portraits/street-soldier-20261005-r2.png",
@@ -7588,6 +8598,16 @@
       "path": "assets/portraits/street-tracker-20261005-r2.png",
       "bytes": 2077846,
       "sha256": "57c4ac31ba5f6cf244f52de39533ecd60dd45078c22bd55e8b688f0554124baa"
+    },
+    {
+      "path": "assets/portraits/strike-20261216/looter-elder.webp",
+      "bytes": 88026,
+      "sha256": "790a3cd3960b8564b9b56fe2adff3e629706cd314077bac7d2d8954d300bd82e"
+    },
+    {
+      "path": "assets/portraits/strike-20261216/looter-guard.webp",
+      "bytes": 85778,
+      "sha256": "d630d238c3db2ed5ea36faf19469ca700c0ada069cceb93f7bbb15faf958f827"
     },
     {
       "path": "assets/ui/art-refresh-20261013/secret_manual.png",
@@ -7773,6 +8793,31 @@
       "path": "assets/ui/map_node_seal_texture_gpt4ovip_01.png",
       "bytes": 1708044,
       "sha256": "2d6b6a27c5686a8ec7078db368aab7620c7eceac4c5b0eaaf4d58342dd166857"
+    },
+    {
+      "path": "assets/ui/prepared-20261214/Dark.webp",
+      "bytes": 4596,
+      "sha256": "ce219a119e4c2971c859c03346e145536cf1358cf18b6d4fcbbb57aa1ff8c850"
+    },
+    {
+      "path": "assets/ui/prepared-20261214/Frost.webp",
+      "bytes": 4586,
+      "sha256": "cba530248c761100c2e78e53dfdb153003cf121fd75489d5e332498809a458fd"
+    },
+    {
+      "path": "assets/ui/prepared-20261214/Glass.webp",
+      "bytes": 5094,
+      "sha256": "a1699839634addc8a72ca31fe2a5dac7ee63c8059bab075b08664c772f62499c"
+    },
+    {
+      "path": "assets/ui/prepared-20261214/Lightning.webp",
+      "bytes": 3590,
+      "sha256": "52b9cb94a2cb53ddba37a11864231c60c9054a3cf0f577244833a340f308ae32"
+    },
+    {
+      "path": "assets/ui/prepared-20261214/Plasma.webp",
+      "bytes": 5134,
+      "sha256": "520a4fb961826b6ce1bd7ed125b42dc9c6a747dd6393b175003e24835bc79a85"
     },
     {
       "path": "assets/ui/report_muddy_blood_decree_gpt4ovip_01.png",

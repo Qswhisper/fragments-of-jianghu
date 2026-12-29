@@ -7,10 +7,17 @@
     (names||[]).forEach((name,index)=>{let row=rows.find(r=>r.name===name);if(!row){row={name,index,count:0,card:G.cards.getCardByName(name)};rows.push(row);}row.count++;});
     return rows;
   }
+  // One measurement for the interactive targets, the moving draft and the
+  // settled page. Leave the footer row free for confirmation and pagination.
+  function offerSize(count,contact=false){
+    return {width:count===4?204:contact?242:236,height:contact?414:360,gap:count===4?12:contact?16:22};
+  }
+  const readingScale=1.38,readingArtRatio=.78;
   function card(ctx,entry,b){
     const def=entry.referenceCard?entry:G.cards.getCardByName(entry.name)||entry, scale=b.width/150;
     ctx.save();ctx.translate(b.x,b.y);ctx.scale(scale,scale);
-    W.card(ctx,{...def,sourceCard:def,x:0,y:0,width:150,height:b.height/scale,layoutMode:'detail',readingScale:window.KGAME_MOBILE&&G.main.getSceneName()==='shop'?1.3:1,playable:true,skipMotion:true,disableBaseShadow:true});ctx.restore();
+    W.card(ctx,{...def,sourceCard:def,x:0,y:0,width:150,height:b.height/scale,layoutMode:'detail',
+      faceDensity:entry.faceDensity??Math.max(1,scale),readingScale:entry.readingScale??(entry.referenceCard?readingScale:1),playable:true,skipMotion:true,disableBaseShadow:true});ctx.restore();
   }
   function surface(ctx,b){
     ctx.save();ctx.shadowColor='#000b';ctx.shadowBlur=24;ctx.shadowOffsetY=10;
@@ -50,13 +57,23 @@
   }
   function renderReport(content,s,options={}){
     const element=(tag,text,className)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(className)e.className=className;return e;};
-    const paragraph=(text,parent=content,mechanics=false)=>{const p=element('p',text);if(mechanics)G.render.ui.appendMechanicText(p,text);parent.append(p);};
+    const paragraph=(text,parent=content,mechanics=false)=>{const p=element('p',text);if(mechanics)G.render.ui.appendMechanicText(p,text);parent.append(p);return p;};
     const cardCanvas=entry=>{
       if(options.cardCanvas)return options.cardCanvas(typeof entry==='string'?entry:entry.name);
       const def=typeof entry==='string'?G.cards.getCardByName(entry)||{name:entry}:entry;
       const canvas=G.render.canvasUtils.createLayer(300,444,Math.min(2,window.devicePixelRatio||1));canvas.setAttribute('aria-hidden','true');
-      const paint=()=>{const ctx=canvas.getContext('2d');ctx.clearRect(0,0,300,444);card(ctx,def,{x:0,y:0,width:300,height:444});};paint();
-      Promise.allSettled([document.fonts.ready,...(def.artPath?[G.render.assets.getImageEntry(def.artPath).image.decode()]:[])]).then(()=>{if(canvas.isConnected)paint();});return canvas;
+      const art=def.artPath&&G.render.assets.getImageEntry(def.artPath);
+      const paint=()=>{
+        const ctx=canvas.getContext('2d');ctx.clearRect(0,0,300,444);card(ctx,def,{x:0,y:0,width:300,height:444});
+        if(art&&def.referenceCard)canvas.dataset.artReady=String(art.loaded&&!art.failed);
+      };
+      paint();
+      // decode() can resolve before the asset cache marks the image loaded.
+      // These book canvases have no game loop to replace a cached fallback.
+      const redraw=()=>{if(canvas.isConnected)paint();};
+      if(art&&!art.loaded&&!art.failed)art.image.addEventListener('load',redraw,{once:true});
+      if(document.fonts.status!=='loaded')document.fonts.ready.then(redraw);
+      return canvas;
     };
     const relicInfo=id=>options.relic?.(id)||G.relics.getRelicById(id);
 
@@ -72,7 +89,9 @@
     if(r.outcome!=='victory'){const stop=(r.summaryRows||[]).find(row=>row.label==='止步');if(stop)paragraph(String(stop.value),hero);}
     const list=element('dl',undefined,'ledger-numbers');hero.append(list);
     (r.summaryRows||[]).filter(row=>!['杀法','结局','止步'].includes(row.label)).forEach(row=>{const cell=element('div'),value=element('dd'),match=String(row.value).match(/^(\d+)\s*(张|件|个路线节点)$/);if(match)value.append(element('span',match[1]),element('small',match[2]));else value.textContent=String(row.value);cell.append(element('dt',row.label),value);list.append(cell);});
-    recap.append(element('h2','本局回顾'));paragraph(r.prompt,recap);
+    recap.append(element('h2','本局回顾'));
+    if(r.highlight)recap.append(element('p',r.highlight,'ledger-highlight'));
+    paragraph(r.prompt,recap);
     const details=(r.detailLines||[]).filter(line=>line!==r.prompt&&line!==G.journeyNarrative?.preparation&&!(/存档|宿敌池|最后留在身上的旧物/.test(line)));
     if(r.sections?.length){
       for(const section of r.sections){const part=element('section',undefined,'ledger-memory-section');part.append(element('h2',section.title));section.lines.forEach(line=>paragraph(line,part));recap.append(part);}
@@ -80,9 +99,15 @@
     }else details.forEach(line=>paragraph(line,recap));
     if(r.nextAttempt)paragraph(r.nextAttempt,recap);
     const trophies=element('section',undefined,'ledger-trophies');trophies.append(element('h2','随身旧物 · '+(s.player.relics||[]).length+' 件'));const tray=element('div',undefined,'ledger-trophy-tray');trophies.append(tray);panes[0].append(trophies);
+    function relicTitle(tag,name){
+      if(!s.referenceView||!/？{3}$/.test(name))return element(tag,name);
+      const title=element(tag,name.slice(0,-3));
+      title.append(element('small','存疑','doubt-seal'));
+      return title;
+    }
     const relicCatalog=element('div',undefined,'ledger-relic-catalog');panes[2].append(relicCatalog);
     function relicImage(id){const image=element('img');image.src=options.relicPath?options.relicPath(id):'assets/ui/shop_relic_'+id+'_gpt15all_01.png';image.alt='';return image;}
-    (s.player.relics||[]).forEach((id,i)=>{const relic=relicInfo(id),record=element('article',undefined,'ledger-relic');record.id='ledger-relic-'+i;const body=element('div');body.append(element('h2',relic?.name||id));paragraph(relic?.description||'',body);record.append(relicImage(id),body);relicCatalog.append(record);const b=element('button');b.type='button';b.setAttribute('aria-label','查看'+(relic?.name||id));b.append(relicImage(id),element('span',relic?.name||id));b.onclick=()=>{activate(2);record.scrollIntoView({block:'center'});record.tabIndex=-1;record.focus({preventScroll:true});};tray.append(b);});
+    (s.player.relics||[]).forEach((id,i)=>{const relic=relicInfo(id),record=element('article',undefined,'ledger-relic');record.id='ledger-relic-'+i;const body=element('div');body.append(relicTitle('h2',relic?.name||id));paragraph(relic?.description||'',body);record.append(relicImage(id),body);relicCatalog.append(record);const b=element('button');b.type='button';b.setAttribute('aria-label','查看'+(relic?.name||id));b.append(relicImage(id),relicTitle('span',relic?.name||id));b.onclick=()=>{activate(2);record.scrollIntoView({block:'center'});record.tabIndex=-1;record.focus({preventScroll:true});};tray.append(b);});
     if(!s.player.relics?.length){paragraph('此行未留下旧物。',tray);paragraph('此行未留下旧物。',relicCatalog);}
     if(options.inheritance!==false){
     const inheritance=element('details',undefined,'ledger-inheritance');inheritance.append(element('summary','旧仇簿 · '+(s.nemesis?.pool||[]).length+' 名追缉者'));paragraph(G.journeyGrowthCopy.ui.inheritance,inheritance);if(G.journeyNarrative?.preparation)paragraph(G.journeyNarrative.preparation,inheritance);panes[0].append(inheritance);
@@ -91,12 +116,22 @@
     if(deckReady)return;deckReady=true;
     const entries=s.deckEntries||(s.player.masterDeckNames||[]).map(name=>G.cards.getCardByName(name)||{name}),groups=new Map();
     entries.forEach(entry=>{const key=entry.referenceCard?JSON.stringify([entry.id,entry.upgraded,entry.enchantment,entry.enchantAmount,entry.text]):entry.name;const row=groups.get(key);if(row)row.count++;else groups.set(key,{entry,count:1});});
-    const deck=element('div',undefined,'ledger-deck'),shelf=element('div',undefined,'card-shelf'),detail=element('aside',undefined,'card-detail');detail.tabIndex=0;detail.setAttribute('aria-label','所选招式详情，可滚动');deck.append(shelf,detail);panes[1].append(element('div','牌组 · '+entries.length+' 张 · '+groups.size+' 式','ledger-deck-summary'),deck);
-    function selectCard(entry,count,button){shelf.querySelectorAll('button').forEach(b=>{const on=b===button;b.setAttribute('aria-pressed',String(on));b.classList.toggle('selected',on);});detail.replaceChildren(cardCanvas(entry),element('h2',entry.name),element('div','同名 '+count+' 张'+((entry.referenceCard?entry.upgraded:G.cards.isUpgraded(entry.name))?' · 已精进':''),'meta'));paragraph(entry.text||'',detail,true);}
+    const deck=element('div',undefined,'ledger-deck'),shelf=element('div',undefined,'card-shelf'),detail=element('aside',undefined,'card-detail');
+    detail.setAttribute('aria-label','所选招式详情');
+    deck.append(shelf,detail);
+    panes[1].append(element('div','牌组 · '+entries.length+' 张 · '+groups.size+' 式','ledger-deck-summary'),deck);
+    function selectCard(entry,count,button){
+      shelf.querySelectorAll('button').forEach(b=>{const on=b===button;b.setAttribute('aria-pressed',String(on));b.classList.toggle('selected',on);});
+      const heading=element('div',undefined,'ledger-card-heading');
+      const upgraded=entry.referenceCard?entry.upgraded:G.cards.isUpgraded(entry.name);
+      heading.append(element('h2',entry.name),element('div','同名 '+count+' 张'+(upgraded?' · 已精进':''),'meta'));
+      detail.replaceChildren(cardCanvas(entry),heading);
+      paragraph(entry.text||'',detail,true).tabIndex=0;
+    }
     groups.forEach(({entry,count})=>{const b=element('button',undefined,'book-card');b.type='button';b.setAttribute('aria-label',entry.name+'，'+count+' 张');b.append(cardCanvas(entry),element('span','× '+count,'card-count'));b.onclick=()=>selectCard(entry,count,b);shelf.append(b);if(shelf.childElementCount===1)selectCard(entry,count,b);});
     if(!entries.length)paragraph('行囊中暂无招式。',shelf);
     }
     activate(0);
   }
-  G.render.journeyBook={groups,card,surface,badge,deckRows,renderDeck,renderReport};
+  G.render.journeyBook={groups,card,readingScale,readingArtRatio,offerSize,surface,badge,deckRows,renderDeck,renderReport};
 })();

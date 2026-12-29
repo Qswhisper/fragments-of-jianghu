@@ -105,7 +105,11 @@ public static class RunNonCombatEffects
             .ToList();
         for (int i = 0; i < amount && upgradable.Count > 0; i++)
         {
-            int pick = state.Rng.CombatCardSelection.NextInt(upgradable.Count);
+            // This runs before SyncAfterCombat. Drawing on the run copy here
+            // would reuse combat draws, or put it ahead of the copy being synced.
+            int pick = WuxiaRules.Revision14 && state.ActiveCombat?.CardSelectionRng is { } selection
+                ? selection.Next(upgradable.Count)
+                : state.Rng.CombatCardSelection.NextInt(upgradable.Count);
             int deckIndex = upgradable[pick];
             upgradable.RemoveAt(pick);
             state.Deck[deckIndex] = state.Deck[deckIndex] with { Upgraded = true };
@@ -135,6 +139,14 @@ public static class RunNonCombatEffects
         }
     }
 
+    public static bool CopiesDeckAddition(RunState state) =>
+        Effects.RelicEffects.Has(state.Relics, Effects.RelicEffects.BingBong) && !state.AddingBingBongClone;
+
+    // Preview and acquisition use the same pure transformations. Do not run
+    // acquisition triggers, create clones, spend resources or draw a roll here.
+    public static CardInstance PreviewDeckAddition(RunState state, CardInstance card) =>
+        EnchantedByFresnelLens(state, UpgradedByEggs(state, card));
+
     public static void AddCardToDeck(RunState state, CardInstance card)
     {
         // `DarkstonePeriapt.AfterCardChangedPiles` fires on a CURSE entering the DECK, so
@@ -148,17 +160,14 @@ public static class RunNonCombatEffects
             GainMaxHp(state, 6);
         }
 
-        var landed = EnchantedByFresnelLens(state, UpgradedByEggs(state, card));
+        var landed = PreviewDeckAddition(state, card);
         state.Deck.Add(landed);
 
         // `BingBong.AfterCardChangedPiles`: every card entering the DECK is CLONED to the
         // bottom of it -- `clonedBy == null` and a `CardsToSkip` set, which together mean
         // the clone does not clone itself. The doll's gift doubles a deck it likes and
         // doubles a curse just as happily.
-        if (
-            Effects.RelicEffects.Has(state.Relics, Effects.RelicEffects.BingBong)
-            && !state.AddingBingBongClone
-        )
+        if (CopiesDeckAddition(state))
         {
             state.AddingBingBongClone = true;
             AddCardToDeck(state, landed);
@@ -305,13 +314,15 @@ public static class RunNonCombatEffects
         if (state.Relics.All(relic => relic.DefId != relicId))
         {
             state.Relics.Add(new RelicInstance(relicId, StartingRelicCounter(relicId)));
+            if (relicId is RunConstants.RelicMembershipCard or Effects.RelicEffects.TheCourier)
+                RunRewardGenerator.RefreshShopDiscount(state);
 
             // `PotionBelt.AfterObtained` -- GainMaxPotionCount(2). Inside the not-already-
             // held branch so a duplicate pickup cannot pay twice, which is the same reason
             // the strike-from-the-grab-bag below sits here.
             if (relicId == Effects.RelicEffects.PotionBelt)
             {
-                state.MaxPotionSlots += 2;
+                state.GainPotionSlots(2);
             }
 
             // `SignetRing.AfterObtained`: GoldVar(999). Through `GainGold` rather than a
@@ -458,7 +469,7 @@ public static class RunNonCombatEffects
             case RunConstants.RelicFragrantMushroom:
                 // `HpLossVar(15)` Unblockable | Unpowered, then `CardsVar(2)` upgradable
                 // deck cards upgraded off `Rng.Niche` -- no type filter, unlike War Paint.
-                state.PlayerHp = Math.Max(0, state.PlayerHp - 15);
+                EventHealth.Lose(state, 15);
                 UpgradeRandomDeckCards(state, null, 2);
                 break;
             case RunConstants.RelicLeesWaffle:
@@ -569,7 +580,7 @@ public static class RunNonCombatEffects
                 // off the wrong stream, granted rather than offered.
                 RunRewardGenerator.OfferPreRolledCards(
                     state,
-                    RunRewardGenerator.GenerateOtherSourceCardOffer(
+                    RunRewardGenerator.RollOtherSourceCards(
                         state,
                         RunRewardGenerator.ColorlessRewardPool,
                         2
@@ -587,7 +598,7 @@ public static class RunNonCombatEffects
                 // combat's gold reward and card offer at the wrong position, and every one
                 // after it. A live capture of a run that took this from Neow paid 15 gold
                 // where the emulator paid 9.
-                state.MaxPotionSlots++;
+                state.GainPotionSlots(1);
                 RunRewardGenerator.AddPotion(
                     state,
                     RunRewardGenerator.NextPotion(state, state.Rng.CombatPotionGeneration)
@@ -622,7 +633,7 @@ public static class RunNonCombatEffects
                 // somewhere to go, then four rolled off CombatPotionGeneration. Phial
                 // Holster is the same shape, and the stream is the point -- rolling these
                 // off PlayerRng.Rewards would move every card reward after it.
-                state.MaxPotionSlots += 4;
+                state.GainPotionSlots(4);
                 for (int i = 0; i < 4; i++)
                 {
                     RunRewardGenerator.AddPotion(
@@ -837,7 +848,7 @@ public static class RunNonCombatEffects
                 // player may take any number of the fifteen, including none. That is what
                 // `PendingOfferOptional` is -- every other grid names one number and
                 // closes itself when the picks run out. Closes O16.
-                state.PendingOfferCards =
+                state.PendingOffer =
                 [
                     .. new[] { CardRarity.Common, CardRarity.Uncommon, CardRarity.Rare }.SelectMany(
                         rarity =>
@@ -852,8 +863,9 @@ public static class RunNonCombatEffects
                             )
                     ),
                 ];
-                state.PendingOfferPicks = state.PendingOfferCards.Length;
+                state.PendingOfferPicks = state.PendingOffer.Length;
                 state.PendingOfferOptional = true;
+                if (WuxiaRules.Revision13) state.Phase = RunPhase.TransformSelect;
                 return RunFollowUp.PreRolledCardReward;
             case RunConstants.RelicGlassEye:
                 // FIVE card rewards on one screen — Common, Common, Uncommon, Uncommon,
@@ -861,7 +873,7 @@ public static class RunNonCombatEffects
                 // NoRarityModification, so there is no rarity roll: each card is a pick
                 // and an upgrade roll, two draws, thirty in all. No RngOverride, so they
                 // come off PlayerRng.Rewards like any other card reward.
-                state.PendingCardOffers.Clear();
+                state.CardOfferQueue.Clear();
                 foreach (
                     CardRarity rarity in new[]
                     {
@@ -873,7 +885,7 @@ public static class RunNonCombatEffects
                     }
                 )
                 {
-                    state.PendingCardOffers.Add(
+                    state.CardOfferQueue.Add(
                         RunRewardGenerator.GenerateFixedRarityCardOffer(
                             state,
                             3,
@@ -887,9 +899,8 @@ public static class RunNonCombatEffects
             case RunConstants.RelicPaelsTooth:
                 // CardsVar(5) through FromDeckForRemoval with a filter of `IsUpgradable`
                 // -- five cards the player picks, and only upgradable ones are offered.
-                // The relic keeps copies of what it took for its own combat effect, which
-                // the run layer does not need.
-                return BeginDeckSelection(state, DeckSelection.RemoveUpgradable, 0, count: 5)
+                // Store the selected instances as each choice is committed.
+                return BeginDeckSelection(state, DeckSelection.RemoveUpgradable, 0, count: PaelsToothCount)
                     ? RunFollowUp.TransformSelect
                     : RunFollowUp.None;
             case RunConstants.RelicYummyCookie:
@@ -948,6 +959,8 @@ public static class RunNonCombatEffects
                     : RunFollowUp.None;
             case RunConstants.RelicSilkenTress:
                 state.Gold = 0;
+                if (WuxiaRules.Revision13)
+                    state.SilkenTressPending = true;
                 break;
             case RunConstants.RelicPandorasBox:
                 // `Cards.Where(c.IsBasicStrikeOrDefend && c.IsRemovable)`, transformed off
@@ -967,13 +980,13 @@ public static class RunNonCombatEffects
                     new CardInstance(NamedCard("CurseOfTheBell"), Upgraded: false)
                 );
                 state.PendingBonusRelicRewards.Add(
-                    RunRewardGenerator.NextShopRelicOfRarity(state, RelicRarity.Common)
+                    RunRewardGenerator.NextBellRelic(state, RelicRarity.Common)
                 );
                 state.PendingBonusRelicRewards.Add(
-                    RunRewardGenerator.NextShopRelicOfRarity(state, RelicRarity.Uncommon)
+                    RunRewardGenerator.NextBellRelic(state, RelicRarity.Uncommon)
                 );
                 state.PendingBonusRelicRewards.Add(
-                    RunRewardGenerator.NextShopRelicOfRarity(state, RelicRarity.Rare)
+                    RunRewardGenerator.NextBellRelic(state, RelicRarity.Rare)
                 );
                 return RunFollowUp.BonusRelicRewards;
             case RunConstants.RelicDustyTome:
@@ -1026,8 +1039,9 @@ public static class RunNonCombatEffects
             // `Orrery.AfterObtained` offers FIVE CardRewards at once -- a whole screen each,
             // not five cards on one. The count field Prayer Wheel added carries them.
             case Effects.RelicEffects.Orrery:
-                state.ExtraCardRewardsOwed += 5;
-                RunRewardGenerator.PopulateCardReward(state);
+                // The first of five offers is populated immediately.
+                state.ExtraCardRewardsOwed += WuxiaRules.Revision13 && returnTo == SelectionReturn.Shop ? 4 : 5;
+                RunRewardGenerator.PopulateCardReward(state, otherSource: true);
                 return RunFollowUp.PreRolledCardReward;
 
             // `Cauldron.AfterObtained` offers five POTION rewards, through the same pending
@@ -1049,27 +1063,16 @@ public static class RunNonCombatEffects
                     : RunFollowUp.None;
 
             case Effects.RelicEffects.GnarledHammer:
-                // `CardSelectorPrefs(prompt, 0, 3)` -- up to THREE cards, and Sharp at 3
-                // rather than the 2 Self-Help Book applies.
-                return BeginDeckSelection(
-                    state,
-                    DeckSelection.Enchant,
-                    (int)Enchantment.Sharp,
-                    count: 3,
-                    enchantAmount: 3,
-                    returnTo: returnTo
-                )
-                    ? RunFollowUp.TransformSelect
-                    : RunFollowUp.None;
-
             case Effects.RelicEffects.Kifuda:
+                // Both selectors allow 0..3, unlike a compulsory event choice.
                 return BeginDeckSelection(
                     state,
                     DeckSelection.Enchant,
-                    (int)Enchantment.Adroit,
+                    (int)ShopEnchantment(relicId),
                     count: 3,
                     enchantAmount: 3,
-                    returnTo: returnTo
+                    returnTo: returnTo,
+                    optional: WuxiaRules.Revision14
                 )
                     ? RunFollowUp.TransformSelect
                     : RunFollowUp.None;
@@ -1284,7 +1287,8 @@ public static class RunNonCombatEffects
         state.EventRngName = null;
         state.EventRelicStock = null;
         if (
-            state.EventSequenceIndex == 0
+            !WuxiaRules.Revision14
+            && state.EventSequenceIndex == 0
             && state.Relics.Any(relic => relic.DefId == RunConstants.RelicNewLeaf)
             && IsEventAllowed(state, RunConstants.EventTheLegendsWereTrue)
         )
@@ -1390,13 +1394,19 @@ public static class RunNonCombatEffects
         // The fallback pool is hand-written and had no eligibility check of any kind, so
         // it could hand out an event the run is not entitled to -- including the act-2
         // ones it lists by name. Everything the sequence is filtered by applies here too.
-        var allowed = eventPool.Where(id => IsEventAllowed(state, id)).ToList();
-        BeginEvent(
-            state,
-            state.Rng.UpFront.NextItem(
-                allowed.Count > 0 ? allowed : [RunConstants.EventSimpleReward]
-            )
+        var allowed = eventPool.Where(id => IsEventAllowed(state, id)
+            && (!WuxiaRules.Revision14 || !state.VisitedEventIds.Contains(id))).ToList();
+        int fallback = state.Rng.UpFront.NextItem(
+            allowed.Count > 0 ? allowed : [RunConstants.EventSimpleReward]
         );
+        if (WuxiaRules.Revision14)
+        {
+            // Exhausting the ordinary ring cannot make an already visited
+            // event new, or bypass an eligible follow-up on this stop.
+            fallback = JourneyContinuityRules.ChooseEvent(state, fallback);
+            state.VisitedEventIds.Add(fallback);
+        }
+        BeginEvent(state, fallback);
     }
 
     /// <summary>
@@ -1510,8 +1520,10 @@ public static class RunNonCombatEffects
                 || state.PotionSlots.Any(potion => potion != 0)
                 || state.Relics.Count > 1,
             RunConstants.EventRelicTrader => state.Relics.Count >= 5,
-            RunConstants.EventStoneOfAllTime => state.PotionSlots.Any(potion => potion != 0)
-                || state.Deck.Any(CardCanReceiveSelfHelpBookEnchantment),
+            RunConstants.EventStoneOfAllTime => StonePaymentSlots(state).Any()
+                || (WuxiaRules.Revision14
+                    ? CanBeginDeckSelection(state, DeckSelection.Enchant, (int)Enchantment.Vigorous)
+                    : state.Deck.Any(CardCanReceiveSelfHelpBookEnchantment)),
             RunConstants.EventTeaMaster => state.Gold >= 150,
             RunConstants.EventTheFutureOfPotions => state.PotionSlots.Count(potion => potion != 0)
                 >= 2,
@@ -1589,18 +1601,17 @@ public static class RunNonCombatEffects
             _ => Enchantment.None,
         };
 
-    /// <summary>
-    /// Open a deck selection: the run moves to the card-select screen and stays there
-    /// until <paramref name="count"/> cards have been chosen. Refuses -- and leaves the
-    /// run where it was -- when no card in the deck is eligible, which is what an event
-    /// with a locked option is telling the player.
-    /// </summary>
-    /// <summary>
-    /// Whether <see cref="BeginDeckSelection"/> would open rather than refuse. The action
-    /// mask has to ask the same question the step will, or the two disagree about an
-    /// option and the agent is offered a move it cannot make -- which is the single most
-    /// common defect this layer has had.
-    /// </summary>
+    // Share the two optional relics' eligibility between pricing and pickup.
+    internal static Enchantment ShopEnchantment(int relicId) => relicId switch
+    {
+        Effects.RelicEffects.GnarledHammer => Enchantment.Sharp,
+        Effects.RelicEffects.Kifuda => Enchantment.Adroit,
+        Effects.RelicEffects.PunchDagger => Enchantment.Momentum,
+        Effects.RelicEffects.RoyalStamp => Enchantment.RoyallyApproved,
+        _ => Enchantment.None,
+    };
+
+    /// <summary>Whether <see cref="BeginDeckSelection"/> has an eligible card.</summary>
     public static bool CanBeginDeckSelection(RunState state, DeckSelection kind, int arg)
     {
         var savedKind = state.PendingSelectionKind;
@@ -1613,6 +1624,8 @@ public static class RunNonCombatEffects
         return any;
     }
 
+    /// <summary>Choose up to <paramref name="count"/> cards. Only an optional
+    /// selector may finish while legal picks remain.</summary>
     public static bool BeginDeckSelection(
         RunState state,
         DeckSelection kind,
@@ -1624,13 +1637,15 @@ public static class RunNonCombatEffects
         int followUpMaxHpGain = 0,
         string? eventEntry = null,
         int enchantAmount = 0,
-        SelectionReturn returnTo = SelectionReturn.EventResult
+        SelectionReturn returnTo = SelectionReturn.EventResult,
+        bool optional = false
     )
     {
         state.PendingSelectionEventEntry = eventEntry;
         state.PendingSelectionKind = kind;
         state.PendingSelectionArg = arg;
         state.PendingSelectionCount = count;
+        state.PendingSelectionOptional = optional;
         state.PendingSelectionFollowUpCard = followUpCard;
         state.PendingSelectionFollowUpCount = followUpCount;
         state.PendingSelectionFollowUpHpLoss = followUpHpLoss;
@@ -1652,6 +1667,7 @@ public static class RunNonCombatEffects
         state.PendingSelectionKind = DeckSelection.None;
         state.PendingSelectionArg = 0;
         state.PendingSelectionCount = 0;
+        state.PendingSelectionOptional = false;
         state.PendingSelectionFollowUpCard = 0;
         state.PendingSelectionFollowUpCount = 0;
         state.PendingSelectionFollowUpHpLoss = 0;
@@ -1675,7 +1691,7 @@ public static class RunNonCombatEffects
             );
         }
 
-        state.PlayerHp = Math.Max(0, state.PlayerHp - state.PendingSelectionFollowUpHpLoss);
+        EventHealth.Lose(state, state.PendingSelectionFollowUpHpLoss);
 
         // `CreatureCmd.GainMaxHp` HEALS by the same amount it raises the maximum, which is
         // why the cook is worth taking at full HP as well as hurt.
@@ -1688,6 +1704,8 @@ public static class RunNonCombatEffects
             );
         }
     }
+
+    public static bool Removable(CardInstance card) => !GeneratedData.Cards.Get(card.DefId).Eternal;
 
     /// <summary>Whether the pending selection would take the card at this deck index.</summary>
     public static bool CanSelectCard(RunState state, int deckIndex)
@@ -1715,13 +1733,12 @@ public static class RunNonCombatEffects
             DeckSelection.Duplicate => GeneratedData.Cards.Get(card.DefId).Type != CardType.Quest,
             // `FromDeckForRemoval` filters on `c.IsRemovable && filter(c)`, so the Eternal
             // check applies to this one too.
-            DeckSelection.RemoveUpgradable => RunConstants.IsRunCardUpgradable(card)
-                && !GeneratedData.Cards.Get(card.DefId).Eternal,
+            DeckSelection.RemoveUpgradable => CanSetAsideForPaelsTooth(card),
             // `CardSelectCmd.FromDeckForRemoval` filters on `c.IsRemovable`, which is
             // `!Keywords.Contains(CardKeyword.Eternal)` -- so the game will not so much as
             // OFFER an Eternal card for removal. Seven curses carry it, Ascender's Bane
             // among them, and the emulator let a run delete every one.
-            DeckSelection.Remove => !GeneratedData.Cards.Get(card.DefId).Eternal,
+            DeckSelection.Remove => Removable(card),
             DeckSelection.RemoveTaggedBasic => IsRemovableTaggedBasic(
                 card,
                 state.PendingSelectionArg
@@ -1836,6 +1853,8 @@ public static class RunNonCombatEffects
             case DeckSelection.Remove:
             case DeckSelection.RemoveUpgradable:
             case DeckSelection.RemoveTaggedBasic:
+                if (WuxiaRules.Revision13 && state.PendingSelectionKind == DeckSelection.RemoveUpgradable)
+                    state.PaelsToothCards.Add(card);
                 state.Deck.RemoveAt(deckIndex);
                 break;
             default:
@@ -1844,6 +1863,23 @@ public static class RunNonCombatEffects
 
         state.PendingSelectionCount--;
         return true;
+    }
+
+    private const int PaelsToothCount = 5;
+
+    private static bool CanSetAsideForPaelsTooth(CardInstance card) =>
+        RunConstants.IsRunCardUpgradable(card) && !GeneratedData.Cards.Get(card.DefId).Eternal;
+
+    /// <summary>Return one of the actual cards set aside, without replacement.</summary>
+    internal static void ReturnPaelsToothCard(RunState state)
+    {
+        if (!WuxiaRules.Revision13 || state.PaelsToothCards.Count == 0)
+            return;
+
+        int index = state.Rng.Niche.NextInt(state.PaelsToothCards.Count);
+        CardInstance card = state.PaelsToothCards[index];
+        state.PaelsToothCards.RemoveAt(index);
+        AddCardToDeck(state, card with { Upgraded = true });
     }
 
     /// <summary>
@@ -1990,6 +2026,11 @@ public static class RunNonCombatEffects
             case RunConstants.EventSlipperyBridge:
                 RollSlipperyBridgeCard(state);
                 break;
+            case RunConstants.EventRelicTrader when WuxiaRules.Revision14:
+                // Deal the player's offers on entry. Looking at the goods, cancelling,
+                // or showing the action mask must never spend a draw.
+                RelicTraderStock(state);
+                break;
             case RunConstants.EventRanwidTheElder:
                 CalculateRanwidVars(state);
                 break;
@@ -2123,6 +2164,30 @@ public static class RunNonCombatEffects
         state.EventRelicStock ??= RollRelicTraderStock(state);
         return state.EventRelicStock;
     }
+
+    // A single definition for the offered burden and for the card which actually
+    // enters the deck. Page zero matters: the second Punch Off option starts combat.
+    public static int EventBurden(RunState s, int action) =>
+        (s.EventId, s.EventPage, action) switch
+        {
+            (RunConstants.EventUnrestSite, 0, 0) => NamedCard("PoorSleep"),
+            (RunConstants.EventFieldOfManSizedHoles, 0, 0) => NamedCard("Normality"),
+            (RunConstants.EventLuminousChoir, 0, 0) => NamedCard("SporeMind"),
+            (RunConstants.EventWellspring, 0, 1) => NamedCard("Guilty"),
+            (RunConstants.EventGraveOfTheForgotten or RunConstants.EventLostWisp, 0, 0) => NamedCard("Decay"),
+            (RunConstants.EventSunkenTreasury, 0, 1) => NamedCard("Greed"),
+            (RunConstants.EventPunchOff, 0, 0) => NamedCard("Injury"),
+            (RunConstants.EventThisOrThat, 0, 1) => NamedCard("Clumsy"),
+            (RunConstants.EventCrystalSphere, 0, 1) => NamedCard("Debt"),
+            (RunConstants.EventTrial, 1, 0) or (RunConstants.EventTrial, 2, 1) => NamedCard("Regret"),
+            (RunConstants.EventTrial, 1, 1) => NamedCard("Shame"),
+            (RunConstants.EventTrial, 3, 0 or 1) => NamedCard("Doubt"),
+            _ => 0
+        };
+
+    public static int ElderGoldPrice(RunState state) => Math.Min(100, state.Gold);
+    public static int ElderPotionSlot(RunState state) =>
+        Array.FindIndex(state.PotionSlots, potion => potion != 0);
 
     /// <summary>
     /// Colorful Philosophers' option list: which of the four candidate pools survived the
@@ -2377,7 +2442,7 @@ public static class RunNonCombatEffects
     public static void Immerse(RunState state)
     {
         GainMaxHp(state, 2);
-        state.PlayerHp = Math.Max(0, state.PlayerHp - AbyssalBathsDamage(state));
+        EventHealth.Lose(state, AbyssalBathsDamage(state));
         state.EventPage++;
     }
 
@@ -2779,7 +2844,8 @@ public static class RunNonCombatEffects
             (DishJellyLiver, 3f),
             (DishFriedEel, 3f),
         };
-        if (state.UsablePotionSlots().Any(potion => potion == 0))
+        if (WuxiaRules.Revision14 ? RunRewardGenerator.CanAddPotion(state)
+            : state.UsablePotionSlots().Any(potion => potion == 0))
         {
             dishes.Add((DishSuspiciousCondiment, 3f));
         }
@@ -2855,9 +2921,10 @@ public static class RunNonCombatEffects
                 UpgradeRandomCard(state, "ENDLESS_CONVEYOR");
                 break;
             case DishSuspiciousCondiment:
-                state.PendingPotionRewards.Add(
-                    RunRewardGenerator.NextPotion(state, state.PlayerRng.Rewards)
-                );
+                int potion = RunRewardGenerator.NextPotion(state, state.PlayerRng.Rewards);
+                if (WuxiaRules.Revision14)
+                    RunRewardGenerator.AddPotion(state, potion);
+                else state.PendingPotionRewards.Add(potion);
                 break;
             default:
                 break;
@@ -3004,7 +3071,12 @@ public static class RunNonCombatEffects
             pool2.Add(RunConstants.RelicPaelsClaw);
         }
 
-        if (state.Deck.Count(IsRemovableCard) >= 5)
+        // Old runs chose from the broader pool even when the selector could
+        // not take five cards. Preserve that draw only for historical replays.
+        int available = WuxiaRules.Revision13
+            ? state.Deck.Count(CanSetAsideForPaelsTooth)
+            : state.Deck.Count(IsRemovableCard);
+        if (available >= PaelsToothCount)
         {
             pool2.Add(RunConstants.RelicPaelsTooth);
         }
@@ -3298,6 +3370,12 @@ public static class RunNonCombatEffects
             state.Deck[index] = state.Deck[index] with { Upgraded = true };
         }
     }
+
+    // An occupied slot, not an item kind, is the unit of payment. Older runs
+    // keep the historical scan, including its fixed storage width.
+    public static IEnumerable<int> StonePaymentSlots(RunState state) =>
+        Enumerable.Range(0, WuxiaRules.Revision13 ? state.UsablePotionSlotCount : state.PotionSlots.Length)
+            .Where(i => state.PotionSlots[i] != 0);
 
     /// <summary>
     /// Reflections' Shatter: a copy of every card in the deck, then a Bad Luck.

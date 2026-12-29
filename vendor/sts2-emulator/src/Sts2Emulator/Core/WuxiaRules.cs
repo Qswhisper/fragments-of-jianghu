@@ -5,7 +5,17 @@ namespace Sts2Emulator.Core;
 /// <summary>Project-only rules. Legacy A0 and upstream profiles remain unchanged.</summary>
 public static class WuxiaRules
 {
-    public const string Version = "kgame-wuxia-0.107.1-r10";
+    public const string Version = "kgame-wuxia-0.107.1-r16";
+    public const string FifteenthVersion = "kgame-wuxia-0.107.1-r15";
+    public static bool Revision16 => RunProfile.Current.AdaptationRevision >= 16;
+    public const string FourteenthVersion = "kgame-wuxia-0.107.1-r14";
+    public static bool Revision15 => RunProfile.Current.AdaptationRevision >= 15;
+    public const string ThirteenthVersion = "kgame-wuxia-0.107.1-r13";
+    public static bool Revision14 => RunProfile.Current.AdaptationRevision >= 14;
+    public const string TwelfthVersion = "kgame-wuxia-0.107.1-r12";
+    public static bool Revision13 => RunProfile.Current.AdaptationRevision >= 13;
+    public const string EleventhVersion = "kgame-wuxia-0.107.1-r11";
+    public const string TenthVersion = "kgame-wuxia-0.107.1-r10";
     public const string NinthVersion = "kgame-wuxia-0.107.1-r9";
     public const string EighthVersion = "kgame-wuxia-0.107.1-r8";
     public const string SeventhVersion = "kgame-wuxia-0.107.1-r7";
@@ -19,7 +29,7 @@ public static class WuxiaRules
     public static bool Active => RunProfile.Current.AdaptationRevision >= 1;
     // Only the synchronous balance laboratory may remove settlement adaptations.
     public static bool Mechanics => Active && !BalanceSimulationProfile.OriginalMechanics;
-    public static int Revision(string version) => version == Version ? 10 : version == NinthVersion ? 9 : version == EighthVersion ? 8 : version == SeventhVersion ? 7 : version == SixthVersion ? 6 : version == FifthVersion ? 5 : version == FourthVersion ? 4 : version == ThirdVersion ? 3 : version == PreviousVersion ? 2 : version == FirstVersion ? 1 : 0;
+    public static int Revision(string version) => version == Version ? 16 : version == FifteenthVersion ? 15 : version == FourteenthVersion ? 14 : version == ThirteenthVersion ? 13 : version == TwelfthVersion ? 12 : version == EleventhVersion ? 11 : version == TenthVersion ? 10 : version == NinthVersion ? 9 : version == EighthVersion ? 8 : version == SeventhVersion ? 7 : version == SixthVersion ? 6 : version == FifthVersion ? 5 : version == FourthVersion ? 4 : version == ThirdVersion ? 3 : version == PreviousVersion ? 2 : version == FirstVersion ? 1 : 0;
     internal static bool SpoilsRedemption => RunProfile.Current.AdaptationRevision >= 10;
     internal static bool EchoAlways => RunProfile.Current.AdaptationRevision >= 9 || BalanceSimulationProfile.EchoAlways;
     internal static bool PhilosophersRestored => RunProfile.Current.AdaptationRevision >= 9 || BalanceSimulationProfile.PhilosophersRestored;
@@ -44,6 +54,7 @@ public static class WuxiaRules
     {
         if (!Mechanics) return;
         enemy.MemberSerial++;
+        if (Revision14) enemy.StolenCard = null;
         enemy.Buffs.RemoveAll(b => b.Id is not (BuffId.Illusion or BuffId.Minion or BuffId.Reattach or BuffId.Reviving or BuffId.Stock or BuffId.Adaptable or BuffId.PainfulStabs or BuffId.Enrage));
         enemy.Block = 0;
         enemy.PoweredHitsThisTurn = 0;
@@ -51,10 +62,11 @@ public static class WuxiaRules
     }
     public static bool EventAllowed(int id) => !Active || BalanceSimulationProfile.OriginalEvents || id != RunConstants.EventBattlewornDummy;
     public static bool CanReplenish(CombatState s) => !Active || !BalanceSimulationProfile.PotionQuota ||
-        s.PotionReserve > 0 && !RelicEffects.Has(s.Relics, RelicEffects.Sozu) && s.PotionSlots.Take(s.MaxPotionSlots).Any(id => id == 0);
+        s.PotionReserve > 0 && !RelicEffects.Has(s.Relics, RelicEffects.Sozu) && s.PotionSlots.Take(s.UsablePotionSlotCount).Any(id => id == 0);
     public static void Prepare(CombatState s)
     {
-        if (Active && BalanceSimulationProfile.PotionQuota && s.PotionReserve < 0) s.PotionReserve = s.MaxPotionSlots;
+        if (Active && BalanceSimulationProfile.PotionQuota && s.PotionReserve < 0)
+            s.PotionReserve = Revision13 ? s.UsablePotionSlotCount : s.MaxPotionSlots;
     }
     public static bool CardExecutable(CombatState s, CardDef d) => !Active ||
         CardAllowed(d.Id) && (d.Entry != "ALCHEMIZE" || CanReplenish(s));

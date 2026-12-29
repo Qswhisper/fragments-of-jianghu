@@ -143,6 +143,9 @@ public sealed class RunState
     public List<CardInstance> Deck = [];
     // Reconstructed by replay, only populated by the r10 quest-card event.
     public List<SpoilsMapQuest> SpoilsMaps = [];
+    // Run-length obligations. Closing a room must not discard either of these.
+    public bool SilkenTressPending;
+    public List<CardInstance> PaelsToothCards = [];
     public List<RelicInstance> Relics = [];
 
     /// <summary>
@@ -178,14 +181,17 @@ public sealed class RunState
     /// </remarks>
     public int MaxPotionSlots = 2;
 
-    /// <summary>
-    /// The slots that actually exist right now. <see cref="PotionSlots" /> is a fixed
-    /// <see cref="RunConstants.PotionSlotCapacity" /> wide so the observation keeps one
-    /// shape; anything asking "is there room for a potion" has to stop at
-    /// <see cref="MaxPotionSlots" /> or it will find room the run has not bought.
-    /// </summary>
-    public IEnumerable<int> UsablePotionSlots() =>
-        PotionSlots.Take(Math.Min(MaxPotionSlots, PotionSlots.Length));
+    public int UsablePotionSlotCount => Math.Min(MaxPotionSlots, PotionSlots.Length);
+
+    public IEnumerable<int> UsablePotionSlots() => PotionSlots.Take(UsablePotionSlotCount);
+
+    internal void GainPotionSlots(int amount)
+    {
+        MaxPotionSlots += amount;
+        int required = RunConstants.PotionStorageSize(MaxPotionSlots);
+        if (required > PotionSlots.Length)
+            Array.Resize(ref PotionSlots, required);
+    }
 
     /// <summary>
     /// Extra `CardReward`s owed by Prayer Wheel or White Star. Counted rather than
@@ -213,11 +219,16 @@ public sealed class RunState
     /// <summary>`RoyaltiesPower.AfterCombatEnd`: gold the finished fight owes, as a GoldReward.</summary>
     public int RoyaltiesGoldOwed;
 
+    // Independent of the relic's counter for its first three card offers.
+    public bool SilverCrucibleChestOpened;
+
     /// <summary>
     /// Rest options already taken on THIS visit, as a bitmask of action ids. Only ever
     /// more than one bit with Miniature Tent, which keeps the screen open.
     /// </summary>
     public int RestOptionsTaken;
+    // The heal was spent on this visit, but its optional rewards are still open.
+    public bool RestRewardsPending;
 
     /// <summary>
     /// Whether the last combat dealt the player any UNBLOCKED, blockable damage — Lava
@@ -297,6 +308,11 @@ public sealed class RunState
     public int[] ShopRelics = new int[3];
     public int[] ShopPotions = new int[3];
     public int[] ShopCosts = new int[14];
+    // Undiscounted offers (including the one sale) never reroll when an
+    // item acquired during this visit changes the price of remaining stock.
+    public int[] ShopBaseCosts = new int[14];
+    // One bit per sold product, excluding the once-per-visit removal service.
+    public int ShopRestockMask;
     public bool[] RewardUpgraded = new bool[3];
     public int RelicReward;
     public int EventId;
@@ -369,7 +385,12 @@ public sealed class RunState
     /// them: RewardsSet populates every reward as the screen opens, in the order the
     /// rewards were listed, and those draws all come off the same stream.
     /// </summary>
-    public List<int[]> PendingCardOffers = [];
+    internal List<CardInstance[]> CardOfferQueue = [];
+
+    // Older measurement tools read ids. The live queue keeps the individual
+    // upgrade rolls together with their cards even when earlier offers are skipped.
+    public IReadOnlyList<int[]> PendingCardOffers =>
+        CardOfferQueue.Select(batch => Array.ConvertAll(batch, c => c.DefId)).ToArray();
 
     /// <summary>
     /// Which character Orobas branded its Sea Glass with, as an index into
@@ -475,6 +496,9 @@ public sealed class RunState
         set => CurrentAct = CurrentAct with { Ancient = value };
     }
     public int NormalEncountersVisited;
+    // The lifetime count also feeds pursuit and combat history. Only the
+    // ordinary encounter table has a local cursor in each r13 act.
+    internal int NormalCountAtActStart;
     public int EliteEncountersVisited;
     public int[] EventSequence
     {
@@ -588,6 +612,11 @@ public sealed class RunState
     /// relic's own pickup draws from Niche, which several of the candidates do.
     /// </summary>
     public bool PendingNeowsBonesCurse;
+    // While processing one Bones pickup, keep its sibling off the child's reward screen.
+    // null = no suspended parent; zero = last child, only the curse remains.
+    public int? NextBonesRelic;
+    public int ShopRewardSource;
+    public bool ShopRemovalPending;
 
     /// <summary>
     /// Hefty Tablet's Injury, which arrives WITH the card its screen offers rather than
@@ -619,6 +648,9 @@ public sealed class RunState
     public DeckSelection PendingSelectionKind;
     public int PendingSelectionArg;
     public int PendingSelectionCount;
+    // "Up to" applies to this selection only. A subsequent event or paid
+    // removal must not inherit the option to finish early.
+    public bool PendingSelectionOptional;
 
     /// <summary>
     /// Cards an event has ROLLED and is offering, and how many of them the player still
@@ -627,7 +659,12 @@ public sealed class RunState
     /// Cheese rolls eight and hands over two, so the grid is the source rather than the
     /// deck. A picked card leaves the offer, the way it leaves the game's grid.
     /// </summary>
-    public int[] PendingOfferCards = [];
+    public CardInstance[] PendingOffer = [];
+    public int[] PendingOfferCards
+    {
+        get => Array.ConvertAll(PendingOffer, c => c.DefId);
+        set => PendingOffer = Array.ConvertAll(value, id => new CardInstance(id, false));
+    }
 
     /// <summary>
     /// Scroll Boxes' two bundles, three card ids each, flat: bundle 0 then bundle 1.

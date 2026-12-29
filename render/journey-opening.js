@@ -10,7 +10,7 @@
   };
   const inspectBox={x:860,y:616,width:168,height:72};let selected='',detailAnimation,builtMode='';
   const arrivalPaths={gate:G.render.journeyStory.paths.arrival,alley:'assets/journey/redesign-20261005/arrival-alley.png'};
-  Object.values(arrivalPaths).forEach(p=>G.render.assets.getImageEntry(p));
+  if(!window.KGAME_PRODUCT_MODE)Object.values(arrivalPaths).forEach(p=>G.render.assets.getImageEntry(p));
   function place(e,b){Object.assign(e.style,{left:b.x/12.8+'%',top:b.y/7.2+'%',width:b.width/12.8+'%',height:b.height/7.2+'%'});return e;}
   function node(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
   function label(text,cls,b){const e=place(node('div',text,cls),b);ui.append(e);return e;}

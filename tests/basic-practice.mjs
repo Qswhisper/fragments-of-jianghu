@@ -1,3 +1,4 @@
+import { BASE_VIEWPORT, HD_VIEWPORT, PC_VIEWPORTS } from './desktop-viewport.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -42,7 +43,7 @@ try{
   await request('practice-step',{id:v.id,revision:0,kind:'retry'},409);check('Full command replay matches and stale revisions rejected');
   report.completed=v;
   browser=await chromium.launch({channel:'chrome',headless:true,args:['--mute-audio','--disable-background-timer-throttling']});
-  const page=await browser.newPage({viewport:{width:1280,height:720}});page.on('pageerror',e=>report.errors.push(e.message));page.setDefaultTimeout(30000);
+  const page=await browser.newPage({viewport:BASE_VIEWPORT});page.on('pageerror',e=>report.errors.push(e.message));page.setDefaultTimeout(30000);
   const ready=()=>page.waitForFunction(()=>window.KGameReference?.getView()&&document.querySelector('#busy').hidden&&!KGameSceneHandoff.debug().active&&!G.render.sceneEntry.active()&&!G.render.journeyMotion.debug().transition&&!G.scenes.combat.feedback.isBusy());
   const state=()=>page.evaluate(()=>KGameReference.getView());
   report.coach=[];
@@ -50,7 +51,7 @@ try{
     await page.waitForFunction(()=>!document.querySelector('#basic-practice').hidden&&document.querySelector('#basic-practice').dataset.stage===KGameReference.getView().practice.stage);
     const lesson=(await state()).practice,stage=lesson.stage,variant=stage==='predict'?stage+'-'+(lesson.answer<0?'question':'answer-'+lesson.answer):stage;
     if(report.coach.some(x=>x.variant===variant))return;
-    for(const size of [{width:1280,height:720},{width:800,height:450},{width:640,height:360}]){
+    for(const size of PC_VIEWPORTS){
       await page.setViewportSize(size);await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
       const layout=await page.evaluate(()=>{const p=document.querySelector('.practice-coach'),r=p.getBoundingClientRect(),f=p.querySelector('.practice-facts');return{stage:document.querySelector('#basic-practice').dataset.stage,text:[...p.querySelectorAll('p:not([hidden])')].map(x=>x.innerText).join(''),highlights:p.querySelectorAll('strong').length,overflow:p.scrollHeight-p.clientHeight,horizontal:p.scrollWidth-p.clientWidth,buttons:[...p.querySelectorAll('button')].map(b=>{const a=b.getBoundingClientRect();return{label:b.textContent,inside:a.top>=r.top&&a.bottom<=r.bottom+1};}),figures:f.hidden?[]:[...f.querySelectorAll('.practice-figure strong')].map(x=>x.textContent)};});
       if(['attack','block','cycle','recycled','passed','finish','reward','newcard'].includes(stage))assert.deepEqual(layout.figures,[],stage+' must focus on its operation, not duplicate card/HUD values');
@@ -58,7 +59,7 @@ try{
       assert.ok([...layout.text].length<=50,JSON.stringify({size,layout}));assert.ok(layout.highlights>0,JSON.stringify({size,layout}));assert.ok(layout.overflow<=1&&layout.horizontal<=1,JSON.stringify({size,layout}));assert.ok(layout.buttons.every(b=>b.inside),JSON.stringify({size,layout}));report.coach.push({stage,variant,size,...layout});
       if(['predict','settled','challenge','done'].includes(stage))await page.screenshot({path:path.join(out,`focus-${variant}-${size.width}.png`)});
     }
-    await page.setViewportSize({width:1280,height:720});await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+    await page.setViewportSize(BASE_VIEWPORT);await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
   }
   await page.goto(base+'/rebuild/product.html',{waitUntil:'domcontentloaded'});await page.getByRole('button',{name:'踏入九城',exact:true}).click();await page.getByRole('button',{name:'入城',exact:true}).waitFor();assert.equal(await page.getByRole('button',{name:'先练基础（推荐）',exact:true}).count(),0);check('First journey goes directly to professions; isolated legacy practice remains a technical compatibility route');
   const normal={schema:1,rules:'kgame-wuxia-0.107.1-r8',character:'silent',seed:'PRACTICESAFE',actions:[]};
@@ -79,7 +80,7 @@ try{
   for(const name of ['吹命刀','下三滥','外家横练','贴身短打'])assert.equal(await page.getByRole('button',{name,exact:true}).count(),1);
   const isolation=await page.evaluate(()=>({save:JSON.parse(localStorage.getItem('kgame-reference-v1')),carry:JSON.parse(localStorage.getItem('kgame-reference-v1-continuity')),status:JSON.parse(localStorage.getItem('kgame-reference-v1-practice-status')),hints:JSON.parse(localStorage.getItem('kgame-reference-v1-onboarding'))}));assert.deepEqual(isolation.save,normal);assert.deepEqual(isolation.carry,{attempt:3});assert.equal(isolation.status.completed,true);assert.ok(!isolation.hints.seen.includes('stars')&&!isolation.hints.seen.includes('prepared'));check('Completion preserves normal run/carry and all four professions; class hints still unread');
   await page.goto(base+'/rebuild/product.html?practice=1',{waitUntil:'domcontentloaded'});await ready();assert.equal((await state()).practice.stage,'done');await uiCommand('从头再练');assert.equal((await state()).practice.stage,'attack');
-  await page.setViewportSize({width:800,height:450});await page.screenshot({path:path.join(out,'06-compact.png')});await page.getByRole('button',{name:'退出练习',exact:true}).click();await page.getByRole('button',{name:'再续前路',exact:true}).waitFor();check('Replay, restart and exit remain available alongside an existing journey');
+  await page.setViewportSize(HD_VIEWPORT);await page.screenshot({path:path.join(out,'06-hd.png')});await page.getByRole('button',{name:'退出练习',exact:true}).click();await page.getByRole('button',{name:'再续前路',exact:true}).waitFor();check('Replay, restart and exit remain available alongside an existing journey');
   assert.deepEqual(report.errors,[]);report.passed=true;
 }catch(e){report.failure=e.stack;process.exitCode=1;}
 finally{await browser?.close();if(service&&!service.killed)service.kill();await fs.writeFile(path.join(out,'host.log'),stdout+stderr);await fs.writeFile(path.join(out,'result.json'),JSON.stringify(report,null,2));console.log(JSON.stringify({out,passed:!!report.passed,checks:report.checks,failure:report.failure}));}

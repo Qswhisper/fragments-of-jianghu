@@ -76,7 +76,7 @@
   function player(ctx,state,L){
     const b=L.playerPanel,{x,y,scale}=playerLedgerTransform(L);
     if(G.render.statusIcons){const row=P.ui.playerStatusRow(state);G.render.statusIcons.register('player',P.ui.playerTemporaryChips(state),row.x,row.y,row.options,{x,y,scale});}
-    layer(ctx,'round-square:'+JSON.stringify([state.player,state.combat.comboCount,state.combat.comboDiscountUses,G.render.statusIcons?.stamp()]),{...b,y:b.y-8,height:b.height+8},brush=>{
+    layer(ctx,'round-square:'+JSON.stringify([!!state.referencePincer,state.player,state.combat.comboCount,state.combat.comboDiscountUses,G.render.statusIcons?.stamp()]),{...b,y:b.y-8,height:b.height+8},brush=>{
       brush.save();brush.translate(x,y);brush.scale(scale,scale);P.ui.playerLedger(brush,state);brush.restore();
     });
   }
@@ -133,6 +133,12 @@
         if(tags.length>4)text(brush,'…',x+w-10,tagY+94,18,muted,'center');
       }
       const width=Math.min(270,w-14),left=cx-width/2;
+      if(shown.aimHit)halo(brush,shown.aimHit,cx,captionY-(shown.theft?85:30),22,'#ffdea2',width);
+      if(shown.theft){
+        const t=shown.theft;
+        halo(brush,'夺走「'+t.card+'」',cx,captionY-56,22,'#ffdeb0',width);
+        halo(brush,(t.escaping?'下招逃走 · ':'')+t.risk,cx,captionY-28,21,'#ffb590',width);
+      }
       text(brush,e.name,left,captionY,dense?20:24,'#e2d9ca','left',width);
       P.ui.healthValue(brush,e.hp,e.maxHp,left,captionY+(dense?25:32),dense?21:26,'left');
       if(e.block)text(brush,'守 '+e.block,left+width,captionY+(dense?25:32),dense?17:21,muted,'right');

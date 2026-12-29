@@ -50,8 +50,13 @@ G.render = G.render || {};
     if(!state.referenceView)return [selfBox];
     const presentation=G.render.realisticCombat,layout=G.scenes.combat.debugGetLayout();
     const bar=window.KGAME_MOBILE?G.render.mobileCombat.playerHealthBox(layout):presentation.playerHealthBox;
-    const health={...bar,health:true,hitX:bar.x-6,hitY:bar.y-24,hitWidth:bar.width+12,hitHeight:bar.height+33};
-    return [health,presentation.playerFrame({x:0,y:0},state),playZone(layout)];
+    const ledger={...bar,hitX:bar.x-6,hitY:bar.y-24,hitWidth:bar.width+12,hitHeight:bar.height+33};
+    const hero=presentation.playerFrame({x:0,y:0},state),zone=playZone(layout);
+    if(!state.referencePincer)return [{...ledger,health:true},hero,zone];
+    // The new strip lies inside the existing self drop region. Keep the left
+    // ledger as a plain drop zone so moving the bar never cancels a valid play.
+    const strip=G.render.referenceComposition.pincerVitals(),b=strip.frame;
+    return [{...strip.bar,health:true,hitX:b.x,hitY:b.y,hitWidth:b.width,hitHeight:b.height},hero,zone,{...ledger,zone:true}];
   }
   function targetState(state,enemyBoxes,pointer=G.main.getPointer(),cardId){
     if(state.combat.result!=='active'||state.combat.ui?.overlay||G.main.isPaused()||(G.scenes.combat.feedback&&!G.scenes.combat.feedback.acceptsCards()))return null;
@@ -115,7 +120,8 @@ G.render = G.render || {};
     if(!rejection)return;
     const progress=rejection.age/430,alpha=Math.min(1,(1-progress)*3),mobile=!!window.KGAME_MOBILE;
     if(rejection.reason==='energy'){
-      const x=mobile?layout.playerPanel.x+8:48,y=mobile?layout.playerPanel.y+66:518;
+      const x=(mobile?layout.playerPanel.x+8:48)+(state.referencePincer?(mobile?118:102):0);
+      const y=mobile?layout.playerPanel.y+66:518;
       ctx.save();ctx.globalAlpha=alpha;ctx.fillStyle='#c744363d';ctx.fillRect(x-7,y-18,mobile?132:100,mobile?37:28);
       G.render.woodcut.text(ctx,'体力 '+state.player.energy+'/'+state.player.maxEnergy,x,y,mobile?24:15,'#ff7260','left',700,true);ctx.restore();
     }

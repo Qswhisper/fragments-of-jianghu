@@ -10,7 +10,8 @@
 
 window.KGameCardRarity = (() => {
   const A = G.render.assets, tile = 'assets/ui/belt-20261128/relic-tile.png', wood = 'assets/ui/combat_panel_rotten_wood_plank_gpt4ovip_01.png';
-  [tile, wood].forEach(p => A.getImageEntry(p));
+  A.getImageEntry(tile);
+  if(!window.KGAME_PRODUCT_MODE)A.getImageEntry(wood);
   const TIER = {Basic: 'common', Common: 'common', Uncommon: 'uncommon', Rare: 'rare', Ancient: 'rare', Event: 'uncommon'};
   const TONE = {
     common: 'grayscale(1) brightness(.62) contrast(1.2)',

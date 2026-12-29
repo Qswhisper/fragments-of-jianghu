@@ -126,13 +126,19 @@
     playerShake.x += playerMotion.x; playerShake.y += playerMotion.y;
     const style = state.player.chosenStyle || 'blade';
     const playerFrame = presentation?.playerFrame ? presentation.playerFrame(playerShake,state) : rect(142 + playerShake.x, 175 + playerShake.y, 430, 418);
+    const strike=state.referencePincer&&feedback?.attentionBeat?.();
+    if(state.referenceView)playerFrame.ground='hero';
     const drawFigure = presentation?.figure || W.figure;
-    const playerFlip=G.render.referenceComposition?.playerFlip?.(state,style!=='combo')??(style!=='combo');
+    const idleFlip=style!=='combo';
+    const playerFlip=strike?.strike?(strike.direction<0?!idleFlip:idleFlip):
+      G.render.referenceComposition?.playerFlip?.(state,idleFlip)??idleFlip;
+    const playerPath=presentation?presentation.playerArt(style):'player-'+style+'-rear-v3';
     ctx.save();ctx.globalAlpha *= (feedback?.actorAlpha('player') ?? 1)*actorAlpha;
-    G.render.combatInteraction.renderFigureTarget(ctx,state,'player',presentation?presentation.playerArt(style):'player-'+style+'-rear-v3',playerFrame,playerFlip);
-    const paintPlayer=()=>drawFigure(ctx, presentation ? presentation.playerArt(style) : 'player-' + style + '-rear-v3', playerFrame, playerFlip);
+    G.render.combatInteraction.renderFigureTarget(ctx,state,'player',playerPath,playerFrame,playerFlip);
+    const paintPlayer=()=>drawFigure(ctx,playerPath,playerFrame,playerFlip);
     if(feedback?.paintActor)feedback.paintActor(ctx,'player',playerFrame,paintPlayer);else paintPlayer();ctx.restore();
     const enemyBoxes=S.getEnemyLayoutBoxes(state),referenceOverlays=[];
+    const ledge=G.render.journeyArt?.streetLedge?.(state);
     const paintedBoxes=enemyBoxes.some(b=>b.referenceSlots>3)?enemyBoxes.slice().sort((a,b)=>a.zIndex-b.zIndex):enemyBoxes;
     paintedBoxes.forEach(box => {
       const e = box.enemy;
@@ -145,6 +151,7 @@
       // Layout boxes already include the enemy's stagger offset, including hit targets.
       const enemyArt = (presentation?.enemyArt || W.enemyArt)(shown), enemyFrame = rect(box.x + recoil + motion.x, box.y + 32 + motion.y, box.width, Math.min(310, box.height - 82));
       enemyFrame.slotRole=box.slotRole;enemyFrame.moving=!!box.moving;
+      if(state.referenceView)enemyFrame.ground=box.slotRole==='rear'?'rear':'near';
       G.render.combatVfx?.warm?.(enemyArt);
       ctx.save();ctx.globalAlpha *= (feedback?.actorAlpha(e.id) ?? 1)*actorAlpha;
       G.render.combatInteraction.renderFigureTarget(ctx,state,e.id,enemyArt,enemyFrame,presentation?presentation.enemyFlip(shown):enemyArt.startsWith('enemy-blade-front'));
@@ -156,6 +163,9 @@
       if(box.referenceSlots>3&&box.referenceCaptionWidth){
         const caption={...steady,x:steady.x+(box.width-box.referenceCaptionWidth)/2,baseX:box.baseX+(box.width-box.referenceCaptionWidth)/2,width:box.referenceCaptionWidth};
         referenceOverlays.push(()=>{if(mobile)mobile.enemy(ctx,e,shown,caption,!!firing);else presentation.enemyInfo(ctx,e,shown,caption,!!firing);});return;
+      }
+      if(ledge&&presentation?.enemyInfo){
+        referenceOverlays.push(()=>presentation.enemyInfo(ctx,e,shown,steady,!!firing));return;
       }
       if(mobile||presentation?.enemyInfo){
         ctx.save();ctx.globalAlpha*=hudAlpha;
@@ -176,6 +186,21 @@
       if (tags.length) label(ctx, tags.join(' · '), cx, by + 43, 11, C.danger, 'center');
     });
     ctx.save();ctx.globalAlpha*=hudAlpha;
+    if(ledge){
+      const entry=G.render.assets.getImageEntry(ledge);
+      if(entry.loaded&&!entry.failed){
+        const U=G.render.canvasUtils;
+        const debris=U.cachedLayer('street-ledge:'+ledge,558,117,U.density(ctx),brush=>{
+          brush.filter='saturate(.54) brightness(.64)';
+          brush.drawImage(entry.image,0,267,1536,612,0,0,558,117);
+          brush.filter='none';brush.globalCompositeOperation='destination-in';
+          const fade=brush.createLinearGradient(0,0,0,117);
+          fade.addColorStop(0,'#000');fade.addColorStop(.4,'#000');fade.addColorStop(1,'#0000');
+          brush.fillStyle=fade;brush.fillRect(0,0,558,117);
+        });
+        ctx.drawImage(debris,731,349,558,117);
+      }
+    }
     referenceOverlays.forEach(paint=>paint());
     if(mobile)mobile.player(ctx,state,L);
     else if (presentation?.playerInfo) presentation.playerInfo(ctx,state);
@@ -187,6 +212,7 @@
     label(ctx, '架势 ' + (state.player.block || 0), 235, 526, 13, C.paper,'right');
     paragraph(ctx, S.getPlayerStatusChips(state, state.player).map(chip => chip.text).join(' · '), 40, 441, 380, 14, C.green, 1);
     }
+    if(state.referencePincer)presentation.pincerInfo(ctx,state);
     if(mobile)mobile.controls(ctx,state,L);
     else {
     // The 战况/旧物 plaques are retired; their corner holds the larger 体力 seal (the round plaque opens 战况).

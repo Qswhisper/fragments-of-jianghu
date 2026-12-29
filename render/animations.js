@@ -1132,27 +1132,26 @@ G.render.animations = G.render.animations || {};
     return best;
   }
 
+  // Use the exact same pose for the held card and the start of its departure.
+  function cardDragPose(drag) {
+    var x = drag.pointerX - drag.offsetX;
+    return {
+      cardId: drag.cardId,
+      x: x, y: drag.pointerY - drag.offsetY - 14,
+      width: drag.width, height: drag.height,
+      scale: drag.dragging ? 1.08 : 1.03,
+      rotation: clamp((x - drag.originX) / 240, -0.16, 0.16)
+    };
+  }
+
   function renderCardDrag(ctx, sceneName) {
     var drag = getCardDrag(sceneName);
-    var centerX = 0;
-    var centerY = 0;
-    var rotation = 0;
 
     if (!drag || !drag.card || !G.render.ui || typeof G.render.ui.drawCardSlot !== "function") {
       return;
     }
 
-    centerX = drag.pointerX - drag.offsetX + drag.width / 2;
-    centerY = drag.pointerY - drag.offsetY + drag.height / 2 - 14;
-    rotation = clamp((centerX - (drag.originX + drag.width / 2)) / 240, -0.16, 0.16);
-
-    G.render.ui.drawCardSlot(ctx, Object.assign({}, drag.card, {
-      x: centerX - drag.width / 2,
-      y: centerY - drag.height / 2,
-      width: drag.width,
-      height: drag.height,
-      scale: drag.dragging ? 1.08 : 1.03,
-      rotation: rotation,
+    G.render.ui.drawCardSlot(ctx, Object.assign({}, drag.card, cardDragPose(drag), {
       glowColor: drag.card.playable ? "rgba(241, 209, 160, 0.7)" : "rgba(105, 100, 92, 0.45)",
       glowBlur: drag.dragging ? 18 : 10,
       // Fixed drag opacity can be baked once; animated fades keep direct paint.
@@ -1162,9 +1161,16 @@ G.render.animations = G.render.animations || {};
   }
 
   function render(ctx, sceneName) {
-    getEffectsForScene(sceneName).forEach(function (effect) {
-      renderEffect(ctx, effect);
-    });
+    var effects = getEffectsForScene(sceneName);
+    // A falling portrait replaces the living actor. Draw it below the killing
+    // blow, even when the echo was enqueued after the hit on the same beat.
+    var figuresFirst = sceneName === 'combat' && G.render.woodcut?.combatPresentation;
+    if (figuresFirst) for (const effect of effects) {
+      if (effect.type === 'defeat_echo') renderEffect(ctx, effect);
+    }
+    for (const effect of effects) {
+      if (!figuresFirst || effect.type !== 'defeat_echo') renderEffect(ctx, effect);
+    }
     renderCardDrag(ctx, sceneName);
   }
 
@@ -1207,6 +1213,7 @@ G.render.animations = G.render.animations || {};
   G.render.animations.render = render;
   G.render.animations.syncScene = syncScene;
   G.render.animations.beginCardDrag = beginCardDrag;
+  G.render.animations.cardDragPose = cardDragPose;
   G.render.animations.updateCardDrag = updateCardDrag;
   G.render.animations.endCardDrag = endCardDrag;
   G.render.animations.clearCardDrag = clearCardDrag;

@@ -2,7 +2,12 @@
 window.KGameCombatSelection=hooks=>{
   const el=(tag,cls,text)=>{const n=document.createElement(tag);n.className=cls||'';if(text)n.textContent=text;return n;};
   const root=el('section','combat-choice');root.id='combat-choice';root.hidden=true;root.setAttribute('aria-label','交锋中选牌');hooks.shell.append(root);
-  let stamp='',chosen=-1,model=null,working=false;
+  let stamp='',chosen=-1,model=null,working=false,returnFocus=null;
+  const prompt='点选一式，再确认';
+  // Reflow can move the selected tile offscreen when the row changes size.
+  // Keep manual scrolling free until the next selection or resize.
+  const reveal=()=>root.querySelector('[aria-pressed="true"]')?.scrollIntoView({inline:'nearest',block:'nearest'});
+  window.addEventListener('resize',()=>{if(!root.hidden&&chosen>=0)requestAnimationFrame(reveal);});
   const routes={DiscardToHand:['弃牌堆','手牌','取回手牌'],PotionDiscardToHand:['弃牌堆','手牌','取回手牌'],DrawPileToHand:['抽牌堆','手牌','取入手牌'],DiscardToDrawPileTop:['弃牌堆','抽牌堆顶','确认置顶'],HandToDrawPileTop:['手牌','抽牌堆顶','确认置顶'],ExhaustFromHand:['手牌','消耗','确认消耗'],ExhaustFromHandRepeated:['手牌','消耗','确认消耗'],DiscardFromHand:['手牌','弃牌堆','确认弃牌'],DiscardAnyThenDraw:['手牌','弃牌堆','确认弃牌'],GeneratedCardToHand:['候选招式','手牌','收入手牌'],DualWield:['手牌','复制','确认复制'],PotionFreeInHand:['手牌','本场免费','确认选择'],TransformHandToMinionStrike:['手牌','垫步扑击','确认变化'],TransformDrawToMinionDiveBomb:['抽牌堆','垫步猛扑','确认变化'],TransformHandToMinionSacrifice:['手牌','垫步格架','确认变化']};
   async function submit(action,button){
     if(working||hooks.busy())return;
@@ -17,24 +22,87 @@ window.KGameCombatSelection=hooks=>{
   }
   function show(v,terms={}){
     const s=v?.combat?.selection;model=v;
-    if(v?.phase!=='Combat'||!s){root.hidden=true;stamp='';return;}
+    if(v?.phase!=='Combat'||!s){root.hidden=true;stamp='';returnFocus=null;return;}
     const key=JSON.stringify([v.revision,s]);if(stamp===key)return;stamp=key;chosen=-1;root.style.setProperty('--choice-count',String(Math.max(1,s.cards.length)));root.replaceChildren();root.hidden=false;
-    const words=terms?.[s.kind]||{},route=routes[s.kind],head=el('header'),identity=el('div'),source=hooks.source(s.source),fill=t=>String(t||'').replaceAll('{amount}',s.amount).replaceAll('{source}',source);
-    identity.append(el('small','combat-choice-source',source?'正在使出 · '+source:'交锋中选牌'),el('h2',null,route?route[0]+' → '+route[1]:words.title||'选择招式'));
+    const words=terms?.[s.kind]||{},route=routes[s.kind],head=el('header'),identity=el('div'),{name:source,origin}=hooks.source(s),fill=t=>String(t||'').replaceAll('{amount}',s.amount).replaceAll('{source}',source);
+    identity.append(el('small','combat-choice-source',source?origin+' · '+source:'交锋中选牌'),el('h2',null,route?route[0]+' → '+route[1]:words.title||'选择招式'));
     const remaining=['DiscardToHand','ExhaustFromHandRepeated','DiscardFromHandRepeated','RetainForNextTurn','TransformDrawToMinionDiveBomb'].includes(s.kind)&&s.amount>0;
-    const count=el('strong','combat-choice-count',remaining?(s.skippable?'还可选 ':'还需选 ')+s.amount+' 张':'选择一式');head.append(identity,count);
+    // A transformed draw card is still a legal choice, even when it is
+    // the only one left. This amount counts decisions, not distinct cards.
+    const dive=s.kind==='TransformDrawToMinionDiveBomb';
+    const count=el('strong','combat-choice-count',remaining?(s.skippable?'还可选 ':'还需选 ')+s.amount+(dive?' 次':' 张'):'选择一式');head.append(identity,count);
+    const hint=el('span','combat-choice-hint',prompt);
+    if(dive)hint.setAttribute('aria-live','polite');
     const lead=el('p','combat-choice-lead',s.kind==='DiscardToHand'?'':fill(words.lead));
     const grid=el('div','combat-choice-cards'),footer=el('footer'),confirm=el('button','combat-choice-confirm',words.confirm||route?.[2]||'确认选择');confirm.type='button';confirm.disabled=true;
-    const cards=s.cards.map((c,i)=>{const b=hooks.card(c,grid,()=>{chosen=i;cards.forEach((x,j)=>{x.classList.toggle('is-chosen',j===i);x.setAttribute('aria-pressed',String(j===i));});confirm.disabled=false;});b.dataset.combatChoice=String(i);b.setAttribute('aria-label',hooks.name(c));b.setAttribute('aria-pressed','false');b.disabled=!v.actions.includes(i);let hold,start,held=false;const stop=()=>clearTimeout(hold);b.addEventListener('pointerdown',e=>{held=false;start={x:e.clientX,y:e.clientY};if(e.pointerType==='touch')hold=setTimeout(()=>{held=true;hooks.details(c);},550);});b.addEventListener('pointermove',e=>{if(start&&Math.hypot(e.clientX-start.x,e.clientY-start.y)>12)stop();});for(const type of ['pointerup','pointercancel','pointerleave'])b.addEventListener(type,stop);b.addEventListener('click',e=>{if(held){held=false;e.preventDefault();e.stopImmediatePropagation();}},true);b.addEventListener('contextmenu',e=>{e.preventDefault();stop();hooks.details(c);});return b;});
+    const cards=s.cards.map((c,i)=>{const b=hooks.card(c,grid,()=>{chosen=i;
+      if(dive)hint.textContent=c.key==='MINION_DIVE_BOMB'?'已是垫步猛扑，再选不会多一张。':prompt;
+      cards.forEach((x,j)=>{x.classList.toggle('is-chosen',j===i);x.setAttribute('aria-pressed',String(j===i));});confirm.disabled=false;reveal();});b.dataset.combatChoice=String(i);b.setAttribute('aria-label',hooks.name(c));b.setAttribute('aria-pressed','false');b.disabled=!v.actions.includes(i);let hold,start,held=false;const stop=()=>clearTimeout(hold);b.addEventListener('pointerdown',e=>{held=false;start={x:e.clientX,y:e.clientY};if(e.pointerType==='touch')hold=setTimeout(()=>{held=true;hooks.details(c);},550);});b.addEventListener('pointermove',e=>{if(start&&Math.hypot(e.clientX-start.x,e.clientY-start.y)>12)stop();});for(const type of ['pointerup','pointercancel','pointerleave'])b.addEventListener(type,stop);b.addEventListener('click',e=>{if(held){held=false;e.preventDefault();e.stopImmediatePropagation();}},true);b.addEventListener('contextmenu',e=>{e.preventDefault();stop();hooks.details(c);});return b;});
     // Draw-pile choices are laid out like the pile reader, not in draw order; each card still answers with its own index,
     // and copies of one card are ordered by a fixed scramble of that index, so the first copy shown says nothing about the top of the pile.
     if(['DrawPileToHand','TransformDrawToMinionDiveBomb','TransformDrawPileToSoul','ExhaustFromDrawPile'].includes(s.kind)){const key=i=>JSON.stringify([s.cards[i].key,s.cards[i].upgraded,s.cards[i].enchantment]),mix=i=>Math.imul(i+1,0x9E3779B1)>>>0;[...cards.keys()].sort((a,b)=>key(a)<key(b)?-1:key(a)>key(b)?1:mix(a)-mix(b)).forEach(i=>grid.append(cards[i]));}
     confirm.onclick=()=>{if(chosen>=0)submit(chosen,cards[chosen]);};
-    footer.append(el('span','combat-choice-hint','点选一式，再确认'),confirm);
+    footer.append(hint,confirm);
     if(s.skippable&&v.actions.includes(s.cards.length)){const done=el('button','combat-choice-done',words.skipLabel||'不再选择');done.type='button';done.onclick=()=>submit(s.cards.length);footer.append(done);}
     root.append(head);if(lead.textContent)root.append(lead);root.append(grid,footer);
   }
-  return {show,update(v){if(v?.phase!=='Combat'||!v.combat?.selection){root.hidden=true;stamp='';return;}root.hidden=hooks.reading();},debug:()=>({active:!root.hidden,chosen,working})};
+  document.addEventListener('keydown',e=>{
+    if(root.hidden||working||hooks.busy()||hooks.reading()||!model?.combat?.selection||
+      e.defaultPrevented||e.isComposing||e.ctrlKey||e.altKey||e.metaKey||document.querySelector('dialog[open]'))return;
+    if(!root.contains(e.target)&&e.target.closest?.('button,input,select,textarea,a[href],[contenteditable]'))return;
+    // Navigation follows the visible order. The draw pile's concealed order
+    // remains unavailable to shortcuts, including for duplicate offers.
+    const cards=[...root.querySelectorAll('[data-combat-choice]')];
+    const focused=cards.indexOf(document.activeElement),pressed=cards.findIndex(b=>b.getAttribute('aria-pressed')==='true');
+    const confirm=root.querySelector('.combat-choice-confirm'),key=e.key.toLowerCase();
+    const current=focused>=0?focused:pressed;
+    const focus=b=>{b.focus({preventScroll:true});b.scrollIntoView({inline:'nearest',block:'nearest'});};
+    if(key==='escape'&&current>=0){
+      e.preventDefault();chosen=-1;confirm.disabled=true;
+      root.querySelector('.combat-choice-hint').textContent=prompt;
+      cards[current].classList.remove('is-chosen');
+      if(pressed>=0){cards[pressed].classList.remove('is-chosen');cards[pressed].setAttribute('aria-pressed','false');focus(cards[pressed]);}
+      else hooks.canvas.focus({preventScroll:true});
+      return;
+    }
+    if(key==='i'||key==='b'){
+      e.preventDefault();
+      if(e.repeat)return;
+      const b=cards[current]||cards.find(x=>!x.disabled);
+      returnFocus=root.contains(document.activeElement)?document.activeElement:b;
+      if(key==='b')hooks.battle();
+      else if(b)hooks.details(model.combat.selection.cards[Number(b.dataset.combatChoice)]);
+      return;
+    }
+    if(key==='arrowleft'||key==='arrowright'){
+      e.preventDefault();
+      const step=key==='arrowleft'?-1:1;
+      let i=current<0&&step<0?0:current;
+      for(let n=0;n<cards.length;n++){
+        i=(i+step+cards.length)%cards.length;
+        if(!cards[i].disabled){focus(cards[i]);return;}
+      }
+      return;
+    }
+    if(key==='enter'&&e.repeat){e.preventDefault();return;}
+    if(key==='enter'&&focused<0&&root.contains(e.target))return;
+    if(key!=='enter'&&!/^[0-9]$/.test(key))return;
+    e.preventDefault();
+    if(e.repeat)return;
+    const b=key==='enter'?(cards[focused]||cards.find(x=>!x.disabled)):cards[key==='0'?9:Number(key)-1];
+    if(!b||b.disabled)return;
+    b.click();
+    confirm.focus({preventScroll:true});
+  });
+  function update(v){
+    if(v?.phase!=='Combat'||!v.combat?.selection){root.hidden=true;stamp='';returnFocus=null;return;}
+    root.hidden=hooks.reading();
+    if(!root.hidden&&returnFocus){
+      if(returnFocus.isConnected)returnFocus.focus({preventScroll:true});
+      returnFocus=null;
+    }
+  }
+  return {show,update,debug:()=>({active:!root.hidden,chosen,working})};
 };
 
  

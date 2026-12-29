@@ -1,3 +1,4 @@
+import { BASE_VIEWPORT, HD_VIEWPORT } from './desktop-viewport.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -30,22 +31,31 @@ try {
   report.service={pid:service.pid,base};
   try{browser=await chromium.launch({channel:'chrome',headless:true,args:['--mute-audio']});}
   catch(error){if(!/not found|doesn't exist|ENOENT/i.test(error.message))throw error;browser=await chromium.launch({channel:'msedge',headless:true,args:['--mute-audio']});}
-  async function open(width,touch=false){
-    const context=await browser.newContext({viewport:{width,height:touch?390:720},hasTouch:touch,isMobile:touch});
+  async function open(touch=false){
+    const context=await browser.newContext({viewport:BASE_VIEWPORT,hasTouch:touch,isMobile:touch});
     const page=await context.newPage();page.setDefaultTimeout(20000);
     activePage=page;
+    const images=[];
+    page.on('request',r=>{if(r.resourceType()==='image')images.push(r.url());});
     page.on('pageerror',e=>report.errors.push(e.message));
     page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/api/run'))report.missing.push(r.url());});
     await page.goto(base+'/rebuild/product.html',{waitUntil:'domcontentloaded'});await page.getByRole('button',{name:'踏入九城',exact:true}).waitFor();
     const ready=()=>page.waitForFunction(()=>KGameReference.getView()&&document.querySelector('#busy').hidden&&!KGameSceneHandoff.debug().active&&!G.render.sceneEntry.active()&&!G.render.journeyMotion.debug().transition);
     const snap=()=>page.evaluate(()=>({view:KGameReference.getView(),save:JSON.parse(localStorage.getItem(KGameReference.saveKey))}));
     const click=async p=>{const b=await page.locator('#game-canvas').boundingBox();if(touch)await page.touchscreen.tap(b.x+p.x*b.width/1280,b.y+p.y*b.height/720);else await page.mouse.click(b.x+p.x*b.width/1280,b.y+p.y*b.height/720);};
-    return{context,page,ready,snap,click};
+    return{context,page,ready,snap,click,images};
   }
-  const flow=await open(1280),{page,ready,snap}=flow;
+  const flow=await open(),{page,ready,snap}=flow;
+  const atlases=await page.evaluate(()=>G.render.journeyAtlas.paths.map(p=>new URL(p,document.baseURI).href));
+  const atlasRequests=()=>flow.images.filter(url=>atlases.includes(url));
+  assert.deepEqual(atlasRequests(),[],'The menu should not fetch route art');
   await startReference(page,'ironclad','AUDIT110020');await ready();
+  assert.deepEqual(atlasRequests(),[atlases[0]],'Only the first map should start loading during the opening');
   for(let i=0;i<8&&(await snap()).view.phase!=='Map';i++){await referenceAction(page);await ready();}
   const original=await snap();assert.equal(original.view.phase,'Map');
+  assert.deepEqual(atlasRequests(),[atlases[0]],'Map handoff must reuse the opening request');
+  assert.ok(await page.evaluate(()=>G.render.assets.getImageEntry(G.render.journeyAtlas.paths[0]).image.naturalWidth>0));
+  report.checks.push('First map fetched once after the menu and before departure, with art ready at handoff');
   await page.locator('#open-pause').click();await page.getByRole('button',{name:'设置',exact:true}).click();await page.getByRole('button',{name:'导入行程记录',exact:true}).click();
   const choose=async save=>{await page.getByLabel('选择行程记录',{exact:true}).setInputFiles({name:'audit-save.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(save))});};
   for(const [name,patch] of [
@@ -60,7 +70,7 @@ try {
   }
   await page.screenshot({path:path.join(out,'01-damaged-import-rejected.png')});
   await choose({...original.save,actions:[{action:999,target:-1}]});await page.locator('.import-confirm:not([disabled])').waitFor();
-  await page.getByRole('button',{name:'导入并继续',exact:true}).click();await page.waitForFunction(()=>document.querySelector('.import-status').textContent.startsWith('未能导入：'));
+  await page.getByRole('button',{name:'导入并继续',exact:true}).click();await page.waitForFunction(()=>document.querySelector('.import-status').textContent==='未能导入。原行程已保留。');
   assert.deepEqual((await snap()).save,original.save);assert.equal(await page.locator('#reader').evaluate(e=>e.open),true);
   report.checks.push('Rejected rule replay leaves current save and import dialog intact');
   // Older exported records may omit presentation metadata entirely.
@@ -79,11 +89,20 @@ try {
     const touch=false,f=flow,{page,ready,snap,click}=f;
     await page.evaluate(async()=>{await KGameReference.start('ironclad','AUDITPOTION');KGameReference.onboarding.disable();});await ready();
     const points=await page.evaluate(()=>{const s=KGameReference.getState(),h=G.scenes.combat.getHandLayoutBoxes(s)[0],e=G.scenes.combat.getEnemyLayoutBoxes(s)[0];return{hand:{x:h.centerX,y:h.centerY},enemy:{x:e.x+e.width*.5,y:e.y+e.height*.45}};});
-    await click(points.hand);await click({x:400,y:200});assert.equal((await snap()).view.revision,0);
-    if(!touch)await page.keyboard.press('Escape');
-    await click(points.hand);await click(points.enemy);await ready();
+    const selection=()=>page.evaluate(()=>{
+      const c=KGameReference.getState().combat;
+      return {slot:c.hand.findIndex(x=>x.id===c.selectedCardId),reader:document.querySelector('#reader').open};
+    });
+    const selectHand=async()=>{await click(points.hand);assert.deepEqual(await selection(),{slot:0,reader:false});};
+    const cancelled=async()=>{
+      assert.deepEqual(await selection(),{slot:-1,reader:false});
+      assert.equal((await snap()).view.revision,0);
+    };
+    await selectHand();await click({x:400,y:200});await cancelled();
+    if(!touch){await selectHand();await page.keyboard.press('Escape');await cancelled();}
+    await selectHand();await click(points.enemy);await ready();
     const pending=await snap();assert.equal(pending.view.combat.selection.kind,'DiscardToDrawPileTop');
-    await page.setViewportSize({width:640,height:360});const tray=await page.locator('#combat-choice').boundingBox();assert.ok(tray.y>=0&&tray.y+tray.height<=360,'Pending choice stays inside a short viewport');await page.setViewportSize({width:1280,height:720});
+    await page.setViewportSize(HD_VIEWPORT);const tray=await page.locator('#combat-choice').boundingBox();assert.ok(tray.y>=0&&tray.y+tray.height<=HD_VIEWPORT.height,'Pending choice stays inside the resized viewport');await page.setViewportSize(BASE_VIEWPORT);
     await page.locator('#open-pause').click();await page.getByRole('button',{name:'药囊',exact:true}).click();
     const use=page.getByRole('button',{name:'使用',exact:true});assert.equal(await use.isDisabled(),true);
     assert.match(await page.locator('#reader').innerText(),/先完成当前选牌/);
@@ -98,7 +117,7 @@ try {
     assert.equal(used.view.potions[0],0);assert.equal(used.view.combat.block,12);
     const end=await page.evaluate(()=>G.scenes.combat.debugGetLayout().endTurn);await click({x:end.x+end.width/2,y:end.y+end.height/2});await ready();
     assert.equal((await snap()).view.combat.turn,used.view.combat.turn+1);
-    report.checks.push((touch?'844x390 touch':'1280x720 mouse')+': invalid target preserves action; pending potion cannot choose a card; explicit choice completes; potion gives 12 block and is consumed; end-turn works');
+    report.checks.push((touch?'1600x900 touch':'1600x900 mouse')+': blank tap and Escape each cancel without spending the card; pending potion cannot choose a card; explicit choice completes; potion gives 12 block and is consumed; end-turn works');
     await f.context.close();
   }
   assert.deepEqual(report.errors,[]);assert.deepEqual(report.missing,[]);report.passed=true;

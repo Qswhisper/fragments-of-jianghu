@@ -137,7 +137,8 @@ window.KGameClosingMotion=(()=>{
     try {
       if(layer)layer.inert=true;
       const leave=await play('narrative-'+kind+'-out',timing.out,time=>{
-        departure.draw((time/timing.out)*235);
+        // Keep the opening text on the paper until the scene itself recedes.
+        departure.draw(kind==='contact'?smooth(time,95,timing.out)*220:(time/timing.out)*235);
         if(leavingContact)contactLayers(time,false,timing.out);
         if(kind==='delivery')rewardAlpha=1-smooth(time,0,195);
         if(veil)veil.style.opacity=smooth(time,leavingCombat?0:55,timing.out);
@@ -272,7 +273,7 @@ window.KGameClosingMotion=(()=>{
       // Decode the existing paper while the ending still fills the frame.
       await Promise.allSettled([paper.decode(),painting.decode()]);
       if(reduced()||!painting.naturalWidth||!paper.naturalWidth){show(dialog);return;}
-      const departed=await play('ledger-out',230,outgoing.draw);
+      const departed=shell.classList.contains('sealed-passage')||await play('ledger-out',230,outgoing.draw);
       if(!departed||reduced()){show(dialog);return;}
       const stage=canvas.getBoundingClientRect();
       dialog.style.setProperty('--closing-art',getComputedStyle(dialog).background);

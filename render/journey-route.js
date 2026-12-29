@@ -15,7 +15,7 @@
   const mackStages={blade:'assets/portraits/mack-blade-natural-20261005.png',...Object.fromEntries(['revolver','carbine','rifle'].map(stage=>[stage,'assets/portraits/mack-'+stage+'-ready-20261005-r2.png']))};
   const streetArt={soldier:'assets/portraits/street-soldier-20261005-r2.png',boxer:'assets/portraits/street-boxer-20261005-r2.png',tracker:'assets/portraits/street-tracker-20261005-r2.png'};
   const routeAssets=[chiefArt,trackerArt,mackArt,...Object.values(streetArt),...Object.values(chiefStages),...Object.values(mackStages),...Object.values(chiefStages).map(p=>p.replace('-ready-','-aim-')),...Object.values(mackStages).filter(p=>p.includes('-ready-')).map(p=>p.replace('-ready-','-aim-'))];
-  routeAssets.forEach(p=>A.getImageEntry(p));
+  if(!window.KGAME_PRODUCT_MODE)routeAssets.forEach(p=>A.getImageEntry(p));
   R.assetPaths.push(...routeAssets.filter(p=>!R.assetPaths.includes(p)));
   function routeEnemyArt(enemy){
     const identity=G.render.journeyArt?.enemyArt(enemy);if(identity)return identity;
@@ -60,6 +60,12 @@
   routeAssets.filter(p=>p.includes('-20261005-r2')).forEach(p=>{frameEntries[p.split('/').pop().replace('.png','')]={top:.008,bottom:.89,fadeStart:.88};});
   Object.values(G.render.journeyArt?.identities||{}).flatMap(stages=>Object.values(stages)).forEach(p=>{frameEntries[p.split('/').pop().replace('.png','')]={top:.008,bottom:.89,fadeStart:.88};});
   Object.assign(frameEntries,G.render.journeyArt?.revision?.frames||{},G.render.journeyArt?.redraw?.frames||{});
+  for(const scout of [...(G.render.journeyArt?.scouts||[]),G.render.journeyArt?.deserter,G.render.journeyArt?.boatman].filter(Boolean)){
+    // WebP filenames are kept intact by the portrait frame lookup.
+    frameEntries[scout.path.split('/').pop()]={top:0,bottom:.91,fadeStart:.81,wide:true,maxOverflow:1.28};
+  }
+  for(const key of ['looter-elder.webp','looter-guard.webp'])
+    frameEntries[key]={wide:true,maxOverflow:1.36,top:.025,bottom:.96,fadeStart:.87};
   const originalMuzzle=R.gunMuzzle;
   G.render.journeyGunAnchors={
     'chief-carbine-aim-20261005-r2':{x:.024,y:.167},'chief-revolver-aim-20261005-r2':{x:.047,y:.125},'chief-rifle-aim-20261005-r2':{x:.023,y:.18},
@@ -68,10 +74,10 @@
   // Reserve the caption's ink ascenders below the hips. The old frame ended
   // 16px below the name baseline; an early .69 matte only concealed that overlap.
   // Drawing and firearm anchors share this exact frame transformation.
-  function naturalFrame(path,b){return /20261005|expansion-20261007|revision-20261008|correction-20261008|art-refresh-20261013|portrait-feedback-20261014|feedback52|redraw-20261128|enemy_routed_qing_soldier_gpt4ovip_01/.test(path)&&b.height<=310?{...b,y:b.y+8,height:b.height-40}:b;}
-  const portraitGrade='saturate(.92) contrast(1.30) brightness(.66) sepia(.14)';
+  function naturalFrame(path,b){return /strike-20261216\/looter-|river-20261215|20261005|expansion-20261007|revision-20261008|correction-20261008|art-refresh-20261013|portrait-feedback-20261014|feedback52|street-film-20261214\/scout-|ambush-20261214|commissioner-20261226|redraw-20261128|enemy_routed_qing_soldier_gpt4ovip_01/.test(path)&&b.height<=310?{...b,y:b.y+8,height:b.height-40}:b;}
+  const portraitGrade='saturate(.91) contrast(1.16) brightness(.75) sepia(.12)';
   function routeFigure(ctx,path,b,flip){
-    if(!/20261005|expansion-20261007|revision-20261008|correction-20261008|art-refresh-20261013|portrait-feedback-20261014|feedback52|redraw-20261128/.test(path))return R.figure(ctx,path,naturalFrame(path,b),flip);
+    if(!/strike-20261216\/looter-|river-20261215|20261005|expansion-20261007|revision-20261008|correction-20261008|art-refresh-20261013|portrait-feedback-20261014|feedback52|street-film-20261214\/scout-|ambush-20261214|commissioner-20261226|redraw-20261128/.test(path))return R.figure(ctx,path,naturalFrame(path,b),flip);
     // Grade only the new enemy portraits; preserve the opening/player art.
     // W.figure caches this treatment once per path/size/density.
     ctx.save();ctx.filter=portraitGrade;const result=W.figure(ctx,path,naturalFrame(path,b),flip);ctx.restore();return result;
@@ -79,7 +85,7 @@
   G.render.journeyPortraitGrade=portraitGrade;
   function routeMuzzle(enemy,b){
     const path=routeEnemyArt(enemy),key=path.split('/').pop().replace(/\.png$/,''),frame=G.render.portraitFrames[key];
-    if(path.includes('-20261005-r2')||path.includes('/expansion-20261007/')||path.includes('/revision-20261008/')||path.includes('/correction-20261008/')||path.includes('/art-refresh-20261013/')||path.includes('/portrait-feedback-20261014/')||path.includes('/feedback52/')||path.includes('/redraw-20261128/')){
+    if(path.includes('-20261005-r2')||path.includes('/expansion-20261007/')||path.includes('/revision-20261008/')||path.includes('/correction-20261008/')||path.includes('/art-refresh-20261013/')||path.includes('/portrait-feedback-20261014/')||path.includes('/feedback52/')||path.includes('/redraw-20261128/')||path.includes('/commissioner-20261226/')){
       const anchors={...G.render.journeyGunAnchors,...G.render.journeyArt?.gunAnchors},anchor=anchors[key];const entry=A.getImageEntry(path);if(!anchor||!entry.loaded)return originalMuzzle(enemy,b);
       const target=naturalFrame(path,{x:b.x,y:b.y+32,width:b.width,height:Math.min(310,b.height-82),slotRole:b.slotRole}),source=entry.image,{top,scale}=W.figureGeometry(path,target,R.enemyFlip(enemy));
       return {x:target.x+(target.width-source.width*scale)/2+source.width*scale*(R.enemyFlip(enemy)?1-anchor.x:anchor.x),y:target.y+(source.height*anchor.y-top)*scale};

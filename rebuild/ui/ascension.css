@@ -30,6 +30,26 @@
 #reader.pursuit-reading .pursuit-warrants b{font:600 14px/1.5 'KGame Song',serif;color:#ead9bd;letter-spacing:.04em}
 #reader.pursuit-reading .pursuit-warrants li span{font:600 13px/1.6 'KGame Song',serif;color:#bfae92}
 
+/* Entry preview and the expandable list both use the existing wooden reader. */
+html[data-kgame-product] #reader.subpage-reading:has(.opening-warrants)[open]{display:flex;flex-direction:column;overflow:hidden}
+html[data-kgame-product] #reader.subpage-reading:has(.opening-warrants) #reader-body{min-height:0;scrollbar-width:thin;scrollbar-color:#b59964 transparent}
+#reader.subpage-reading .opening-warrants{list-style:none;margin:0;padding:0;color:#e3d5bb;font:500 clamp(16px,1.54vw,20px)/1.55 'KGame Song',serif}
+#reader.subpage-reading .opening-warrants li{display:grid;grid-template-columns:7.5em 1fr;gap:.55em;padding:.55em .25em}
+#reader.subpage-reading .opening-warrants li+li{border-top:1px solid #bc9b663d}
+#reader.subpage-reading .opening-warrants b{color:#ddbb85}
+#reader.subpage-reading .opening-warrants li:first-child b{color:#f4deb6}
+#reader.starter-reading .starter-school .starter-stats{display:flex;flex-wrap:wrap;gap:0 .75em}
+#reader.starter-reading .starter-stats span{white-space:nowrap}
+@media(max-width:560px){
+  #reader.subpage-reading .opening-warrants li{grid-template-columns:1fr;gap:0}
+}
+@media(min-width:570px) and (max-height:460px){
+  #reader.starter-reading .starter-school .starter-stats{flex-wrap:nowrap}
+}
+@media(min-width:570px) and (max-width:710px) and (max-height:354px){
+  html[data-kgame-product] #reader.starter-reading #reader-body .starter-school h3{position:static;padding:0;border:none}
+}
+
 /* Level 10: the ink veil between the two final gates. */
 #game-shell>.ascension-seam{position:absolute;inset:0;z-index:8;display:grid;place-content:center;justify-items:center;gap:1.1cqw;pointer-events:auto;cursor:pointer;
   background:radial-gradient(ellipse 62% 48% at 50% 46%,#070a0bdd,#070a0bf2 70%,#070a0bfa);opacity:0;transition:opacity .38s ease-out}

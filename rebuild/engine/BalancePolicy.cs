@@ -25,14 +25,13 @@ internal static class BalancePolicy
         foreach (int action in CombatEngine.ValidActions(c).Order())
         {
             bool target = c.PendingSelection is null && (action < c.Hand.Count
-                ? Data.Cards.Get(c.Hand[action].DefId).Target == CardTarget.AnyEnemy
+                ? WuxiaCardResolution.EffectiveTarget(Data.Cards.Get(c.Hand[action].DefId), c) == CardTarget.AnyEnemy
                 : action > c.Hand.Count && Sts2Emulator.Core.Effects.ReferencePotions.Targeted(c.PotionSlots[action - c.Hand.Count - 1]));
             if (target) { for (int i = 0; i < c.Enemies.Count; i++) if (c.Enemies[i].Hp > 0) yield return new(action, i); }
             else yield return new(action);
         }
     }
-    private static double Incoming(CombatState c) => c.Enemies.Where(e => e.Hp > 0).Sum(e =>
-        (e.CurrentIntent.Type == IntentType.Attack || e.CurrentIntent.CarriesDamage) ? Math.Max(0, e.CurrentIntent.AnnouncedDamage(e.Buffs, c.PlayerBuffs)) * e.CurrentIntent.Hits : 0);
+    private static double Incoming(CombatState c) => BalanceStrategy.Incoming(c);
     private static double Position(CombatState c, bool strategic)
     {
         double score = c.PlayerHp * 6 - c.Enemies.Sum(e => Math.Max(0, e.Hp)) * 1.6
@@ -103,7 +102,7 @@ internal static class BalancePolicy
     {
         var s = e.State; var legal = Legal(e); if (legal.Length == 0) throw new InvalidOperationException("Empty legal action set");
         if (s.Phase == RunPhase.Combat) { int n = run.RejectedPredictions; var move = Fight(e, run.Policy, Hash(run.Seed + ":decision:" + run.Actions.Count), ref n); run.RejectedPredictions = n; return move; }
-        int Best(Func<int, double> score) => legal.OrderByDescending(score).ThenBy(x => x).First();
+        int Best(Func<int, double> score) => legal.OrderByDescending(i => e.CanFinishDeckSelection && i == s.Deck.Count ? double.NegativeInfinity : score(i)).ThenBy(x => x).First();
         double Quality(int i) => CardValue(s.Deck[i].DefId, s.Deck[i].Upgraded);
         int action = legal[0];
         switch (s.Phase)
@@ -130,7 +129,7 @@ internal static class BalancePolicy
             case RunPhase.Rest:
                 action = legal.Contains(RunConstants.RestHealAction) && s.PlayerHp < s.PlayerMaxHp * .72 ? RunConstants.RestHealAction : legal.Contains(RunConstants.RestUpgradeAction) ? RunConstants.RestUpgradeAction : legal.First(); break;
             case RunPhase.Shop:
-                action = Best(i => i == RunConstants.ShopSkipAction ? 0 : i == RunConstants.ShopRemoveAction ? s.Deck.Any(c => Data.Cards.Get(c.DefId).Type == CardType.Curse) ? 3 : -.5 : i < 7 ? (CardValue(s.ShopCards[i]) - (s.Deck.Count > 25 ? 10 : 2)) / Math.Max(1, s.ShopCosts[i]) : i < 10 ? 12.0 / Math.Max(1, s.ShopCosts[i]) : 4.0 / Math.Max(1, s.ShopCosts[i])); break;
+                action = Best(i => i == RunConstants.ShopSkipAction ? 0 : i == RunConstants.ShopRemoveAction ? BalanceStrategy.ShopRemovalScore(s, ruler: false) : i < 7 ? (CardValue(s.ShopCards[i]) - (s.Deck.Count > 25 ? 10 : 2)) / Math.Max(1, s.ShopCosts[i]) : i < 10 ? 12.0 / Math.Max(1, s.ShopCosts[i]) : 4.0 / Math.Max(1, s.ShopCosts[i])); break;
             case RunPhase.FakeMerchant: action = legal.FirstOrDefault(i => i < 6, RunConstants.FakeMerchantLeaveAction); break;
             case RunPhase.RelicReward: action = legal.FirstOrDefault(i => i < RunConstants.RewardSkipAction, RunConstants.RewardSkipAction); break;
             case RunPhase.Event:

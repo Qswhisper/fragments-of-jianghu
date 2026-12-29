@@ -378,7 +378,7 @@ G.render.ui = G.render.ui || {};
     ctx.textBaseline = "top";
     layout = buildWrappedLineLayout(ctx, text, maxWidth, opts.maxLines);
     if (opts.journeyTypeset && G.render.journeyTypesetting) {
-      var measured = G.render.journeyTypesetting.lines(ctx, text, maxWidth);
+      var measured = G.render.journeyTypesetting.lines(ctx, text, maxWidth, opts.cardReading);
       layout = {lines: opts.maxLines ? measured.slice(0,opts.maxLines) : measured, truncated: !!(opts.maxLines && measured.length>opts.maxLines)};
     }
     lines = opts.fadeOverflow ? layout.lines.slice() : buildWrappedLines(ctx, text, maxWidth, opts.maxLines);
@@ -1558,8 +1558,13 @@ G.render.ui = G.render.ui || {};
     var combatReadout = card.artRole === "combat" ? getCombatCardReadout(card) : null;
     var isCombatHand = !!combatReadout && !isExpandedTextLayout;
     var currentReading = isModernRules(card.referenceRules) || sourceCard && isModernRules(sourceCard.referenceRules);
+    var desktopFace = !!(currentReading && window.KGAME_PRODUCT_MODE && !window.KGAME_MOBILE &&
+      sourceCard && sourceCard.referenceCard && G.render.journeyTypesetting);
+    var desktopPreview = desktopFace && !!card.combatPreview;
     var cardSeal = currentReading && window.KGameCardSeals && KGameCardSeals.meta(card);
     var ruleText = currentReading && (card.referenceFaceText || sourceCard && sourceCard.referenceFaceText) || card.text;
+    // The name lookup can refer to a different copy with a different enchantment.
+    if (desktopFace && (isCombatHand || desktopPreview) && sourceCard.referenceFaceText) ruleText = sourceCard.referenceFaceText;
     var artInsetX = 9;
     var artInsetY = 9;
     var artX = 0;
@@ -1580,7 +1585,12 @@ G.render.ui = G.render.ui || {};
     var costFill = card.comboDiscounted ? "#642521" : "rgba(34, 30, 27, 0.94)";
     var costStroke = card.cost > 0 ? "rgba(216, 193, 164, 0.52)" : "rgba(163, 151, 138, 0.28)";
     var costColor = card.cost > 0 ? "#f0e6d6" : "#d5cabb";
-    var unpaidCost = isCombatHand && card.playable === false && Number(card.cost) > 0;
+    // A disabled action may be bound or sealed, even with enough energy.
+    var livePayment = (isCombatHand || card.combatPreview) && currentReading && sourceCard && sourceCard.referenceCard;
+    var shortStars = livePayment && card.playable === false && sourceCard.referenceStarsShort;
+    var energyX = livePayment && sourceCard.referenceEnergyX;
+    var unpaidCost = card.playable === false && Number(card.cost) > 0 &&
+      (livePayment && typeof sourceCard.referenceEnergyShort === 'boolean' ? sourceCard.referenceEnergyShort : isCombatHand);
     if (unpaidCost) {
       costFill = "#241b17";
       costStroke = "#90574c";
@@ -1613,7 +1623,20 @@ G.render.ui = G.render.ui || {};
     var showFooterTokens = typeof card.showFooterTokens === "boolean" ? card.showFooterTokens : !isExpandedTextLayout;
     var footerTokens = cardSeal ? cardSeal.tags : (showFooterTokens && height >= 176 ? effectTokens.slice(0, 3) : []);
     var footerText = footerTokens.join(" \u00b7 ");
-    var footerHeight = cardSeal || footerText ? 16 : 0;
+    var fanWidth = isCombatHand && currentReading && card.fanWidth;
+    // Touch hands scale the entire 126-unit face. Only the corner marks
+    // need the visible width: keep the original text flow and hit geometry.
+    // Two copies with the same name can have different discounts.
+    var payment = livePayment ? sourceCard : card;
+    var visible = cardSeal && isCombatHand && card.exposedWidth;
+    var crowded = visible && visible < width - artInsetX;
+    var tight = crowded && visible < 54;
+    var verticalFee = tight && payment.referenceStarCost != null;
+    var feeScale = tight ? Math.max(.62, Math.min(verticalFee ? .83 : 1, (visible - 5) / 28)) : 1;
+    if (desktopPreview) feeScale = 1.16;
+    if (fanWidth) footerText = "";
+    // Only reserve the lower strip on reading cards that print tags.
+    var footerHeight = !fanWidth && (footerText || (cardSeal && !(card.readingScale > 1))) ? 16 : 0;
     var effectChipWidth = effectNote && effectNote.label ? Math.max(30, effectNote.label.length * 11 + 10) : 0;
     var effectChipHeight = 13;
     var effectChipX = 0;
@@ -1642,7 +1665,7 @@ G.render.ui = G.render.ui || {};
       );
       if (cardSeal && isCombatHand) artHeight = Math.max(46, artHeight - 8);
       titleBandY = artY + artHeight + 8;
-      if (readingScale > 1) { artHeight *= .78; titleBandY = artY + artHeight + 8; }
+      if (readingScale > 1) { artHeight *= G.render.journeyBook.readingArtRatio; titleBandY = artY + artHeight + 8; }
       bodyX = x + 11;
       bodyWidth = width - 22;
       bodyY = titleBandY + titleBandHeight + (isExpandedTextLayout ? 6 : 7);
@@ -1657,6 +1680,8 @@ G.render.ui = G.render.ui || {};
       costCenterX = x + 21;
       if (readingScale > 1) { textLineHeight *= readingScale; maxLines = Math.max(3,Math.floor((bodyHeight-12)/textLineHeight)); }
       costCenterY = y + 21;
+      if (tight) costCenterX = x + Math.min(21, visible / 2 + 1);
+      if (verticalFee) costCenterY = y + 17;
       stampX = x + width - 34;
       typeStampY = artY + 2;
       if (isCombatHand) {
@@ -1668,6 +1693,10 @@ G.render.ui = G.render.ui || {};
       effectChipX = bodyX + bodyWidth - effectChipWidth - 6;
       effectChipY = titleBandY + Math.floor((titleBandHeight - effectChipHeight) / 2);
       titleTextWidth = bodyWidth - 14 - (effectChipWidth ? effectChipWidth + 8 : 0);
+      if (fanWidth) {
+        titleTextWidth = Math.min(titleTextWidth, Math.max(48, fanWidth - 13));
+        textStartY -= 3;
+      }
     }
 
     refreshMetrics();
@@ -1839,6 +1868,12 @@ G.render.ui = G.render.ui || {};
     ctx.restore();
 
     ctx.save();
+    if (feeScale !== 1) {
+      ctx.translate(costCenterX, costCenterY);
+      ctx.scale(feeScale, feeScale);
+      ctx.translate(-costCenterX, -costCenterY);
+    }
+    ctx.save();
     ctx.fillStyle = costFill;
     ctx.beginPath();
     ctx.arc(costCenterX, costCenterY, 13.5, 0, Math.PI * 2);
@@ -1847,48 +1882,121 @@ G.render.ui = G.render.ui || {};
     ctx.lineWidth = 1.2;
     ctx.stroke();
     ctx.restore();
-    drawLabel(ctx, String(card.cost), costCenterX, costCenterY, {
-      size: 17,
+    drawLabel(ctx, (energyX ? 'X·' : '') + card.cost, costCenterX, costCenterY, {
+      size: energyX ? (card.cost >= 10 ? 10 : 12) : 17,
       color: costColor,
       align: "center",
       weight: "700",
       shadow: false,
       fontFamily: getUiBodyFontFamily()
     });
-    if (card.referenceStarCost != null && isModernRules(card.referenceRules)) {
-      // Both are payments. Group the secondary cost beside the unchanged
-      // energy circle; native type and synergy marks stay separate.
-      var starValue = (card.referenceStarX ? 'X·' : '') + card.referenceStarCost;
-      var starLabel = card.referenceStarLabel || '余势';
-      var starLeft = x + 39, starTop = costCenterY - 10;
+    ctx.restore();
+    if (payment.referenceStarCost != null && isModernRules(payment.referenceRules)) {
+      var starValue = (payment.referenceStarX ? 'X·' : '') + payment.referenceStarCost;
+      var starLabel = payment.referenceStarLabel || '余势';
+      var starLeft = x + (desktopPreview ? 42 : 39), starTop = costCenterY - 10;
+      var starSize = desktopPreview ? 16 : 14;
+      var starLabelSize = desktopPreview ? 12 : 8.5;
       ctx.save();
-      ctx.font = '700 14px ' + getUiBodyFontFamily();
-      var starWidth = Math.max(44, 31 + ctx.measureText(starValue).width);
+      ctx.font = '700 ' + starSize + 'px ' + getUiBodyFontFamily();
+      var starWidth = Math.max(44, (desktopPreview ? 39 : 31) + ctx.measureText(starValue).width);
+      var stack = crowded && starLeft + starWidth > x + visible - 4;
+      var twoRows = stack && starWidth > visible - 8;
+      if (stack) {
+        starLeft = x + 5;
+        starTop = y + (verticalFee ? 30 : 37);
+        starWidth = Math.max(16, Math.min(starWidth, visible - 7));
+      }
       ctx.fillStyle = 'rgba(34,30,27,.94)';
-      ctx.strokeStyle = 'rgba(181,154,115,.72)';
+      ctx.strokeStyle = shortStars ? '#c9765f' : 'rgba(181,154,115,.72)';
       ctx.lineWidth = .8;
-      ctx.beginPath();ctx.roundRect(starLeft,starTop,starWidth,20,3);ctx.fill();ctx.stroke();
+      ctx.beginPath();ctx.roundRect(starLeft,starTop,starWidth,twoRows ? 24 : 20,3);ctx.fill();ctx.stroke();
       ctx.restore();
-      drawLabel(ctx, starLabel, starLeft + 5, costCenterY, {size:8.5,color:'#d4c2a0',align:'left',weight:'700',shadow:false,fontFamily:getUiBodyFontFamily()});
-      drawLabel(ctx, starValue, starLeft + starWidth - 5, costCenterY, {size:14,color:'#efd49a',align:'right',weight:'700',shadow:false,fontFamily:getUiBodyFontFamily()});
+      if (shortStars) {
+        ctx.save();
+        ctx.strokeStyle = '#ba5e46';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(starLeft + 3, starTop + (twoRows ? 22 : 18));
+        ctx.lineTo(starLeft + starWidth - 3, starTop + 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+      if (twoRows) {
+        ctx.save();
+        ctx.fillStyle = '#e5c995';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.font = '700 10px ' + getUiBodyFontFamily();
+        ctx.fillText(starLabel,starLeft+starWidth/2,starTop+6,starWidth-2);
+        ctx.fillStyle = shortStars ? '#ffab8e' : '#ffe2a5';
+        ctx.font = '700 13px ' + getUiBodyFontFamily();
+        ctx.fillText(starValue,starLeft+starWidth/2,starTop+18,starWidth-2);
+        ctx.restore();
+      } else {
+        drawLabel(ctx, starLabel, starLeft + 5, starTop + 10, {size:starLabelSize,color:'#d4c2a0',align:'left',weight:'700',shadow:false,fontFamily:getUiBodyFontFamily()});
+        drawLabel(ctx, starValue, starLeft + starWidth - 5, starTop + 10, {size:starSize,color:shortStars?'#ffab8e':'#efd49a',align:'right',weight:'700',shadow:false,fontFamily:getUiBodyFontFamily()});
+      }
     }
     if (unpaidCost) {
       ctx.save();
       ctx.strokeStyle = "#b36c58";
       ctx.lineWidth = 1.5;
       ctx.beginPath();
-      ctx.moveTo(costCenterX - 10, costCenterY + 9);
-      ctx.lineTo(costCenterX + 10, costCenterY - 9);
+      ctx.moveTo(costCenterX - 10 * feeScale, costCenterY + 9 * feeScale);
+      ctx.lineTo(costCenterX + 10 * feeScale, costCenterY - 9 * feeScale);
       ctx.stroke();
       ctx.restore();
     }
 
     if (cardSeal) {
-      // Preserve both existing cost positions. Dual-cost hand cards place the
-      // type seal below the secondary cost rather than moving a cost label.
       var sealY = artY + 1;
-      if (isCombatHand && card.referenceStarCost != null) sealY = Math.max(sealY, costCenterY + 12);
-      KGameCardSeals.seal(ctx, cardSeal, {x:x+width-artInsetX-29,y:sealY,width:26,height:36});
+      if (isCombatHand && payment.referenceStarCost != null) sealY = Math.max(sealY, costCenterY + 12);
+      var sealX = x + width - artInsetX - 29;
+      if (fanWidth && payment.referenceStarCost == null) sealX = x + Math.max(39, fanWidth - 30);
+      var sealScale = 1;
+      if (crowded && (!fanWidth || visible < 66 || payment.referenceStarCost != null)) {
+        sealX = x + visible - 30;
+        if (tight && payment.referenceStarCost == null) {
+          sealScale = .76;
+          sealX = costCenterX - 10;
+          sealY = y + 37;
+        } else if (tight) {
+          // Keep the full payment even when another card is lifted.
+          sealScale = cardSeal.kind === "attack" || cardSeal.kind === "skill" ? .6 : .44;
+          sealX = costCenterX - 13 * sealScale;
+          sealY = starTop + (twoRows ? 24 : 20);
+        } else if (stack || payment.referenceStarCost == null) {
+          sealScale = Math.min(1, (visible - 39) / 26);
+          sealX = x + visible - 3 - 26 * sealScale;
+          sealY = artY + 1;
+        }
+      }
+      if (sealScale === 1) KGameCardSeals.seal(ctx, cardSeal, {x:sealX,y:sealY,width:26,height:36});
+      else {
+        ctx.save();
+        ctx.translate(sealX, sealY);
+        ctx.scale(sealScale, sealScale);
+        KGameCardSeals.seal(ctx, cardSeal, {x:0,y:0,width:26,height:36});
+        ctx.restore();
+      }
+      if (fanWidth && sourceCard && payment.referenceStarCost == null) {
+        var aim = {AnyEnemy:"单敌",AllEnemies:"全敌",RandomEnemy:"随机"}[sourceCard.referenceTarget];
+        var cue = [aim, sourceCard.retain && "保留", sourceCard.exhaust && "消耗"].filter(Boolean).join(" ");
+        if (cue) {
+          ctx.save();
+          ctx.font = '700 12px "KGame Song",serif';
+          ctx.textBaseline = "bottom";
+          ctx.textAlign = "left";
+          ctx.lineJoin = "round";
+          ctx.strokeStyle = "#100c09";
+          ctx.lineWidth = 3;
+          ctx.strokeText(cue,artX+3,artY+artHeight-1,fanWidth-16);
+          ctx.fillStyle = "#ffe4b6";
+          ctx.fillText(cue,artX+3,artY+artHeight-1,fanWidth-16);
+          ctx.restore();
+        }
+      }
     } else if (isCombatHand) {
       ctx.save();
       ctx.fillStyle = typeBadge.fill;
@@ -1950,7 +2058,44 @@ G.render.ui = G.render.ui || {};
       });
     }
 
-    if (!isExpandedTextLayout) {
+    var readingInset = readingScale > 1 ? 3 : (desktopFace && !desktopPreview ? 4 : 6);
+    var groupTerms = readingScale > 1 || desktopPreview;
+    var lineWidth = fanWidth ? Math.min(bodyWidth-12, Math.max(48, fanWidth-14)) : bodyWidth-2*readingInset;
+    if (desktopFace) {
+      // Size the ink inside the existing paper. An unprinted footer is usable,
+      // but synergy tags, the hand's hit boxes and the portrait stay in place.
+      ctx.save();
+      titleFontSize = desktopPreview ? 20 : (isCombatHand ? 17.5 : 18.5);
+      ctx.font = "800 " + titleFontSize + "px " + titleFontFamily;
+      var titleWidth = ctx.measureText(titleText).width;
+      if (titleWidth > titleTextWidth) titleFontSize *= (titleTextWidth - 1) / titleWidth;
+      if (!desktopPreview) textStartY -= isCombatHand && footerText ? 4 : 3;
+      // The 10.5-unit tag sits 14 units below the body. Leave the ink a gap.
+      var textBottom = footerText ? bodyY + bodyHeight + (isCombatHand ? 6 : 0) : y + height - (fanWidth ? 10 : 12);
+      var room = textBottom - textStartY;
+      var target = desktopPreview ? 18.5 : (isCombatHand ? 13.5 : (readingScale > 1 ? 18 : 14.5));
+      ctx.textBaseline = "top";
+      for (var size = target; size >= 10; size -= .5) {
+        ctx.font = "700 " + size + "px " + readableFontFamily;
+        var rows = G.render.journeyTypesetting.lines(ctx, ruleText, lineWidth, groupTerms);
+        var lastHeight = Math.max(size, ctx.measureText(rows[rows.length - 1] || "国").actualBoundingBoxDescent);
+        var leading = Math.min(size * 1.25, (room - lastHeight) / Math.max(1, rows.length - 1));
+        var minLeading = size * (size === 10 && isCombatHand ? (fanWidth ? 1 : 1.06) : 1.12);
+        if (size > 10 && (lastHeight > room || (rows.length > 1 && leading < minLeading) ||
+            rows.some(function (row) { return ctx.measureText(row).width > lineWidth; }))) continue;
+        ruleTextSize = size;
+        textLineHeight = Math.max(minLeading, leading);
+        maxLines = Math.max(1, Math.min(rows.length, 1 + Math.floor((room - lastHeight + .01) / textLineHeight)));
+        // At the minimum size a packed hand may need the existing fade. Measure
+        // its last visible line, which can have deeper ink than the final line.
+        while (maxLines > 1 && maxLines < rows.length &&
+            (maxLines - 1) * textLineHeight + ctx.measureText(rows[maxLines - 1]).actualBoundingBoxDescent > room) {
+          maxLines--;
+        }
+        break;
+      }
+      ctx.restore();
+    } else if (!isExpandedTextLayout) {
       // Fit combat text within its existing windows, without changing card or
       // reward geometry. A four-character title used to fade under its chip.
       ctx.save();
@@ -1960,7 +2105,7 @@ G.render.ui = G.render.ui || {};
       var availableTextHeight = bodyY + bodyHeight - 3 - textStartY;
       for (var fitSize = ruleTextSize; fitSize >= 10; fitSize -= 0.25) {
         ctx.font = "700 " + fitSize + "px " + readableFontFamily;
-        var fullLines = useCardTypesetting && G.render.journeyTypesetting ? G.render.journeyTypesetting.lines(ctx,ruleText,bodyWidth-12).length : buildWrappedLineLayout(ctx, ruleText, bodyWidth - 12, 0).lines.length;
+        var fullLines = useCardTypesetting && G.render.journeyTypesetting ? G.render.journeyTypesetting.lines(ctx,ruleText,lineWidth).length : buildWrappedLineLayout(ctx, ruleText, lineWidth, 0).lines.length;
         var fitLeading = Math.max(11, fitSize + 2);
         if (fullLines * fitLeading <= availableTextHeight + fitLeading / 2) {
           ruleTextSize = fitSize; textLineHeight = fitLeading; maxLines = fullLines; break;
@@ -1969,7 +2114,7 @@ G.render.ui = G.render.ui || {};
       if (isCombatHand) {
         // Dense rules may still need long-press reading, but never spill past paper.
         ctx.font = "700 " + ruleTextSize + "px " + readableFontFamily;
-        var handLines = G.render.journeyTypesetting ? G.render.journeyTypesetting.lines(ctx, ruleText, bodyWidth - 12).length : buildWrappedLineLayout(ctx, ruleText, bodyWidth - 12, 0).lines.length;
+        var handLines = G.render.journeyTypesetting ? G.render.journeyTypesetting.lines(ctx, ruleText, lineWidth).length : buildWrappedLineLayout(ctx, ruleText, lineWidth, 0).lines.length;
         if (handLines * textLineHeight > availableTextHeight + textLineHeight / 2) {
           ruleTextSize = 10;
           textLineHeight = 11;
@@ -1980,28 +2125,32 @@ G.render.ui = G.render.ui || {};
     }
  
 
-    if (isExpandedTextLayout && readingScale <= 1) {
+    if (!desktopFace && isExpandedTextLayout && readingScale <= 1) {
       // Reward and detail faces: set the rules in the room the card really has, half a point smaller at most,
       // so a face fades only when its text cannot fit. Long-press reading stays as it was.
       ctx.save();
       var faceRoom = bodyY + bodyHeight - 3 - textStartY, faceSize = ruleTextSize, faceLeading = textLineHeight, faceFitted = false;
       for (var roomSize = faceSize; roomSize >= faceSize - 0.5; roomSize -= 0.25) {
         ctx.font = "700 " + roomSize + "px " + readableFontFamily;
-        var roomLines = useCardTypesetting && G.render.journeyTypesetting ? G.render.journeyTypesetting.lines(ctx, ruleText, bodyWidth - 12).length : buildWrappedLineLayout(ctx, ruleText, bodyWidth - 12, 0).lines.length;
+        var roomLines = useCardTypesetting && G.render.journeyTypesetting ? G.render.journeyTypesetting.lines(ctx, ruleText, lineWidth).length : buildWrappedLineLayout(ctx, ruleText, lineWidth, 0).lines.length;
         var roomLeading = faceLeading * roomSize / faceSize;
         if (roomLines * roomLeading <= faceRoom + roomLeading / 2) { ruleTextSize = roomSize; textLineHeight = roomLeading; maxLines = roomLines; faceFitted = true; break; }
       }
       if (!faceFitted) maxLines = Math.max(maxLines, Math.floor((faceRoom + faceLeading / 2) / faceLeading));
       ctx.restore();
     }
-    if (isExpandedTextLayout && readingScale > 1) {
+    if (!desktopFace && isExpandedTextLayout && readingScale > 1) {
       ctx.save();
       var readRoom = bodyY + bodyHeight - 3 - textStartY;
       for (var readSize = ruleTextSize; readSize >= 12; readSize -= 0.25) {
         ctx.font = "700 " + readSize + "px " + readableFontFamily;
-        var readLines = useCardTypesetting && G.render.journeyTypesetting ? G.render.journeyTypesetting.lines(ctx, ruleText, bodyWidth - 12).length : buildWrappedLineLayout(ctx, ruleText, bodyWidth - 12, 0).lines.length;
-        var readLeading = readSize * 14 / 12;
-        if (readLines * readLeading <= readRoom + 2 || readSize - 0.25 < 12) { ruleTextSize = readSize; textLineHeight = readLeading; maxLines = readLines; break; }
+        var readLines = useCardTypesetting && G.render.journeyTypesetting ? G.render.journeyTypesetting.lines(ctx, ruleText, lineWidth, true).length : buildWrappedLineLayout(ctx, ruleText, lineWidth, 0).lines.length;
+        var readLeading = Math.max(readSize * 1.13, Math.min(readSize * 1.26, (readRoom + 2) / Math.max(1, readLines)));
+        if (readLines * readLeading <= readRoom + 2.01 || readSize - 0.25 < 12) {
+          ruleTextSize = readSize; textLineHeight = readLeading;
+          maxLines = Math.min(readLines, Math.max(1, Math.floor((readRoom + 2.01) / readLeading)));
+          break;
+        }
       }
       ctx.restore();
     }
@@ -2016,9 +2165,11 @@ G.render.ui = G.render.ui || {};
     });
     ctx.save();
     if (isCombatHand) {
-      ctx.beginPath();ctx.rect(bodyX, textStartY - 1, bodyWidth, Math.max(0, (cardSeal && footerText ? bodyY + bodyHeight : y + height - 8) - textStartY));ctx.clip();
+      var handBottom = desktopFace ? textBottom + 1 : (cardSeal && footerText ? bodyY + bodyHeight : y + height - 8);
+      ctx.beginPath();ctx.rect(bodyX, textStartY - 1, bodyWidth, Math.max(0, handBottom - textStartY));ctx.clip();
     }
-    drawWrappedLabel(ctx, ruleText, bodyX + 6, textStartY, bodyWidth - 12, textLineHeight, {
+    drawWrappedLabel(ctx, ruleText, bodyX + readingInset, textStartY, lineWidth, textLineHeight, {
+      cardReading: groupTerms,
       size: ruleTextSize,
       keywordColor: mechanicPalette.paper,
       keywordSpans: (isModernRules(card.referenceRules) || sourceCard && isModernRules(sourceCard.referenceRules)) && window.KGameReadingClarity ? KGameReadingClarity.ranges : null,
@@ -2033,7 +2184,7 @@ G.render.ui = G.render.ui || {};
     });
     ctx.restore();
 
-    if (footerText || cardSeal) {
+    if (!fanWidth && (footerText || cardSeal)) {
       var footerY = bodyY + bodyHeight + 6;
       if (cardSeal) {
         KGameCardSeals.tags(ctx, cardSeal, {x:bodyX,y:footerY,width:bodyWidth,height:footerHeight});

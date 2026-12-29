@@ -2,6 +2,10 @@ namespace Sts2Emulator.Core;
 
 public sealed class CombatState
 {
+    // Only the detached state in EnemyIntentForecast captures announced effects.
+    // Live combats and their clones always resolve damage normally.
+    internal IntentCapture? Forecast;
+
     public WuxiaPlayFrame? WuxiaPlay;
     public Dictionary<int,int> PursuitCards = [];
     public int PursuitLastCard;
@@ -18,6 +22,8 @@ public sealed class CombatState
     public int PotionReserve = -1;
     public List<int> InfernoReserve = [];
     public Dictionary<int, int> GoopyGrowth = [];
+    // Only populated between a resolved play and the next run-level sync.
+    internal Dictionary<int, int>? GeneticAlgorithmGrowth;
 
     // Player
     public int PlayerHp;
@@ -75,6 +81,12 @@ public sealed class CombatState
 
     // Cards
     public List<CardInstance> Hand = [];
+    // Iteration can recursively draw before the triggering card has landed.
+    // Synchronous only: never persisted or exposed as an extra card in Hand.
+    internal int ReservedHandSlots;
+    internal bool HandFull => Hand.Count + ReservedHandSlots >= Effects.CardEffects.MaxCardsInHand;
+    // Use this guard on paths that historically allowed overflow, to keep old replays exact.
+    internal bool AtHardHandLimit => WuxiaRules.Revision16 && HandFull;
     public List<CardInstance> DrawPile = [];
     public List<CardInstance> DiscardPile = [];
     public List<CardInstance> ExhaustPile = [];
@@ -195,6 +207,7 @@ public sealed class CombatState
         Hand.Concat(DrawPile).Concat(DiscardPile).Concat(ExhaustPile);
 
     public int MaxPotionSlots = 3;
+    public int UsablePotionSlotCount => Math.Min(MaxPotionSlots, PotionSlots.Length);
 
     // Relics
     public List<RelicInstance> Relics = [];
@@ -460,6 +473,10 @@ public sealed class CombatState
     /// reason `StolenBackGold` is, because a combat cannot reach the run's deck.
     /// </summary>
     public List<CardInstance> StolenBackCards = [];
+
+    // r14 settles actual escapes once, after all growth indexed by DeckOrigin.
+    // An escaped actor may already have left the roster by then.
+    internal List<CardInstance>? EscapedWithCards;
 
     /// <summary>
     /// What the enemy loop ACTUALLY called during the turn just past, five ints per

@@ -5,10 +5,11 @@
   G.createMusicPlayer = function (options) {
     var decks = [], active = null, desired = null, transitioning = false;
     var stopped = true, serial = 0, finishTimer = 0, lastSave = 0;
-    var unavailable = new Set();
+    var unavailable = new Set(), firstTitle = !!options.titleStart, blocked = false;
     var positions = {}, storageKey = 'kgame-music-v1:' + location.pathname;
     try { positions = JSON.parse(localStorage.getItem(storageKey) || '{}') || {}; } catch (_) {}
     function trackFor(asset, loop) {
+      if (firstTitle && !loop && desired?.key === 'title' && asset.track === 'journey') return asset.track;
       if (unavailable.has(asset.track) && asset.fallbackTrack) return asset.fallbackTrack;
       if (!asset.alternateTrack || unavailable.has(asset.alternateTrack)) return asset.track;
       var alternatePlaying = positions[asset.track + ':playlist'] === asset.alternateTrack;
@@ -44,6 +45,11 @@
         gain.gain.value = 0;
         source.connect(gain); gain.connect(options.parent());
         var deck = { media: media, gain: gain, track: null, key: null, asset: null };
+        media.addEventListener('timeupdate', function (event) {
+          var playing = event.currentTarget;
+          if (!stopped && active?.media === playing && !playing.paused)
+            options.phrase?.(active.track, playing.currentTime);
+        });
         decks.push(deck);
         media.addEventListener('error', function () { options.debug('audio:asset_music_error'); });
       }
@@ -57,6 +63,7 @@
       deck.media.pause(); deck.gain.gain.value = 0; deck.track = null;
       if (deck.blobUrl) URL.revokeObjectURL(deck.blobUrl);
       deck.blobUrl = null;
+      deck.bytes = null;
       var controller = local ? new AbortController() : null;
       deck.loadingTrack = track;
       deck.loading = new Promise(function (resolve, reject) {
@@ -75,7 +82,16 @@
           deck.media.src = source; deck.media.load();
         }
         deck.cancelLoad = fail;
+        // The second deck often loops the same track. Reuse the immutable OGG
+        // but give each player its own URL, seek position and lifetime.
+        var other = decks.find(function (d) { return d !== deck && d.track === track && d.bytes; });
+        function openBytes(bytes) {
+          deck.bytes = bytes;
+          deck.blobUrl = URL.createObjectURL(bytes);
+          open(deck.blobUrl);
+        }
         if (embedded) open(embedded);
+        else if (other) openBytes(other.bytes);
         else {
           // Local hosts can serve the whole OGG without supporting media range requests.
           fetch(local, { signal: controller.signal }).then(function (response) {
@@ -83,8 +99,7 @@
             return response.blob();
           }).then(function (bytes) {
             if (controller.signal.aborted) return;
-            deck.blobUrl = URL.createObjectURL(bytes);
-            open(deck.blobUrl);
+            openBytes(bytes);
           }).catch(function (error) { if (!controller.signal.aborted) fail(error); });
         }
       });
@@ -111,7 +126,7 @@
         if (active.media.ended) active.media.currentTime = edges(active).start;
         if (active.media.paused) {
           active.gain.gain.value = 0;
-          try { await active.media.play(); } catch (_) { options.debug('audio:asset_music_blocked'); return; }
+          try { await active.media.play(); blocked = false; } catch (_) { blocked = true; options.debug('audio:asset_music_blocked'); return; }
         }
         if (stopped || resumeToken !== serial) {
           if (resumed.requestToken === resumeToken) resumed.media.pause();
@@ -133,6 +148,8 @@
         var sameEntry = !asset.entry || positions[track + ':entry'] === asset.entry;
         var boundary = edges(incoming,track);
         var position = loop || !sameEntry ? boundary.start : Number(positions[track]) || boundary.start;
+        var opening = firstTitle && request.key === 'title' && track === 'journey';
+        if (opening) position = options.titleStart;
         incoming.media.currentTime = Math.max(boundary.start, Math.min(position, boundary.end - 3.1));
         incoming.media.playbackRate = 1; incoming.media.volume = options.audible() ? 1 : 0;
         incoming.gain.gain.cancelScheduledValues(options.context().currentTime);
@@ -151,8 +168,10 @@
           if (loop && outgoing.track !== track) positions[outgoing.track] = 0;
         }
         bookmark(incoming);
+        firstTitle = false; blocked = false;
         active = incoming; options.changed(incoming.media);
-        var fade = loop ? 3 : .7;
+        options.phrase?.(track,incoming.media.currentTime);
+        var fade = loop ? 3 : opening ? .32 : .7;
         ramp(incoming, asset.volume, fade);
         if (outgoing) ramp(outgoing, 0, fade);
         options.debug(loop ? 'music:loop_crossfade' : 'music:transition', { track: track, key: request.key, seconds: fade });
@@ -172,10 +191,12 @@
           transitioning = false;
           incoming.media.pause();
           options.debug('audio:asset_music_blocked', { message: error.message, track: track });
-          if (!loaded && options.source?.(track)) {
+          if (!loaded && options.source?.(track) && !unavailable.has(track)) {
             unavailable.add(track);
-            reconcile(loop && matches(outgoing, desired));
+            if (trackFor(desired.asset,loop) !== track) reconcile(loop && matches(outgoing, desired));
+            else blocked = true;
           } else if (!stillWanted()) reconcile(false);
+          else blocked = true;
         }
       }
     }
@@ -200,6 +221,8 @@
     window.addEventListener('pagehide', function () { bookmark(active); suspend(); });
     return {
       select: function (key, asset) { desired = { key: key, asset: asset }; stopped = false; reconcile(false); },
+      playingSelection: function () { return !!(active && desired && matches(active, desired) && !active.media.paused); },
+      retry: function () { if (blocked && !stopped && !transitioning) { blocked = false; reconcile(false); } },
       suspend: suspend,
       setAudible: function (audible) { decks.forEach(function (deck) { deck.media.volume = audible ? 1 : 0; }); },
       debug: function () { return {

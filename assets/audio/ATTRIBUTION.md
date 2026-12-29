@@ -8,7 +8,7 @@
 
 ## 战斗与界面音效
 
-Additional Sound FX by Will Leamon — Fleshy Fight Sounds，[来源](https://opengameart.org/content/fleshy-fight-sounds)，OGA-BY 3.0。处理：格式转换、静音边缘裁剪与电平调整。[许可全文](sfx/selected-v1/licenses/OGA-BY-3.0.txt)。
+Additional Sound FX by Will Leamon — Fleshy Fight Sounds，[来源](https://opengameart.org/content/fleshy-fight-sounds)，OGA-BY 3.0。处理：格式转换、静音边缘裁剪与电平调整，刀击另做调速、滤波、叠层和软限幅。[许可全文](sfx/selected-v1/licenses/OGA-BY-3.0.txt)。
 
 Sword Swing sound by DavidW via OpenGameArt.org，[来源](https://opengameart.org/content/sword-swing)，OGA-BY 4.0。处理：裁剪、滤波、电平、限幅与淡入淡出。[许可全文](licenses/OGA-BY-4.0.txt)。
 
@@ -35,10 +35,32 @@ C 版共用枪声采用 LeMudCrab 的 CC0 实录摘段、ElevenLabs Sound Effect
 各素材目录保留来源、加工说明与许可文本。
 
 
+## 行程拟音（2026-12-17）
+
+纸页、行步、木印、铜扣、药瓶、钱袋及部分街风采用 ElevenLabs Sound Effects 制作。檐雨、炭火与街风的部分音层在本地合成。[来源和加工](sfx/journey-foley-v1/SOURCE.md) · [成品清单](sfx/journey-foley-v1/manifest.json)
+
+部分旧物按材质落下、摊开招谱、提牌、收牌及翻页与行步的变化声采用 ElevenLabs Sound Effects 制作。[来源和加工](sfx/contact-foley-v1/SOURCE.md) · [成品清单](sfx/contact-foley-v1/manifest.json)
+
+战斗拳脚、刀击、格挡和部分风、水、炭火、市声采用 ElevenLabs Sound Effects 与既有素材合成。[战斗声音来源](sfx/strike-v1/SOURCE.md) · [地点环境声来源](sfx/places-v1/SOURCE.md)
+
+起势、取箭、毒粉、换气、蓄势、招路、回末失血和结束回合的木响使用 ElevenLabs Sound Effects 拟音。[来源和加工](sfx/technique-v1/SOURCE.md) · [成品清单](sfx/technique-v1/manifest.json)
+
 ## 已采用的按钮声（2026-11-19）
 
-[UI Audio — Kenney Vleugels](https://kenney.nl/assets/ui-audio)，CC0 1.0。普通点按使用click1.ogg，确认选择使用click2.ogg；原文件保持，返回／翻页等复用点按，无变调或变速。[逐项来源与映射](sfx/kenney-ui-two-v1/manifest.json) · [原包许可](sfx/kenney-ui-two-v1/License.txt)。
+[UI Audio — Kenney Vleugels](https://kenney.nl/assets/ui-audio)，CC0 1.0。普通点按使用 click1.ogg，普通确认使用 click2.ogg。原件原速播放，正式行程的翻页和书册开合另用上列纸声。[逐项来源与映射](sfx/kenney-ui-two-v1/manifest.json) · [原包许可](sfx/kenney-ui-two-v1/License.txt)。
 
-## 职业选择音效（2026-11-19）
+## 早期职业选择音效（2026-11-19）
 
 外家横练：[shield guard — nekoninja](https://freesound.org/people/nekoninja/sounds/370203/)，CC0 1.0；采用平台公开完整HQ MP3。下三滥：[Dagger woosh — Mixkit](https://mixkit.co/free-sound-effects/woosh/)（1487），[Mixkit Sound Effects Free License](https://mixkit.co/license/#sfxFree)；原版完整WAV。原字节保留，只调播放音量，随游戏组合使用。[来源与SHA](sfx/class-selection-stock-v1/manifest.json) · [CC0全文](sfx/class-selection-stock-v1/licenses/CC0-1.0.txt) · [Mixkit许可全文](sfx/class-selection-stock-v1/licenses/Mixkit-SFX-Free.html)。
+
+## 选派与地点环境声（2026-12-18）
+
+四门选派和十六处环境使用本次新生成的 ElevenLabs Sound Effects v2 素材，经分层剪辑、空间处理与响度校准。成品清单与来源映射见 [schools-road-v2/manifest.json](sfx/schools-road-v2/manifest.json) 和 [schools-road-v2/SOURCE.md](sfx/schools-road-v2/SOURCE.md)。原件没有作为独立音频库分发。
+
+## 袖镖、交锋与牌桌
+
+四门选派、针镖出手、命中、破防、击倒及部分交互声使用 ElevenLabs Sound Effects v2 新拟音与项目原件混制。[来源与处理](sfx/impact-v3/SOURCE.md) · [成品清单](sfx/impact-v3/manifest.json)
+
+## 纸册、行路、交手与收获（2026-12-21）
+
+本轮用 ElevenLabs Sound Effects v2 原声制作 60 条音效，并更新 16 处地点的环境声。[来源和制作](sfx/palette-v1/SOURCE.md) · [单声清单](sfx/palette-v1/manifest.json) · [环境声清单](sfx/schools-road-v2/manifest.json)

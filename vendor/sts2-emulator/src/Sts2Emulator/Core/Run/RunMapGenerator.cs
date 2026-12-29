@@ -99,6 +99,7 @@ public static class RunMapGenerator
         // wrong the moment anything did.
         state.Acts.Clear();
         state.CurrentActIndex = 0;
+        state.NormalCountAtActStart = state.NormalEncountersVisited;
         for (int index = 0; index < acts.Length; index++)
         {
             // The game's loop is `Acts.Skip(1)`, so act 1 is dealt no shared ancients.
@@ -446,6 +447,7 @@ public static class RunMapGenerator
         }
 
         state.CurrentActIndex++;
+        state.NormalCountAtActStart = state.NormalEncountersVisited;
         state.EventSequenceIndex = 0;
         state.AwaitingActStartNode = true;
         state.UnknownMapPointsVisited = 0;
@@ -1338,34 +1340,44 @@ public static class RunMapGenerator
             .Select(node => (node.Col, node.Row));
     }
 
-    public static void RefreshMapOptions(RunState state)
+    internal static int NextNormalEncounter(RunState state)
     {
-        Array.Clear(state.MapNodeTypes);
-        Array.Clear(state.MapChoices);
-        Array.Clear(state.MapOptionCoords);
+        int used = state.NormalEncountersVisited;
+        if (WuxiaRules.Revision13) used -= state.NormalCountAtActStart;
+        return state.NormalEncounterSequence[used % state.NormalEncounterSequence.Length];
+    }
+
+    // The read-only atlas can show the next travel choices while another
+    // screen still owns the action mask. It must not populate or consume it.
+    public static (int Col, int Row)[] AvailableDestinations(RunState state)
+    {
         if (!state.MapNodes.TryGetValue(state.CurrentMapCoord, out var current))
-        {
-            return;
-        }
+            return [];
 
         // A new act shows its map before the run has stepped onto it, so the only thing
         // to travel to is the starting point -- the act's ancient.
-        var options = state.AwaitingActStartNode
+        return state.AwaitingActStartNode
             ? [(RunConstants.MapStartCol, 0)]
             : TravelableCoords(state, current)
                 .OrderBy(coord => coord.Row)
                 .ThenBy(coord => coord.Col)
                 .Take(RunConstants.MapChoices)
                 .ToArray();
+    }
+
+    public static void RefreshMapOptions(RunState state)
+    {
+        Array.Clear(state.MapNodeTypes);
+        Array.Clear(state.MapChoices);
+        Array.Clear(state.MapOptionCoords);
+        var options = AvailableDestinations(state);
         for (int i = 0; i < options.Length; i++)
         {
             var node = state.MapNodes[options[i]];
             state.MapNodeTypes[i] = node.NodeType;
             state.MapChoices[i] = node.NodeType switch
             {
-                RunConstants.NodeNormal => state.NormalEncounterSequence[
-                    state.NormalEncountersVisited % state.NormalEncounterSequence.Length
-                ],
+                RunConstants.NodeNormal => NextNormalEncounter(state),
                 RunConstants.NodeElite => state.EliteEncounterSequence[
                     state.EliteEncountersVisited % state.EliteEncounterSequence.Length
                 ],

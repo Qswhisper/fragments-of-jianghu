@@ -4,7 +4,7 @@
    the r8-era presentation, which every journey from r8 on shares (`modern`). */
 (() => {
   'use strict';
-  const PREFIX='kgame-wuxia-0.107.1-r',CURRENT=10;
+  const PREFIX='kgame-wuxia-0.107.1-r',CURRENT=16;
   const id=n=>PREFIX+n;
   // 0 for anything that is not a wuxia rules id: the legacy 'sts2-0.107.1-a0-r1', a missing id, junk.
   const revision=v=>{if(typeof v!=='string'||!v.startsWith(PREFIX))return 0;const n=v.slice(PREFIX.length);return /^[1-9]\d*$/.test(n)?Number(n):0;};

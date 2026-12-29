@@ -1,0 +1,132 @@
+{
+  "source": "art/audio-elevenlabs/journey-20261217-1726/manifest.json",
+  "recipe": "art/audio-elevenlabs/journey-20261217-1726/mix.py",
+  "excluded": [
+    "brazier",
+    "shelter"
+  ],
+  "assets": [
+    {
+      "file": "unfold.wav",
+      "sources": [
+        "spread",
+        "folio-open"
+      ],
+      "seconds": 0.509,
+      "peakDb": -2.5,
+      "rmsDb": -21.2,
+      "sha256": "e8e7b2c3d3304bf7585d806ffb6fbb4aa8ff717994f72a5433002c3808ed9aff"
+    },
+    {
+      "file": "fold.wav",
+      "sources": [
+        "leaf",
+        "folio-close"
+      ],
+      "seconds": 0.455,
+      "peakDb": -2.1,
+      "rmsDb": -18.4,
+      "sha256": "882cd842bd0c2f0c92d496cd31c2aa2bdd1a5954af8a7caf93f617149d4dfb37"
+    },
+    {
+      "file": "page.wav",
+      "sources": [
+        "leaf"
+      ],
+      "seconds": 0.455,
+      "peakDb": -4.7,
+      "rmsDb": -19.7,
+      "sha256": "282ecf31ac5a0821969aad8a9bd1284bb61cf36b18b8c63c43aed1c7286439d9"
+    },
+    {
+      "file": "fan.wav",
+      "sources": [
+        "spread",
+        "leaf"
+      ],
+      "seconds": 0.545,
+      "peakDb": -2.1,
+      "rmsDb": -18.4,
+      "sha256": "442450c1b585b17a33e017a6fbec547fd4a48b1c51433502ba0f1e957984a3eb"
+    },
+    {
+      "file": "travel.wav",
+      "sources": [
+        "steps"
+      ],
+      "seconds": 1.15,
+      "peakDb": -2.1,
+      "rmsDb": -20.0,
+      "sha256": "e6deec3f3d32de90e7b5945f7d3f9d71d6d1c71ec9f40cd1d6f7773e0df64112"
+    },
+    {
+      "file": "stamp.wav",
+      "sources": [
+        "seal",
+        "folio-open"
+      ],
+      "seconds": 0.319,
+      "peakDb": -3.4,
+      "rmsDb": -19.5,
+      "sha256": "ffdc6b5d8ff1457799a8d5b5c2b6b04e31158f95f3f0b2fb95e87485c038620b"
+    },
+    {
+      "file": "clasp.wav",
+      "sources": [
+        "case",
+        "folio-open"
+      ],
+      "seconds": 0.692,
+      "peakDb": -2.0,
+      "rmsDb": -20.8,
+      "sha256": "01a673065219e3a7564c905996291ceefdfb07f209c77e1857e15f27f8235d72"
+    },
+    {
+      "file": "vial.wav",
+      "sources": [
+        "flask"
+      ],
+      "seconds": 0.377,
+      "peakDb": -2.3,
+      "rmsDb": -19.3,
+      "sha256": "fccc308328a3c7b588e6938e716aef29be9b88db5d92624802840cd5d9c23c67"
+    },
+    {
+      "file": "coins.wav",
+      "sources": [
+        "purse",
+        "folio-close"
+      ],
+      "seconds": 0.71,
+      "peakDb": -2.1,
+      "rmsDb": -17.0,
+      "sha256": "2d4600380be548e6d72007fd2a9a09f4ad711eebf9cff7eb81bb45a2851e1e6e"
+    },
+    {
+      "file": "street.ogg",
+      "sources": [
+        "alley"
+      ],
+      "seconds": 21.0,
+      "peakDb": -7.1,
+      "rmsDb": -20.7,
+      "sha256": "21486f03dea26eb6b66532782d6877e7820b6f883cce9087d3a6c1d643813209"
+    },
+    {
+      "file": "eaves.ogg",
+      "sources": [],
+      "seconds": 21.0,
+      "peakDb": -7.4,
+      "rmsDb": -20.7,
+      "sha256": "e01ee6a959c99a3bd988a1f8c43312972a832116d34d27dd2c5795d526b1e979"
+    },
+    {
+      "file": "coals.ogg",
+      "sources": [],
+      "seconds": 21.0,
+      "peakDb": -7.4,
+      "rmsDb": -20.6,
+      "sha256": "d09d8ac9c4d4fa1975728d522aceea3272308d635f7f909dacafa3da9f188c09"
+    }
+  ]
+}

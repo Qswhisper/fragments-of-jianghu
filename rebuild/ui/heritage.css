@@ -38,7 +38,7 @@ dialog#reader { color:#d8c9b1; background:linear-gradient(120deg,#151616f5,#0e10
 #game-shell[data-phase='Map'] #surface { padding-left:30%; background:linear-gradient(90deg,#080d1080,#080d10bb),var(--place-art) center/cover; }
 #game-shell[data-phase='Map'] #run-ledger { flex-direction:column; gap:10px; bottom:8%; color:#27251f; text-shadow:none; background:none; }
 #game-shell[data-phase='Map'] #run-ledger span:first-child { color:#413c30; }
-#game-shell[data-phase='Rest'] #surface { padding-left:60%; background-image:linear-gradient(90deg,#080d1000 40%,#080d10ba 70%),url('/assets/journey/material-light-20261002/rest-idle.png'),var(--place-art); background-position:center; background-size:cover; }
+#game-shell[data-phase='Rest'] #surface { padding-left:60%; background-image:linear-gradient(90deg,#080d1000 40%,#080d10ba 70%),var(--place-art); background-position:center; background-size:cover; }
 #game-shell[data-phase='Rest'] .choices { flex-direction:column; margin-top:45px; gap:25px; }
 #game-shell[data-phase='Rest'] .choices>button { background:transparent; border:0; border-bottom:1px solid #a58a6055; font:26px 'KGame Ink',serif; padding:15px 0; }
 #game-shell[data-phase='Ancient'] #surface,#game-shell[data-phase='Complete'] #surface { padding-left:57%; background:linear-gradient(90deg,#080d1000 25%,#080d10bd 70%),var(--place-art) center/cover; }
@@ -48,6 +48,8 @@ dialog#reader { color:#d8c9b1; background:linear-gradient(120deg,#151616f5,#0e10
 @media(pointer:coarse) { #potionbar { top:49%; } #potionbar button { min-height:44px; font-size:16px; } }
 #reference-scene-controls { position:absolute; inset:0; z-index:6; pointer-events:none; }
 #reference-scene-controls button { position:absolute; padding:0; margin:0; border:0; border-radius:0; background:none; box-shadow:none; color:transparent; font-size:0; pointer-events:auto; }
+/* Canvas paints its own hover. Outlines on transparent DOM hit regions are keyboard-only. */
+#reference-scene-controls button:hover:not(:focus-visible){outline:none}
 #reference-scene-controls button:focus-visible { outline:2px solid #c5a171; outline-offset:3px; }
 #reference-scene-controls button:disabled { pointer-events:none; }
 /* Phone layout: small text actions keep their drawn size but take a 44px tap; the extra area lies under every real button. */

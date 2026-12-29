@@ -36,9 +36,27 @@ window.KGameJourneyBar = hooks => {
   const kit = el('div', 'bar-group bar-kit'); kit.append(belt, slot);
   node.append(shade, purse, kit);
   shell.append(node);
-  let active = false;
+  let active = false, gainTimer, gainView;
+  const gain = el('span', 'bar-gain');
+  gain.setAttribute('role', 'status');
+  gold.n.append(gain);
+  function clearGain() {
+    clearTimeout(gainTimer);
+    gain.textContent = '';
+    gainView = null;
+  }
+  // Only a successful action can issue a gain. Rendering a save or
+  // reopening the menu never starts a new animation.
+  function received(view, amount) {
+    if (!active || !(amount > 0) || gainView === view) return;
+    clearGain();
+    gainView = view;
+    gain.textContent = '+' + amount;
+    gainTimer = setTimeout(clearGain, 1600);
+  }
   api.on = () => active;
   function render(view) {
+    if (gainView && gainView !== view) clearGain();
     active = true; node.hidden = false; shell.classList.add('journey-bar-on');
     const ratio = Math.max(0, Math.min(1, view.hp / Math.max(1, view.maxHp)));
     hp.value.textContent = view.hp + ' / ' + view.maxHp; hp.n.classList.toggle('low', ratio < .3); fill.style.width = ratio * 100 + '%';
@@ -49,9 +67,10 @@ window.KGameJourneyBar = hooks => {
     if (menu && menu.parentNode !== slot) { menu.classList.add('bar-menu'); slot.append(menu); }
   }
   function hide() {
+    clearGain();
     active = false; node.hidden = true; shell.classList.remove('journey-bar-on');
     if (hooks.belt && hooks.belt.node.parentNode === belt) { hooks.belt.hide(); shell.append(hooks.belt.node); }
     if (menu && menu.parentNode === slot) { menu.classList.remove('bar-menu'); home.append(menu); }
   }
-  return {node, render, hide};
+  return {node, render, hide, received};
 };

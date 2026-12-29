@@ -1,3 +1,4 @@
+import { HD_VIEWPORT, QHD_VIEWPORT, checkGameCanvas } from './desktop-viewport.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import { chromium } from 'playwright';
@@ -9,11 +10,11 @@ try { browser = await chromium.launch({channel:'chrome', headless: true, args: [
 catch(e) { if (!/not found|doesn't exist|ENOENT/i.test(e.message)) throw e; browser = await chromium.launch({channel:'msedge', headless: true, args: ['--mute-audio']}); }
 const errors=[],checks=[];
 try {
-  const p = await browser.newPage({viewport:{width:1280,height:780}});
+  const p = await browser.newPage({viewport:HD_VIEWPORT});
   p.on('pageerror',e=>errors.push(e.message));
   p.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
   p.on('requestfailed',r=>{if(r.failure()?.errorText!=='net::ERR_ABORTED')errors.push(r.url());});
-  await p.goto(new URL('../art/gunfight/index.html',import.meta.url).href);
+  await p.goto(new URL('../art/gunfight/index.html',import.meta.url).href);await checkGameCanvas(p);
   await p.waitForFunction(()=>G.main?.getState().scene==='combat');
   await p.waitForFunction(()=>['front','reload','bayonet'].every(s=>G.render.assets.getImageEntry('assets/woodcut/enemy-rifle-'+s+'-v3.png').loaded));
   await p.evaluate(()=>localStorage.setItem('kgame.run.v1','production-save-sentinel'));
@@ -21,7 +22,7 @@ try {
   const settle=()=>p.evaluate(()=>advanceTime(700));
   const click=async(x,y)=>{const b=await p.locator('canvas').boundingBox();await p.mouse.click(b.x+x*b.width/1280,b.y+y*b.height/720,{delay:30});};
   const end=async()=>{await click(1070,600);await settle();};
-  const shot=async name=>{await settle();await p.mouse.move(1270,775);await p.screenshot({path:new URL(name+'.png',output).pathname.replace(/^\//,'')});};
+  const shot=async name=>{await settle();await p.mouse.move(10,10);await p.screenshot({path:new URL(name+'.png',output).pathname.replace(/^\//,'')});};
   const play=async name=>{
     const point=await p.evaluate(name=>{const s=G.main.getState(),c=s.combat.hand.find(c=>c.name===name),b=G.scenes.combat.getHandLayoutBoxes(s).find(b=>b.cardId===c.id);return {x:b.centerX,y:b.centerY};},name);
     await click(point.x,point.y);await settle();await click(name==='招架'?330:1000,330);await settle();
@@ -85,9 +86,9 @@ try {
     await p.waitForFunction(style=>G.render.assets.getImageEntry('assets/woodcut/player-'+style+'-rear-v3.png').loaded,style);
     assert.equal((await state()).player.chosenStyle,style);await shot('07-'+style);
   }
-  await p.setViewportSize({width:960,height:540}); await shot('08-small');
-  const box=await p.locator('canvas').boundingBox();assert.ok(box.y+box.height<=540);
-  checks.push('All remaining styles, two enemies and 960x540 preview fit');
+  await p.setViewportSize(QHD_VIEWPORT);await checkGameCanvas(p); await shot('08-qhd');
+  const box=await p.locator('canvas').boundingBox();assert.ok(box.y+box.height<=QHD_VIEWPORT.height);
+  checks.push('All remaining styles, two enemies and 2560x1440 preview fit');
   assert.deepEqual(errors,[]);
   const report={passed:true,checks,errors};console.log(JSON.stringify(report,null,2));
   await fs.writeFile(new URL('summary.json',output),JSON.stringify(report,null,2));

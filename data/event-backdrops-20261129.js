@@ -6,7 +6,15 @@ window.KGAME_EVENT_BACKDROPS = {
   root: 'assets/journey/scene-backdrops-20261129/',
   arrival: 'arrival-gate.jpg',
   // Outdoor rain scenes keep the existing animated rain streaks.
-  rain: ['canal-night', 'night-street', 'arrival-gate'],
+  rain: ['canal-night', 'night-street', 'arrival-gate', 'ice-crossing'],
+  // These choices depend on visible actors or terrain. Keep the shared place as a fallback.
+  scenes: {
+    ROUND_TEA_PARTY: {path:'assets/journey/encounters-20261216/tea.webp', place:'江北破庙'},
+    WATERLOGGED_SCRIPTORIUM: {path:'assets/journey/encounters-20261216/study.webp', place:'北城书楼'},
+    SLIPPERY_BRIDGE: {path:'assets/journey/encounters-20261215/ice-crossing.jpg', place:'山道深涧'},
+    COLORFUL_PHILOSOPHERS: {path:'assets/journey/encounters-20261215/guildhall.jpg', place:'津门会馆'},
+    PUNCH_OFF: {path:'assets/journey/encounters-20261215/ring.jpg', place:'北城晓市'}
+  },
   places: {
     'cellar': '地窖暗室', 'canal-night': '水巷渡口', 'river-reeds': '江滩芦苇', 'ruined-temple': '破庙荒祠', 'old-mansion': '荒宅大院',
     'night-street': '街巷鬼市', 'old-forest': '山林荒野', 'mountain-road': '山道驿路', 'burial-mounds': '乱葬荒冢', 'kiln-yard': '废窑校场'

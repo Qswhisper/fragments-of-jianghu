@@ -1,9 +1,41 @@
+using System.Text.Json.Serialization;
+
 namespace Sts2Emulator.Core.Run;
 
-public sealed record JourneyFact(string Chain, int Choice, bool Helped, int Act, int Floor);
-public sealed record JourneyEcho(string Key, int Event, int Choice, int Act, int Floor, bool Support, int Potion = 0);
+public sealed record JourneyReceipt(string Kind, int Offered, int Taken=0, int Item=0,
+    bool Upgraded=false, string Enchantment="", int Amount=0, bool Closed=false)
+{
+    public JourneyReceipt WithCard(CardInstance card, int count) => this with
+    {
+        Taken=count, Item=card.DefId, Upgraded=card.Upgraded, Closed=true,
+        Enchantment=card.Enchantment.ToString(), Amount=card.EnchantAmount
+    };
+}
+
+public sealed record JourneyFact(string Chain, int Choice, bool Helped, int Act, int Floor)
+{
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? Station { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? BossStation { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public JourneyReceipt? Receipt { get; init; }
+}
+public sealed record JourneyEcho(string Key, int Event, int Choice, int Act, int Floor, bool Support, int Potion = 0)
+{
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? Station { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? BossStation { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public JourneyReceipt? Receipt { get; init; }
+}
 public sealed record PursuitBattle(int Generation, int Act, int Floor, int Encounter, string Preparation,
-    string Memory, int LastCard, int Turns, int Hp, bool Won, bool Disrupted);
+    string Memory, int LastCard, int Turns, int Hp, bool Won, bool Disrupted)
+{
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? Station { get; init; }
+}
 public sealed record JourneyCarry(int Attempt = 1, bool CaseClosed = false, int RetryAct = 0,
     int Generation = 0, int Defeats = 0, string Memory = "", int LastCard = 0,
     PursuitBattle[]? History = null);
@@ -62,8 +94,34 @@ public static class JourneyContinuityRules
         var c=s.Continuity;
         if(!WuxiaRules.Continuity||c is null||s.LastResolvedRoomType!=RunConstants.NodeElite) return scheduled;
         c.ActivePreparation=c.Memory;c.ActiveDisruption=c.BlockPreparation;c.BlockPreparation=false;
+        int selected=SelectElite(s,scheduled,c,c.ActiveDisruption);
+        c.LastElite=selected;
+        return selected;
+    }
+
+    // Read the same slot the next elite will consume. Never advance a stream,
+    // consume a disruption or let a preview count as the previous encounter.
+    public static int NextEliteSize(RunState s)
+    {
+        if (s.Phase != RunPhase.Map || s.Continuity is not { } c || s.EliteEncounterSequence.Length == 0) return 0;
+        int scheduled=s.EliteEncounterSequence[s.EliteEncountersVisited % s.EliteEncounterSequence.Length];
+        return (CombatFactory.ActOneEncounter)SelectElite(s,scheduled,c,c.BlockPreparation) switch
+        {
+            CombatFactory.ActOneEncounter.Decimillipede or CombatFactory.ActOneEncounter.Knights => 3,
+            CombatFactory.ActOneEncounter.PhantasmalGardeners => 4,
+            CombatFactory.ActOneEncounter.BygoneEffigy or CombatFactory.ActOneEncounter.Entomancer
+                or CombatFactory.ActOneEncounter.InfestedPrisms or CombatFactory.ActOneEncounter.PhrogParasite
+                or CombatFactory.ActOneEncounter.SoulNexus or CombatFactory.ActOneEncounter.TerrorEel
+                or CombatFactory.ActOneEncounter.Byrdonis or CombatFactory.ActOneEncounter.MechaKnight
+                or CombatFactory.ActOneEncounter.SkulkingColony => 1,
+            _ => 0
+        };
+    }
+
+    static int SelectElite(RunState s,int scheduled,JourneyContinuity c,bool disrupted)
+    {
         int selected=scheduled;
-        if(c.Memory!=""&&!c.ActiveDisruption)
+        if(c.Memory!=""&&!disrupted)
         {
             int[] tactics=s.Act switch
             {
@@ -77,7 +135,6 @@ public static class JourneyContinuityRules
             if(selected==c.LastElite) selected=tactics[(index+1)%tactics.Length];
             if(!s.EliteEncounterSequence.Contains(selected)||!WuxiaRules.EncounterAllowed(selected))selected=scheduled;
         }
-        c.LastElite=selected;
         return selected;
     }
 
@@ -104,6 +161,13 @@ public static class JourneyContinuityRules
         _=>0
     };
 
+    // The family root and its watched sequel both use ThisOrThat. Only that
+    // sequel may reuse its own root, never another echo or a normal event.
+    static bool CarrierAvailable(RunState s,string story,int id) =>
+        !s.VisitedEventIds.Contains(id) ||
+        (RunProfile.Current.AdaptationRevision >= 11 && story=="echo:family:watched"
+            && id==RunConstants.EventThisOrThat && !s.Continuity!.Echoes.Any(e=>e.Event==id));
+
     // Pure, ordered filtering. A blocker names the first stage that eliminates all pairs.
     // Called only by explicit observation, never rolls RNG or changes a run.
     internal static BalanceSimulationProfile.EchoOpportunity ObserveEchoOpportunity(RunState s)
@@ -124,7 +188,7 @@ public static class JourneyContinuityRules
         var pairs = facts.Select(f => { string key="echo:"+f.Chain+":"+Variant(c,f); return new BalanceSimulationProfile.EchoCombination(key,EchoCarrier(key)); }).ToArray();
         pairs = pairs.Where(p => s.EventSequence.Contains(p.Carrier)).ToArray();
         if (pairs.Length == 0) return Result("carrier-not-in-sequence");
-        pairs = pairs.Where(p => !s.VisitedEventIds.Contains(p.Carrier)).ToArray();
+        pairs = pairs.Where(p => CarrierAvailable(s,p.Key,p.Carrier)).ToArray();
         if (pairs.Length == 0) return Result("carrier-visited");
         pairs = pairs.Where(p => RunNonCombatEffects.IsEventAllowed(s,p.Carrier)).ToArray();
         return pairs.Length == 0 ? Result("carrier-not-allowed") : Result("",pairs);
@@ -142,7 +206,7 @@ public static class JourneyContinuityRules
         {
             if(fact.Act>=act||s.Floor-fact.Floor<3||c.Echoes.Any(e=>e.Key.StartsWith("echo:"+fact.Chain+":")))continue;
             string key="echo:"+fact.Chain+":"+Variant(c,fact);int carrier=EchoCarrier(key);
-            if(!s.EventSequence.Contains(carrier)||s.VisitedEventIds.Contains(carrier)||!RunNonCombatEffects.IsEventAllowed(s,carrier))continue;
+            if(!s.EventSequence.Contains(carrier)||!CarrierAvailable(s,key,carrier)||!RunNonCombatEffects.IsEventAllowed(s,carrier))continue;
             c.PendingStory=key;return carrier;
         }
         return scheduled;
@@ -164,6 +228,13 @@ public static class JourneyContinuityRules
         if(chain!=""&&!c.Facts.Any(f=>f.Chain==chain))c.ActiveStory="root:"+chain;
     }
 
+    // Record the map used by the actor at the time. A later act, or the
+    // next courier carrying this report, need not have the same map.
+    static int? WitnessedStation(RunState s) =>
+        WuxiaRules.Revision14 && s.CurrentMapCoord is {} p && p.Row >= 0 && p.Row < s.Floor
+            && (p.Row > 0 || (s.CurrentActIndex,s.Floor) is (0,1) or (1,18) or (2,34 or 36))
+            && p.Row <= RunMapGenerator.BossRow(s) ? p.Row : null;
+
     public static void RecordChoice(RunState s,string story,int eventId,int page,int action,int potion=0)
     {
         var c=s.Continuity;
@@ -172,18 +243,83 @@ public static class JourneyContinuityRules
         if(action==RunConstants.EventSkipAction&&story.StartsWith("root:")){c.ChoiceRecorded=true;return;}
         c.ChoiceRecorded=true;
         string chain=story.Split(':')[1];
+        int? station=WitnessedStation(s),boss=station.HasValue?RunMapGenerator.BossRow(s):null;
         if(story.StartsWith("root:"))
         {
             bool helped=chain is "family" or "transport" or "informer"?action==1:action==0;
-            c.Facts.Add(new(chain,action,helped,s.CurrentActIndex+1,s.Floor));
+            c.Facts.Add(new(chain,action,helped,s.CurrentActIndex+1,s.Floor){Station=station,BossStation=boss});
         }
         else
         {
             bool support=action==0&&c.Facts.Any(f=>f.Chain==chain&&f.Helped);
-            c.Echoes.Add(new(story,eventId,action,s.CurrentActIndex+1,s.Floor,support,potion));
+            c.Echoes.Add(new(story,eventId,action,s.CurrentActIndex+1,s.Floor,support,potion){Station=station,BossStation=boss});
             c.LastEchoAct=s.CurrentActIndex+1;
             if(support)c.BlockPreparation=true;
         }
+    }
+
+    // Follow the particular decision through its mandatory reward pages.
+    // The decision and the right to intercept a report are recorded on the
+    // event itself. Only a successful pickup / selection can record a gain.
+    public static void SettleChoice(RunState s, string story, RunPhase previous, int action,
+        int deckBefore, int claimedPotion)
+    {
+        if (!WuxiaRules.Revision14 || s.Continuity is not { ChoiceRecorded: true } c ||
+            c.StoryFloor != s.Floor || string.IsNullOrEmpty(story)) return;
+        bool root=story.StartsWith("root:",StringComparison.Ordinal);
+        int i=root ? c.Facts.FindLastIndex(f=>f.Floor==s.Floor && "root:"+f.Chain==story) :
+            c.Echoes.FindLastIndex(e=>e.Floor==s.Floor && e.Key==story);
+        if (i<0) return;
+        int choice=root?c.Facts[i].Choice:c.Echoes[i].Choice;
+        if (choice==RunConstants.EventSkipAction) return;
+        var entry=root?c.Facts[i].Receipt:c.Echoes[i].Receipt;
+        if (entry?.Closed==true) return;
+        if (previous==RunPhase.Event && entry is null)
+        {
+            entry=c.ActiveEvent switch
+            {
+                RunConstants.EventPotionCourier => new("potion",choice==0?3:1),
+                RunConstants.EventSelfHelpBook => new("study",1),
+                RunConstants.EventTheFutureOfPotions or RunConstants.EventBrainLeech => new("card",1),
+                _=>null
+            };
+            if (entry==null) return;
+            if (s.Phase==RunPhase.Complete) entry=entry with { Closed=true };
+        }
+        else if (entry!=null)
+        {
+            if (entry.Kind=="potion" && previous==RunPhase.RelicReward)
+            {
+                // The courier offers either one random bottle, or three of the
+                // same kind. Dropping/drinking a bottle later is a separate act.
+                if (claimedPotion!=0)
+                    entry=entry with { Item=claimedPotion, Taken=entry.Taken+1 };
+                if (s.Phase!=RunPhase.RelicReward) entry=entry with { Closed=true };
+            }
+            else if (entry.Kind=="study" && previous==RunPhase.TransformSelect
+                && (uint)action<(uint)s.Deck.Count && s.Phase!=RunPhase.TransformSelect)
+                entry=entry.WithCard(s.Deck[action],1);
+            // A colourless book reward opens on the loot page. The player
+            // can leave the whole offer there without opening the card row.
+            else if (entry.Kind=="card" && previous==RunPhase.RelicReward &&
+                action==RunConstants.RewardSkipAction)
+                entry=entry with { Closed=true };
+            else if (entry.Kind=="card" && previous is RunPhase.TransformSelect or RunPhase.CardReward)
+            {
+                if (s.Deck.Count>deckBefore)
+                {
+                    var first=s.Deck[deckBefore];
+                    int taken=s.Deck.Skip(deckBefore).Count(card=>card.DefId==first.DefId);
+                    entry=entry.WithCard(first,taken);
+                }
+                else if (s.Phase!=previous) entry=entry with { Closed=true };
+                else return; // still looking, including rerolls
+            }
+            else return;
+        }
+        else return;
+        if (root) c.Facts[i]=c.Facts[i] with { Receipt=entry };
+        else c.Echoes[i]=c.Echoes[i] with { Receipt=entry };
     }
 
     public static void AfterStep(RunState s,RunPhase previous,CombatState? fight,int node,int act)
@@ -204,7 +340,8 @@ public static class JourneyContinuityRules
                     .Select(g=>new {Type=g.Key,Count=g.Sum(k=>k.Value)}).OrderByDescending(x=>x.Count).ThenBy(x=>(int)x.Type).ToArray();
                 string memory=counts.Length>0?counts[0].Type.ToString():c.Memory;
                 int last=fight.PursuitLastCard;
-                c.History.Add(new(c.Generation,act,s.Floor,fight.EncounterId,c.ActivePreparation,memory,last,fight.Turn+1,fight.PlayerHp,won,c.ActiveDisruption));
+                c.History.Add(new(c.Generation,act,s.Floor,fight.EncounterId,c.ActivePreparation,memory,last,fight.Turn+1,fight.PlayerHp,won,c.ActiveDisruption)
+                    {Station=act==s.CurrentActIndex+1?WitnessedStation(s):null});
                 c.Memory=memory;c.LastCard=last;
                 if(won&&++c.Defeats>=3){c.Generation++;c.Defeats=0;}
             }

@@ -451,12 +451,14 @@ public static class RunConstants
     public const int ActGlory = 4;
 
     /// <summary>
-    /// How many potion slots a run can ever hold, which is the width of the arrays and of
-    /// the observation -- NOT how many are usable. `MaxPotionSlots` says that, and it
-    /// starts at two and grows: Potion Belt +2, Phial Holster +1, Alchemical Coffer +4.
-    /// The Coffer alone takes a starting run to six, which is why three was never enough.
+    /// Fixed combat-observation width and initial storage. A run starts with two or
+    /// three usable slots. Belt (+2), Holster (+1) and Coffer (+4) can bring it to ten.
     /// </summary>
     public const int PotionSlotCapacity = 6;
+
+    // Historical sessions must still receive the six-slot belt used by their replays.
+    internal static int PotionStorageSize(int owned) =>
+        WuxiaRules.Revision13 ? Math.Max(PotionSlotCapacity, owned) : PotionSlotCapacity;
 
     /// <summary>
     /// <c>ModelDb.ActsByIndex</c>: the acts a run may play at each index, in the order the

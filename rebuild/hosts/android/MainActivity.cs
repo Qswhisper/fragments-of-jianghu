@@ -46,11 +46,17 @@ public sealed class MainActivity : Activity
         settings.AllowFileAccess = false;
         settings.AllowContentAccess = true;
         settings.MixedContentMode = MixedContentHandling.NeverAllow;
-        settings.MediaPlaybackRequiresUserGesture = true;
+        // The game opens on its own local title screen. The web mixer applies
+        // the saved volume before starting and suspends when the page is hidden.
+        settings.MediaPlaybackRequiresUserGesture = false;
         settings.TextZoom = 100;
         web.AddJavascriptInterface(new RuleBridge(
             Path.Combine(FilesDir!.AbsolutePath, "reference-saves.json"),
-            () => RunOnUiThread(FinishAndRemoveTask),
+            () => RunOnUiThread(() =>
+            {
+                if (pendingExport is not null) ExportNotice("正在导出行程，请稍后再退出。");
+                else FinishAndRemoveTask();
+            }),
             contents => RunOnUiThread(() => BeginSaveExport(contents))), "KGameNative");
         web.SetWebViewClient(new LocalAssets(this));
         web.SetWebChromeClient(new SaveFilePicker(this));
@@ -195,7 +201,7 @@ public sealed class MainActivity : Activity
     }
     protected override void OnPause()
     {
-        if (pendingFile is null && pendingExport is null) web?.EvaluateJavascript("document.querySelector('#open-pause:not([hidden])')?.click()", null);
+        if (pendingFile is null && pendingExport is null) web?.EvaluateJavascript("window.KGameHost?.onPause?.()", null);
         CookieManager.Instance?.Flush();
         base.OnPause();
     }
@@ -254,6 +260,31 @@ sealed class RuleBridge(string saveFile, Action exit, Action<string> exportSave)
 
 sealed class LocalAssets(Activity activity) : WebViewClient
 {
+    // Optional local layout measurement. No remote WebView debugging or game data.
+    public override void OnPageFinished(WebView? view, string? url)
+    {
+        base.OnPageFinished(view, url);
+        if (view == null || url != MainActivity.Entry ||
+            !global::Android.Util.Log.IsLoggable("KGameViewport", global::Android.Util.LogPriority.Debug)) return;
+        view.EvaluateJavascript("""
+            (() => {
+              const box = document.getElementById('game-canvas')?.getBoundingClientRect();
+              const v = window.visualViewport;
+              return [innerWidth, innerHeight, v?.width, v?.height, box?.width, box?.height];
+            })()
+            """, new ViewportSize());
+    }
+
+    sealed class ViewportSize : Java.Lang.Object, IValueCallback
+    {
+        public void OnReceiveValue(Java.Lang.Object? value)
+        {
+            var sizes = value?.ToString();
+            if (sizes != null && sizes.Length < 128 && System.Text.RegularExpressions.Regex.IsMatch(sizes, @"^\[[0-9., ]+\]$"))
+                global::Android.Util.Log.Debug("KGameViewport", sizes);
+        }
+    }
+
     public override bool ShouldOverrideUrlLoading(WebView? view, IWebResourceRequest? request)
     {
         var uri=request?.Url;

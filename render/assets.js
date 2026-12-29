@@ -10,6 +10,86 @@ G.render.assets = G.render.assets || {};
   var imageCache = {};
   var deferredAccess = 0, deferredEvictions = 0;
   function deferred(path) { return /\/expansion-20261007\//.test(path); }
+  // Source images and the 48 MiB printed-canvas cache have different lifetimes.
+  // Size cards by their intrinsic dimensions. Two recent scenes may exceed the
+  // soft limit, e.g. when previewing rewards over the last combat frame.
+  var cardBudget = 96 * 1024 * 1024;
+  var cardScene = 0, cardAccess = 0, cardBytes = 0, cardEvictions = 0, cardReloads = 0;
+  var seenCards = new Set();
+  function isCardImage(path) {
+    return /^assets\/(cards\/|art\/[^/]+\/cards\/)/.test(path) && !deferred(path);
+  }
+  function touchCard(entry) {
+    if (!entry.card) return;
+    entry.scene = cardScene;
+    entry.lastUse = ++cardAccess;
+  }
+  function rgba(entry) {
+    return entry.loaded ? (entry.image.naturalWidth || 0) * (entry.image.naturalHeight || 0) * 4 : 0;
+  }
+  function protectedCard(entry) {
+    return !cardScene || entry.scene >= cardScene-1 || entry.decoding > 0;
+  }
+  function trimColdCards() {
+    if (!cardScene || cardBytes <= cardBudget) return;
+    var cold = Object.keys(imageCache).filter(function(path) {
+      var entry=imageCache[path];
+      return entry.card && entry.loaded && !protectedCard(entry);
+    });
+    cold.sort(function(a,b){return imageCache[a].lastUse-imageCache[b].lastUse;});
+    for (var path of cold) {
+      if (cardBytes <= cardBudget) break;
+      var entry=imageCache[path];
+      cardBytes-=entry.cardBytes;
+      entry.image.onload=null;
+      entry.image.onerror=null;
+      delete imageCache[path];
+      delete keyedPortraitCache[path];
+      cardEvictions++;
+    }
+  }
+  function countCard(entry) {
+    if (!entry.card) return;
+    cardBytes-=entry.cardBytes;
+    entry.cardBytes=rgba(entry);
+    cardBytes+=entry.cardBytes;
+    trimColdCards();
+  }
+  function beginCardScene() {
+    ++cardScene;
+    // Let the incoming scene request its cards before choosing cold entries.
+    queueMicrotask(trimColdCards);
+  }
+  function prefetchSceneImage(path) {
+    if (!path) return;
+    // Reopening a journey in the same window may follow a temporary read failure.
+    if (imageCache[path]?.failed) delete imageCache[path];
+    if (imageCache[path]) return;
+    var image = new Image();
+    image.fetchPriority = "low";
+    image.src = path;
+    getCachedImage(path, image).prefetched = true;
+  }
+  function decodeImage(path) {
+    var entry=getCachedImage(path);
+    if (entry.prefetched) {
+      entry.prefetched = false;
+      entry.image.fetchPriority = "auto";
+      // A failed speculative read must not consume the scene's normal attempt.
+      return entry.image.decode().catch(function () {
+        if (imageCache[path] === entry) delete imageCache[path];
+        return getCachedImage(path).image.decode();
+      });
+    }
+    if (!entry.card) return entry.image.decode();
+    entry.decoding++;
+    return entry.image.decode().then(function() {
+      entry.decodeConfirmed=true;
+    }).finally(function() {
+      entry.decoding--;
+      if (entry.scene < cardScene-1) trimColdCards();
+    });
+  }
   function trimDeferredImages(protectedPath) {
     // Only newly expanded media participates; the original media remains unchanged.
     var paths=Object.keys(imageCache).filter(deferred);
@@ -165,7 +245,7 @@ G.render.assets = G.render.assets || {};
     return cache[key];
   }
 
-  function getCachedImage(path) {
+  function getCachedImage(path, preparedImage) {
     var entry = null;
 
     if (!path) {
@@ -173,17 +253,29 @@ G.render.assets = G.render.assets || {};
     }
 
     if (!imageCache[path]) {
+      // The entry backdrop is already visible in the loading screen. Keep that
+      // decoded element even with no-store hosts, then let the canvas own it.
+      var reuse = preparedImage && preparedImage.getAttribute?.("src") === path;
       entry = {
-        image: new Image(),
+        image: reuse ? preparedImage : new Image(),
         loaded: false,
         failed: false,
+        card: isCardImage(path),
         revision: 0,
         generation: ++imageGeneration
       };
+      if(entry.card){
+        if(seenCards.has(path))cardReloads++;
+        seenCards.add(path);
+        entry.cardBytes=0;
+        entry.decoding=0;
+        touchCard(entry);
+      }
       entry.image.decoding = "async";
       entry.image.onload = function () {
         entry.loaded = true;
         entry.revision++;
+        countCard(entry);
         if(deferred(path))trimDeferredImages(path);
         assetRevision += 1;
         delete keyedPortraitCache[path];
@@ -198,10 +290,16 @@ G.render.assets = G.render.assets || {};
         keyedImageCache = {};
         requestCanvasRedraw();
       };
-      entry.image.src = path;
       imageCache[path] = entry;
+      if (!reuse) entry.image.src = path;
+      else if (entry.image.complete) {
+        entry.loaded = entry.image.naturalWidth > 0;
+        entry.failed = !entry.loaded;
+        countCard(entry);
+      }
     }
     if(deferred(path)){imageCache[path].lastUse=++deferredAccess;trimDeferredImages(path);}
+    touchCard(imageCache[path]);
     noteDependency(path,imageCache[path]);
     return imageCache[path];
   }
@@ -1592,7 +1690,25 @@ G.render.assets = G.render.assets || {};
     ctx.fillStyle = "rgba(0, 0, 0, 0.16)";
     ctx.fillRect(x, y + height * 0.72, width, height * 0.28);
 
-    if (motif === "slash") {
+    // A missing illustration should identify the actual card type. The legacy
+    // style motif alone can make a defensive skill look like another attack.
+    var seal = config.card?.referenceCard && window.KGameCardSeals?.meta(config.card);
+    if (seal) {
+      var badge = getCachedImage(seal.iconPath);
+      var side = Math.min(height * 0.60, width * 0.42);
+      ctx.save();
+      ctx.globalAlpha *= 0.55;
+      if (badge.loaded && !badge.failed) {
+        ctx.drawImage(badge.image, centerX - side / 2, centerY - side / 2, side, side);
+      } else {
+        ctx.fillStyle = "#efdfc0";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.font = '600 ' + Math.round(side * 0.58) + 'px "KGame Song", SimSun, serif';
+        ctx.fillText(seal.label, centerX, centerY);
+      }
+      ctx.restore();
+    } else if (motif === "slash") {
       ctx.strokeStyle = palette.line;
       ctx.lineCap = "round";
       ctx.lineWidth = Math.max(1.5, width * 0.016);
@@ -3055,11 +3171,43 @@ G.render.assets = G.render.assets || {};
   G.render.assets.endDependencies = function(scope){if(dependencyScopes.pop()!==scope)throw Error('Unbalanced raster dependencies');return Array.from(scope.values());};
   // Keep scalar identity only: a cached small raster must not retain an evicted
   // full portrait through its dependency record and bypass the 24-image limit.
-  G.render.assets.dependenciesCurrent = function(deps){return !deps||deps.every(function(d){var e=imageCache[d.path];return e&&e.generation===d.generation&&e.loaded===d.loaded&&e.failed===d.failed&&e.revision===d.revision;});};
+  G.render.assets.dependenciesCurrent = function(deps){return !deps||deps.every(function(d){
+    var e=imageCache[d.path];
+    if(!e||e.generation!==d.generation||e.loaded!==d.loaded||e.failed!==d.failed||e.revision!==d.revision)return false;
+    // A raster hit skips getCachedImage but still uses the source on screen.
+    touchCard(e);
+    return true;
+  });};
   G.render.assets.inheritDependencies = function(deps){if(deps)dependencyScopes.forEach(function(scope){deps.forEach(function(d){scope.set(d.path,d);});});};
   G.render.assets.getDeferredCacheStats = function () {
     var paths=Object.keys(imageCache).filter(deferred);
     return {limit:24,entries:paths.length,loaded:paths.filter(function(p){return imageCache[p].loaded;}).length,evictions:deferredEvictions,paths:paths};
+  };
+  G.render.assets.beginCardScene = beginCardScene;
+  G.render.assets.decodeImage = decodeImage;
+  G.render.assets.getImageCacheStats = function() {
+    var paths=Object.keys(imageCache),cards=paths.filter(function(path){return imageCache[path].card;});
+    function stats(list){
+      var s={entries:list.length,loaded:0,pending:0,failed:0,rgbaBytes:0};
+      for(var path of list){
+        var e=imageCache[path];
+        s[e.loaded?'loaded':e.failed?'failed':'pending']++;
+        s.rgbaBytes+=rgba(e);
+      }
+      return s;
+    }
+    // decode() success confirms a prior decode only. Browser-resident pixels
+    // and GPU allocations require an external memory trace, not JS arithmetic.
+    var confirmed=cards.filter(function(p){return imageCache[p].decodeConfirmed;});
+    return {
+      images:stats(paths),
+      cards:Object.assign(stats(cards),{paths:cards,budgetBytes:cardBudget,scene:cardScene,
+        protected:stats(cards.filter(function(p){return protectedCard(imageCache[p]);})),
+        decodeConfirmed:stats(confirmed),evictions:cardEvictions,reloads:cardReloads}),
+      deferred:G.render.assets.getDeferredCacheStats(),
+      canvasLayers:G.render.canvasUtils?.getLayerCacheDebug?.()||null,
+      residentDecodedBytes:null,gpuBytes:null
+    };
   };
   G.render.assets.drawPanelSurface = drawPanelSurface;
   G.render.assets.drawCombatBackdrop = drawCombatBackdrop;
@@ -3075,15 +3223,16 @@ G.render.assets = G.render.assets || {};
   G.render.assets.drawEnemyPortrait = drawEnemyPortrait;
   G.render.assets.drawPlayerPortrait = drawPlayerPortrait;
   G.render.assets.getImageEntry = getCachedImage;
+  G.render.assets.prefetchSceneImage = prefetchSceneImage;
   G.render.assets.getRelicPath = getRelicPath;
   G.render.assets.drawImageCover = drawImageCover;
   G.render.assets.drawSourceCover = drawSourceCover;
   G.render.assets.getCombatTexturePath = getCombatTexturePath;
   G.render.assets.getPortraitDebugState = getPortraitDebugState;
-  preloadCardArtAssets();
+  if(!window.KGAME_PRODUCT_MODE)preloadCardArtAssets();
   // Legacy review pages still preload their original art. The woodcut runtime
   // loads only the current presentation assets; archived looks remain lazy.
-  if (document.documentElement.dataset.theme !== 'woodcut') {
+  if (!window.KGAME_PRODUCT_MODE && document.documentElement.dataset.theme !== 'woodcut') {
     preloadUiTextures();
     preloadPortraitAssets();
   }

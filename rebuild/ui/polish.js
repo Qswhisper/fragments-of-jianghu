@@ -28,10 +28,33 @@ G.render.referencePolish=(()=>{
  
     if(M.barOn?.())M.pageShade(c,'result');else{const shade=c.createLinearGradient(400,0,1280,0);shade.addColorStop(0,'#070b0b00');shade.addColorStop(1,'#070b0b99');c.fillStyle=shade;c.fillRect(0,0,1280,720);}
     const size=compactResult(r)?compactSize(r):{top:96,height:594},top=size.top;
-    M.sceneHeading(c,'乱世奇遇','第 '+r.act+' 程','result');M.sheet(c,box(604,top,614,size.height),{tone:'#b7a78c'});
-    M.ink(c,r.title,640,top+54,34,'#33291e');M.seal(c,1170,top+50,31,'记',.8);
+    const scene=G.render.journeyStory.sceneFor?.(r.eventKey);
+    M.sceneHeading(c,scene?r.title:'乱世奇遇','第 '+r.act+' 程'+(scene?' · 乱世奇遇':''),'result');M.sheet(c,box(604,top,614,size.height),{tone:'#b7a78c'});
+    M.ink(c,scene?.place||r.title,640,top+54,34,'#33291e');M.seal(c,1170,top+50,31,'记',.8);
     c.strokeStyle='#68523955';c.beginPath();c.moveTo(638,top+84);c.lineTo(1180,top+84);c.stroke();
     M.action(c,resultButton(r),'继续上路',{primary:true});M.ledger(c,s);
+  }
+  // A fresh <img src> may re-fetch on the local no-store host. A slot owns its
+  // element so the belt, the portrait and two copies of one item never steal it.
+  const slots=new Map();
+  function itemPicture(slot,path){
+    if(!path)return null;
+    let record=slots.get(slot);
+    if(record?.path===path)return record;
+    const img=new Image();
+    img.alt='';img.decoding='sync';img.src='/'+path;
+    record={path,img,ready:img.decode().catch(()=>{})};
+    slots.set(slot,record);
+    return record;
+  }
+  const receiptPicture=(g,i)=>itemPicture('receipt-'+i,g.artPath||A.getRelicPath(g.id));
+  async function prepareReceipt(goods){
+    if(!goods.length)return;
+    let timer;
+    try{
+      await Promise.race([Promise.all(goods.map((g,i)=>receiptPicture(g,i)?.ready)),
+        new Promise(resolve=>{timer=setTimeout(resolve,600);})]);
+    }finally{clearTimeout(timer);}
   }
   function resultContent(layer,r){
     const e=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n;};
@@ -42,7 +65,15 @@ G.render.referencePolish=(()=>{
     if(r.body)p.append(e('p',r.body,'result-story'));
     const lines=factLines(r);
     if(lines.length){const facts=e('div',null,'result-facts');lines.forEach(line=>facts.append(e('p',line)));p.append(facts);}
-    for(const g of r.goods||[]){const entry=e('article',null,'result-good'),img=e('img'),body=e('div');img.src='/'+(g.artPath||A.getRelicPath(g.id));img.alt='';body.append(e('h3','获得 · '+g.name),e('p',g.description));entry.append(img,body);p.append(entry);}
+    for(const [i,g] of (r.goods||[]).entries()){
+      const entry=e('article',null,'result-good'),body=e('div'),img=receiptPicture(g,i)?.img;
+      body.append(e('h3','获得 · '+g.name),e('p',g.description));
+      const blank=e('span');
+      if(img&&(!img.complete||img.naturalWidth)){
+        img.onerror=()=>img.replaceWith(blank);entry.append(img);
+      }else entry.append(blank);
+      entry.append(body);p.append(entry);
+    }
     layer.append(p);
   }
   const contactAlpha=part=>window.KGameClosingMotion?.contactAlpha(part)??1;
@@ -61,7 +92,10 @@ G.render.referencePolish=(()=>{
       const b=choiceBox(r,i),selected=r.reviewSelectedIndex===i;
       M.sheet(c,{x:b.x+4,y:b.y+6,width:b.width,height:b.height},{dark:true});M.sheet(c,b,{tone:selected?'#c1b191':'#b3a48a'});
       c.save();const g=c.createRadialGradient(b.x+b.width/2,b.y+108,8,b.x+b.width/2,b.y+108,112);g.addColorStop(0,'#51452c45');g.addColorStop(.65,'#51452c15');g.addColorStop(1,'#51452c00');c.fillStyle=g;c.fillRect(b.x+8,b.y+7,b.width-16,159);
-      W.image(c,o.artPath||A.getRelicPath(o.id),box(b.x+38,b.y+12,b.width-76,140));c.restore();
+      // Balance the solid gold disc against the pierced, fine-chain scent ball.
+      const inset=o.name==='金珠'?7:o.name==='醒神香球'?-4:0;
+      c.filter=(o.name==='金珠'?'brightness(.91) saturate(.84) ':o.name==='醒神香球'?'contrast(1.12) ':'')+'drop-shadow(0px 3px 2px rgba(48,27,12,.42))';
+      W.image(c,o.artPath||A.getRelicPath(o.id),box(b.x+38+inset,b.y+12+inset,b.width-76-2*inset,140-2*inset));c.restore();
       c.strokeStyle='#6d533d99';c.lineWidth=1;c.beginPath();c.moveTo(b.x+17,b.y+166);c.lineTo(b.x+b.width-17,b.y+166);c.stroke();
       M.seal(c,b.x+23,b.y+23,24,['一','二','三'][i],.72);
       M.ink(c,o.name,b.x+18,b.y+194,25,'#33291e');
@@ -86,7 +120,7 @@ G.render.referencePolish=(()=>{
     book.classList.add('illustrated-ledger');content.closest('dialog').style.setProperty('--outcome-art','url("/'+art+'")');
     recap.prepend(hero.querySelector('.ledger-numbers'));
     // Keep the original composition; read the ending prose below the ledger numbers.
-    const prose=recap.querySelector('p');if(prose)prose.classList.add('ledger-ending-prose');
+    const prose=recap.querySelector('p:not(.ledger-highlight)');if(prose)prose.classList.add('ledger-ending-prose');
     recap.querySelector('h2').remove();
     const leaf=document.createElement('div');leaf.className='ledger-leaf';
     leaf.append(book.querySelector('.ledger-tabs'),book.querySelector('.ledger-pages'));book.append(hero,leaf);
@@ -95,5 +129,5 @@ G.render.referencePolish=(()=>{
     // Existing inventories and full card/relic readers remain intact.
     book.querySelectorAll('.ledger-trophy-tray button img,.ledger-relic img').forEach(img=>{img.loading='eager';});
   }
-  return {result,resultContent,resultButton,contactStage,ancient,ancientContent,choiceBox,confirm,report};
+  return {result,resultContent,resultButton,itemPicture,prepareReceipt,contactStage,ancient,ancientContent,choiceBox,confirm,contactSkip:box(56,620,220,56),report};
 })();

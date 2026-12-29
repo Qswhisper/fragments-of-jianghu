@@ -18,6 +18,9 @@ public sealed record RunProfile(bool Silent = false, int AscensionLevel = 8, int
     public ReadOnlySpan<int> OtherPool(int index) => Pool(Professions.ForRevision(AdaptationRevision).Where(p=>p!=Kind).ElementAt(index));
     private static int[] Pool(Profession p) => p switch { Profession.Silent=>GeneratedData.CardPools.Silent.ToArray(), Profession.Regent=>GeneratedData.CardPools.Regent.ToArray(), Profession.Defect=>GeneratedData.CardPools.Defect.ToArray(), _=>GeneratedData.CardPools.Ironclad.ToArray() };
     public int MaxHp => Kind.MaxHp();
+    // Both the actual first room and the read-only style preview use these values.
+    public int StartingHp => (int)(MaxHp * (Has(Ascension.WearyTraveler) ? 0.8 : 1));
+    public int StartingPotionSlots => Has(Ascension.TightBelt) ? 2 : 3;
     public int StartingRelic => GeneratedData.Relics.FindId(Kind.Relic()) ?? throw new InvalidOperationException("Missing starter relic");
     public ReadOnlySpan<int> Cards => Pool(Kind);
     public ReadOnlySpan<int> Relics => Kind switch { Profession.Silent=>GeneratedData.RelicPools.Silent, Profession.Regent=>GeneratedData.RelicPools.Regent, Profession.Defect=>GeneratedData.RelicPools.Defect, _=>GeneratedData.RelicPools.Ironclad };

@@ -25,6 +25,8 @@ public static class ReferencePotions
     static void Choose(CombatState s,CardSelectionKind kind,int count,bool optional=false)
     {
         if(count==0)return;
+        if (s.AtHardHandLimit && kind is CardSelectionKind.DrawPileToHand or CardSelectionKind.PotionDiscardToHand)
+            return;
         s.PendingSelection=new(){Kind=kind,Candidates=[..Enumerable.Range(0,count)],SourceCardDefId=0,Amount=kind==CardSelectionKind.ExhaustFromHandRepeated?count:1,Skippable=optional};
     }
     static void Offer(CombatState s,Random rng,CardType? type,bool colorless=false)
@@ -34,7 +36,7 @@ public static class ReferencePotions
         }).ToList();
         CardEffects.ShufflePile(pool,s.CardGenerationRng??rng);
         var ids=pool.Take(3).ToList();
-        if(ids.Count>0)s.PendingSelection=new(){Kind=CardSelectionKind.GeneratedCardToHand,Candidates=[..Enumerable.Range(0,ids.Count)],SourceCardDefId=0,GeneratedCandidates=ids};
+        if(ids.Count>0 && !s.AtHardHandLimit)s.PendingSelection=new(){Kind=CardSelectionKind.GeneratedCardToHand,Candidates=[..Enumerable.Range(0,ids.Count)],SourceCardDefId=0,GeneratedCandidates=ids};
     }
     public static void Apply(int id,CombatState s,Random rng)
     {
@@ -59,7 +61,10 @@ public static class ReferencePotions
             case "BottledPotential":
                 s.DrawPile.AddRange(s.Hand);s.DrawPile.AddRange(s.DiscardPile);s.DrawPile.AddRange(s.ExhaustPile);s.Hand.Clear();s.DiscardPile.Clear();s.ExhaustPile.Clear();s.ForgetDrawOrder();CardEffects.ShufflePile(s.DrawPile,s.ShuffleRng??rng);CardEffects.DrawCards(s,5,rng);break;
             case "Clarity":CardEffects.DrawCards(s,1,rng);Power(s,BuffId.Clarity,3);break;
-            case "CunningPotion":for(var i=0;i<3&&s.Hand.Count<CardEffects.MaxCardsInHand;i++)s.Hand.Add(new(GeneratedData.Cards.FindId("Shiv")!.Value,true));break;
+            case "CunningPotion":
+                for (var i = 0; i < 3 && s.Hand.Count < CardEffects.MaxCardsInHand; i++)
+                    CardEffects.AddCreatedCardToHand(s, new(GeneratedData.Cards.FindId("Shiv")!.Value, true));
+                break;
             case "CureAll":CardEffects.GainEnergy(s,1);CardEffects.DrawCards(s,2,rng);break;
             case "DexterityPotion":Power(s,BuffId.Dexterity,2);break;
             case "DistilledChaos":
@@ -67,7 +72,15 @@ public static class ReferencePotions
             case "DropletOfPrecognition":Choose(s,CardSelectionKind.DrawPileToHand,s.DrawPile.Count);break;
             case "Duplicator":Power(s,BuffId.Duplication,1);break;
             case "EnergyPotion":CardEffects.GainEnergy(s,2);break;
-            case "EntropicBrew":for(var i=0;i<s.MaxPotionSlots;i++)if(s.PotionSlots[i]==0 && WuxiaRules.CanReplenish(s)){s.PotionSlots[i]=Roll(s,rng);if(WuxiaRules.Active && BalanceSimulationProfile.PotionQuota)s.PotionReserve--;}break;
+            case "EntropicBrew":
+                for (int i = 0; i < s.UsablePotionSlotCount; i++)
+                {
+                    if (s.PotionSlots[i] != 0) continue;
+                    if (!WuxiaRules.CanReplenish(s)) break;
+                    s.PotionSlots[i] = Roll(s, rng);
+                    if (WuxiaRules.Active && BalanceSimulationProfile.PotionQuota) s.PotionReserve--;
+                }
+                break;
             case "ExplosiveAmpoule":CardEffects.DealUnpoweredDamageToAll(s,10);break;
             case "FirePotion":if(CardEffects.TargetedEnemyFor(s) is {} fire)CardEffects.DealUnpoweredDamage(s,fire,20);break;
             case "FlexPotion":Power(s,BuffId.Strength,5);Power(s,BuffId.TemporaryStrength,5);break;
@@ -85,7 +98,21 @@ public static class ReferencePotions
             case "LuckyTonic":Power(s,BuffId.Buffer,1);break;
             case "MazalethsGift":Power(s,BuffId.Ritual,1);break;
             case "OrobicAcid":
-                foreach(var type in new[]{CardType.Attack,CardType.Skill,CardType.Power}){var pool=RunProfile.Current.Cards.ToArray().Where(n=>{var d=GeneratedData.Cards.Get(n);return WuxiaRules.CardAllowed(n)&&d.Type==type&&!d.MultiplayerOnly&&d.CanBeGeneratedInCombat&&d.Rarity is CardRarity.Common or CardRarity.Uncommon or CardRarity.Rare;}).ToArray();if(pool.Length>0&&s.Hand.Count<CardEffects.MaxCardsInHand)s.Hand.Add(new(pool[(s.CardGenerationRng??rng).Next(pool.Length)],false,FreeThisTurn:true));}break;
+                foreach (var type in new[] { CardType.Attack, CardType.Skill, CardType.Power })
+                {
+                    if (s.Hand.Count >= CardEffects.MaxCardsInHand) break;
+                    var pool = RunProfile.Current.Cards.ToArray().Where(n =>
+                    {
+                        var d = GeneratedData.Cards.Get(n);
+                        return WuxiaRules.CardAllowed(n) && d.Type == type && !d.MultiplayerOnly
+                            && d.CanBeGeneratedInCombat
+                            && d.Rarity is CardRarity.Common or CardRarity.Uncommon or CardRarity.Rare;
+                    }).ToArray();
+                    if (pool.Length == 0) continue;
+                    int cardId = pool[(s.CardGenerationRng ?? rng).Next(pool.Length)];
+                    CardEffects.AddCreatedCardToHand(s, new(cardId, false, FreeThisTurn: true));
+                }
+                break;
             case "PoisonPotion":EnemyPower(s,BuffId.Poison,6);break;
             case "PotionOfBinding":foreach(var e in s.Enemies.Where(e=>e.Hp>0)){if(!BuffSystem.TryConsumeArtifact(e.Buffs))BuffSystem.Apply(e.Buffs,BuffId.Weak,1);if(!BuffSystem.TryConsumeArtifact(e.Buffs))BuffSystem.Apply(e.Buffs,BuffId.Vulnerable,1);}break;
             case "PotionShapedRock":if(CardEffects.TargetedEnemyFor(s) is {} rock)CardEffects.DealUnpoweredDamage(s,rock,15);break;

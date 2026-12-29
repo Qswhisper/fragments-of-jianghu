@@ -1,4 +1,4 @@
-﻿window.G = window.G || {};
+window.G = window.G || {};
 G.scenes = G.scenes || {};
 
 (function () {
@@ -1020,7 +1020,7 @@ G.scenes = G.scenes || {};
     // Drawing/combo builds can hold far more than the opening five cards.
     // Keep every card on the stage without moving the opening hand fan.
     var spreadLimit = layout.handSpreadLimit || 500;
-    if ((window.KGAME_MOBILE || safeCount > 7) && spreadWidth > spreadLimit) {
+    if ((layout.limitHandAlways || window.KGAME_MOBILE || safeCount > 7) && spreadWidth > spreadLimit) {
       spreadStep = spreadLimit / (safeCount - 1);
       spreadWidth = spreadLimit;
     }
@@ -1059,7 +1059,7 @@ G.scenes = G.scenes || {};
 
   function getHandBoxes(layout, hand, selectedCardId) {
     var shown = G.scenes.combat.feedback?.inputHand(hand) || hand;
-    return shown.map(function (card, index) {
+    var boxes = shown.map(function (card, index) {
       var selected = card.id === selectedCardId;
       var pose = getHandPose(layout, shown.length, index, selected, card.id);
 
@@ -1080,6 +1080,29 @@ G.scenes = G.scenes || {};
         hitHeight: pose.hitHeight
       };
     });
+    // In a dense fan the lifted card can otherwise cover the entire exposed
+    // part of the next one. Reuse the same fan endpoints, for paint and input.
+    var chosen = selectedCardId == null ? -1 : boxes.findIndex(function (b) { return b.cardId === selectedCardId; });
+    if (chosen >= 0 && chosen < boxes.length - 1 && boxes.length > 2) {
+      var start = boxes[0].centerX;
+      var span = boxes[boxes.length - 1].centerX - start;
+      var step = span / (boxes.length - 1);
+      var gap = boxes[chosen].width * boxes[chosen].scale + 5;
+      // With six or seven desktop cards the next fee is behind the raised edge
+      // even though the card after it would still be reachable.
+      var coverFee = layout.limitHandAlways && boxes.length >= 6 && step < gap;
+      if (coverFee || 2 * step - gap < Math.min(74, step * 0.68)) {
+        var stride = (span - gap) / (boxes.length - 2);
+        boxes.forEach(function (b, i) {
+          var dx = start + stride * i + (i > chosen ? gap - stride : 0) - b.centerX;
+          b.centerX += dx;
+          b.x += dx;
+          b.hitX += dx;
+          b.exposedWidth = stride;
+        });
+      }
+    }
+    return boxes;
   }
 
   function findHandCardAtPoint(state, handBoxes, point) {
@@ -1306,9 +1329,10 @@ G.scenes = G.scenes || {};
       return;
     }
 
+    var released = previousState?.combat?.releasedCard;
     previousBoxes.forEach(function (box) {
       previousById[box.cardId] = {
-        box: box,
+        box: released && released.cardId === box.cardId ? released : box,
         card: previousHand[box.index]
       };
     });
@@ -1332,7 +1356,7 @@ G.scenes = G.scenes || {};
         scene: "combat",
         tag: "discard_card_move",
         cardId: entry.card.id,
-        card: buildDraggedCard(entry.card),
+        card: entry.box === released ? Object.assign({}, entry.card, {artRole: "combat"}) : buildDraggedCard(entry.card),
         fromX: entry.box.x,
         fromY: entry.box.y,
         toX: discardTarget.x + Math.min(10, discardIndex * 4),
@@ -1345,8 +1369,8 @@ G.scenes = G.scenes || {};
         toAlpha: 0,
         arcHeight: 10,
         popScale: 0,
-        width: layout.cardWidth,
-        height: layout.cardHeight,
+        width: entry.box.width || layout.cardWidth,
+        height: entry.box.height || layout.cardHeight,
         durationMs: delayMs + 300,
         delayMs: delayMs
       });
@@ -2923,7 +2947,8 @@ G.scenes = G.scenes || {};
     var pendingDrawCardIds = G.render && G.render.animations && typeof G.render.animations.getActiveCardMoveCardIds === "function" ?
       G.render.animations.getActiveCardMoveCardIds("combat", "draw_card_move") :
       {};
-    var boxes = getHandPaintOrder(getHandBoxes(layout, hand, state.combat.selectedCardId), state.combat.selectedCardId);
+    var fan = getHandBoxes(layout, hand, state.combat.selectedCardId);
+    var boxes = getHandPaintOrder(fan, state.combat.selectedCardId);
     var i = 0;
     var box = null;
     var card = null;
@@ -2970,6 +2995,11 @@ G.scenes = G.scenes || {};
         continue;
       }
 
+      // The lifted card is painted last. Measure in hand order, before that
+      // reordering, and account for its enlarged edge on the preceding card.
+      var next = fan[fan.indexOf(boxes[i]) + 1];
+      var exposed = !selected && next && card.referenceCard ?
+        next.x - (next.scale - 1) * next.width / 2 - boxes[i].x : undefined;
       ui.drawCardSlot(ctx, {
         x: box.x,
         y: box.y,
@@ -2978,6 +3008,10 @@ G.scenes = G.scenes || {};
         artRole: "combat",
         rotation: box.rotation,
         scale: box.scale,
+        exposedWidth: exposed && Math.floor(exposed * 126 / layout.cardWidth),
+        // Hand text must fit the exposed slice; zoom and drag retain the full face.
+        fanWidth: layout.limitHandAlways && !selected && hand.length >= 7 && box.index < hand.length-1 ?
+          Math.floor(box.exposedWidth || layout.handSpreadLimit / (hand.length - 1)) : undefined,
         glowColor: selected ? "rgba(240, 209, 162, 0.28)" : (inspected ? "rgba(228, 205, 170, 0.16)" : null),
         glowBlur: selected ? 12 : (inspected ? 8 : 0),
         accentStroke: rejection ? '#c95748' : selected ? "#d7b27a" : (inspected ? "rgba(197, 171, 135, 0.5)" : null),
@@ -3116,11 +3150,16 @@ G.scenes = G.scenes || {};
     var overlay = state.combat.ui && state.combat.ui.overlay;
     var inspectVisual = getInspectPresentationState(state);
     var card = getCombatHandCardById(state, inspectVisual.cardId);
+    if (!card || inspectVisual.progress <= 0 || (overlay && overlay.visible)) {
+      return;
+    }
     var targetBox = getInspectPreviewBox(layout);
-    var ruleNotes = G.cards.getRuleNotes ? G.cards.getRuleNotes(card, state) : [];
+    var anchored = state.referenceView && G.render.referenceComposition?.inspectBox;
+    if (anchored) targetBox = anchored(targetBox, G.scenes.combat.getEnemyLayoutBoxes(state));
+    var ruleNotes = !anchored && G.cards.getRuleNotes ? G.cards.getRuleNotes(card, state) : [];
     if (!window.KGAME_MOBILE && ruleNotes.length) targetBox.x = Math.round(layout.handCenterX - (targetBox.width + 24 + 344) / 2);
-    var handBoxes = getHandBoxes(layout, state.combat.hand, state.combat.selectedCardId);
-    var sourceBox = findCardBoxById(handBoxes, inspectVisual.cardId) || targetBox;
+    var sourceBox = anchored ? Object.assign({}, targetBox, {y:targetBox.y + 7}) :
+      findCardBoxById(getHandBoxes(layout, state.combat.hand, state.combat.selectedCardId), inspectVisual.cardId) || targetBox;
     var progress = inspectVisual.progress;
     var eased = inspectVisual.targetVisible ?
       Math.min(1.035, easeInspectOpenProgress(progress)) :
@@ -3134,16 +3173,12 @@ G.scenes = G.scenes || {};
     var previewCenterX = previewX + previewWidth / 2;
     var previewCenterY = previewY + previewHeight / 2;
     var previewRotation = (sourceBox.rotation || 0) * (1 - settled);
-    var previewAlpha = 0.78 + settled * 0.22;
+    var previewAlpha = anchored ? easeInspectCloseProgress(progress) : 0.78 + settled * 0.22;
     var settleWindow = clamp((settled - 0.72) / 0.28, 0, 1);
     var breathe = settleWindow > 0 ? (Math.sin((state.timeMs || 0) / 220) + 1) * 0.5 : 0;
     var focusAlpha = settled * 0.14 + settleWindow * 0.05;
     var hoverLift = settleWindow * (1.4 + breathe * 1.8);
     var focusGradient = null;
-
-    if (!card || progress <= 0 || (overlay && overlay.visible)) {
-      return;
-    }
 
     previewY -= hoverLift;
     previewCenterY -= hoverLift;
@@ -3189,7 +3224,11 @@ G.scenes = G.scenes || {};
       height: previewHeight,
       artRole: "reward",
       layoutMode: "detail",
+      combatPreview: true,
       rotation: previewRotation,
+      // Fade the fully composited card. Paper and illustration set their own
+      // opacity when drawn directly and otherwise flash before the text.
+      cacheAnimatedAlpha: !!anchored,
       alpha: previewAlpha,
       cost: card.cost,
       name: card.name,

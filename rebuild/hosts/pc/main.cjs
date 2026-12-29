@@ -13,12 +13,20 @@ if(verify){app.commandLine.appendSwitch('mute-audio');if(verifyWindow)app.comman
 protocol.registerSchemesAsPrivileged([{scheme:'jianghu',privileges:{standard:true,secure:true,supportFetchAPI:true,stream:true}}]);
 let service,window;
 const saveFile=path.join(profile,'reference-saves.json');
-const saveStore=openSaveStore(saveFile);
+let saveStore;
 ipcMain.on('kgame-app-quit',e=>{if(e.senderFrame.url.startsWith('jianghu://game/rebuild/product.html'))app.quit();});
-ipcMain.on('kgame-storage-load',e=>{e.returnValue=e.senderFrame.url.startsWith('jianghu://game/')?saveStore.load():{ok:false,error:'Invalid origin'};});
+ipcMain.on('kgame-storage-load',e=>{
+  try{
+    if(!e.senderFrame.url.startsWith('jianghu://game/'))throw Error('Invalid origin');
+    // A failed open leaves the store unset so the retry page can read again.
+    saveStore??=openSaveStore(saveFile);
+    e.returnValue=saveStore.load();
+  }catch{e.returnValue={ok:false,error:'Save unavailable'};}
+});
 ipcMain.on('kgame-storage-write',(e,key,value)=>{
   try{
     if(!e.senderFrame.url.startsWith('jianghu://game/'))throw Error('Invalid origin');
+    if(!saveStore)throw Error('Save unavailable');
     e.returnValue=saveStore.write(key,value);
   }catch(error){e.returnValue={ok:false,error:error.message};}
 });
@@ -43,7 +51,18 @@ async function main(){
   session.defaultSession.setPermissionRequestHandler((_w,_p,cb)=>cb(false));
   session.defaultSession.setPermissionCheckHandler(()=>false);
   session.defaultSession.webRequest.onBeforeRequest((d,cb)=>cb({cancel:!d.url.startsWith('jianghu://game/')&&!d.url.startsWith('data:')&&!d.url.startsWith('blob:jianghu://game/')}));
-  window=new BrowserWindow({width:1280,height:760,...(verifyWindow?{x:-20000,y:-20000,skipTaskbar:true,focusable:false}:{}),title:'江湖残卷',icon:path.join(__dirname,'brand_icon.png'),show:!verify,backgroundColor:'#101411',autoHideMenuBar:true,webPreferences:{preload:path.join(__dirname,'preload.cjs'),nodeIntegration:false,contextIsolation:true,sandbox:true,devTools:verify,backgroundThrottling:!verify,offscreen:verify&&!verifyWindow}});
+  // The minimum applies to the play area, excluding the native window frame.
+  const width=1600,height=900;
+  window=new BrowserWindow({width,height,useContentSize:true,...(verifyWindow?{x:-20000,y:-20000,skipTaskbar:true,focusable:false}:{}),title:'江湖残卷',icon:path.join(__dirname,'brand_icon.png'),show:!verify,backgroundColor:'#101411',autoHideMenuBar:true,webPreferences:{preload:path.join(__dirname,'preload.cjs'),nodeIntegration:false,contextIsolation:true,sandbox:true,devTools:verify,backgroundThrottling:!verify,offscreen:verify&&!verifyWindow}});
+  const [outerW,outerH]=window.getSize(),[innerW,innerH]=window.getContentSize();
+  window.setMinimumSize(width+outerW-innerW,height+outerH-innerH);
+  if(innerW<width||innerH<height)window.setContentSize(width,height);
+  if(!verify){
+    const display=require('electron').screen.getDisplayMatching(window.getBounds());
+    if(display.workAreaSize.width<window.getSize()[0]||display.workAreaSize.height<window.getSize()[1]){
+      if(display.size.width>=width&&display.size.height>=height)window.setFullScreen(true);
+    }
+  }
   if(verify&&!verifyWindow){window.webContents.setFrameRate(60);window.webContents.startPainting();}if(verifyWindow)window.showInactive();
   window.webContents.setWindowOpenHandler(()=>({action:'deny'}));
   window.webContents.on('will-navigate',(e,url)=>{if(!url.startsWith('jianghu://game/'))e.preventDefault();});

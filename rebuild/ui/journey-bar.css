@@ -60,3 +60,9 @@
 #game-shell.journey-bar-on #reference-scene-prose.reward-prose.contact-prose{top:21.833%}
  
 @media(max-height:500px){#game-shell.journey-bar-on .story-stage-heading{top:12.5%}}
+
+/* A short credit beneath the purse, in its own space below the balance. */
+#journey-bar .bar-gain{position:absolute;right:0;top:calc(100% + .55cqw);pointer-events:none;color:#f0c27a;font:700 calc(var(--bar-h)*.42)/1.1 'KGame Sans',sans-serif;text-shadow:0 1px 3px #160c03,0 0 8px #160c03}
+#journey-bar .bar-gain:not(:empty){animation:purse-credit 1.6s ease-out both}
+@keyframes purse-credit{0%{opacity:0;transform:translateY(.45em)}16%,72%{opacity:1;transform:none}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){#journey-bar .bar-gain:not(:empty){animation:none}}

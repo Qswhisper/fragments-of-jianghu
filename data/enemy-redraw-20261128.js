@@ -135,6 +135,16 @@ window.KGAME_ENEMY_REDRAW = {
     },
     "act5_boss_final": {
       "stages": {
+        "carbine": {
+          "ready": {
+            "path": "assets/portraits/redraw-20261128/act5_boss_final-carbine-ready.png",
+            "flip": false
+          },
+          "aim": {
+            "path": "assets/portraits/commissioner-20261226/act5_boss_final-carbine-aim.png",
+            "flip": false
+          }
+        },
         "blade": {
           "blade": {
             "path": "assets/portraits/redraw-20261128/act5_boss_final-blade-blade-dyn.png",
@@ -541,6 +551,22 @@ window.KGAME_ENEMY_REDRAW = {
       "wide": true,
       "maxOverflow": 1.7
     },
+    "act5_boss_final-carbine-ready": {
+      "top": 0,
+      "bottom": 0.92,
+      "fadeStart": 0.86,
+      "fadeCurve": "smoothstep",
+      "wide": true,
+      "maxOverflow": 1.7
+    },
+    "act5_boss_final-carbine-aim": {
+      "top": 0,
+      "bottom": 1,
+      "fadeStart": 0.84,
+      "fadeCurve": "smoothstep",
+      "wide": true,
+      "maxOverflow": 1.7
+    },
     "act5_boss_final-blade-blade-dyn": {
       "top": 0,
       "bottom": 1,
@@ -783,6 +809,14 @@ window.KGAME_ENEMY_REDRAW = {
     }
   },
   "gunAnchors": {
+    "act5_boss_final-carbine-aim": {
+      "x": 0.0128,
+      "y": 0.2967
+    },
+    "act5_boss_final-carbine-ready": {
+      "x": 0.04,
+      "y": 0.748
+    },
     "elite_mack-revolver-aim-dyn": {
       "x": 0.0056,
       "y": 0.1766

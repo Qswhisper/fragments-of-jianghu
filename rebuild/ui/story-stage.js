@@ -24,7 +24,7 @@ window.KGameStoryStage = function (hooks) {
     if(data.context?.startsWith('echo:')){const cause=action('前尘起因',()=>hooks.causes(data.context),'story-stage-cause');cause.dataset.cause='';root.append(cause);}
     if(type!=='passage'){const status=node('div','气血 '+v.hp+' / '+v.maxHp+'　铜钱 '+v.gold,'story-stage-status');root.append(status);}
   }
-  function section(cls){moreWatch?.disconnect();root.querySelector('.story-stage-content')?.remove();const n=node('div',null,'story-stage-content '+cls);root.append(n);if(!KGameSceneHandoff.reduced()&&!KGameSceneHandoff.settlingScene()){const a=n.animate([{opacity:0},{opacity:1}],{duration:160,easing:'ease-out'});a.finished.catch(()=>{});n.addEventListener('pointerdown',()=>a.finish(),{once:true,capture:true});}return n;}
+  function section(cls,animate=true){moreWatch?.disconnect();root.querySelector('.story-stage-content')?.remove();const n=node('div',null,'story-stage-content '+cls);root.append(n);if(animate&&!KGameSceneHandoff.reduced()&&!KGameSceneHandoff.settlingScene()){const a=n.animate([{opacity:0},{opacity:1}],{duration:160,easing:'ease-out'});a.finished.catch(()=>{});n.addEventListener('pointerdown',()=>a.finish(),{once:true,capture:true});}return n;}
   function prose(text,cls='story-stage-prose'){const p=node('div',null,cls);p.tabIndex=0;p.setAttribute('aria-label','完整正文');String(text||'').split('\n').filter(Boolean).forEach(t=>p.append(node('p',t)));return p;}
   // An event's reading box that runs past its space says so, in the words the opening
   // passages already use (product-entry.js 向下阅读). On a 20:9 phone five echo pages ran a line past the box.
@@ -173,13 +173,15 @@ window.KGameStoryStage = function (hooks) {
     }
     const option=content.options[index];
     const effect=prose(option.detail||'离开此处，继续赶路。','story-stage-effects');
-    effect.setAttribute('aria-label','完整选择后果');
+    effect.setAttribute('aria-label','眼前的得失');
     detail.append(effect);
     fadeFire(effect,0,1,275,old?155:100);
     const wasHidden=confirm.hidden||confirm.inert;
     for(const animation of confirm.getAnimations())animation.cancel();
     confirm.hidden=false;
+    confirm.textContent=option.previewCard?'查看本牌':'确认选择';
     confirm.dataset.storyConfirm=String(option.action);
+    confirm.setAttribute('aria-description',[option.label,option.detail].filter(Boolean).join(' '));
     if(wasHidden)fireUnlock(confirm,fadeFire(confirm,0,1,215,285));
     fireShade(.56,510);
     if(keyboard)effect.focus({preventScroll:true});
@@ -261,44 +263,59 @@ window.KGameStoryStage = function (hooks) {
   // At a 人情 root both real choices are remembered along the road (leaving is not):
   // a small seal beside them. The button keeps the option's own name. (Not `remember`: that one keeps the reading place.)
   function sealRemembered(button,o){
-    if(!String(content?.context||'').startsWith('root:')||o.action===3||!window.KGamePursuit)return;
-    button.setAttribute('aria-label',o.label);button.setAttribute('aria-description',KGamePursuit.remember);
+    const remember=String(content?.context||'').startsWith('root:')&&o.action!==3&&window.KGamePursuit;
+    const spoken=[o.detail,remember&&KGamePursuit.remember].filter(Boolean).join(' ');
+    if(spoken)button.setAttribute('aria-description',spoken);
+    if(!remember)return;
+    button.setAttribute('aria-label',o.label);
     const mark=node('span',null,'story-stage-remember');mark.setAttribute('aria-hidden','true');
     mark.append(node('i','记'),document.createTextNode(KGamePursuit.remember));button.append(mark);
   }
   function readEvent(){
-    root.classList.remove('choosing','has-selection');const p=section('story-stage-reading'),body=prose(content.body);p.append(body);
+    const entering=!root.querySelector('.story-stage-content');
+    root.classList.remove('choosing','has-selection');const p=section('story-stage-reading',entering),body=prose(content.body);p.append(body);
     const footer=node('footer');footer.append(action('查看选项',chooseEvent,'story-stage-forward'));p.append(footer);more(body,footer);
   }
   function chooseEvent(focusIndex){
-    root.classList.add('choosing');root.classList.toggle('has-selection',selection!=null);const p=section('story-stage-decision'),choices=node('nav',null,'story-stage-options');choices.setAttribute('aria-label','事件选择');
+    root.classList.add('choosing');root.classList.toggle('has-selection',selection!=null);const p=section('story-stage-decision',false),choices=node('nav',null,'story-stage-options');choices.setAttribute('aria-label','事件选择');
+    if(content.context?.startsWith('echo:')){
+      const prior=hooks.priorChoice?.(content.context);
+      if(prior){
+        const memory=node('p',null,'story-stage-memory');
+        const brief=hooks.priorChoice(content.context,true);
+        if(brief&&brief!==prior)memory.append(node('span',prior,'story-memory-full'),node('span',brief,'story-memory-brief'));
+        else memory.textContent=prior;
+        p.append(memory);
+      }
+    }
     content.options.forEach((o,i)=>{const b=action(o.label,e=>{selection=i;chooseEvent(e.detail===0?i:undefined);},'story-stage-option');sealRemembered(b,o);b.dataset.referenceAction='event-'+o.action;b.setAttribute('aria-pressed',String(selection===i));choices.append(b);});
     const detail=node('section',null,'story-stage-consequence');detail.setAttribute('aria-live','polite');
     let confirm;
-    if(selection!=null){const o=content.options[selection];detail.append(node('h2',o.label));const effect=prose(o.detail||'离开此处，继续赶路。','story-stage-effects');effect.setAttribute('aria-label','完整选择后果');detail.append(effect);confirm=action('确认选择',o.run,'story-stage-confirm');confirm.dataset.storyConfirm=String(o.action);}
-    else detail.append(node('p','点选一项，查看完整后果。','story-stage-prompt'));
+    if(selection!=null){const o=content.options[selection];detail.append(node('h2',o.label));const effect=prose(o.detail||'离开此处，继续赶路。','story-stage-effects');effect.setAttribute('aria-label','眼前的得失');detail.append(effect);confirm=action(o.previewCard?'查看本牌':'确认选择',o.run,'story-stage-confirm');confirm.dataset.storyConfirm=String(o.action);confirm.setAttribute('aria-description',[o.label,o.detail].filter(Boolean).join(' '));}
+    else detail.append(node('p','点选一项，细看眼前的得失。','story-stage-prompt'));
     const footer=node('footer');footer.append(selection!=null?action('返回选项',()=>{selection=null;chooseEvent();},'story-stage-back'):action('重读此事',readEvent,'story-stage-back'));if(confirm)footer.append(confirm);p.append(choices,detail,footer);
     if(Number.isInteger(focusIndex))detail.querySelector('[tabindex]')?.focus({preventScroll:true});
   }
   function passage(v,data){
     if(!eligible(v))return false;
-    const first=data.id===1&&!v.continuity.replay&&data.art==='assets/journey/chapters-20261030/chen-handoff.png';
+    const first=data.id===1&&!v.continuity.replay&&data.art===KGameStoryStage.chenArt;
     const last=(data.id===5||v.phase==='Complete'&&v.won&&v.hp>0)&&data.art==='assets/journey/story-20261002/report-victory-v2.png';
     if(!first&&!last)return false;
     base(v,data,'passage',KGameStoryStage.passageArt(v,data));content.paragraphs=String(data.body).split('\n').filter(Boolean);
     pageKey=[v.seed,v.act,v.floor,data.title,data.body].join(':');try{paragraph=Math.max(0,Math.min(content.paragraphs.length-1,JSON.parse(localStorage.getItem(readingKey())||'{}')[pageKey]||0));}catch{}
     readPassage();return true;
   }
-  function readPassage(){
-    const p=section('story-stage-reading');p.append(prose(content.paragraphs[paragraph]));
-    const footer=node('footer'),prev=action('上一段',()=>{paragraph--;remember();readPassage();},'story-stage-back');prev.disabled=paragraph===0;
-    const last=paragraph===content.paragraphs.length-1,next=action(last?content.button:'继续',()=>{if(last){remember(0);content.next();}else{paragraph++;remember();readPassage();}},'story-stage-forward');next.dataset.storyNext='';
+  function readPassage(turn=false){
+    // Only entering a scene warrants a fade. Keep text and controls visible on turns.
+    const p=section('story-stage-reading',!turn);p.append(prose(content.paragraphs[paragraph]));
+    const footer=node('footer'),prev=action('上一段',()=>{paragraph--;remember();readPassage(true);},'story-stage-back');prev.disabled=paragraph===0;
+    const last=paragraph===content.paragraphs.length-1,next=action(last?content.button:'继续',()=>{if(last){remember(0);content.next();}else{paragraph++;remember();readPassage(true);}},'story-stage-forward');next.dataset.storyNext='';
     footer.append(prev,node('span',(paragraph+1)+' / '+content.paragraphs.length,'story-stage-page'),next);p.append(footer);
   }
   function result(v,data){
     if(!eligible(v)||!eventArts[data.eventId])return false;
     if(fireResult(v,data))return true;
-    base(v,data,'result',eventArts[data.eventId]);const p=section('story-stage-reading');
+    base(v,data,'result',eventArts[data.eventId]);const p=section('story-stage-reading',false);
     const body=prose(data.body);body.setAttribute('aria-label','选择结果');
     if(data.choice)body.prepend(node('h2',data.choice));
     const names=new Set((data.goods||[]).map(g=>g.name)),lines=(data.lines||[]).filter(line=>![...names].some(name=>line==='获得 '+name||line==='获得旧物 '+name));
@@ -318,12 +335,12 @@ window.KGameStoryStage.endingArt = () => 'assets/journey/ending-gpt4k-20261110/s
 window.KGameStoryStage.chenArt = 'assets/journey/scene-style-20261110/chen-handoff.png';
 window.KGameStoryStage.eventArts = {
   act1_child_in_embers:'assets/journey/fire-gpt4k-20261111/fire-family.png',
-  act2_overturned_caravan:"assets/journey/events-20261028/act2_overturned_caravan.png",
+  act2_overturned_caravan:"assets/journey/ambush-20261214/caravan.webp",
   echo_school_fellowship:"assets/journey/art-refresh-20261013/echo_school_fellowship-dark.png",
   echo_school_divided:"assets/journey/art-refresh-20261013/echo_school_divided.png",
   echo_informer_allies:"assets/journey/art-refresh-20261013/echo_informer_allies-dark.png",
   act1_teahouse_poison:"assets/journey/s6-content-20261111/school-root.png",
-  act3_informer_confession:"assets/journey/s6-content-20261111/kiln-medicine.png",
+  act3_informer_confession:"assets/journey/ambush-20261214/kiln.webp",
   echo_family_shelter:"assets/journey/s6-content-20261111/potion-cart.png",
   echo_transport_joined:"assets/journey/s6-content-20261111/potion-cart.png",
   echo_family_distance:"assets/journey/s6-content-20261111/ruined-store.png",
@@ -335,7 +352,7 @@ window.KGameStoryStage.eventArts = {
   echo_family_watched:'assets/journey/identity-repair-20261110/watched-family.jpg'
 };
 window.KGameStoryStage.passageArt = (v,data) => {
-  if(data.id===1&&!v.continuity.replay&&data.art==='assets/journey/chapters-20261030/chen-handoff.png')return KGameStoryStage.chenArt;
+
   if((data.id===5||v.phase==='Complete'&&v.won&&v.hp>0)&&data.art==='assets/journey/story-20261002/report-victory-v2.png')return KGameStoryStage.endingArt(v.character);
   return data.art;
 };

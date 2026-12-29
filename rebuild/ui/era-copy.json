@@ -35,7 +35,7 @@
     },
     "5": {
       "date": "宣统三年十月十一",
-      "place": "江边渡口"
+      "place": "江北水湾"
     }
   },
   "map": {
@@ -458,6 +458,8 @@
         "九月十七",
         "那夜老陈从后门放你出了营"
       ],
+      "retry": "在城外转移点从接应人手里取回原件",
+      "retryPost": "揣着截下的报录，从城外往津门去",
       "m1": [
         "九月廿二",
         "在城根铺子从老陈手里接过原件"
@@ -468,7 +470,7 @@
       ],
       "m3": [
         "九月廿九",
-        "在津门找掌柜核清了账上的签押"
+        "在津门核清签押，抄下军械经手人的名字"
       ],
       "m4": [
         "九月三十",
@@ -476,7 +478,7 @@
       ],
       "m5": [
         "十月十一",
-        "在江边渡口把残卷交给接应人"
+        "在江北水湾把密约原件交给南方接应人"
       ],
       "flag": [
         "十月十二",
@@ -506,14 +508,28 @@
       ]
     },
     "deeds": {
-      "family-help": "把小满从火巷里背了出来，葛木匠塞给你一件旧物",
+      "family-help": "替葛木匠撬起断梁，把小满从火巷里背了出来",
       "family-not": "在火巷里取走钱匣，没带小满出巷",
       "school-help": "在暗渠下与邓教头平心搭手拆招",
       "school-not": "在暗渠下强夺了邓教头怀里的秘卷",
-      "transport-help": "帮骆把头的驮队脱出冷箭阵，分得一份酬银",
-      "transport-not": "独闯冷箭阵，夺走驮队的大箱重金",
-      "informer-help": "护着断指的余九翻过砖窑后墙",
-      "informer-not": "任追缉处的眼线带走余九，拿了他们的药"
+      "transport-help": "架住暗哨的冷箭，帮骆把头把牲口拉出泥沟",
+      "transport-not": "独闯冷箭阵，劈开了骆把头驮队的银箱",
+      "informer-help": "护着余九翻过砖窑后墙，听他说要把口供递去南边。",
+      "informer-not": "在砖窑，任眼线带走余九，记下药车上的货栈记号。"
+    },
+    "declined": {
+      "shelter": "谢过葛木匠，没拿车上的药",
+      "watched": "巷口有人盯梢，两只木匣都留在墙缝里",
+      "distance": "没出钱，也没立欠据，离开了货栈",
+      "fellowship": "与旧营同门道别，没翻案上的拳经",
+      "divided": "没交药，向老教习辞行",
+      "closed": "绕过凉亭，没喝那碗茶",
+      "crossing": "在浅沟向骆把头拱手道别，没伸手分账",
+      "joined": "问明去路，没动车上的药瓶",
+      "bargain": "买卖没做，独自离开了货栈",
+      "allies": "听掌柜说余九的口供已递出，没翻铺里的拳经",
+      "tracked": "从货棚后巷脱身，没动暗格里的木匣",
+      "receipt": "在旧货栈没付钱，也没立契，转身离开了"
     },
     "echoes": {
       "shelter": "葛木匠拉着药铺板车，在客栈后巷接应你",
@@ -540,10 +556,10 @@
       "family-not": "那条烧过的巷子后来重修了，墙根抹了新灰，搬来的都是新街坊，没人再提那场火。",
       "school-help": "到了民国元年，旧营的弟兄有的南下投了军，有的回了老家。邓教头偶尔给同门捎信，总还记着你。",
       "school-not": "旧营的人后来各自散了，有的回了乡，有的隐了姓，再没人提起过你。",
-      "transport-help": "你在渡口收到的那张老陈的便条，是骆把头的驮队从西山一程一程捎出来的。",
+      "transport-help": "你在水湾收到的那张老陈的便条，是骆把头的驮队从西山一程一程捎出来的。",
       "transport-not": "自打铁路通了，驮煤进京的活计一年比一年少，骆把头的驮队也越跑越稀。",
-      "informer-help": "余九那份口供，和津门查出的名单句句对得上。事过之后，他再没回过追缉处。",
-      "informer-not": "砖窑那晚之后，北城再没人见过余九，也没人打听过他的下落。"
+      "informer-help": "余九口供里提到的经手人，跟津门账上的名字对得上。事过之后，他再没回过追缉处。",
+      "informer-not": "余九在砖窑被带走后，就再没了音信。"
     },
     "noPeople": "这一路你没有在谁的事上停留。",
     "closing": {
@@ -559,10 +575,10 @@
     "note": "The pursuit chief shows himself on passage pages 2, 3 and 5. Which lines appear is chosen from the run's own pursuit records: the chief in office (continuity.generation, names from continuity-copy ui.successorNames) and the style noted in the last recorded fight (continuity.history; same words as the map orders). Pages 2 and 3 are written to fit the reading box at 915x412 without scrolling. Display only.",
     "street": "assets/era-1911/head-street.jpg",
     "p2": {
-      "first": "接应人摊开截下的驿站报录，{路数}，批令末尾签着追缉处提调沈铁山。夹页上记着津门几处货栈和经手签押。",
-      "sighting": "这天袁世凯进京，人人都望着车驾。只有一个穿黑呢马褂的人背对着车，在硬皮簿子上写字，眼角扫着人群。",
-      "successor": "接应人摊开截下的驿站报录，{路数}。批令签的却是{头目}，沈铁山已经退了差事。夹页上记着津门几处货栈和经手签押。",
-      "crowd": "这天袁世凯进京，人人都望着车驾。你把原件和夹页贴身收好，混在人群里出了城门，往津门去了。"
+      "first": "接应人摊开截下的驿站报录，{路数}。批令末尾签着追缉处提调沈铁山，夹页列着南运军械的车次、津门货栈和经手签押。",
+      "sighting": "这天袁世凯进京，街边人人都望着车驾。独有一个穿黑呢马褂的人背对着车，低头在硬皮簿子上写字，眼角却扫着人群。",
+      "successor": "接应人摊开截下的驿站报录，{路数}。批令上签的是{头目}，沈铁山已退了差事。夹页列着南运军械的车次、津门货栈和经手签押。",
+      "crowd": "这天袁世凯进京，街边人人都踮脚望着车驾。趁着人潮涌动，你把密约原件和报录贴身收好，转身往津门去了。"
     },
     "style": {
       "Attack": "上面说你劲道刚猛",
@@ -571,14 +587,14 @@
       "none": "上面还没有你的路数"
     },
     "p3": {
-      "lead": "货栈后堂里，津门掌柜掩上门，把原件与旧账并排摊开，逐个核对私印签押，抄下军械经手人的名字。",
-      "first": "掌柜捎来口信：老陈在西山煤窑落了脚。又说追缉处的{头目}这两天守在车站，一节一节地查往南的车。你没进车站，顺着铁路往南走。",
-      "successor": "掌柜捎来口信：老陈在西山煤窑落了脚。又说追缉处换了人，{头目}拿着沈铁山的簿子守在车站，一节一节地查往南的车。你顺着铁路往南走。"
+      "lead": "津门掌柜把报录夹页和货栈旧账并排摊开，逐个核对签押，抄下军械经手人的名字。“谁经的手，账上有凭据。谁走漏的风声，单凭这几笔账可断不了。”",
+      "first": "掌柜捎来口信，老陈已在西山煤窑落脚。又说追缉处的{头目}这几日守在车站，一节节查南下的车。你避开车站，顺着铁路往南走。",
+      "successor": "掌柜捎来口信，老陈在西山煤窑落了脚。又说{头目}拿沈铁山留下的簿子守在车站，一节节查南下的车。你顺着铁路往南走。"
     },
-    "p5": "快船离岸不久，渡口上亮起一串灯笼。你退进墙影里望过去，{头目}带人赶到，在跳板尽头站了一阵，把簿子合上，转身走了。{一路}",
+    "p5": "渡口亮起一串灯笼。追缉处的{头目}带人赶到跳板，立了一阵，合上簿子走了。{一路}等灯火走远，你们才动身。",
     "route": {
-      "one": "从北城到江边，领头追你的始终是他。",
-      "many": "从北城到江边，追你的人前后换了{数}个。"
+      "one": "这一路，一直是他签令。",
+      "many": "这一路，签令的人换了{数}回。"
     },
     "numbers": [
       "",
@@ -608,7 +624,7 @@
     "note": "人情簿 in the pause menu (film pages like the epilogue): the epilogue double timeline cut at today, then the people met and what came of it. World lines are epilogue.world plus the dated items below, all from the three newspapers or the setting's checked dates (lunar dates checked with Intl zh-CN-u-ca-chinese). Your lines are epilogue.mine, deeds and echoes. The picture (`art`) is an inn room at night; the act's situation map reads as out of place here. Display only.",
     "title": "人情簿",
     "art": "assets/era-1911/ledger-inn.jpg",
-    "today": "今日",
+    "today": "卷中今日",
     "year": "宣统三年",
     "timelineTitle": "年表",
     "peopleTitle": "人情",
@@ -674,7 +690,7 @@
         "title": "袁宫保进京",
         "date": "九月廿三",
         "place": "京师",
-        "text": "兵把路两边站得严严实实，人人望着袁宫保的车驾。你混在人群里出了城门。",
+        "text": "街口挤满了看热闹的人，兵把路两边站得严严实实，人人望着袁宫保的车驾。",
         "art": "assets/era-1911/head-street.jpg",
         "when": [
           "passage",

@@ -4,7 +4,12 @@
   const A=G.render.assets,ui=document.getElementById('entry-ui');
   const paths={menu:'assets/journey/entry-20261002/title-empty-v1.png',styles:'assets/journey/entry-20261002/preparation-blade-v1.png'};
   const hints={blade:'叠破绽，再用杀招收尾。',iron:'架势达到10，触发铁骨反击。',dirty:'迷眼减伤，溃烂逐回合耗敌。',combo:'先出3张牌，接连环招式减费。'};
-  Object.values(paths).forEach(p=>A.getImageEntry(p));
+  if(window.KGAME_PRODUCT_MODE){
+    const preview=document.getElementById('journey-preview');
+    if(preview){paths.preview=preview.getAttribute('src');A.getImageEntry(paths.preview,preview);}
+    A.getImageEntry(paths.menu,document.getElementById('journey-street'));
+  }
+  else Object.values(paths).forEach(p=>A.getImageEntry(p));
   const oldRender=G.scenes.title.render,oldUpdate=G.scenes.title.update;let signature='',firstReveal=null;
   function waiting(s){const mode=s.scene==='title'&&s.title?.mode;return !!paths[mode]&&!A.getImageEntry(paths[mode]).loaded;}
   function loading(ctx,alpha=1){

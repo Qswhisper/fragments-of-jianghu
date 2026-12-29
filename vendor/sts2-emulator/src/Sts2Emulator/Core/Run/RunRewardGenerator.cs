@@ -9,7 +9,8 @@ public static class RunRewardGenerator
     private const int RarityRare = 3;
     public const double CardRarityBaseOffset = -0.05;
     private const double CardRarityMaxOffset = 0.4;
-    private const double CardRarityGrowth = 0.005;
+    private static double CardRarityGrowth =>
+        WuxiaRules.Revision13 && !RunProfile.Current.Has(Ascension.Scarcity) ? 0.01 : 0.005;
     private const double PotionRewardStep = 0.1;
 
     /// <summary>
@@ -160,6 +161,31 @@ public static class RunRewardGenerator
 
     public static ReadOnlySpan<int> PotionRewardPool => WuxiaRules.Active ? _potionRewardPool.Where(WuxiaRules.PotionAllowed).ToArray() : _potionRewardPool;
 
+    // The combat copy can have a temporary upgrade, different cost or other
+    // transient changes. Never search for a "similar" card in the run deck.
+    public static CardInstance? OriginalOfTheft(RunState state, CardInstance held)
+    {
+        int slot = held.DeckOrigin;
+        if (!WuxiaRules.Revision14 || slot < 0 || slot >= state.Deck.Count)
+            return null;
+        var original = state.Deck[slot];
+        return original.DefId == held.DefId && RunNonCombatEffects.Removable(original)
+            ? original : null;
+    }
+
+    internal static void SettleEscapedCards(RunState state, CombatState combat)
+    {
+        if (!WuxiaRules.Revision14 || combat.EscapedWithCards is not { } lost)
+            return;
+        // Resolve against the unshifted deck, once per origin. Other actors
+        // may have been killed, replaced or removed without escaping.
+        var slots = lost.Where(c => OriginalOfTheft(state, c).HasValue)
+            .Select(c => c.DeckOrigin).Distinct().OrderDescending().ToArray();
+        foreach (int slot in slots)
+            state.Deck.RemoveAt(slot);
+        combat.EscapedWithCards = null;
+    }
+
     public static void GenerateCombatRewards(RunState state)
     {
         // ChosenCheese.AfterCombatEnd: GainMaxHp(1). Gaining a maximum heals by the same
@@ -190,10 +216,9 @@ public static class RunRewardGenerator
             Effects.RelicEffects.ExtraCombatRewardGold(state, finalActBoss)
         );
 
-        // `RoyaltiesPower.AfterCombatEnd` hangs a `GoldReward(Amount)` on the room. Through
-        // `GainGold` like the fight's own gold, so Ectoplasm still zeroes it and Bowler Hat
-        // still raises it -- the power pays out through the run's chokepoint, not past it.
-        if (state.RoyaltiesGoldOwed > 0)
+        // Retain the automatic deposit only for historical replays. New runs
+        // gain this money once, if the player claims its separate row below.
+        if (!WuxiaRules.Revision14 && state.RoyaltiesGoldOwed > 0)
         {
             RunNonCombatEffects.GainGold(state, state.RoyaltiesGoldOwed);
             state.RoyaltiesGoldOwed = 0;
@@ -234,36 +259,29 @@ public static class RunRewardGenerator
             state.ActiveCombat.StolenBackGold = 0;
         }
 
-        // `SwipePower.BeforeDeath` calls `runState.AddCard` -- the card goes straight back
-        // into the DECK, and the reward row beside it only says so. So this restores the
-        // card rather than offering it, and a Hopper that escaped never got here.
+        // Historical rules added the combat copy again on death. In r14 only
+        // an actual escape changes the deck, in the sync before rewards.
         if (state.ActiveCombat is { StolenBackCards.Count: > 0 } combat)
         {
-            foreach (var card in combat.StolenBackCards)
-            {
-                RunNonCombatEffects.AddCardToDeck(state, card);
-            }
+            if (!WuxiaRules.Revision14)
+                foreach (var card in combat.StolenBackCards)
+                    RunNonCombatEffects.AddCardToDeck(state, card);
 
             combat.StolenBackCards.Clear();
         }
 
-        // `RoyaltiesPower.AfterCombatEnd` adds a GoldReward the same way, so it is another
-        // row rather than more gold on the fight's own.
-        if (state.ActiveCombat?.RoyaltiesGold > 0)
-        {
-            state.PendingGoldRewards.Add(state.ActiveCombat.RoyaltiesGold);
-            state.ActiveCombat.RoyaltiesGold = 0;
-        }
+        // The combat amount mirrors the same power already collected by
+        // RunEngine. The run total also carries a first boss with no screen.
+        int royalties = WuxiaRules.Revision14 && state.RoyaltiesGoldOwed > 0
+            ? state.RoyaltiesGoldOwed : state.ActiveCombat?.RoyaltiesGold ?? 0;
+        if (royalties > 0) state.PendingGoldRewards.Add(royalties);
+        if (WuxiaRules.Revision14) state.RoyaltiesGoldOwed = 0;
+        if (state.ActiveCombat is { RoyaltiesGold: > 0 } paid) paid.RoyaltiesGold = 0;
 
-        // A `SpecialCardReward` the room owes outright -- the Lantern Key, off its knight.
-        // It is not one of three rolled offers and there is nothing to choose, so it takes
-        // the first slot and the ordinary offer is not rolled over it.
-        if (state.PendingSpecialCardReward != 0)
-        {
-            state.RewardCards[0] = state.PendingSpecialCardReward;
-            state.RewardUpgraded[0] = false;
-            state.PendingSpecialCardReward = 0;
-        }
+        // The knight's key occupies the ordinary card row. Independent offers
+        // (e.g. The Hunt) still go into their own queue below.
+        int special = state.PendingSpecialCardReward;
+        state.PendingSpecialCardReward = 0;
 
         // The Hunt's kill adds a whole extra CardReward to the room. `CardReward` does not
         // roll its cards in the constructor -- `Populate()` does, when the screen is built
@@ -281,7 +299,7 @@ public static class RunRewardGenerator
         int extraCardRewards = state.ActiveCombat?.ExtraCardRewards ?? 0;
         for (int i = 0; i < extraCardRewards; i++)
         {
-            state.PendingCardOffers.Add(RollExtraCardOffer(state));
+            state.CardOfferQueue.Add(RollExtraCardOffer(state));
         }
 
         if (state.ActiveCombat is not null)
@@ -333,7 +351,9 @@ public static class RunRewardGenerator
         if (Effects.RelicEffects.WongosTicketPaysOut(state))
         {
             Effects.RelicEffects.RetireWongosTicket(state);
-            state.PendingRelicReward = true;
+            // The ticket supplies exactly its own three. Do not roll an elite
+            // reward for a normal encounter just to make a first row appear.
+            if (!WuxiaRules.Revision14) state.PendingRelicReward = true;
             for (int i = 0; i < Effects.RelicEffects.WongosTicketRelics; i++)
             {
                 state.PendingBonusRelicRewards.Add(NextRelic(state));
@@ -346,14 +366,45 @@ public static class RunRewardGenerator
         // not the order they were rolled in. The relic's rarity roll comes off
         // PlayerRng.Rewards like everything else, so taking it early handed the card
         // offer the relic's value and shifted all three cards by a draw.
-        PopulateCardReward(state);
+        if (WuxiaRules.Revision14 && special != 0)
+        {
+            ShowCardOffer(state, [new CardInstance(special, false)], isDraft: false);
+        }
+        else
+        {
+            PopulateCardReward(state);
+        }
         if (state.PendingRelicReward)
         {
             state.RelicReward = NextRelic(state);
         }
 
         state.RewardCardPending = true;
-        state.Phase = RunPhase.RelicReward;
+        if (WuxiaRules.Revision14) OpenRewardScreen(state);
+        else state.Phase = RunPhase.RelicReward;
+    }
+
+    // The extra Power occupies action 5, not a fourth element of RewardCards.
+    private static CardInstance BaseRewardOption(RunState state, int action) =>
+        action == RunConstants.RewardFourthCardAction
+            ? new CardInstance(state.LastingCandyRewardCard, state.LastingCandyRewardUpgraded)
+            : new CardInstance(state.RewardCards[action], state.RewardUpgraded[action]);
+
+    /// <summary>One reward option, shared by preview and acquisition. No roll or charge.</summary>
+    public static CardInstance RewardOption(RunState state, int action)
+    {
+        var card = BaseRewardOption(state, action);
+        bool regular = WuxiaRules.Revision14 || action != RunConstants.RewardFourthCardAction;
+        // The marked Swift option keeps its enchantment. Then Glam has
+        // precedence over the Lens, which is an on-acquisition effect.
+        if (regular && action == state.RewardEnchantIndex)
+            card = card with { Enchantment = state.RewardEnchantment, EnchantAmount = 1 };
+        else if (WuxiaRules.Revision13 && state.SilkenTressPending && Enchantments.CanEnchant(card, Enchantment.Glam))
+            card = card with { Enchantment = Enchantment.Glam, EnchantAmount = 1 };
+        else if (regular && Effects.RelicEffects.GlitterEnchantmentFor(state, card) is Enchantment.Glam)
+            card = card with { Enchantment = Enchantment.Glam, EnchantAmount = 1 };
+
+        return WuxiaRules.Revision14 ? RunNonCombatEffects.PreviewDeckAddition(state, card) : card;
     }
 
     public static void EnterCardReward(RunState state)
@@ -401,8 +452,9 @@ public static class RunRewardGenerator
             // Three Rewards draws per card, not two: rarity, the card itself, then the
             // upgrade roll. Skipping the third left the stream a call short per card and
             // every reward after this one read the wrong values.
-            state.RewardUpgraded[i] = RollCardUpgrade(state, cardId, state.PlayerRng.Rewards);
+            state.RewardUpgraded[i] = RollRewardOption(state, cardId, state.PlayerRng.Rewards).Upgraded;
         }
+        FinalizeCustomCardOffer(state);
     }
 
     /// <summary>
@@ -412,6 +464,12 @@ public static class RunRewardGenerator
     /// </summary>
     private static List<int[]> OtherCharacterPools(RunState state)
     {
+        if (WuxiaRules.Revision13)
+        {
+            var profile = RunProfile.Current;
+            return Enumerable.Range(0, profile.OtherProfessionCount)
+                .Select(i => profile.OtherPool(i).ToArray()).ToList();
+        }
         // Ironclad is the only playable character the emulator runs, so "the others" is
         // fixed; when a second character is playable this reads the player's own pool.
         return
@@ -442,7 +500,19 @@ public static class RunRewardGenerator
             return;
         }
 
-        RunNonCombatEffects.AddNeowsBonesCurse(state);
+        if (state.NextBonesRelic is null) RunNonCombatEffects.AddNeowsBonesCurse(state);
+    }
+
+    // These rows may be rolled by the room itself or owed by a separate source.
+    // Promote only an empty row. In particular an event fight need not have an
+    // elite relic of its own to make a queue of earned relics claimable.
+    internal static void OpenRewardScreen(RunState state)
+    {
+        OfferNextGold(state);
+        OfferNextPotion(state);
+        if (state.PendingBonusRelicRewards.Count > 0)
+            OfferNextBonusRelic(state);
+        state.Phase = RunPhase.RelicReward;
     }
 
     public static bool HasPendingRewards(RunState state)
@@ -451,7 +521,7 @@ public static class RunRewardGenerator
             || state.RewardPotion != 0
             || state.RelicReward != 0
             || state.RewardCardPending
-            || state.PendingCardOffers.Count > 0
+            || state.CardOfferQueue.Count > 0
             || state.PendingOtherCharacterCardRewards > 0
             || state.PendingBonusRelicRewards.Count > 0;
     }
@@ -479,7 +549,7 @@ public static class RunRewardGenerator
         {
             if (itemIndex == 0)
             {
-                AddPotion(state, state.RewardPotion);
+                if (!AddPotion(state, state.RewardPotion) && WuxiaRules.Revision13) return false;
                 state.RewardPotion = 0;
                 return true;
             }
@@ -511,7 +581,7 @@ public static class RunRewardGenerator
             return true;
         }
 
-        if (state.PendingCardOffers.Count > 0 && itemIndex == 0)
+        if (state.CardOfferQueue.Count > 0 && itemIndex == 0)
         {
             OfferNextCardOffer(state);
             state.RewardCardPending = false;
@@ -524,7 +594,7 @@ public static class RunRewardGenerator
         {
             itemIndex--;
         }
-        else if (state.PendingCardOffers.Count > 0)
+        else if (state.CardOfferQueue.Count > 0)
         {
             itemIndex--;
         }
@@ -555,7 +625,27 @@ public static class RunRewardGenerator
         state.ReturnToRewardScreenAfterCardReward = false;
         state.RelicReward = 0;
         state.PendingGoldRewards.Clear();
-        state.PendingCardOffers.Clear();
+        state.CardOfferQueue.Clear();
+    }
+
+    /// <summary>
+    /// Moves the next queued potion onto the reward screen, if the screen is free. A
+    /// queued 0 is rolled here rather than when it was queued, which is where
+    /// PotionReward.Populate rolls it.
+    /// </summary>
+    internal static void OfferNextPotion(RunState state)
+    {
+        if (state.PendingPotionRewards.Count == 0 || state.RewardPotion != 0)
+        {
+            return;
+        }
+
+        int potionId = state.PendingPotionRewards[0];
+        state.PendingPotionRewards.RemoveAt(0);
+        state.RewardPotion =
+            potionId != 0
+                ? potionId
+                : NextPotion(state, state.PlayerRng.Rewards);
     }
 
     /// <summary>Moves the next queued gold pile onto the screen, if the screen is free.</summary>
@@ -575,7 +665,7 @@ public static class RunRewardGenerator
     /// </summary>
     public static void OfferFirstPendingCardOffer(RunState state)
     {
-        if (state.PendingCardOffers.Count > 0)
+        if (state.CardOfferQueue.Count > 0)
         {
             OfferNextCardOffer(state);
         }
@@ -584,14 +674,44 @@ public static class RunRewardGenerator
     /// <summary>Moves the next queued card offer onto the card screen.</summary>
     private static void OfferNextCardOffer(RunState state)
     {
-        var offer = state.PendingCardOffers[0];
-        state.PendingCardOffers.RemoveAt(0);
+        var offer = state.CardOfferQueue[0];
+        state.CardOfferQueue.RemoveAt(0);
+        ShowCardOffer(state, offer);
+    }
+
+    internal static void ShowCardOffer(RunState state, CardInstance[] offer, bool isDraft = true)
+    {
         Array.Clear(state.RewardCards);
         Array.Clear(state.RewardUpgraded);
         for (int i = 0; i < state.RewardCards.Length && i < offer.Length; i++)
         {
-            state.RewardCards[i] = offer[i];
+            state.RewardCards[i] = offer[i].DefId;
+            state.RewardUpgraded[i] = offer[i].Upgraded;
         }
+        FinalizeCustomCardOffer(state, isDraft);
+    }
+
+    // Custom/queued reward screens contain only the supplied options. Clear
+    // the previous screen's fourth slot before choosing a single Swift action.
+    internal static void FinalizeCustomCardOffer(RunState state, bool isDraft = true)
+    {
+        if (!WuxiaRules.Revision14) return;
+        // Queued drafts are rolled ahead of the ordinary reward. Apply a charge
+        // when each becomes the current offer, keeping the rolls and order intact.
+        // A specific quest item (Lantern Key) is not a draft.
+        if (isDraft && state.RewardCards.Any(id => id != 0)
+            && ConsumeSilverCrucibleCardRewardUpgrade(state))
+        {
+            for (int i = 0; i < state.RewardCards.Length; i++)
+                if (state.RewardCards[i] != 0 && RunConstants.IsRunCardUpgradable(BaseRewardOption(state, i)))
+                    state.RewardUpgraded[i] = true;
+        }
+        state.RewardEnchantIndex = -1;
+        state.RewardEnchantment = Enchantment.None;
+        state.LastingCandyRewardCard = 0;
+        state.LastingCandyRewardUpgraded = false;
+        state.CardRewardRerollAvailable = false;
+        ApplyWingCharmToCardReward(state);
     }
 
     /// <summary>
@@ -613,7 +733,10 @@ public static class RunRewardGenerator
     /// <c>AdvanceRewardRngForNeowRelic</c> used to burn. That is the tell that the count
     /// was right and only the CARDS were missing.
     /// </remarks>
-    public static int[] GenerateOtherSourceCardOffer(
+    public static int[] GenerateOtherSourceCardOffer(RunState state, ReadOnlySpan<int> pool, int count) =>
+        Array.ConvertAll(RollOtherSourceCards(state, pool, count), card => card.DefId);
+
+    internal static CardInstance[] RollOtherSourceCards(
         RunState state,
         ReadOnlySpan<int> pool,
         int count
@@ -621,7 +744,7 @@ public static class RunRewardGenerator
     {
         var poolCards = pool.ToArray();
         var blacklist = new List<int>();
-        var offer = new int[count];
+        var offer = new CardInstance[count];
         for (int i = 0; i < count; i++)
         {
             int rarity = RollCardRarity(
@@ -631,9 +754,9 @@ public static class RunRewardGenerator
                 state.PlayerRng.Rewards,
                 useOffset: false
             );
-            offer[i] = ChooseCardWithRarity(poolCards, rarity, blacklist, state.PlayerRng.Rewards);
-            blacklist.Add(offer[i]);
-            RollCardUpgrade(state, offer[i], state.PlayerRng.Rewards);
+            int id = ChooseCardWithRarity(poolCards, rarity, blacklist, state.PlayerRng.Rewards);
+            blacklist.Add(id);
+            offer[i] = RollRewardOption(state, id, state.PlayerRng.Rewards);
         }
 
         return offer;
@@ -672,14 +795,17 @@ public static class RunRewardGenerator
     /// screen <c>card_select</c>, not <c>card_reward</c>. The two are different screens
     /// and the difference is visible in every capture.
     /// </summary>
-    public static void OfferPreRolledCards(RunState state, int[] offer)
+    public static void OfferPreRolledCards(RunState state, int[] offer) =>
+        OfferPreRolledCards(state, Array.ConvertAll(offer, id => new CardInstance(id, false)));
+
+    internal static void OfferPreRolledCards(RunState state, CardInstance[] offer)
     {
-        state.PendingOfferCards = offer;
+        state.PendingOffer = offer;
         state.PendingOfferPicks = 1;
         state.Phase = RunPhase.TransformSelect;
     }
 
-    public static int[] GenerateFixedRarityCardOffer(
+    public static CardInstance[] GenerateFixedRarityCardOffer(
         RunState state,
         int count,
         CardRarity rarity,
@@ -689,7 +815,7 @@ public static class RunRewardGenerator
     /// <summary>
     /// As above, over a NAMED pool — Sea Glass draws from another character's.
     /// </summary>
-    public static int[] GenerateFixedRarityCardOffer(
+    public static CardInstance[] GenerateFixedRarityCardOffer(
         RunState state,
         int count,
         CardRarity rarity,
@@ -704,12 +830,12 @@ public static class RunRewardGenerator
             _ => RarityCommon,
         };
         var blacklist = new List<int>();
-        var offer = new int[count];
+        var offer = new CardInstance[count];
         for (int i = 0; i < count; i++)
         {
-            offer[i] = ChooseCardWithRarity(pool, rarityValue, blacklist, rng);
-            blacklist.Add(offer[i]);
-            RollCardUpgrade(state, offer[i], rng);
+            int id = ChooseCardWithRarity(pool, rarityValue, blacklist, rng);
+            blacklist.Add(id);
+            offer[i] = RollRewardOption(state, id, rng);
         }
 
         return offer;
@@ -788,15 +914,12 @@ public static class RunRewardGenerator
     /// choice and an upgrade roll off `PlayerRng.Rewards`, in that order, and an offer
     /// that skipped any of them would shift every reward the run generated afterwards.
     ///
-    /// `PendingCardOffers` carries ids only, so the upgrade flag an option rolled is lost
-    /// when the offer is shown — a limitation of that mechanism rather than of this
-    /// caller, and the same one every other pending offer already has. The roll is still
-    /// made, so the STREAM is right even where the flag is dropped.
+    /// Retain the rolled instances. Selecting a later batch must not draw again.
     /// </remarks>
-    private static int[] RollExtraCardOffer(RunState state)
+    private static CardInstance[] RollExtraCardOffer(RunState state)
     {
         var blacklist = new List<int>();
-        var offer = new int[3];
+        var offer = new CardInstance[3];
         for (int i = 0; i < offer.Length; i++)
         {
             int rarity = RollRewardCardRarity(state);
@@ -806,25 +929,32 @@ public static class RunRewardGenerator
                 blacklist,
                 state.PlayerRng.Rewards
             );
-            offer[i] = cardId;
+            var card = RollRewardOption(state, cardId, state.PlayerRng.Rewards);
+            if (WuxiaRules.Revision13 && Effects.RelicEffects.UpgradesCardRewards(state)
+                && RunConstants.IsRunCardUpgradable(card))
+                card = card with { Upgraded = true };
+            offer[i] = card;
             blacklist.Add(cardId);
-            RollCardUpgrade(state, cardId, state.PlayerRng.Rewards);
         }
 
         return offer;
     }
 
-    internal static void PopulateCardReward(RunState state, bool isReroll = false)
+    internal static void PopulateCardReward(RunState state, bool isReroll = false, bool otherSource = false)
     {
         Array.Clear(state.RewardCards);
         Array.Clear(state.RewardUpgraded);
         state.LastingCandyRewardCard = 0;
         state.LastingCandyRewardUpgraded = false;
+        // Custom relic offers are not a new combat. Every shop batch and
+        // reroll keeps the source of the reward being viewed.
+        bool baseOdds = WuxiaRules.Revision13 && (otherSource ||
+            state.ShopRewardSource == Effects.RelicEffects.Orrery || state.NeowAwaitingProceed && isReroll);
         bool silverCrucibleUpgrade = ConsumeSilverCrucibleCardRewardUpgrade(state);
         // `LavaLamp.TryModifyCardRewardOptionsLate` upgrades every upgradable option after
         // a combat that landed no unblocked damage. Read once, like Silver Crucible's, so
         // one condition decides the whole screen.
-        bool lavaLampUpgrade = Effects.RelicEffects.UpgradesCardRewards(state);
+        bool lavaLampUpgrade = !baseOdds && Effects.RelicEffects.UpgradesCardRewards(state);
 
         // `DingyRug.ModifyCardRewardCreationOptions` ADDS the colourless pool to the ones
         // a reward rolls from rather than replacing them, so the character's own cards are
@@ -850,10 +980,13 @@ public static class RunRewardGenerator
         }
 
         state.RewardEnchantIndex = -1;
+        if (WuxiaRules.Revision14) state.RewardEnchantment = Enchantment.None;
         var blacklist = new List<int>();
         for (int i = 0; i < state.RewardCards.Length; i++)
         {
-            int rarity = RollRewardCardRarity(state);
+            int rarity = baseOdds
+                ? RollCardRarity(state, RegularEncounterCardOdds, false, state.PlayerRng.Rewards, useOffset: false)
+                : RollRewardCardRarity(state);
             int cardId = ChooseCardWithRarity(pool, rarity, blacklist, state.PlayerRng.Rewards);
             state.RewardCards[i] = cardId;
             blacklist.Add(cardId);
@@ -878,9 +1011,15 @@ public static class RunRewardGenerator
 
         // AFTER the three are settled and their blacklist built: the game's hook runs on
         // the populated screen and skips any Power already on it.
-        if (!isReroll)
+        if (!isReroll && !baseOdds)
         {
             AddLastingCandyPowerOption(state, pool, blacklist);
+            // The fourth card still pays its normal upgrade roll. Apply a
+            // guaranteed whole-screen upgrade without spending a second charge.
+            if (WuxiaRules.Revision14 && (silverCrucibleUpgrade || lavaLampUpgrade)
+                && state.LastingCandyRewardCard != 0
+                && RunConstants.IsRunCardUpgradable(BaseRewardOption(state, RunConstants.RewardFourthCardAction)))
+                state.LastingCandyRewardUpgraded = true;
         }
 
         // `Driftwood.TryModifyRewardsLate` sets `CanReroll` on the screen it just built.
@@ -932,10 +1071,11 @@ public static class RunRewardGenerator
             return;
         }
 
-        int rarity = RollRewardCardRarity(state);
+        // The fourth power uses room odds but neither reads nor updates pity.
+        int rarity = RollRewardCardRarity(state, useOffset: !WuxiaRules.Revision13);
         int cardId = ChooseCardWithRarity(powers, rarity, blacklist, state.PlayerRng.Rewards);
         state.LastingCandyRewardCard = cardId;
-        state.LastingCandyRewardUpgraded = RollCardUpgrade(state, cardId, state.PlayerRng.Rewards);
+        state.LastingCandyRewardUpgraded = RollRewardOption(state, cardId, state.PlayerRng.Rewards).Upgraded;
     }
 
     /// <summary>
@@ -943,27 +1083,25 @@ public static class RunRewardGenerator
     /// on `Rng.Niche`, gains it. Runs after the options are settled because the game's
     /// hook is a Late one — it modifies the screen, not the roll that filled it.
     /// </summary>
-    private static void ApplyWingCharmToCardReward(RunState state)
+    internal static void ApplyWingCharmToCardReward(RunState state)
     {
-        if (!Effects.RelicEffects.EnchantsACardReward(state))
+        if (!Effects.RelicEffects.EnchantsACardReward(state)
+            || WuxiaRules.Revision14 && state.RewardEnchantIndex >= 0)
         {
             return;
         }
 
         var eligible = new List<int>();
-        for (int i = 0; i < state.RewardCards.Length; i++)
+        void Consider(int action)
         {
-            if (
-                state.RewardCards[i] != 0
-                && Enchantments.CanEnchant(
-                    new CardInstance(state.RewardCards[i], state.RewardUpgraded[i]),
-                    Enchantment.Swift
-                )
-            )
-            {
-                eligible.Add(i);
-            }
+            var card = BaseRewardOption(state, action);
+            if (card.DefId != 0 && Enchantments.CanEnchant(card, Enchantment.Swift))
+                eligible.Add(action);
         }
+        for (int i = 0; i < state.RewardCards.Length; i++)
+            Consider(i);
+        if (WuxiaRules.Revision14)
+            Consider(RunConstants.RewardFourthCardAction);
 
         if (eligible.Count == 0)
         {
@@ -1000,14 +1138,18 @@ public static class RunRewardGenerator
     public static void EnterTreasureRoom(RunState state)
     {
         ClearRewardScreen(state);
-        if (state.Relics.Any(relic => relic.DefId == RunConstants.RelicSilverCrucible))
+        if ((!WuxiaRules.Revision14 || !state.SilverCrucibleChestOpened)
+            && HasRelic(state, RunConstants.RelicSilverCrucible))
         {
+            if (WuxiaRules.Revision14) state.SilverCrucibleChestOpened = true;
             state.Phase = RunPhase.Treasure;
             return;
         }
 
         int gold = state.PlayerRng.Rewards.NextInt(42, 53);
-        RunNonCombatEffects.GainGold(state, (int)(gold * 0.75));
+        if (!WuxiaRules.Revision13 || RunProfile.Current.Has(Ascension.Poverty))
+            gold = (int)(gold * 0.75);
+        RunNonCombatEffects.GainGold(state, gold);
         state.Phase = RunPhase.Treasure;
     }
 
@@ -1028,65 +1170,11 @@ public static class RunRewardGenerator
         Array.Clear(state.ShopPotions);
         Array.Clear(state.ShopCosts);
 
+        Array.Clear(state.ShopBaseCosts);
+        state.ShopRestockMask = 0;
         int saleIndex = state.PlayerRng.Shops.NextInt(5);
-        var blacklist = new List<int>();
-        int[][] typedPools =
-        [
-            ShopAttackCards.ToArray(),
-            ShopAttackCards.ToArray(),
-            ShopSkillCards.ToArray(),
-            ShopSkillCards.ToArray(),
-            ShopPowerCards.ToArray(),
-        ];
-        for (int i = 0; i < typedPools.Length; i++)
-        {
-            int rarity = RollCardRarity(
-                state,
-                (0.045, 0.37),
-                mutateOffset: false,
-                state.PlayerRng.Rewards
-            );
-            int cardId = ChooseCardWithRarity(
-                typedPools[i],
-                rarity,
-                blacklist,
-                state.PlayerRng.Shops
-            );
-            state.ShopCards[i] = cardId;
-            blacklist.Add(cardId);
-            state.PlayerRng.Rewards.NextDouble();
-            int cost = ShopCardCost(cardId, colorless: false, state.PlayerRng.Shops);
-            if (i == saleIndex)
-            {
-                // MerchantEntry.Populate calls CalcCost, and SetOnSale calls it again --
-                // so the discounted slot prices itself twice, and the second roll is the
-                // one that stands. Halving a single roll instead left the Shops stream a
-                // draw short from here on, which is why every slot after the sale came
-                // back with a different card.
-                cost = ShopCardCost(cardId, colorless: false, state.PlayerRng.Shops) / 2;
-            }
-
-            state.ShopCosts[i] = Effects.RelicEffects.ModifyMerchantPrice(state, cost);
-        }
-
-        for (int i = 0; i < 2; i++)
-        {
-            int action = 5 + i;
-            int rarity = i == 0 ? RarityUncommon : RarityRare;
-            int cardId = ChooseCardWithRarity(
-                ColorlessRewardPool,
-                rarity,
-                blacklist,
-                state.PlayerRng.Shops
-            );
-            state.ShopCards[action] = cardId;
-            blacklist.Add(cardId);
-            state.PlayerRng.Rewards.NextDouble();
-            state.ShopCosts[action] = Effects.RelicEffects.ModifyMerchantPrice(
-                state,
-                ShopCardCost(cardId, colorless: true, state.PlayerRng.Shops)
-            );
-        }
+        for (int i = 0; i < state.ShopCards.Length; i++)
+            StockShopCard(state, i, onSale: i == saleIndex);
 
         // MerchantInventory.PopulateRelicEntries builds its three slots as
         // [RollRarity, RollRarity, RelicRarity.Shop] and fills each at that rarity. The
@@ -1101,11 +1189,7 @@ public static class RunRewardGenerator
         ];
         for (int i = 0; i < state.ShopRelics.Length; i++)
         {
-            state.ShopRelics[i] = NextShopRelic(state, slotRarities[i]);
-            state.ShopCosts[7 + i] = Effects.RelicEffects.ModifyMerchantPrice(
-                state,
-                ShopRelicCost(state.ShopRelics[i], state.PlayerRng.Shops)
-            );
+            StockShopRelic(state, i, slotRarities[i]);
         }
 
         // MerchantInventory.PopulatePotionEntries rolls all three potions in one
@@ -1124,31 +1208,152 @@ public static class RunRewardGenerator
 
         for (int i = 0; i < state.ShopPotions.Length; i++)
         {
-            state.ShopCosts[10 + i] = Effects.RelicEffects.ModifyMerchantPrice(
-                state,
-                ShopPotionCost(state.ShopPotions[i], state.PlayerRng.Shops)
-            );
+            SetShopPrice(state, 10 + i, ShopPotionCost(state.ShopPotions[i], state.PlayerRng.Shops));
         }
-        state.ShopCosts[RunConstants.ShopRemoveAction] = (RunProfile.Current.Has(Ascension.Inflation) ? 100 + 50 * state.ShopRemovalsUsed : 75 + 25 * state.ShopRemovalsUsed);
-        // A fresh merchant stocks the service again -- the price carries across shops,
-        // the once-per-visit limit does not.
+        int removal = RunProfile.Current.Has(Ascension.Inflation)
+            ? 100 + 50 * state.ShopRemovalsUsed : 75 + 25 * state.ShopRemovalsUsed;
+        SetShopPrice(state, RunConstants.ShopRemoveAction, removal);
         state.ShopRemovalUsedThisVisit = false;
-
-        // Membership Card's ModifyMerchantPrice: DynamicVar("Discount", 50m) as a
-        // percentage of the original, applied to every entry the merchant quotes.
-        if (HasRelic(state, RunConstants.RelicMembershipCard))
-        {
-            for (int i = 0; i < state.ShopCosts.Length; i++)
-            {
-                state.ShopCosts[i] /= 2;
-            }
-        }
 
         if (HasRelic(state, RunConstants.RelicLordsParasol))
         {
             state.ParasolSweepPending = true;
             ContinueLordsParasolSweep(state);
         }
+    }
+
+    private static void StockShopCard(RunState state, int slot, bool onSale)
+    {
+        ReadOnlySpan<int> pool = slot switch
+        {
+            0 or 1 => ShopAttackCards,
+            2 or 3 => ShopSkillCards,
+            4 => ShopPowerCards,
+            _ => ColorlessRewardPool,
+        };
+        int rarity = slot switch
+        {
+            5 => RarityUncommon,
+            6 => RarityRare,
+            _ => RollCardRarity(state,
+                (WuxiaRules.Revision13 && !RunProfile.Current.Has(Ascension.Scarcity) ? 0.09 : 0.045, 0.37),
+                mutateOffset: false, state.PlayerRng.Rewards),
+        };
+        int id = ChooseCardWithRarity(pool, rarity, [.. state.ShopCards], state.PlayerRng.Shops);
+        state.ShopCards[slot] = id;
+        state.PlayerRng.Rewards.NextDouble();
+        int cost = ShopCardCost(id, colorless: slot >= 5, state.PlayerRng.Shops);
+        // The original sale draws a second price. A replacement is a new
+        // product, so it doesn't inherit the first product's sale or reroll.
+        if (onSale) cost = ShopCardCost(id, colorless: false, state.PlayerRng.Shops) / 2;
+        SetShopPrice(state, slot, cost);
+    }
+
+    private static void StockShopRelic(RunState state, int slot, RelicRarity rarity)
+    {
+        int id = NextShopRelic(state, rarity);
+        // Circlet is a single, inert fallback. Another copy cannot be held.
+        if (WuxiaRules.Revision14 && id == FallbackRelic
+            && (HasRelic(state, id) || state.ShopRelics.Contains(id)))
+        {
+            state.ShopRelics[slot] = 0;
+            state.ShopCosts[7 + slot] = state.ShopBaseCosts[7 + slot] = 0;
+            return;
+        }
+        state.ShopRelics[slot] = id;
+        SetShopPrice(state, 7 + slot, ShopRelicCost(id, state.PlayerRng.Shops));
+    }
+
+    private static void SetShopPrice(RunState state, int action, int original)
+    {
+        state.ShopBaseCosts[action] = original;
+        int price = action == RunConstants.ShopRemoveAction
+            ? original : Effects.RelicEffects.ModifyMerchantPrice(state, original);
+        if (HasRelic(state, RunConstants.RelicMembershipCard)) price /= 2;
+        // The one-copper fallback is still a purchase. The parasol ignores
+        // quotes entirely, so a free sweep never spends even this minimum.
+        state.ShopCosts[action] = WuxiaRules.Revision14 && original > 0 ? Math.Max(1, price) : price;
+    }
+
+    internal static void RefreshShopDiscount(RunState state)
+    {
+        if (!WuxiaRules.Revision14 || state.Phase != RunPhase.Shop && state.ShopRewardSource == 0)
+            return;
+        for (int i = 0; i < state.ShopCosts.Length; i++)
+        {
+            bool available = i switch
+            {
+                < 7 => state.ShopCards[i] != 0,
+                < 10 => state.ShopRelics[i - 7] != 0,
+                < 13 => state.ShopPotions[i - 10] != 0,
+                _ => !state.ShopRemovalUsedThisVisit,
+            };
+            if (available)
+                SetShopPrice(state, i, state.ShopBaseCosts[i] > 0 ? state.ShopBaseCosts[i] : state.ShopCosts[i]);
+        }
+    }
+
+    internal static void RecordShopSale(RunState state, int action)
+    {
+        if (WuxiaRules.Revision14) state.ShopRestockMask |= 1 << action;
+    }
+
+    internal static void RestockShop(RunState state)
+    {
+        if (state.ShopRestockMask == 0 || state.Phase != RunPhase.Shop
+            || state.ParasolSweepPending || state.ShopRewardSource != 0) return;
+        int sold = state.ShopRestockMask;
+        state.ShopRestockMask = 0;
+        if (!HasRelic(state, Effects.RelicEffects.TheCourier)) return;
+        for (int i = 0; i < RunConstants.ShopRemoveAction; i++)
+        {
+            if ((sold & (1 << i)) == 0) continue;
+            if (i < 7) StockShopCard(state, i, onSale: false);
+            else if (i < 10)
+                StockShopRelic(state, i - 7, i == 9 ? RelicRarity.Shop : RelicGrabBag.RollRarity(state.PlayerRng.Rewards));
+            else
+            {
+                int id = NextPotion(state, state.PlayerRng.Shops, [.. state.ShopPotions]);
+                state.ShopPotions[i - 10] = id;
+                SetShopPrice(state, i, ShopPotionCost(id, state.PlayerRng.Shops));
+            }
+        }
+    }
+
+    /// <summary>Whether an optional enchantment has a legal initial target.</summary>
+    public static bool HasShopRelicTarget(RunState state, int relicId)
+    {
+        var enchantment = RunNonCombatEffects.ShopEnchantment(relicId);
+        return !WuxiaRules.Revision14 || enchantment == Enchantment.None
+            || state.Deck.Any(card => Enchantments.CanEnchant(card, enchantment));
+    }
+
+    /// <summary>Returns true when the purchase must wait for a player choice.</summary>
+    internal static bool ObtainShopRelic(RunState state, int relicId)
+    {
+        // A free purchase and a paid one have the same follow-up. Record the
+        // source before generating even the first of the five offers.
+        bool offers = WuxiaRules.Revision13
+            && relicId is Effects.RelicEffects.Orrery or Effects.RelicEffects.Cauldron;
+        if (offers) state.ShopRewardSource = relicId;
+        var followUp = RunNonCombatEffects.ApplyRelicPickup(state, relicId, SelectionReturn.Shop);
+        if (offers)
+        {
+            if (relicId == Effects.RelicEffects.Cauldron)
+            {
+                OfferNextPotion(state);
+                state.Phase = RunPhase.RelicReward;
+            }
+            else state.Phase = RunPhase.CardReward;
+            return true;
+        }
+
+        // Preserve the historical sweep's selector check for older replays.
+        bool selecting = state.ParasolSweepPending
+            ? state.PendingSelectionKind != DeckSelection.None
+            : followUp == RunFollowUp.TransformSelect;
+        if (selecting) state.Phase = RunPhase.TransformSelect;
+        return selecting;
     }
 
     /// <summary>
@@ -1171,8 +1376,10 @@ public static class RunRewardGenerator
     /// </remarks>
     public static void ContinueLordsParasolSweep(RunState state)
     {
-        if (!state.ParasolSweepPending)
+        if (!state.ParasolSweepPending || state.ShopRewardSource != 0)
         {
+            // An ordinary purchase can also return from a selector here.
+            RestockShop(state);
             return;
         }
 
@@ -1185,26 +1392,22 @@ public static class RunRewardGenerator
                     new CardInstance(state.ShopCards[i], Upgraded: false)
                 );
                 state.ShopCards[i] = 0;
+                RecordShopSale(state, i);
             }
         }
 
         for (int i = 0; i < state.ShopRelics.Length; i++)
         {
-            if (state.ShopRelics[i] == 0)
+            if (state.ShopRelics[i] == 0 || !HasShopRelicTarget(state, state.ShopRelics[i]))
             {
                 continue;
             }
 
             int relicId = state.ShopRelics[i];
             state.ShopRelics[i] = 0;
-            RunNonCombatEffects.ApplyRelicPickup(state, relicId, SelectionReturn.Shop);
-
-            // The relic asked the player something. Everything after it -- the rest of the
-            // shelf, the potions, the removal -- waits for the answer, which is what the
-            // game's await does.
-            if (state.PendingSelectionKind != DeckSelection.None)
+            RecordShopSale(state, 7 + i);
+            if (ObtainShopRelic(state, relicId))
             {
-                state.Phase = RunPhase.TransformSelect;
                 return;
             }
         }
@@ -1214,6 +1417,7 @@ public static class RunRewardGenerator
             if (state.ShopPotions[i] != 0 && AddPotion(state, state.ShopPotions[i]))
             {
                 state.ShopPotions[i] = 0;
+                RecordShopSale(state, 10 + i);
             }
         }
 
@@ -1235,6 +1439,9 @@ public static class RunRewardGenerator
             state.ShopRemovalsUsed++;
             state.Phase = RunPhase.TransformSelect;
         }
+        // Never expose replacements to the automatic buyer. If the removal
+        // picker opened above, this waits for its return to the shop too.
+        RestockShop(state);
     }
 
     /// <summary>
@@ -1262,7 +1469,7 @@ public static class RunRewardGenerator
             return;
         }
 
-        int guard = state.PotionSlots.Length + 1;
+        int guard = state.UsablePotionSlotCount + 1;
         while (guard-- > 0 && HasOpenPotionSlot(state))
         {
             if (!AddPotion(state, NextPotion(state, state.Rng.CombatPotionGeneration)))
@@ -1275,7 +1482,7 @@ public static class RunRewardGenerator
     /// <summary>`Player.HasOpenPotionSlots`, over the slots that actually exist yet.</summary>
     private static bool HasOpenPotionSlot(RunState state)
     {
-        int usable = Math.Min(state.MaxPotionSlots, state.PotionSlots.Length);
+        int usable = state.UsablePotionSlotCount;
         for (int i = 0; i < usable; i++)
         {
             if (state.PotionSlots[i] == 0)
@@ -1299,7 +1506,7 @@ public static class RunRewardGenerator
             return false;
         }
 
-        int maxPotionSlots = Math.Min(state.MaxPotionSlots, state.PotionSlots.Length);
+        int maxPotionSlots = state.UsablePotionSlotCount;
         for (int i = 0; i < maxPotionSlots; i++)
         {
             if (state.PotionSlots[i] != 0)
@@ -1334,38 +1541,31 @@ public static class RunRewardGenerator
     /// neither is the usual rolled rarity -- and both go through the shop filter, which
     /// five relics fail.
     /// </summary>
-    public static int NextShopRelicOfRarity(RunState state, RelicRarity rarity)
-    {
-        var allowed = RelicGrabBag.AllowedInSoloRun(state.Floor);
-        int? relicId = state.RelicBag.Pull(
-            rarity,
-            fromFront: true,
-            allowed,
-            relicId => GeneratedData.Relics.Get(relicId).IsAllowedInShops
-        );
-        if (relicId is null)
-        {
-            return FallbackRelic;
-        }
+    public static int NextShopRelicOfRarity(RunState state, RelicRarity rarity) =>
+        PullRelic(state, fromFront: true, rarity, filter: AllowedInShop);
 
-        state.SharedRelicBag.Remove(relicId.Value);
-        return relicId.Value;
-    }
+    // The bell awards three known rarities, from the front of the bag. These aren't sales.
+    internal static int NextBellRelic(RunState state, RelicRarity rarity) =>
+        WuxiaRules.Revision14 ? PullRelic(state, fromFront: true, rarity)
+            : NextShopRelicOfRarity(state, rarity);
+
+    private static bool AllowedInShop(int id) => GeneratedData.Relics.Get(id).IsAllowedInShops;
 
     /// <summary>Shops pull the same queues from the BACK.</summary>
     public static int NextShopRelic(RunState state, RelicRarity rarity = RelicRarity.Shop) =>
-        PullRelic(state, fromFront: false, rarity);
+        PullRelic(state, fromFront: false, rarity, filter: WuxiaRules.Revision14 ? AllowedInShop : null);
 
     private static int PullRelic(
         RunState state,
         bool fromFront,
         RelicRarity? rarity = null,
-        GameRng? rngOverride = null
+        GameRng? rngOverride = null,
+        Func<int, bool>? filter = null
     )
     {
         var rolled = rarity ?? RelicGrabBag.RollRarity(rngOverride ?? state.PlayerRng.Rewards);
         var allowed = RelicGrabBag.AllowedInSoloRun(state.Floor);
-        int? relicId = state.RelicBag.Pull(rolled, fromFront, allowed);
+        int? relicId = state.RelicBag.Pull(rolled, fromFront, allowed, filter);
         if (relicId is null)
         {
             // RelicFactory falls back to a fixed relic when the bag has nothing left.
@@ -1495,29 +1695,15 @@ public static class RunRewardGenerator
         0.37
     );
 
-    private static int RollRewardCardRarity(RunState state)
+    private static int RollRewardCardRarity(RunState state, bool useOffset = true)
     {
-        return state.CurrentNodeType switch
+        (double Rare, double Uncommon) odds = state.CurrentNodeType switch
         {
-            RunConstants.NodeElite => RollCardRarity(
-                state,
-                (RunProfile.Current.Has(Ascension.Scarcity) ? 0.05 : 0.1, 0.4),
-                mutateOffset: true,
-                state.PlayerRng.Rewards
-            ),
-            RunConstants.NodeBoss => RollCardRarity(
-                state,
-                (1.0, 0.0),
-                mutateOffset: true,
-                state.PlayerRng.Rewards
-            ),
-            _ => RollCardRarity(
-                state,
-                RegularEncounterCardOdds,
-                mutateOffset: true,
-                state.PlayerRng.Rewards
-            ),
+            RunConstants.NodeElite => (RunProfile.Current.Has(Ascension.Scarcity) ? 0.05 : 0.1, 0.4),
+            RunConstants.NodeBoss => (1.0, 0.0),
+            _ => RegularEncounterCardOdds,
         };
+        return RollCardRarity(state, odds, mutateOffset: useOffset, state.PlayerRng.Rewards, useOffset);
     }
 
     /// <param name="useOffset">
@@ -1595,10 +1781,25 @@ public static class RunRewardGenerator
     public static bool IsAllowedSolo(int cardId) =>
         !GeneratedData.Cards.Get(cardId).MultiplayerOnly && WuxiaRules.CardAllowed(cardId);
 
+    private static CardInstance RollRewardOption(RunState state, int cardId, GameRng rng)
+    {
+        var card = new CardInstance(cardId, RollCardUpgrade(state, cardId, rng));
+        // The same upgrade will occur on pickup. Show it on the choice as well.
+        return WuxiaRules.Revision13 ? RunNonCombatEffects.UpgradedByEggs(state, card) : card;
+    }
+
     private static bool RollCardUpgrade(RunState state, int cardId, GameRng rng)
     {
-        _ = rng.NextDouble();
-        return false;
+        // Consume the existing roll even on the first act, ineligible cards,
+        // guaranteed relic upgrades and historical runs.
+        double roll = rng.NextDouble();
+        if (!WuxiaRules.Revision13 ||
+            GeneratedData.Cards.Get(cardId).Rarity is not (CardRarity.Common or CardRarity.Uncommon) ||
+            !RunConstants.IsRunCardUpgradable(new CardInstance(cardId, false)))
+            return false;
+        double chance = state.CurrentActIndex switch { 1 => 0.25, 2 => 0.50, _ => 0.0 };
+        if (RunProfile.Current.Has(Ascension.Scarcity)) chance *= 0.5;
+        return roll < chance;
     }
 
     private static bool CheckPotionRoll(RunState state, double roll)
@@ -1826,6 +2027,7 @@ public static class RunRewardGenerator
             // reward.AfterGenerated upgrades every card in the reward.
             state.RewardUpgraded[i] = true;
         }
+        FinalizeCustomCardOffer(state);
 
         state.RewardGold = 0;
         state.RewardPotion = 0;

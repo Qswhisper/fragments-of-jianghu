@@ -50,6 +50,12 @@
     // clock begins at readiness, rather than expiring behind a missing image.
     if(!ready(pose))return [{pose:poseBlend.from,alpha:1}];
     if(poseBlend.waiting){poseBlend.waiting=false;poseBlend.age=0;}
+    if(poseBlend.bandage&&ready('lift')){
+      // Lift the loose gauze, hold it across the knee, then draw it taut.
+      const age=poseBlend.age;
+      if(age<210)return [{pose:'idle',alpha:1},{pose:'lift',alpha:ease(age/115)}];
+      return [{pose:'lift',alpha:1},{pose:'heal',alpha:ease((age-210)/155)}];
+    }
     const t=ease(poseBlend.age/260);return [{pose:poseBlend.from,alpha:1-t},{pose,alpha:t}];
   }
   function pose(ctx,paint){if(disabled(state)){paint();return;}const breath=Math.sin(clock/1450);ctx.save();ctx.translate(240,720);ctx.scale(1+breath*.0008,1+breath*.0014);ctx.translate(-240,-720);paint();ctx.restore();}
@@ -106,7 +112,7 @@
       age=0;key=newKey;values.clear();
     }
     if(previous.scene==='rest'&&next.scene==='rest'){
-      const a=G.render.realisticJourney.restPose(previous),b=G.render.realisticJourney.restPose(next);if(a!==b)poseBlend={from:poseBlend?.waiting?poseBlend.from:a,age:0,waiting:true};
+      const a=G.render.realisticJourney.restPose(previous),b=G.render.realisticJourney.restPose(next);if(a!==b)poseBlend={bandage:next.referenceView&&a==='idle'&&b==='heal',from:poseBlend?.waiting?poseBlend.from:a,age:0,waiting:true};
     }
     if(!local&&!previous.reviewReceipt&&next.reviewReceipt?.cardName){
       const from=sourceRect;receiptFrom={box:{...from},age:0};
@@ -136,7 +142,7 @@
     clock+=delta;age+=delta;if(bridge){bridge.age+=delta;if(bridge.age>=bridge.duration){bridge=null;clearGhost();}}
     if(panelReveal&&age>=panelDuration)panelReveal=false;
     if(receiptFrom){receiptFrom.age+=delta;if(receiptFrom.age>=420)receiptFrom=null;}
-    if(poseBlend&&!poseBlend.waiting){poseBlend.age+=delta;if(poseBlend.age>=260)poseBlend=null;}
+    if(poseBlend&&!poseBlend.waiting){poseBlend.age+=delta;if(poseBlend.age>=(poseBlend.bandage?420:260))poseBlend=null;}
     const dt=Math.min(delta,32)/1000;
     values.forEach((v,id)=>{const tactile=id.startsWith('press:');v.velocity+=(v.target-v.value)*(tactile?480:260)*dt;v.velocity*=Math.exp(-(tactile?19:24)*dt);v.value+=v.velocity*dt;if(Math.abs(v.target-v.value)<.001&&Math.abs(v.velocity)<.001)v.value=v.target;});
     for(const list of [flights,notices]){list.forEach(f=>f.age+=delta);for(let i=list.length-1;i>=0;i--)if(list[i].age>=list[i].duration)list.splice(i,1);}
@@ -157,8 +163,9 @@
     ctx.save();
     if(s.scene==='rest'){
       const flicker=.58+.16*Math.sin(clock*.005)+.08*Math.sin(clock*.011);
-      const glow=ctx.createRadialGradient(103,427,4,103,427,108);glow.addColorStop(0,'rgba(218,155,78,'+(.075*flicker)+')');glow.addColorStop(1,'rgba(160,94,44,0)');ctx.fillStyle=glow;ctx.fillRect(0,319,214,216);
-      for(let i=0;i<5;i++){const t=(clock/4500+i*.19)%1;ctx.globalAlpha=(1-t)*.24;ctx.fillStyle='#d6ae76';ctx.beginPath();ctx.ellipse(98+Math.sin(t*5+i)*9,420-t*48,.75,1.1,0,0,Math.PI*2);ctx.fill();}
+      const {x,y}=G.render.realisticJourney?.restLamp||{x:103,y:427};
+      const glow=ctx.createRadialGradient(x,y,4,x,y,108);glow.addColorStop(0,'rgba(218,155,78,'+(.075*flicker)+')');glow.addColorStop(1,'rgba(160,94,44,0)');ctx.fillStyle=glow;ctx.fillRect(x-108,y-108,216,216);
+      for(let i=0;i<5;i++){const t=(clock/4500+i*.19)%1;ctx.globalAlpha=(1-t)*.24;ctx.fillStyle='#d6ae76';ctx.beginPath();ctx.ellipse(x+Math.sin(t*5+i)*9,y-7-t*48,.75,1.1,0,0,Math.PI*2);ctx.fill();}
     }else{
       for(let i=0;i<12;i++){const t=(clock/18000+i*.173)%1,x=(i*137+clock*.008)%1280,y=210+(i*79)%380-t*28;ctx.globalAlpha=Math.sin(t*Math.PI)*.13;ctx.fillStyle='#b8b4a6';ctx.beginPath();ctx.arc(x,y,i%3===0?1.1:.65,0,Math.PI*2);ctx.fill();}
     }ctx.restore();

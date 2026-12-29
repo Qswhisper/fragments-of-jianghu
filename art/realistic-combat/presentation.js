@@ -5,7 +5,7 @@
   const players = {
     blade: 'player_blade_form_battlecamera_20260330_v18b.png',
     iron: 'player_iron_form_battlecamera_20260330_v18b.png',
-    dirty: 'player_dirty_form_battlecamera_20260330_v18c.png',
+    dirty: 'street-film-20261214/courier.webp',
     combo: 'player_combo_form_battlecamera_20260330_v18e.png'
   };
   const enemies = {
@@ -40,15 +40,16 @@
       stageImage=entry.image;stageRevision++;sceneStageKey=null;
       stageLayer = G.render.canvasUtils.createLayer(1280,720,density);
       const c = stageLayer.getContext('2d');
-      c.save(); c.filter = place&&place.id!=='act1-street'?'saturate(.65) brightness(.58) blur(.6px)':'saturate(.48) brightness(.35) blur(.6px)';
+      const alley=place?.id==='act1-street';
+      c.save(); c.filter = alley?'saturate(.79) brightness(.64) blur(.35px)':place?'saturate(.68) brightness(.61) blur(.45px)':'saturate(.48) brightness(.35) blur(.6px)';
       A.drawImageCover(c,background,0,0,1280,720,{focusX:.5,focusY:.46}); c.restore();
       // Dim the architecture; feathered local light below isolates the opposing silhouettes.
       c.fillStyle = 'rgba(15,22,29,.19)'; c.fillRect(0,0,1280,720);
       const edge = c.createRadialGradient(663,325,155,640,340,760);
-      edge.addColorStop(0,'rgba(5,8,11,.10)'); edge.addColorStop(.62,'rgba(5,8,11,.40)'); edge.addColorStop(1,'rgba(4,6,8,.92)');
+      edge.addColorStop(0,'rgba(5,8,11,.10)'); edge.addColorStop(.62,alley?'rgba(5,8,11,.29)':'rgba(5,8,11,.40)'); edge.addColorStop(1,'rgba(4,6,8,.92)');
       c.fillStyle = edge; c.fillRect(0,0,1280,720);
       const ground = c.createLinearGradient(0,390,0,720);
-      ground.addColorStop(0,'rgba(6,8,10,0)'); ground.addColorStop(.47,'rgba(6,8,10,.70)'); ground.addColorStop(1,'rgba(5,7,9,.96)');
+      ground.addColorStop(0,'rgba(6,8,10,0)'); ground.addColorStop(.47,alley?'rgba(6,8,10,.37)':'rgba(6,8,10,.62)'); ground.addColorStop(1,'rgba(5,7,9,.96)');
       c.fillStyle = ground; c.fillRect(0,390,1280,330);
     }
     if(!lighting){ctx.drawImage(stageLayer,0,0,1280,720);return;}
@@ -70,7 +71,7 @@
       if(playerAlpha>0)mist(brush,(state?.referencePincer?592:327)+entering.x+leaving.x,
         321+(state?.referencePincer?11:0)+(leaving.y||0),187,240,'150,127,91',.23*playerAlpha**1.5);
       for(const {box:b,alpha,x} of opponents){
-        if(alpha>0)mist(brush,b.x+b.width/2+x,b.y+b.height*.43,Math.min(166,b.width*.73),b.height*.58,'168,151,120',.34*alpha**1.5);
+        if(alpha>0)mist(brush,b.x+b.width/2+x,b.y+b.height*.35,Math.min(166,b.width*.73),b.height*.48,'168,151,120',.25*alpha**1.5);
       }
     }
     // Static architecture and local light share one opaque raster. Target
@@ -144,7 +145,7 @@
   }
   function endTurn(ctx,b,busy=false) {
     const active=!busy&&W.hovered(b),down=!busy&&pressed&&active;
-    const face={x:b.x+(b.width-156)/2,y:b.y+(b.height-68)/2+(down?1:0),width:156,height:68};
+    const width=Math.min(156,b.width),face={x:b.x+(b.width-width)/2,y:b.y+(b.height-68)/2+(down?1:0),width,height:68};
     ctx.save();ctx.fillStyle='rgba(8,7,6,.82)';ctx.fillRect(face.x,face.y,face.width,face.height);
     thinFrame(ctx,face);
     A.drawCombatPanelSurface(ctx,face.x+7,face.y+7,face.width-14,face.height-14,{
@@ -174,19 +175,21 @@
     ink(ctx,value,left,y,size,value<=max*.25?'#c97c69':'#e5d9c5','left');
     ink(ctx,tail,left+currentWidth,y,small,'#a99a84','left');ctx.restore();
   }
-  function resourceLedger(ctx,x,y,width,p,scale=1) {
+  function resourceLedger(ctx,x,y,width,p,scale=1,showBlock=true) {
     ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);
     function seal(cx,value,active,square){
       ctx.save();ctx.fillStyle=active?'rgba(56,36,23,.82)':'rgba(16,16,14,.62)';ctx.strokeStyle=active?'rgba(184,147,91,.65)':'rgba(132,119,96,.4)';ctx.lineWidth=.8;
-      if(square){ctx.beginPath();ctx.rect(cx-18,-2,36,36);ctx.fill();ctx.stroke();ctx.strokeRect(cx-15,1,30,30);}
+      const socket=!square&&A.getImageEntry(socketPath);
+      if(socket?.loaded&&!socket.failed)ctx.drawImage(socket.image,cx-22,-6,44,44);
+      else if(square){ctx.beginPath();ctx.rect(cx-18,-2,36,36);ctx.fill();ctx.stroke();ctx.strokeRect(cx-15,1,30,30);}
       else{ctx.beginPath();ctx.arc(cx,16,19,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.beginPath();ctx.arc(cx,16,16.5,.15,5.95);ctx.stroke();}
-      ink(ctx,value,cx,16,16,active?'#dfd2b9':'#817663','center',600);ctx.restore();
+      ink(ctx,value,cx,16,window.KGAME_MOBILE?18:16,active?'#dfd2b9':'#817663','center',600);ctx.restore();
     }
     // 体力 has its own larger seal beside the draw pile. This row keeps 余势 (外家横练) and shows
     // 架势 only while there is some.
     let slot=0;
-    if(Number.isInteger(p.stars)){ink(ctx,p.starLabel||'余势',0,16,12,'#aa987d','left',600);seal(55,p.stars,p.stars>0,false);slot=122;}
-    if(p.block>0){ink(ctx,'架势',slot,16,12,'#aa987d','left',600);seal(slot+(slot?62:55),p.block,true,true);}
+    if(Number.isInteger(p.stars)){ink(ctx,p.starLabel||'余势',0,16,window.KGAME_MOBILE?16:13,'#d0b891','left',600);seal(60,p.stars,p.stars>0,false);slot=122;}
+    if(showBlock&&p.block>0){ink(ctx,'架势',slot,16,window.KGAME_MOBILE?16:13,'#d0b891','left',600);seal(slot+(slot?62:55),p.block,true,true);}
     ctx.restore();
   }
   // 体力 as a larger seal beside the draw pile, in the bronze-rimmed socket the belt's medicine uses
@@ -269,6 +272,14 @@
     const extra=shown.intentSecondary,r2=secondaryRadius(false);
     if(extra)secondarySeal(ctx,extra,cx+r+r2*.45,cy+r*.52,r2,d.firearm,{dim:turnStatus==='done'});
     const width=Math.min(210,box.width-14),x=cx-width/2,y=box.y+box.height-66;
+    if(shown.aimHit)ink(ctx,shown.aimHit,cx,y-(shown.theft?67:24),16,'#ffdea2','center',700,sternFont,width);
+    if(shown.theft){
+      const t=shown.theft;
+      ctx.save();ctx.shadowColor='#080503';ctx.shadowBlur=5;
+      ink(ctx,'夺走「'+t.card+'」',cx,y-44,16,'#ffdeb0','center',700,sternFont,width);
+      ink(ctx,(t.escaping?'下招逃走 · ':'')+t.risk,cx,y-23,15,'#ffb590','center',700,sternFont,width);
+      ctx.restore();
+    }
     ink(ctx,enemy.name,x,y,15,'#e2d9ca','left',700,sternFont,width);
     const name=shown.intentLabel||'蓄势',hpWidth=62,intentText=(preview?'预告 · ':'')+name,intentSize=width>180?12:11;
     const reference=Number.isInteger(enemy.refIndex);
@@ -313,7 +324,7 @@
 
 
 
-  const cinnabarPath='assets/ui/combat_intent_seal_circle_gpt4ovip_01.png';A.getImageEntry(cinnabarPath);
+  const cinnabarPath='assets/ui/combat_intent_seal_circle_gpt4ovip_01.png';if(!window.KGAME_PRODUCT_MODE)A.getImageEntry(cinnabarPath);
   const sealReady=()=>[socketPath,cinnabarPath].every(p=>{const e=A.getImageEntry(p);return !!(e?.loaded&&!e.failed);});
   // The bronze rim takes about a quarter of the radius, so the seals are larger than the old flat discs (PC 23,
   // phone 30) to keep their writing at least as large as before.
@@ -376,15 +387,49 @@
     ctx.restore();
   }
   const playerHealthBox={x:48,y:495,width:204,height:7};
+  function pincerInfo(ctx,state){
+    const {frame,bar}=G.render.referenceComposition.pincerVitals();
+    const p=state.player,hp=Math.max(0,p.hp),block=p.block||0,m=!!window.KGAME_MOBILE;
+    const paint=c=>G.render.canvasUtils.paintLayer(c,'pincer-vitals:'+frame.width+':'+hp+':'+p.maxHp+':'+block,frame,brush=>{
+      const {x,y,width,height}=frame,mid=y+height/2,divider=bar.x+bar.width+(m?16:12);
+      brush.fillStyle='rgba(14,12,10,.89)';brush.fillRect(x,y,width,height);
+      thinFrame(brush,frame,'rgba(180,145,92,.48)');
+      const line=y+(m?24:18);
+      ink(brush,'气血',bar.x,line,m?22:15,'#dfd2b9','left',600);
+      healthValue(brush,hp,p.maxHp,bar.x+bar.width,line,m?28:19);
+      healthBar(brush,bar,hp,p.maxHp,bloodColor);
+      brush.fillStyle='rgba(176,140,89,.44)';brush.fillRect(divider,y+9,1,height-18);
+      ink(brush,'架势',divider+(m?12:10),mid,m?21:14,'#d0b891','left',600);
+      const size=m?44:32,cx=x+width-(m?36:27);
+      brush.fillStyle=block?'#382417':'#151310';brush.fillRect(cx-size/2,mid-size/2,size,size);
+      thinFrame(brush,{x:cx-size/2,y:mid-size/2,width:size,height:size},block?'#997848':'#534632');
+      ink(brush,block,cx,mid,m?25:18,block?'#f0dec0':'#9a8a73','center',700,sternFont,size-6);
+    });
+    // The battlefield can shake underneath this fixed strip. Give the strip
+    // its own small entry/exit layer, outside the left status panel's clip.
+    ctx.save();
+    const t=ctx.getTransform();
+    ctx.setTransform(t.a,t.b,t.c,t.d,0,0);
+    G.render.sceneEntry.part(ctx,'pincer-vitals',{delay:430,duration:300},()=>
+      G.render.combatDeparture.hud(ctx,'pincer-vitals',frame,paint));
+    ctx.restore();
+  }
   function playerInfo(ctx,state) {
     const p=state.player,{x,width}=playerHealthBox;
     const name=p.displayName||{blade:'吹命刀',iron:'铁骨衣',dirty:'下九流',combo:'江湖把子'}[p.chosenStyle]||'刀客';
     ctx.save();ctx.shadowColor='rgba(0,0,0,.8)';ctx.shadowBlur=2;ctx.shadowOffsetY=1;
-    ink(ctx,name,x,481,window.KGAME_MOBILE?18:15,'#dfd2b9','left',600);healthValue(ctx,p.hp,p.maxHp,x+width,481,window.KGAME_MOBILE?20:15);
-    healthBar(ctx,playerHealthBox,p.hp,p.maxHp,bloodColor);
-    resourceLedger(ctx,x,511,width,p);
     const mobile=!!window.KGAME_MOBILE;
     const chips=G.scenes.combat.getPlayerStatusChips(state,p,{compact:mobile});
+    if(!state.referencePincer){
+      const visibleHp=Math.max(0,p.hp);
+      ink(ctx,name,x,481,mobile?18:15,'#dfd2b9','left',600);healthValue(ctx,visibleHp,p.maxHp,x+width,481,mobile?20:15);
+      healthBar(ctx,playerHealthBox,visibleHp,p.maxHp,bloodColor);
+      resourceLedger(ctx,x,511,width,p);
+    }else if(chips.length||Number.isInteger(p.stars)){
+      const stars=Number.isInteger(p.stars);
+      ink(ctx,name,x,stars?481:532,mobile?18:15,'#dfd2b9','left',600);
+      if(stars)resourceLedger(ctx,x,511,width,p,1,false);
+    }
     const styleChips=chips.filter(t=>/^(连环|铁骨)/.test(t.text)),temporaryChips=chips.filter(t=>!/^(连环|铁骨)/.test(t.text));
     const resourceShift=0;
     let sx=x;
@@ -420,7 +465,7 @@
   });
   ['pointerup','pointercancel','blur'].forEach(type=>window.addEventListener(type,()=>{pressed=false;}));
   const assetPaths = [...new Set([background,...uiAssets,...Object.values(players).map(p=>root+p),...Object.values(enemies).map(p=>root+p)])];
-  assetPaths.forEach(p=>A.getImageEntry(p));
+  if(!window.KGAME_PRODUCT_MODE)assetPaths.forEach(p=>A.getImageEntry(p));
   const enemyPresets = {
     1: [{x:812,y:84,width:378,height:414,z:0}],
     2: [{x:786,y:128,width:188,height:332,z:0},{x:1003,y:84,width:225,height:414,z:1}],
@@ -438,7 +483,7 @@
     return {x:playerHealthBox.x,y:styled?571:556,options:{size:mobile?(styled?28:30):(styled?26:28),gap:5,width:playerHealthBox.width}};
   }
   const playerTemporaryChips=s=>G.scenes.combat.getPlayerStatusChips(s,s.player,{compact:!!window.KGAME_MOBILE}).filter(t=>!/^(连环|铁骨)/.test(t.text));
-  const cachedPlayer=hud(playerInfo,s=>JSON.stringify([s.player,s.combat.comboCount,s.combat.comboDiscountUses,G.render.statusIcons?.stamp()]),()=>({x:36,y:465,width:308,height:245}));
+  const cachedPlayer=hud(playerInfo,s=>JSON.stringify([!!s.referencePincer,s.player,s.combat.comboCount,s.combat.comboDiscountUses,G.render.statusIcons?.stamp(),!!A.getImageEntry(socketPath)?.loaded]),()=>({x:36,y:465,width:308,height:245}));
   function drawPlayerInfo(ctx,s){
     if(G.render.statusIcons){const row=playerStatusRow(s);G.render.statusIcons.register('player',playerTemporaryChips(s),row.x,row.y,row.options);}
     cachedPlayer(ctx,s);
@@ -455,7 +500,7 @@
   const cachedPile=hud(pile,(b,count,name)=>JSON.stringify([b,count,name,W.hovered(b),!!G.render.combatTools?.ready?.(name==='抽牌'?'draw':'discard')]),b=>({x:b.x-5,y:b.y-10,width:b.width+10,height:b.height+25}));
   const cachedEnd=hud(endTurn,(b,busy)=>JSON.stringify([b,busy,pressed,W.hovered(b)]),b=>({x:b.x-4,y:b.y-4,width:b.width+8,height:b.height+8}));
   G.render.realisticCombat = { stage, figure, playerFrame, playerHealthBox, enemyInfo:drawEnemyInfo, playerInfo:drawPlayerInfo, playerArt: style=>root+(players[style]||players.blade), enemyArt, enemyFlip, gunMuzzle, assetPaths, enemyPresets, roundPlaque:cachedRound, endTurn:cachedEnd, healthBar, pile:cachedPile, energySeal:cachedEnergy, dangerColor, bloodColor,
-    intentRadius, secondaryRadius,
+    intentRadius, secondaryRadius, pincerInfo,
     ui:{ink,thinFrame,infoSlip,slipWidth,healthValue,resourceLedger,playerLedger:playerInfo,secondaryControl,secondarySeal,intentCaption,intentSeal,sealReady,playerStatusRow,playerTemporaryChips} };
   W.combatPresentation = G.render.realisticCombat;
   G.render.realisticCombat.getStageCacheDebug=()=>({layers:[stageLayer,sceneStageLayer].filter(Boolean).length,bytes:[stageLayer,sceneStageLayer].filter(Boolean).reduce((n,c)=>n+c.width*c.height*4,0),maximumLayers:2});

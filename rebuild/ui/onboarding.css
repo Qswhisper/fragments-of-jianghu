@@ -16,6 +16,17 @@
 #onboarding-layer .onboarding-coach.compact h2{font-size:1.25em}
 #onboarding-layer .onboarding-coach.compact p{line-height:1.42}
 .onboarding-coach.compact .lesson-figure{font-size:.8em;min-height:5.4em;gap:.6em;padding:.2em 0 .45em}
+/* Keep the diagram clear of the hero without reducing the explanatory type. */
+.onboarding-coach.compact.school-diagram .lesson-figure{box-sizing:border-box;font-size:.9em;min-height:0;padding:.12em 0 .25em;gap:.64em}
+.onboarding-coach.school-diagram .lesson-sample{width:2.45em;flex-basis:2.45em}
+.onboarding-coach.school-diagram .lesson-queue{padding:.3em .65em;flex-direction:row;align-items:center;gap:.45em}
+.onboarding-coach.school-diagram .lesson-queue strong{font-size:1.45em}
+.onboarding-coach.school-diagram .lesson-badge{display:grid;grid-template-columns:auto auto;gap:.05em .4em;align-items:center}
+.onboarding-coach.school-diagram .lesson-badge svg{width:1.4em;height:1.4em}
+.onboarding-coach.school-diagram .lesson-badge small{grid-column:1/-1;font-size:.92em}
+.onboarding-coach.school-diagram .lesson-payment{gap:.05em;max-width:none}
+.onboarding-coach.school-diagram .lesson-payment small{font-size:.9em;white-space:normal}
+.onboarding-coach.school-diagram .lesson-arrow{font-size:1.75em}
 /* The defect's 招路 bar sits close under the coach on short screens: there the sample card is drawn smaller (onboarding.js adds .tight). */
 .onboarding-coach.tight .lesson-figure{min-height:4.4em}.onboarding-coach.tight .lesson-sample{width:3.3em;flex-basis:3.3em}
 /* Lesson figures: the coach and 行路手册 share them. In em, so 16px reproduces the earlier pixel sizes. */
@@ -41,3 +52,5 @@
 .onboarding-handbook>section:nth-child(odd):has(+.handbook-road){grid-column:1/-1}
 @media(max-height:500px){.onboarding-handbook section .lesson-figure{font-size:.8em;min-height:82px}.onboarding-handbook section p{font-size:14px!important}.onboarding-handbook section h3{font-size:18px!important}}
 @media(max-width:650px){.onboarding-handbook,.handbook-road-lines{grid-template-columns:1fr!important}}
+#onboarding-layer .onboarding-detail{pointer-events:auto;margin-left:auto;flex:none;font:inherit;font-size:.9em;color:#efcf97;padding:.25em .55em;border:1px solid #96784f;background:#26221c}
+#onboarding-layer .onboarding-detail[hidden],#onboarding-layer .onboarding-visual[hidden]{display:none}

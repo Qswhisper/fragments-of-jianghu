@@ -169,7 +169,7 @@ public enum Enchantment
     /// <summary>Attacks only; adds its amount to the card's damage.</summary>
     Sharp,
 
-    /// <summary>Skills only; adds its amount to the card's block.</summary>
+    /// <summary>Adds its amount to the card's own block gain.</summary>
     Nimble,
 
     /// <summary>Powers only.</summary>
@@ -381,6 +381,8 @@ public readonly record struct CardInstance(
     int BonusBlock = 0,
     // Combat-local link to the original run-deck slot, assigned before shuffling.
     // Generated clones have no origin; a temporary upgrade preserves this link.
+    // Negative values never link to a deck. r14 uses values below -1 only
+    // while tracking a generated card due back before the next hand draw.
     int DeckOrigin = -1
 );
 
@@ -433,6 +435,11 @@ public static class CardInstanceExtensions
             || card.Enchantment == Enchantment.RoyallyApproved
             || card.RetainThisTurn;
     }
+
+    /// <summary>Includes powers specific to the card, independently of retaining the entire hand.</summary>
+    public static bool IsRetainedInCombat(this CardInstance card, CombatState state) =>
+        card.IsRetained() || (GeneratedData.Cards.Get(card.DefId).Name == "Shiv"
+            && BuffSystem.Get(state.PlayerBuffs, BuffId.PhantomBlades) > 0);
 
     /// <summary>
     /// Whether this copy exhausts when played. Nineteen cards DROP Exhaust when upgraded,
@@ -488,6 +495,17 @@ public static class Enchantments
     /// </summary>
     public static readonly Enchantment[] InertInCombat = [];
 
+    // Include conditional gains (e.g. Escape Plan) and calculated gains that
+    // have no printed BlockVar. A power granting a future effect is not a
+    // block action, nor is a card benefiting only from an external power.
+    private static bool GainsBlock(CardInstance card, CardDef def) => def.Entry switch
+    {
+        "MAD_SCIENCE" => card.TinkerType == CardType.Skill,
+        "FISTICUFFS" or "MIRAGE" or "STACK" or "GENETIC_ALGORITHM" or "ENTRENCH" => true,
+        _ => def.Type is CardType.Attack or CardType.Skill
+            && def.BaseBlock + (card.Upgraded ? def.UpgradeBlock : 0) > 0,
+    };
+
     /// <summary>
     /// The game's <c>EnchantmentModel.CanEnchant</c>: Status, Curse and Quest cards are
     /// never enchantable, an Unplayable card in the deck is not either, a card that
@@ -517,7 +535,7 @@ public static class Enchantments
             // CanEnchantCardType overrides.
             Enchantment.Sharp or Enchantment.Corrupted or Enchantment.Vigorous => def.Type
                 == CardType.Attack,
-            Enchantment.Nimble => def.Type == CardType.Skill,
+            Enchantment.Nimble => WuxiaRules.Revision14 ? GainsBlock(card, def) : def.Type == CardType.Skill,
             Enchantment.Swift => def.Type == CardType.Power,
 
             // Instinct.CanEnchantCardType: attacks.

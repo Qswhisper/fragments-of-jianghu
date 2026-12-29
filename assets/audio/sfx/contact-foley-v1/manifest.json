@@ -1,0 +1,141 @@
+{
+  "source": [
+    "art/audio-elevenlabs/contact-20261217-183842/manifest.json",
+    "art/audio-elevenlabs/contact-20261217-183842-wood/manifest.json",
+    "art/audio-elevenlabs/contact-20261217-183842-deck/manifest.json",
+    "art/audio-elevenlabs/journey-20261217-1726/manifest.json"
+  ],
+  "recipe": "art/audio-elevenlabs/contact-20261217-183842/mix.py",
+  "excluded": [
+    "bamboo",
+    "knock",
+    "leaves",
+    "palm",
+    "slide",
+    "weight"
+  ],
+  "assets": [
+    {
+      "file": "lead.wav",
+      "sources": [
+        "silk",
+        "block",
+        "brass"
+      ],
+      "seconds": 0.324,
+      "peakDb": -2.1,
+      "rmsDb": -18.5,
+      "sha256": "ba7feffefb39798334671b736de1df62b85c1f7f9f6f08b11049c9bcd49c53ca"
+    },
+    {
+      "file": "stone.wav",
+      "sources": [
+        "block",
+        "rock",
+        "slate"
+      ],
+      "seconds": 0.326,
+      "peakDb": -2.2,
+      "rmsDb": -16.2,
+      "sha256": "3e7e92d8a8fcafa2a65490f4b3308abecc8e4362afc37272b24b03f04345a217"
+    },
+    {
+      "file": "bamboo.wav",
+      "sources": [
+        "mallet",
+        "stick",
+        "silk"
+      ],
+      "seconds": 0.224,
+      "peakDb": -2.3,
+      "rmsDb": -18.4,
+      "sha256": "fde7687289c180e0ca5c38455fb8a4f1405306fbb7f79856bceb1971fe5b7e4a"
+    },
+    {
+      "file": "bronze.wav",
+      "sources": [
+        "mallet",
+        "brass",
+        "tile"
+      ],
+      "seconds": 0.203,
+      "peakDb": -2.1,
+      "rmsDb": -16.1,
+      "sha256": "8fc37ca7fc1ce1a957db888bf4477fc6800479e58a3b7029067b69b55f64df0a"
+    },
+    {
+      "file": "bound.wav",
+      "sources": [
+        "silk",
+        "block"
+      ],
+      "seconds": 0.382,
+      "peakDb": -2.1,
+      "rmsDb": -17.3,
+      "sha256": "e23e8606143e540ebeefc7fb48a776d8da880d01e934acfbb8920b1786112628"
+    },
+    {
+      "file": "manual.wav",
+      "sources": [
+        "manual",
+        "silk"
+      ],
+      "seconds": 0.752,
+      "peakDb": -2.2,
+      "rmsDb": -19.2,
+      "sha256": "cb8f5b5ffc1cbc0192dcfec6d3e33739bed7e155d8f37de9801be4adae6fbcee"
+    },
+    {
+      "file": "turn.wav",
+      "sources": [
+        "turn"
+      ],
+      "seconds": 0.497,
+      "peakDb": -2.7,
+      "rmsDb": -20.4,
+      "sha256": "42fd281048a44c8eb0828c47f6b82a109266fbd6ac32517c093261724cabed20"
+    },
+    {
+      "file": "edge.wav",
+      "sources": [
+        "edge"
+      ],
+      "seconds": 0.252,
+      "peakDb": -3.0,
+      "rmsDb": -19.5,
+      "sha256": "ce237c22cb69b893b40fac1493ed4ae394d42a24b82cd4d7d1df526c9076d03f"
+    },
+    {
+      "file": "step.wav",
+      "sources": [
+        "steps",
+        "footfall"
+      ],
+      "seconds": 0.923,
+      "peakDb": -2.1,
+      "rmsDb": -18.0,
+      "sha256": "8d59f9b8d0fa39485976e479e1cfa0d372309992a6a41c8c195699fc895504d1"
+    },
+    {
+      "file": "flick.wav",
+      "sources": [
+        "draw"
+      ],
+      "seconds": 0.238,
+      "peakDb": -2.1,
+      "rmsDb": -19.9,
+      "sha256": "1da0773bec11630f79cac6b94fa3afec63989d222e4cc3f495e85c78c0a81a34"
+    },
+    {
+      "file": "tuck.wav",
+      "sources": [
+        "packet",
+        "seat"
+      ],
+      "seconds": 0.528,
+      "peakDb": -2.0,
+      "rmsDb": -19.1,
+      "sha256": "64a5e36809f294a686cf7e863830f836b2fcd35e3f09fcc4a7ab288b5884f4eb"
+    }
+  ]
+}

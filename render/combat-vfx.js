@@ -26,7 +26,7 @@
     return (data.damage||0)>=13?'heavy':'fist';
   }
   function visible(e){return e.scene==='combat'&&!!G.render.woodcut?.combatPresentation;}
-  function grain(e,i){return (Math.sin((i+1)*127.1+(e.variant||0)*311.7)*43758.5453)%1;}
+  function grain(e,i){return (Math.sin((i+1)*127.1+(e.pattern??e.variant??0)*311.7)*43758.5453)%1;}
   function random(e,i){return Math.abs(grain(e,i));}
   function ribbon(ctx,length,bend,width,reveal,tail){
     const start=Math.max(0,reveal-tail),end=reveal,steps=20;
@@ -37,9 +37,9 @@
   }
   function renderSlash(ctx,e){
     if(!visible(e))return false;
-    if(reduced())return true;
+    if(still()||reduced())return true;
     const p=clamp(e.ageMs/e.durationMs),reveal=ease(e.ageMs/105),alpha=Math.min(1,e.ageMs/24)*Math.pow(1-p,1.35);
-    const style=e.attackStyle||'blade',x=e.contactX??e.toX,y=e.contactY??e.toY,sign=e.sourceKey==='player'?1:-1;
+    const style=e.attackStyle||'blade',x=e.contactX??e.toX,y=e.contactY??e.toY,sign=e.toX<e.fromX?-1:1;
     ctx.save();ctx.translate(x,y);ctx.globalAlpha=alpha;
     if(style==='firearm'){
       const dx=e.toX-e.fromX,dy=e.toY-e.fromY,angle=Math.atan2(dy,dx),distance=Math.hypot(dx,dy);
@@ -60,6 +60,13 @@
       if(style==='needle'){ctx.translate(-11,8);ctx.globalAlpha=alpha*.35;ribbon(ctx,67,0,.7,reveal,.65);}
     }else if(style==='powder'){
       for(let i=0;i<15;i++){const t=clamp((e.ageMs-i*2)/170),r=random(e,i),xx=-sign*(1-t)*(65+r*25),yy=(r-.5)*42*t;ctx.globalAlpha=alpha*(.1+r*.18);ctx.fillStyle='#c3b595';ctx.beginPath();ctx.ellipse(xx,yy,1.3+t*3,1+t*2,r,0,Math.PI*2);ctx.fill();}
+    }else if(style==='heavy'){
+      // Low, broad folds that open out with the impact, then break into grit.
+      ctx.scale(sign,1);ctx.rotate(.12);ctx.globalAlpha=alpha*.64;
+      const edge=ctx.createLinearGradient(-65,0,52,0);
+      edge.addColorStop(0,'#ad865100');edge.addColorStop(.54,'#e1c28d');edge.addColorStop(1,'#c7a67b00');
+      ctx.fillStyle=edge;ctx.translate(0,12);ribbon(ctx,142,-18,4.3,reveal,.79);
+      ctx.translate(-6,7);ctx.globalAlpha=alpha*.38;ribbon(ctx,122,-21,1.35,reveal,.69);
     }else{
       // Compressed air and fabric drag, without a blade-shaped stroke on fists.
       ctx.scale(sign,1);ctx.strokeStyle='#d2c7ac';ctx.lineCap='butt';
@@ -76,33 +83,198 @@
       ctx.globalAlpha=alpha*(.2+random(e,i+23)*.65)*(1-p);ctx.beginPath();ctx.ellipse(x,y,size*1.8,size,a,0,Math.PI*2);ctx.fill();
     }
   }
+  // All positions are local to the hit. Positive x follows the blow, including
+  // on the left flank. Shape noise is stable from frame to frame.
+  function streak(c,x,y,u,v,w,bend){
+    const dx=u-x,dy=v-y,len=Math.hypot(dx,dy)||1,nx=-dy/len,ny=dx/len;
+    const mx=x+.54*dx+nx*bend,my=y+.54*dy+ny*bend;
+    c.beginPath();c.moveTo(x,y);
+    c.quadraticCurveTo(mx+nx*w,my+ny*w,u,v);
+    c.quadraticCurveTo(mx-nx*w,my-ny*w,x,y);c.fill();
+  }
+  function haze(c,x,y,w,h,color,opacity){
+    const g=c.createRadialGradient(0,0,0,0,0,1);
+    g.addColorStop(0,color);g.addColorStop(.46,color+'75');g.addColorStop(1,color+'00');
+    c.save();c.translate(x,y);c.scale(w,h);c.globalAlpha=opacity;c.fillStyle=g;c.fillRect(-1,-1,2,2);c.restore();
+  }
+  // Three small transparent stamps share one grain field. Build once before
+  // contact and reuse it across frames. No frame reads or gameplay RNG.
+  let grainStamps;
+  function prepareGrain(){
+    if(grainStamps)return;
+    const n=80,tones=[[225,197,155],[150,18,12],[62,44,32]];
+    grainStamps=tones.map(()=>document.createElement('canvas'));
+    const layers=grainStamps.map(canvas=>{
+      canvas.width=canvas.height=n;
+      return canvas.getContext('2d').createImageData(n,n);
+    });
+    for(let j=0;j<n;j++)for(let i=0;i<n;i++){
+      const x=i/n-.5,y=j/n-.5,edge=clamp(1-4*(x*x+y*y));
+      const noise=.56*vnoise(x*7,y*7,7)+.29*vnoise(x*18,y*18,9)+.15*hash(i,j,3);
+      const a=edge*edge*clamp((noise-.24)*2.7);
+      for(let k=0;k<3;k++){
+        const data=layers[k].data,off=4*(j*n+i);
+        for(let l=0;l<3;l++)data[off+l]=tones[k][l]*(.64+noise*.62);
+        data[off+3]=255*a;
+      }
+    }
+    grainStamps.forEach((s,i)=>s.getContext('2d').putImageData(layers[i],0,0));
+  }
+  function puff(c,tone,x,y,w,h,angle,alpha){
+    if(alpha<.015)return;
+    prepareGrain();
+    c.save();c.translate(x,y);c.rotate(angle);c.globalAlpha=alpha;
+    c.drawImage(grainStamps[tone],-w,-h,2*w,2*h);c.restore();
+  }
+  // Small, bright chips glance off metal. A stopped blow throws them back
+  // towards the striker. On a coat the same motion sheds dull fibres.
+  function fragments(c,e,t,metal,heavy,parry=false){
+    const count=parry?23:metal?16:heavy?32:14;
+    for(let i=0;i<count;i++){
+      const k=random(e,i+96),s=random(e,i+166),u=random(e,i+30);
+      const p=clamp((t-u*.085)/(metal?.57+u*.38:.74+u*.24));
+      if(!p||p===1)continue;
+      const a=(k-.53)*(metal?2.75:4.1)+(parry||i%5===3?Math.PI:0);
+      const v=(metal?152:heavy?146:93)*(.24+.76*s),dx=Math.cos(a)*v,dy=Math.sin(a)*v;
+      const r=1-(1-p)*(1-p),x=dx*r,y=dy*r*.81+p*p*(metal?47:65);
+      const tail=(1-p)*(metal?.22:.095)*(.55+u*.72);
+      c.globalAlpha=(1-p*p)*(metal?.98:.8);
+      c.fillStyle=metal?(i%3?'#ffb555':'#ffe8ac'):(i%3?'#e5d2ac':'#493022');
+      streak(c,x-dx*tail,y-dy*tail-p*4,x,y,metal?1.1+u:1.2+2*u,metal?.3:s*4);
+      if(metal){
+        c.fillStyle='#fff7dc';c.fillRect(x-1,y-1,1.5+s,1.4);
+        if(i%3===0)haze(c,x,y,8,6,'#ff9d2e',(1-p)*.84);
+      }
+    }
+  }
+  function percussion(c,e,t,heavy){
+    const push=ease(t*1.7),fade=(1-t)*(1-t),snap=clamp(1-t*(heavy?3.6:3));
+    c.save();c.rotate((random(e,234)-.5)*.36+(heavy?.23:-.09));
+    // First compress the point of impact, then throw dust out of the folds.
+    puff(c,2,9,4,85,64,0,fade);
+    if(heavy){
+      // A broad downward strike. Two separate curtains roll out from the
+      // shoulder and a second, slower fall of dust trails the body.
+      for(let i=0;i<12;i++){
+        const sign=i%2?1:-1,k=random(e,i+47),s=random(e,i+98);
+        const p=clamp((t-.035*(i%5))*1.23),drift=ease(p);
+        const x=drift*(18+s*77),y=sign*(9+drift*(29+k*48))+p*p*49;
+        puff(c,i%4===0?2:0,x,y,25+drift*46,9+drift*31,sign*(.32+k*.6),(.95-p*.9)*clamp(p*14)*(.58+k*.42));
+      }
+      for(let i=0;i<8;i++){
+        const dir=i%2?1:-1,len=(48+random(e,i)*72)*push;
+        c.fillStyle=i<4?'#ffe4b3':'#d4bb90';c.globalAlpha=fade*.87;
+        streak(c,4+push*14,dir*7,12+len*random(e,i+55),dir*len,6-i*.46,-dir*(7+push*14));
+      }
+      puff(c,0,-18,0,94,34,-.04,snap);
+    }else{
+      // Close, quick fist. A tight spray of sweat travels past the target.
+      puff(c,0,28*push,0,42+push*52,18+push*37,-.13,fade*.84);
+      for(let i=0;i<24;i++){
+        const k=random(e,73+i),s=random(e,331+i),a=(s-.6)*2.45;
+        const r=(34+k*92)*push,x=r*Math.cos(a),y=r*Math.sin(a)+t*t*48;
+        c.globalAlpha=clamp(1-t*1.28)*(.48+k*.52);c.fillStyle='#fff1ce';
+        streak(c,x*(.82+t*.16),y*(.82+t*.16)-1,x,y,1.1+k,0);
+      }
+    }
+    fragments(c,e,t,e.armored,heavy);
+    for(let i=0;i<(heavy?6:4);i++){
+      const y=(random(e,i+18)-.5)*(heavy?64:32);
+      c.globalAlpha=snap*(.45+random(e,i)*.48);c.fillStyle=i%2?'#fff6df':'#d4b690';
+      streak(c,-(heavy?136:93)+push*54+random(e,i+58)*24,y,20*push,y*.23,2+random(e,i)*(heavy?11:6),y*.11);
+    }
+    haze(c,5,0,heavy?65:38,heavy?48:29,e.armored?'#ffd793':'#ffedcb',snap);
+    haze(c,3,0,25,17,'#fffbea',snap);
+    c.restore();
+  }
+  // Separate veins follow the blade, then break up into ballistic droplets.
+  // Each vein shares a heading but has its own release time and speed.
+  function spray(c,e,t,style,heavy){
+    const blade=style==='blade',blunt=style==='fist'||style==='heavy'||style==='blunt';
+    const narrow=style==='needle'||style==='bayonet',gun=style==='firearm';
+    const force=(blunt?.66:narrow?.76:1)*(heavy?1.12:1)*(e.armored?.76:1)*(.76+Math.min(15,e.hpLoss)*.024);
+    const tilt=blade?(e.variant%2?.25:.63):gun?.04:blunt?-.49:-.19;
+    const fade=1-clamp((t-.29)/.71),spread=1-Math.exp(-4*t);
+    puff(c,1,56*spread*force,24*spread*Math.sin(tilt)+t*t*36,16+86*force*spread,14+45*force*spread,tilt,fade*(blunt?.64:.95));
+    const groups=blunt?3:narrow?4:gun?5:7;
+    for(let g=0;g<groups;g++){
+      const heading=tilt+(random(e,g+240)-.47)*(narrow?.65:1.75)+(g===groups-1?Math.PI:0);
+      const speed=(67+random(e,g+79)*111)*force,delay=random(e,g+60)*.1;
+      for(let i=0;i<8;i++){
+        const j=g*32+i*3,k=random(e,j+110),s=random(e,j+111),v=random(e,j+112);
+        const p=clamp((t-delay-i*.009)*1.18);
+        if(!p||p===1)continue;
+        const stream=i===0&&g!==groups-1,a=heading+(s-.5)*(i<4?.19:.91);
+        const d=speed*(stream?.98:.23+k*.94),dx=Math.cos(a)*d,dy=Math.sin(a)*d;
+        const f=(heavy?101:69)*(.48+v*.69)*p*p,r=1-Math.exp(-3.8*p);
+        const x=dx*r,y=dy*r+f,w=(stream?3.9: .48+v*v*2.36)*(blunt?.59:gun?.72:1)*(1-p*.39);
+        const tail=(stream?.95:.09+.13*k)*(1-p)*(1-p);
+        const u=x-dx*r*tail,b=y-(dy*r+f*1.7)*tail;
+        c.globalAlpha=fade*(.68+.32*v);c.fillStyle='#370708';
+        streak(c,u,b,x,y,w*(stream?2.2:1.58),-w);
+        c.fillStyle=i%3?'#9b130f':'#760e0c';
+        streak(c,u,b-.68,x,y-.68,w*(stream?1.7:1.2),-w);
+        c.beginPath();c.ellipse(x,y,w*1.22,w,a,0,Math.PI*2);c.fill();
+        if(w>1.07){c.fillStyle='#ec5d3d';c.globalAlpha=fade*.89;streak(c,x-w,y-w*.49,x+w*.48,y-w*.7,.84,.4);}
+      }
+    }
+  }
+  function wound(c,e,t,style,heavy){
+    const blunt=style==='heavy'||style==='fist'||style==='blunt';
+    if(blunt)percussion(c,e,t,heavy);
+    else if(style==='powder'){
+      dust(c,e,t,'#e2cba4',24,92,1);
+      puff(c,0,ease(t)*28,-t*28,55+t*95,31+t*72,-.23,1-t);
+      return;
+    }else{
+      const blade=style==='blade',gun=style==='firearm';
+      c.save();c.rotate(blade?(e.variant%2?.25:.63):gun?.04:-.19);
+      const len=(blade?103:gun?23:54)*(heavy?1.12:1);
+      const a=1-clamp((t-.17)/.6),end=len*(.45+.55*ease(t*4));
+      puff(c,1,0,6,len*1.22,gun?32:24,.07,a);
+      if(gun){
+        // A small entry point surrounded by torn cloth, with no blade trail.
+        puff(c,2,2,0,33,27,0,a);
+        fragments(c,e,t,e.armored,false);
+      }else{
+        c.globalAlpha=a;c.fillStyle='#340507';streak(c,-len*.82,-8,end,7,9,10);
+        c.fillStyle='#b21e13';streak(c,-len*.74,-9,end,6,5,10);
+        c.globalAlpha=clamp(1-t*2.6);c.fillStyle='#fff9df';streak(c,-len,-13,end+12,3,3,14);
+        if(e.armored)fragments(c,e,t,true,false);
+      }
+      haze(c,0,0,gun?29:46,22,'#fff4db',clamp(1-4*t)*.98);c.restore();
+    }
+    if(e.hpLoss>0)spray(c,e,t,style,heavy);
+  }
+  function deflect(c,e,t){
+    const fade=Math.pow(1-t,1.35);
+    fragments(c,e,t,true,false,true);
+    haze(c,0,0,37,29,'#ffe6aa',fade);
+    c.globalAlpha=fade;c.fillStyle='#fff1d2';streak(c,-10,-35,5,36,4,-21);
+    streak(c,-57,12,39,-9,3.5,1);
+  }
   function renderImpact(ctx,e){
     // The dissolving figure owns a kill; no luminous HUD ring over it.
     if(e.tag==='enemy_defeat_burst')return visible(e);
     if(e.tag==='guard_break'){if(visible(e))renderGuardBreak(ctx,e);return true;}
     if(!visible(e)||!['combat_contact','parry_contact','guard_contact','status_contact'].includes(e.tag))return false;
-    const p=clamp(e.ageMs/e.durationMs),still=reduced(),t=still?.28:p,alpha=Math.min(1,(1-p)*2),style=e.attackStyle||'fist';
+    const p=clamp(e.ageMs/e.durationMs),calm=still()||e.calm,t=calm?.28:p,alpha=Math.min(1,(1-p)*2),style=e.attackStyle||'fist';
     const blocked=e.tag==='parry_contact',guard=e.tag==='guard_contact',status=e.tag==='status_contact';
     ctx.save();ctx.translate(e.x,e.y);
     if(guard){
       ctx.strokeStyle='#bbc7b0';ctx.globalAlpha=alpha*.48;ctx.lineWidth=1.7;
       // Two settling folds around the forearms; this is gained guard, not a hit.
-      for(let i=0;i<2;i++){const r=20+i*11+(still?0:t*8);ctx.beginPath();ctx.ellipse(0,8,r,r*.6,-.35,-2.7,-.25);ctx.stroke();}
+      for(let i=0;i<2;i++){const r=20+i*11+(calm?0:t*8);ctx.beginPath();ctx.ellipse(0,8,r,r*.6,-.35,-2.7,-.25);ctx.stroke();}
     }else if(status){
       dust(ctx,e,t,'#bcba8d',12,32,alpha*.6);
-    }else if(blocked){
-      ctx.rotate((e.direction||1)*.32);ctx.strokeStyle='#e5d4ad';ctx.lineCap='butt';
-      const length=11+ease(t)*27;
-      for(let i=0;i<6;i++){const a=-1.25+i*.49;ctx.globalAlpha=alpha*(1-t)*(.9-i*.07);ctx.lineWidth=i%2?1:1.6;ctx.beginPath();ctx.moveTo(Math.cos(a)*length*.35,Math.sin(a)*length*.35);ctx.lineTo(Math.cos(a)*length,Math.sin(a)*length);ctx.stroke();}
-      ctx.globalAlpha=alpha*.6;ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(0,0,10+t*8,1.8,4.5);ctx.stroke();
     }else{
-      const heavy=style==='heavy',sharp=style==='blade'||style==='needle'||style==='bayonet';
-      const radius=heavy?52:style==='firearm'?27:34;
-      // A small contact glint resolves into irregular dust instead of HUD rings.
-      if(p<.22){ctx.globalAlpha=(1-p/.22)*.64;const glow=ctx.createRadialGradient(0,0,1,0,0,heavy?23:15);glow.addColorStop(0,'#eee3c7');glow.addColorStop(.3,'#c9bea66b');glow.addColorStop(1,'#c9bea600');ctx.fillStyle=glow;ctx.fillRect(-26,-26,52,52);}
-      dust(ctx,e,t,sharp?'#b8aa8c':'#b7ac94',heavy?22:13,radius,alpha*(heavy?.8:.64));
-      if(sharp){ctx.rotate((e.direction||1)*.62);ctx.fillStyle='#8e4835';ctx.globalAlpha=alpha*.48;ribbon(ctx,45,3,1.5,1,1);dust(ctx,e,t,'#8b4836',5,26,alpha*.65);}
-      else if(!still){ctx.strokeStyle='#d0c5ac';ctx.lineWidth=1.3;ctx.globalAlpha=alpha*(1-t)*.48;ctx.beginPath();ctx.ellipse((e.direction||1)*4,0,11+ease(t)*radius*.48,7+ease(t)*radius*.64,0,-1.45,1.45);ctx.stroke();}
+      ctx.scale(e.direction||1,1);
+      if(calm){
+        // One stationary mark. No expanding plume, flash or travelling drops.
+        ctx.fillStyle=blocked?'#ead6ab':'#a63725';ctx.globalAlpha=.85*(1-p);
+        streak(ctx,-28,-8,30,10,blocked?3:6,4);
+      }else if(blocked)deflect(ctx,e,t);
+      else wound(ctx,e,t,style,e.heavy??(style==='heavy'));
     }
     ctx.restore();return true;
   }
@@ -172,15 +344,15 @@
     const a=hash(xi,yi,s),b=hash(xi+1,yi,s),c=hash(xi,yi+1,s),d=hash(xi+1,yi+1,s);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v;}
   function mix(a,b,t){const p=[1,3,5].map(i=>parseInt(a.slice(i,i+2),16)),q=[1,3,5].map(i=>parseInt(b.slice(i,i+2),16));return 'rgb('+p.map((v,i)=>Math.round(v+(q[i]-v)*t)).join(',')+')';}
   const erodeFrom=80,erodeSpan=460;
-  // Low-resolution alpha of each portrait, decoded once and off the main thread from the image file
-  // (CPU only). A kill must never read pixels back from the GPU on the frame of the blow.
+  // Build a small alpha mask from the same decoded portrait used by the painter.
+  // Never sample the live combat canvas or request a second copy for the mask.
   const silhouettes=new Map();
   function warm(name){
+    if(!grainStamps&&!still())prepareGrain();
     if(!name||silhouettes.has(name)||typeof createImageBitmap!=='function')return;
     // Same path resolution as the figure painter (woodcut names are bare).
     const path=name.includes('/')?name:'assets/woodcut/'+name+'.png',entry=G.render.assets.getImageEntry(path),size={resizeWidth:64,resizeHeight:80,resizeQuality:'medium'};
-    const served=/^https?:$/.test(location.protocol);
-    if(!served&&!entry.loaded)return;
+    if(!entry.loaded)return;
     silhouettes.set(name,null);
     const done=bitmap=>{
       const c=document.createElement('canvas');c.width=bitmap.width;c.height=bitmap.height;
@@ -188,9 +360,7 @@
       const d=g.getImageData(0,0,c.width,c.height).data,a=new Uint8Array(c.width*c.height);for(let k=0;k<a.length;k++)a[k]=d[k*4+3];
       silhouettes.set(name,{w:c.width,h:c.height,a});
     };
-    // Served builds decode the file itself (CPU only); file:// review pages fall back to the loaded image.
-    const source=served?fetch(path).then(r=>r.ok?r.blob():Promise.reject(Error('status'))):Promise.resolve(entry.image);
-    source.then(s=>createImageBitmap(s,size)).then(done).catch(()=>silhouettes.set(name,false));
+    Promise.resolve().then(()=>createImageBitmap(entry.image,size)).then(done).catch(()=>silhouettes.set(name,false));
   }
   // Alpha (0–255) of the drawn figure at a layer point, from its silhouette and drawn rectangle.
   function figureAlpha(s,f,x,y){

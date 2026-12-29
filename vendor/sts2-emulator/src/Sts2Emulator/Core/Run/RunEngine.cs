@@ -15,21 +15,23 @@ public sealed class RunEngine
         State.Rng = new RunRngSet(seed);
         State.StringSeed = State.Rng.StringSeed;
         State.PlayerRng = new PlayerRngSet(State.Rng);
-        State.PlayerHp = (int)(RunProfile.Current.MaxHp * (RunProfile.Current.Has(Ascension.WearyTraveler) ? 0.8 : 1));
+        State.PlayerHp = RunProfile.Current.StartingHp;
         State.PlayerMaxHp = RunProfile.Current.MaxHp;
-        State.MaxPotionSlots = RunProfile.Current.Has(Ascension.TightBelt) ? 2 : 3;
+        State.MaxPotionSlots = RunProfile.Current.StartingPotionSlots;
         State.Gold = 99;
         State.Floor = 1;
         State.Phase = RunPhase.Ancient;
         State.Deck = [];
         State.SpoilsMaps.Clear();
+        State.SilkenTressPending = false;
+        State.PaelsToothCards.Clear();
         foreach (int cardId in RunProfile.Current.Starter)
         {
             RunNonCombatEffects.AddCardToDeck(State, new CardInstance(cardId, Upgraded: false));
         }
 
         State.Relics = [new RelicInstance(RunProfile.Current.StartingRelic)];
-        Array.Clear(State.PotionSlots);
+        State.PotionSlots = new int[RunConstants.PotionSlotCapacity];
         State.CurrentNodeType = RunConstants.NodeNormal;
         Array.Clear(State.NeowOptions);
         Array.Clear(State.RewardCards);
@@ -44,6 +46,8 @@ public sealed class RunEngine
         Array.Clear(State.ShopRelics);
         Array.Clear(State.ShopPotions);
         Array.Clear(State.ShopCosts);
+        Array.Clear(State.ShopBaseCosts);
+        State.ShopRestockMask = 0;
         State.RelicReward = 0;
         State.EventId = 0;
         // CardRarityOdds starts at -0.05, not zero: `CardRarityOdds(Rng rng) : base(-0.05f, rng)`,
@@ -55,6 +59,35 @@ public sealed class RunEngine
         State.PendingRelicReward = false;
         State.ShopRemovalsUsed = 0;
         State.ShopRemovalUsedThisVisit = false;
+        State.ShopRemovalPending = false;
+        State.ShopRewardSource = 0;
+        State.NextBonesRelic = null;
+        if (WuxiaRules.Revision14)
+        {
+            State.EventAwaitingProceed = false;
+            State.PendingSpecialCardReward = 0;
+            State.PendingGoldRewards.Clear();
+            State.VisitedEventIds.Clear();
+            State.SilverCrucibleChestOpened = false;
+            State.RestOptionsTaken = 0;
+            State.RestRewardsPending = false;
+        }
+        if (WuxiaRules.Revision13)
+        {
+            State.NormalEncountersVisited = 0;
+            State.EliteEncountersVisited = 0;
+            State.PendingNeowsBonesCurse = false;
+            State.NeowAwaitingProceed = false;
+            State.PendingOffer = [];
+            State.PendingOfferPicks = 0;
+            State.PendingOfferOptional = false;
+            State.PendingHeftyTabletCurse = false;
+            State.PendingBonusRelicRewards.Clear();
+            State.PendingPotionRewards.Clear();
+            State.CardOfferQueue.Clear();
+            State.PendingOtherCharacterCardRewards = 0;
+            State.ExtraCardRewardsOwed = 0;
+        }
         State.TransformSelectedDeckIndex = null;
         RunNonCombatEffects.ClearDeckSelection(State);
         State.PendingRestUpgrade = false;
@@ -144,7 +177,8 @@ public sealed class RunEngine
         State.PlayerMaxHp = Math.Max(1, playerMaxHp);
         State.Gold = Math.Max(0, playerGold);
         Array.Clear(State.PotionSlots);
-        for (int i = 0; i < Math.Min(State.PotionSlots.Length, startingPotions.Length); i++)
+        int slots = WuxiaRules.Revision13 ? State.UsablePotionSlotCount : State.PotionSlots.Length;
+        for (int i = 0; i < Math.Min(slots, startingPotions.Length); i++)
         {
             State.PotionSlots[i] = startingPotions[i];
         }
@@ -269,7 +303,9 @@ public sealed class RunEngine
             nicheSkipCount: 0,
             aiRng,
             State.CompletedCombatRoomsBeforeCurrent,
-            runRelics
+            runRelics,
+            eliteRoom: RunProfile.Current.AdaptationRevision >= 11
+                ? State.LastResolvedRoomType == RunConstants.NodeElite : null
         );
         // Sling of Courage reads the ROOM, not the encounter, so the room type travels
         // with the combat.
@@ -295,6 +331,7 @@ public sealed class RunEngine
         // above: the coat is `BeforeCombatStart` and pre-play is inside turn one, so a
         // creature it pins to 1hp must be pinned before an auto-played attack can reach it.
         CombatEngine.ResolvePrePlayPhase(combat, combatRng);
+        ApplyGeneticAlgorithmGrowth(combat);
 
         State.ActiveCombat = combat;
         State.ActiveCombatRng = combatRng;
@@ -310,7 +347,7 @@ public sealed class RunEngine
         State.UnknownMapPointsVisited++;
         State.CurrentNodeType = resolvedNodeType;
         State.LastResolvedRoomType = resolvedNodeType;
-        RunNonCombatEffects.PayMawBank(State);
+        if (!WuxiaRules.Revision14) RunNonCombatEffects.PayMawBank(State);
 
         // `Planisphere.AfterRoomEntered` asks about `CurrentMapPoint.PointType`, not about
         // the room -- so it pays out on whatever the "?" turned out to be, a fight
@@ -325,12 +362,11 @@ public sealed class RunEngine
         switch (resolvedNodeType)
         {
             case RunConstants.NodeNormal:
+                int encounter = RunMapGenerator.NextNormalEncounter(State);
                 State.NormalEncountersVisited++;
                 return StartCombatWithDeck(
                     State.Deck,
-                    State.NormalEncounterSequence[
-                        (State.NormalEncountersVisited - 1) % State.NormalEncounterSequence.Length
-                    ],
+                    encounter,
                     State.Relics,
                     State.PlayerHp,
                     State.PlayerMaxHp,
@@ -379,7 +415,7 @@ public sealed class RunEngine
         // from here inherits that. Left unset, the type stayed at whatever the last map
         // node resolved to, so Punch Off's fight could be counted as an ordinary combat.
         State.LastResolvedRoomType = RunConstants.NodeEvent;
-        if (State.Act == RunConstants.ActUnderdocks && State.Floor == 13)
+        if (!WuxiaRules.Revision14 && State.Act == RunConstants.ActUnderdocks && State.Floor == 13)
         {
             State.CurrentNodeType = RunConstants.NodeNormal;
             State.LastResolvedRoomType = RunConstants.NodeNormal;
@@ -565,6 +601,12 @@ public sealed class RunEngine
                 break;
 
             case RunPhase.CardReward:
+                if (IsLanternKeyOffer)
+                {
+                    SetMask(mask, 0);
+                    SetMask(mask, RunConstants.RewardSkipAction);
+                    break;
+                }
                 for (int i = 0; i <= RunConstants.RewardSkipAction; i++)
                 {
                     SetMask(mask, i);
@@ -604,6 +646,11 @@ public sealed class RunEngine
                 break;
 
             case RunPhase.Rest:
+                if (WuxiaRules.Revision14 && State.RestResultPending)
+                {
+                    SetMask(mask, RunConstants.RewardSkipAction);
+                    break;
+                }
                 if (!RestOptionSpent(RunConstants.RestHealAction))
                 {
                     SetMask(mask, RunConstants.RestHealAction);
@@ -719,15 +766,14 @@ public sealed class RunEngine
 
                 for (int action = 7; action < 10; action++)
                 {
-                    if (State.ShopRelics[action - 7] != 0 && State.Gold >= State.ShopCosts[action])
+                    if (State.ShopRelics[action - 7] != 0 && State.Gold >= State.ShopCosts[action]
+                        && RunRewardGenerator.HasShopRelicTarget(State, State.ShopRelics[action - 7]))
                     {
                         SetMask(mask, action);
                     }
                 }
 
-                // USABLE slots only. The array is `PotionSlotCapacity` wide so the
-                // observation has a stable shape; the slots past `MaxPotionSlots` are
-                // not free, they do not exist yet.
+                // Only owned slots can hold purchases. Initial storage has spare cells.
                 bool hasPotionSlot = RunRewardGenerator.CanAddPotion(State);
                 for (int action = 10; action < 13; action++)
                 {
@@ -745,6 +791,7 @@ public sealed class RunEngine
                     !State.ShopRemovalUsedThisVisit
                     && State.Gold >= State.ShopCosts[RunConstants.ShopRemoveAction]
                     && State.Deck.Count > 1
+                    && (!WuxiaRules.Revision13 || State.Deck.Any(RunNonCombatEffects.Removable))
                 )
                 {
                     SetMask(mask, RunConstants.ShopRemoveAction);
@@ -755,7 +802,7 @@ public sealed class RunEngine
 
             case RunPhase.RelicReward:
                 WriteRewardActionMask(mask);
-                SetMask(mask, RunConstants.RewardSkipAction);
+                if (!RequiresBonesPickup) SetMask(mask, RunConstants.RewardSkipAction);
                 break;
 
             case RunPhase.Event:
@@ -793,11 +840,11 @@ public sealed class RunEngine
                 break;
 
             case RunPhase.TransformSelect:
-                if (State.PendingOfferCards.Length > 0)
+                if (State.PendingOffer.Length > 0)
                 {
                     // The grid is the offer, so the action indexes the offer, not the
                     // deck.
-                    for (int i = 0; i < State.PendingOfferCards.Length; i++)
+                    for (int i = 0; i < State.PendingOffer.Length; i++)
                     {
                         SetMask(mask, i);
                     }
@@ -808,7 +855,7 @@ public sealed class RunEngine
                     // three would have.
                     if (State.PendingOfferOptional)
                     {
-                        SetMask(mask, State.PendingOfferCards.Length);
+                        SetMask(mask, State.PendingOffer.Length);
                     }
                 }
                 else if (State.PendingRestUpgrade)
@@ -823,6 +870,7 @@ public sealed class RunEngine
                 }
                 else if (State.PendingSelectionKind != DeckSelection.None)
                 {
+                    if (CanFinishDeckSelection) SetMask(mask, State.Deck.Count);
                     for (int i = 0; i < State.Deck.Count; i++)
                     {
                         if (RunNonCombatEffects.CanSelectCard(State, i))
@@ -1014,7 +1062,10 @@ public sealed class RunEngine
 
         obs[offset + RunConstants.RelicRewardObsOffset] = State.RelicReward;
         obs[offset + RunConstants.CurrentEventObsOffset] = State.EventId;
-        for (int i = 0; i < RunConstants.PotionObsSlots; i++)
+        int visibleSlots = WuxiaRules.Revision13
+            ? activeCombat?.UsablePotionSlotCount ?? State.UsablePotionSlotCount
+            : potionSlots.Length;
+        for (int i = 0; i < Math.Min(RunConstants.PotionObsSlots, visibleSlots); i++)
         {
             obs[offset + RunConstants.PotionObsOffset + i] = potionSlots[i];
         }
@@ -1133,7 +1184,20 @@ public sealed class RunEngine
         int priorEvent=State.EventId,priorPage=State.EventPage;
         int priorPotion=priorEvent==RunConstants.EventTheFutureOfPotions&&action is >=0 and <3
             ?State.PotionSlots.Where(p=>p!=0).ElementAtOrDefault(action):0;
+        int deckBefore=State.Deck.Count;
+        int claimedPotion=priorPhase==RunPhase.RelicReward && action==(State.RewardGold==0?0:1)
+            ? State.RewardPotion : 0;
         int status = StepInner(action, targetEnemyIndex, out reward, out terminal, out truncated);
+        if (status == 0 && State.Phase == RunPhase.Ancient && State.NextBonesRelic is int waiting)
+        {
+            State.NextBonesRelic = null;
+            if (waiting != 0)
+            {
+                State.RelicReward = waiting;
+                State.Phase = RunPhase.RelicReward;
+            }
+            else RunNonCombatEffects.AddNeowsBonesCurse(State);
+        }
 
         // A run ends the moment the player runs out of HP, wherever that happens. Combat
         // had its own path; nothing outside combat did, so an event that took the last of
@@ -1151,6 +1215,9 @@ public sealed class RunEngine
         if(status==0&&WuxiaRules.Continuity)
         {
             if(priorPhase==RunPhase.Event)JourneyContinuityRules.RecordChoice(State,story,priorEvent,priorPage,action,priorPotion);
+            if (WuxiaRules.Revision14 && story.Length>0 &&
+                priorPhase is RunPhase.Event or RunPhase.RelicReward or RunPhase.TransformSelect or RunPhase.CardReward)
+                JourneyContinuityRules.SettleChoice(State,story,priorPhase,action,deckBefore,claimedPotion);
             JourneyContinuityRules.AfterStep(State,priorPhase,priorFight,priorNode,priorAct);
         }
         return status;
@@ -1178,6 +1245,16 @@ public sealed class RunEngine
                 }
 
                 State.NeowAwaitingProceed = false;
+                // This is the new act's own prologue, not a roll out of its
+                // event sequence. Leave New Leaf, echoes and map marks alone.
+                if (WuxiaRules.Revision14 && State.CurrentActIndex > 0
+                    && !State.VisitedEventIds.Contains(RunConstants.EventWarHistorianRepy)
+                    && RunNonCombatEffects.RepyOwesASecondReward(State))
+                {
+                    State.VisitedEventIds.Add(RunConstants.EventWarHistorianRepy);
+                    RunNonCombatEffects.BeginEvent(State, RunConstants.EventWarHistorianRepy);
+                    return 0;
+                }
                 EnterMapPhase();
                 return 0;
             }
@@ -1214,8 +1291,8 @@ public sealed class RunEngine
             // `MawBank.AfterRoomEntered(RunState.BaseRoom == room)` -- the room the player
             // just walked into, whatever kind it is. Fired here rather than inside the
             // switch because every branch below either starts a combat or changes phase,
-            // and the bank does not care which. The unknown-node path pays through
-            // `EnterUnknownMapPoint`, which resolves to a room of its own.
+            // and the bank does not care which. Resolving a question mark below
+            // changes the room type on this same floor.
             RunNonCombatEffects.PayMawBank(State);
 
             switch (nodeType)
@@ -1252,7 +1329,11 @@ public sealed class RunEngine
                         cameFromUnknown: false
                     );
                     State.RestOptionsTaken = 0;
-                    State.RestOptionsTaken = 0;
+                    if (WuxiaRules.Revision14)
+                    {
+                        State.RestResultPending = false;
+                        State.RestRewardsPending = false;
+                    }
                     State.Phase = RunPhase.Rest;
                     break;
                 case RunConstants.NodeShop:
@@ -1298,6 +1379,7 @@ public sealed class RunEngine
                         targetEnemyIndex
                     )
                     : CombatEngine.Step(State.ActiveCombat, action, State.ActiveCombatRng);
+            ApplyGeneticAlgorithmGrowth(State.ActiveCombat);
             reward = result.Reward;
             terminal = result.Terminal;
             State.LastPlayerWon = result.Terminal && result.PlayerWon;
@@ -1342,6 +1424,9 @@ public sealed class RunEngine
                 SyncAfterCombat();
                 if (result.PlayerWon)
                 {
+                    // Pay even when the fight returns to an event or goes straight
+                    // into a second boss without an intervening reward screen.
+                    RunNonCombatEffects.ReturnPaelsToothCard(State);
                     RunNonCombatEffects.TriggerFishingRod(State);
                     RunNonCombatEffects.ServeGuiltySentences(State);
                     // `SwordOfStone.AfterCombatVictory(room.RoomType == Elite)`: five
@@ -1350,7 +1435,10 @@ public sealed class RunEngine
                     // `LastingCandy.AfterCombatEnd` counts the fight; the reward screen
                     // that follows is what reads the count.
                     Effects.RelicEffects.CountCombatForLastingCandy(State);
-                    Effects.RelicEffects.CountCombatForWongosTicket(State);
+                    // If a double boss has no intervening reward screen, keep
+                    // the fifth victory payable until that screen actually opens.
+                    if (!WuxiaRules.Revision14 || !Effects.RelicEffects.WongosTicketPaysOut(State))
+                        Effects.RelicEffects.CountCombatForWongosTicket(State);
                     RunNonCombatEffects.CountEliteVictoryForSwordOfStone(
                         State,
                         State.LastResolvedRoomType == RunConstants.NodeElite
@@ -1394,6 +1482,13 @@ public sealed class RunEngine
                 }
                 else
                 {
+                    // No reserved event lineup survives a lost fight.
+                    if (WuxiaRules.Revision14)
+                    {
+                        State.PendingSpecialCardReward = 0;
+                        State.PendingBonusRelicRewards.Clear();
+                        State.RoyaltiesGoldOwed = 0;
+                    }
                     State.Phase = RunPhase.Complete;
                 }
             }
@@ -1412,7 +1507,7 @@ public sealed class RunEngine
 
         if (State.Phase == RunPhase.Shop)
         {
-            return StepShop(action, out terminal);
+            return StepShop(action, targetEnemyIndex, out terminal);
         }
 
         if (State.Phase == RunPhase.FakeMerchant)
@@ -1582,7 +1677,7 @@ public sealed class RunEngine
             // for the player to claim, the same shape as Kaleidoscope. Handing the card
             // reward straight over skipped the screen, and with it the claim the run
             // really makes.
-            RunRewardGenerator.PopulateCardReward(State);
+            RunRewardGenerator.PopulateCardReward(State, otherSource: true);
             State.RewardCardPending = true;
             State.RewardPotion = RunRewardGenerator.NextPotion(State, State.PlayerRng.Rewards);
             State.NeowAwaitingProceed = true;
@@ -1702,6 +1797,22 @@ public sealed class RunEngine
         return EncounterRng.SeedFor((int)State.Rng.Seed, State.Floor, encounterId, weakVariant);
     }
 
+    // Combat copies receive their slot before shuffling. Commit only the delta
+    // to that original, leaving its permanent upgrade and enchantment untouched.
+    private void ApplyGeneticAlgorithmGrowth(CombatState combat)
+    {
+        if (combat.GeneticAlgorithmGrowth is not { } gains) return;
+        combat.GeneticAlgorithmGrowth = null;
+        if (!WuxiaRules.Revision13) return;
+        foreach (var (slot, delta) in gains)
+        {
+            if (slot < 0 || slot >= State.Deck.Count) continue;
+            var owned = State.Deck[slot];
+            if (owned.DefId == Effects.CardEffects.GeneticAlgorithmId)
+                State.Deck[slot] = owned with { BonusBlock = owned.BonusBlock + delta };
+        }
+    }
+
     /// <summary>
     /// Goopy grows on play and the game bumps the DECK version's amount as well as the
     /// combat card's — so the block it gains is permanent for the rest of the run.
@@ -1769,14 +1880,17 @@ public sealed class RunEngine
 
         Effects.RelicEffects.CollectUsedUpRelics(State.ActiveCombat, State.UsedUpRelics);
         Effects.RelicEffects.CarryRunCountersBack(State.ActiveCombat, State.Relics);
+        ApplyGeneticAlgorithmGrowth(State.ActiveCombat);
         CarryGoopyGrowthToTheDeck(State.ActiveCombat);
+        RunRewardGenerator.SettleEscapedCards(State, State.ActiveCombat);
         State.PlayerHp = Math.Max(0, State.ActiveCombat.PlayerHp);
         State.PlayerMaxHp = Math.Max(1, State.ActiveCombat.PlayerMaxHp);
         State.Gold = Math.Max(0, State.ActiveCombat.PlayerGold);
-        for (int i = 0; i < State.PotionSlots.Length; i++)
-        {
-            State.PotionSlots[i] = State.ActiveCombat.PotionSlots[i];
-        }
+        var combat = State.ActiveCombat;
+        int slots = WuxiaRules.Revision13
+            ? Math.Min(State.UsablePotionSlotCount, combat.UsablePotionSlotCount)
+            : Math.Min(State.PotionSlots.Length, combat.PotionSlots.Length);
+        Array.Copy(combat.PotionSlots, State.PotionSlots, slots);
 
         if (State.ActiveCombat.ShuffleRng is not null)
         {
@@ -1821,6 +1935,13 @@ public sealed class RunEngine
             );
         }
 
+        // The next encounter rebuilds this stream from the run's cursor.
+        // Preserve the original per-fight restart on earlier replay revisions.
+        if (WuxiaRules.Revision14 && combat.OrbGenerationRng is { } orbs)
+        {
+            State.Rng.CombatOrbs.AdvanceToCallCount(orbs.CallCount);
+        }
+
         SyncNicheRngFromCombat();
     }
 
@@ -1832,9 +1953,13 @@ public sealed class RunEngine
         }
     }
 
+    private bool IsLanternKeyOffer => WuxiaRules.Revision14
+        && State.RewardCards[0] == RunNonCombatEffects.LanternKeyCard;
+
     private int StepCardReward(int action, out bool terminal)
     {
         terminal = false;
+        if (IsLanternKeyOffer && action is not (0 or RunConstants.RewardSkipAction)) return -1;
 
         // `Driftwood`'s reroll answers the screen WITHOUT closing it: the options are
         // thrown away, three more are rolled, and the player chooses again.
@@ -1844,50 +1969,10 @@ public sealed class RunEngine
             return 0;
         }
 
-        // The three ordinary options are actions 0-2; Lasting Candy's fourth is claimed at
-        // `RewardFourthCardAction` and reads slot 3. Two ids for one array, because three
-        // is the SKIP and always has been -- see the constant.
-        // Lasting Candy's option is claimed by its own action and comes from its own field,
-        // so it takes none of the three the roll produced.
-        if (action == RunConstants.RewardFourthCardAction && State.LastingCandyRewardCard != 0)
+        if (action == RunConstants.RewardFourthCardAction && State.LastingCandyRewardCard != 0
+            || (uint)action < State.RewardCards.Length && State.RewardCards[action] != 0)
         {
-            RunNonCombatEffects.AddCardToDeck(
-                State,
-                new CardInstance(State.LastingCandyRewardCard, State.LastingCandyRewardUpgraded)
-            );
-        }
-        else if (0 <= action && action < State.RewardCards.Length)
-        {
-            int cardId = State.RewardCards[action];
-            if (cardId == 0)
-            {
-                return -1;
-            }
-
-            RunNonCombatEffects.AddCardToDeck(
-                State,
-                new CardInstance(
-                    cardId,
-                    State.RewardUpgraded[action],
-                    // Wing Charm enchants the OPTION on the screen, so the enchantment
-                    // travels with the card the player picks -- and only with that one.
-                    // `Glitter.TryModifyCardRewardOptionsLate` enchants EVERY eligible
-                    // option instead, so it is asked per-card rather than by index.
-                    Enchantment: action == State.RewardEnchantIndex
-                        ? State.RewardEnchantment
-                        : Effects.RelicEffects.GlitterEnchantmentFor(
-                            State,
-                            new CardInstance(cardId, State.RewardUpgraded[action])
-                        ),
-                    EnchantAmount: action == State.RewardEnchantIndex ? 1
-                        : Effects.RelicEffects.GlitterEnchantmentFor(
-                            State,
-                            new CardInstance(cardId, State.RewardUpgraded[action])
-                        ) == Enchantment.None
-                            ? 0
-                        : 1
-                )
-            );
+            RunNonCombatEffects.AddCardToDeck(State, RunRewardGenerator.RewardOption(State, action));
         }
         else if (
             action == RunConstants.RewardSacrificeAction
@@ -1904,6 +1989,14 @@ public sealed class RunEngine
             return -1;
         }
 
+        // Claiming, declining or sacrificing ends this reward. A reroll and an
+        // invalid choice returned above, leaving the first reward active.
+        if (WuxiaRules.Revision13)
+        {
+            State.SilkenTressPending = false;
+            State.RewardEnchantIndex = -1;
+            State.RewardEnchantment = Enchantment.None;
+        }
         Array.Clear(State.RewardCards);
         Array.Clear(State.RewardUpgraded);
         State.LastingCandyRewardCard = 0;
@@ -1921,6 +2014,46 @@ public sealed class RunEngine
             return 0;
         }
 
+        if (State.ShopRewardSource == Effects.RelicEffects.Orrery)
+        {
+            FinishShopRewards();
+            return 0;
+        }
+
+        if (State.RestRewardsPending)
+        {
+            State.RewardCardPending = false;
+            State.ReturnToRewardScreenAfterCardReward = false;
+            if (RunRewardGenerator.HasPendingRewards(State)) State.Phase = RunPhase.RelicReward;
+            else FinishRestRewards();
+            return 0;
+        }
+
+        // Dense Vegetation mimics resting but still owns its compulsory fight.
+        if (WuxiaRules.Revision14 && State.RewardCardPending
+            && State.EventId == RunConstants.EventDenseVegetation && State.EventPage == 1
+            && !State.ReturnToRewardScreenAfterCardReward)
+        {
+            State.RewardCardPending = false;
+            State.Phase = RunPhase.Event;
+            return 0;
+        }
+
+        // These two events open their first pick directly. The old route
+        // returned to the map while its other, already rolled picks were
+        // still queued. Finish each pick in order without drawing again.
+        if (WuxiaRules.Revision13 && State.RewardCardPending
+            && !State.ReturnToRewardScreenAfterCardReward
+            && State.EventId is RunConstants.EventTrial or RunConstants.EventColorfulPhilosophers)
+        {
+            if (State.CardOfferQueue.Count > 0)
+            {
+                RunRewardGenerator.OfferFirstPendingCardOffer(State);
+                return 0;
+            }
+            State.RewardCardPending = false;
+        }
+
         if (State.ReturnToRewardScreenAfterCardReward)
         {
             State.ReturnToRewardScreenAfterCardReward = false;
@@ -1935,12 +2068,11 @@ public sealed class RunEngine
             // page, not to an empty rewards screen. The check for this sat below, after
             // the return here, so it never ran.
             if (
-                State.EventId == RunConstants.EventBrainLeech
+                IsBrainLeechOffer
                 && !RunRewardGenerator.HasPendingRewards(State)
             )
             {
-                State.EventId = RunConstants.EventResultPending;
-                State.Phase = RunPhase.Event;
+                FinishBrainLeechOffer();
                 return 0;
             }
 
@@ -1951,10 +2083,9 @@ public sealed class RunEngine
             return 0;
         }
 
-        if (State.EventId == RunConstants.EventBrainLeech)
+        if (IsBrainLeechOffer)
         {
-            State.EventId = RunConstants.EventResultPending;
-            State.Phase = RunPhase.Event;
+            FinishBrainLeechOffer();
             return 0;
         }
 
@@ -1967,13 +2098,51 @@ public sealed class RunEngine
         return AdvanceAfterNode(out terminal);
     }
 
+    // A past room's ID cannot redirect the last card of an unrelated fight.
+    private bool IsBrainLeechOffer => State.EventId == RunConstants.EventBrainLeech
+        && (!WuxiaRules.Revision14 || State.EventAwaitingProceed);
+
+    private void FinishBrainLeechOffer()
+    {
+        if (WuxiaRules.Revision14) State.EventAwaitingProceed = false;
+        State.EventId = RunConstants.EventResultPending;
+        State.Phase = RunPhase.Event;
+    }
+
+    private bool RequiresBonesPickup => WuxiaRules.Revision13 && State.PendingNeowsBonesCurse && State.RelicReward != 0;
+
     private int StepRelicReward(int action, out bool terminal)
     {
         terminal = false;
+        if (RequiresBonesPickup)
+        {
+            if (action == RunConstants.RewardSkipAction) return -1;
+            if (State.NextBonesRelic is null)
+            {
+                if (action != 0) return -1;
+                // A blessing may open another selector or even replace the entire rewards
+                // queue. Suspend the sibling until the child actually returns to Ancient.
+                int child = State.RelicReward;
+                State.NextBonesRelic = State.PendingBonusRelicRewards.FirstOrDefault();
+                State.PendingBonusRelicRewards.Clear();
+                State.RelicReward = 0;
+                State.Phase = RunPhase.Ancient;
+                ApplyAncientChoice(child);
+                return 0;
+            }
+        }
+        if (State.ShopRewardSource == Effects.RelicEffects.Cauldron && action is 0 or RunConstants.RewardSkipAction)
+        {
+            if (State.RewardPotion == 0 || action == 0 && !RunRewardGenerator.AddPotion(State, State.RewardPotion)) return -1;
+            State.RewardPotion = 0;
+            RunRewardGenerator.OfferNextPotion(State);
+            if (State.RewardPotion == 0) FinishShopRewards();
+            return 0;
+        }
         if (State.RewardPotion != 0 && action is >= 4 and <= 6)
         {
             int slot = action - 4;
-            if ((uint)slot >= State.PotionSlots.Length || State.PotionSlots[slot] == 0)
+            if ((uint)slot >= State.UsablePotionSlotCount || State.PotionSlots[slot] == 0)
             {
                 return -1;
             }
@@ -2013,7 +2182,7 @@ public sealed class RunEngine
             return -1;
         }
 
-        OfferNextRestPotion();
+        RunRewardGenerator.OfferNextPotion(State);
         // The claim that empties the screen returns to Neow by itself -- a live capture's
         // second relic lands and the very same snapshot is already back on the ancient,
         // with no separate action between them. Only when the claim did not open a screen
@@ -2032,9 +2201,12 @@ public sealed class RunEngine
             && !RunRewardGenerator.HasPendingRewards(State)
         )
         {
-            State.EventAwaitingProceed = false;
-            State.EventId = RunConstants.EventResultPending;
-            State.Phase = RunPhase.Event;
+            ReturnToEventAfterRewards();
+        }
+        else if (State.Phase == RunPhase.RelicReward && State.RestRewardsPending
+            && !RunRewardGenerator.HasPendingRewards(State))
+        {
+            FinishRestRewards();
         }
 
         return 0;
@@ -2063,6 +2235,11 @@ public sealed class RunEngine
     /// </remarks>
     private void AbandonRewardScreen()
     {
+        // Skipping the whole loot screen can bypass StepCardReward entirely.
+        // Leaving a non-card reward (e.g. a potion) does not spend Silken Tress.
+        if (WuxiaRules.Revision13 && State.Phase == RunPhase.RelicReward
+            && (State.RewardCardPending || State.CardOfferQueue.Count > 0 || State.PendingOtherCharacterCardRewards > 0))
+            State.SilkenTressPending = false;
         RunRewardGenerator.ClearRewardScreen(State);
         Array.Clear(State.RewardCards);
         Array.Clear(State.RewardUpgraded);
@@ -2118,13 +2295,28 @@ public sealed class RunEngine
 
         if (State.EventAwaitingProceed)
         {
-            State.EventAwaitingProceed = false;
-            State.EventId = RunConstants.EventResultPending;
-            State.Phase = RunPhase.Event;
+            ReturnToEventAfterRewards();
+            return 0;
+        }
+
+        if (State.RestRewardsPending)
+        {
+            FinishRestRewards();
             return 0;
         }
 
         return AdvanceAfterRelicReward(out terminal);
+    }
+
+    // A claimed last reward and an explicit abandonment have the same owner.
+    private void ReturnToEventAfterRewards()
+    {
+        State.EventAwaitingProceed = false;
+        // With two keys, opening the chest first leaves the cage for last.
+        if (!(WuxiaRules.Revision14 && State.EventId == RunConstants.EventWarHistorianRepy
+            && State.EventPage == 2))
+            State.EventId = RunConstants.EventResultPending;
+        State.Phase = RunPhase.Event;
     }
 
     private void ApplyAfterRestSiteHeal()
@@ -2150,6 +2342,7 @@ public sealed class RunEngine
             {
                 State.RewardCards[i] = offer[i];
             }
+            RunRewardGenerator.FinalizeCustomCardOffer(State);
 
             State.RewardCardPending = true;
             State.Phase = RunPhase.CardReward;
@@ -2165,31 +2358,27 @@ public sealed class RunEngine
         State.EventAwaitingProceed = State.Phase == RunPhase.Event;
         AbandonRewardScreen();
         State.PendingPotionRewards.AddRange(potionIds);
-        OfferNextRestPotion();
-        State.Phase = RunPhase.RelicReward;
+        RunRewardGenerator.OpenRewardScreen(State);
     }
 
-    /// <summary>
-    /// Moves the next queued potion onto the reward screen, if the screen is free. A
-    /// queued 0 is rolled here rather than when it was queued, which is where
-    /// PotionReward.Populate rolls it.
-    /// </summary>
-    private void OfferNextRestPotion()
+    private void FinishShopRewards()
     {
-        if (State.PendingPotionRewards.Count == 0 || State.RewardPotion != 0)
-        {
-            return;
-        }
-
-        int potionId = State.PendingPotionRewards[0];
-        State.PendingPotionRewards.RemoveAt(0);
-        State.RewardPotion =
-            potionId != 0
-                ? potionId
-                : RunRewardGenerator.NextPotion(State, State.PlayerRng.Rewards);
+        State.ShopRewardSource = 0;
+        AbandonRewardScreen();
+        State.Phase = RunPhase.Shop;
+        RunRewardGenerator.ContinueLordsParasolSweep(State);
     }
 
-    private int StepShop(int action, out bool terminal)
+    private void ChargeShopRemoval(int cost)
+    {
+        State.Gold -= cost;
+        RunNonCombatEffects.CloseMawBank(State, cost);
+        State.ShopRemovalsUsed++;
+        State.ShopRemovalUsedThisVisit = true;
+        State.ShopRemovalPending = false;
+    }
+
+    private int StepShop(int action, int target, out bool terminal)
     {
         terminal = false;
         bool shouldAdvance = action == RunConstants.ShopSkipAction;
@@ -2214,7 +2403,7 @@ public sealed class RunEngine
             int index = action - 7;
             int relicId = State.ShopRelics[index];
             int cost = State.ShopCosts[action];
-            if (relicId == 0 || State.Gold < cost)
+            if (relicId == 0 || State.Gold < cost || !RunRewardGenerator.HasShopRelicTarget(State, relicId))
             {
                 return -1;
             }
@@ -2223,20 +2412,7 @@ public sealed class RunEngine
             RunNonCombatEffects.CloseMawBank(State, cost);
             State.ShopRelics[index] = 0;
 
-            // A bought relic is `RelicCmd.Obtain` like any other, so its `AfterObtained`
-            // runs. Adding it to the list bare made every pickup effect free for the shop
-            // to swallow: a Distinguished Cape bought here cost no max HP and paid no
-            // Apparitions, and a Preserved Fog removed nothing.
-            var followUp = RunNonCombatEffects.ApplyRelicPickup(
-                State,
-                relicId,
-                SelectionReturn.Shop
-            );
-            if (followUp == RunFollowUp.TransformSelect)
-            {
-                State.Phase = RunPhase.TransformSelect;
-                return 0;
-            }
+            RunRewardGenerator.ObtainShopRelic(State, relicId);
         }
         else if (10 <= action && action < 13)
         {
@@ -2264,6 +2440,9 @@ public sealed class RunEngine
                 return -1;
             }
 
+            if (WuxiaRules.Revision13 && (target < -1 || target >= State.Deck.Count ||
+                target >= 0 && !RunNonCombatEffects.Removable(State.Deck[target]))) return -1;
+
             // The merchant's service opens a removal SCREEN — which card goes is the
             // player's decision, and the whole of what the gold buys. This used to call
             // RemoveLowestPriorityCard, an emulator-invented preference order that starts
@@ -2285,16 +2464,25 @@ public sealed class RunEngine
                 return -1;
             }
 
-            State.Gold -= cost;
-            RunNonCombatEffects.CloseMawBank(State, cost);
-            State.ShopRemovalsUsed++;
-            State.ShopRemovalUsedThisVisit = true;
+            if (WuxiaRules.Revision13)
+            {
+                // A supplied deck index commits selection and fee in one replayable move.
+                // Callers without a target still get a picker, with no advance charge.
+                State.ShopRemovalPending = true;
+                return target < 0 ? 0 : StepTransformSelect(target, out terminal);
+            }
+            ChargeShopRemoval(cost);
         }
         else if (action != RunConstants.ShopSkipAction)
         {
             return -1;
         }
 
+        if (action < RunConstants.ShopRemoveAction)
+        {
+            RunRewardGenerator.RecordShopSale(State, action);
+            RunRewardGenerator.RestockShop(State);
+        }
         return shouldAdvance ? AdvanceAfterNode(out terminal) : 0;
     }
 
@@ -2398,9 +2586,28 @@ public sealed class RunEngine
         }
     }
 
+    private void FinishRestRewards()
+    {
+        State.RestRewardsPending = false;
+        State.Phase = RunPhase.Rest;
+        FinishRestOption(RunConstants.RestHealAction);
+    }
+
     private int StepRest(int action, out bool terminal)
     {
         terminal = false;
+        if (WuxiaRules.Revision14)
+        {
+            if (action == RunConstants.RewardSkipAction)
+            {
+                State.RestOptionsTaken = 0;
+                State.RestResultPending = false;
+                return AdvanceAfterNode(out terminal);
+            }
+            if (State.RestResultPending || (uint)action > RunConstants.RestKindleAction
+                || RestOptionSpent(action))
+                return -1;
+        }
         if (State.RestResultPending)
         {
             State.RestResultPending = false;
@@ -2411,13 +2618,20 @@ public sealed class RunEngine
         {
             State.PlayerHp = Math.Min(State.PlayerMaxHp, State.PlayerHp + RestHealAmount());
             ApplyAfterRestSiteHeal();
+            bool mailbox = Effects.RelicEffects.Has(State.Relics, Effects.RelicEffects.TinyMailbox);
+            if (WuxiaRules.Revision14 && (State.Phase == RunPhase.CardReward || mailbox))
+            {
+                State.RestOptionsTaken |= 1 << action;
+                State.RestRewardsPending = true;
+                if (!mailbox) return 0;
+            }
             // Tiny Mailbox's TryModifyRestSiteHealRewards adds two PotionRewards to the
             // rest, and a reward is offered rather than given: the player chooses whether
             // to take it, and may drop a held potion to make room.
-            if (Effects.RelicEffects.Has(State.Relics, Effects.RelicEffects.TinyMailbox))
+            if (mailbox)
             {
                 State.PendingPotionRewards.AddRange([0, 0]);
-                OfferNextRestPotion();
+                RunRewardGenerator.OfferNextPotion(State);
                 State.Phase = RunPhase.RelicReward;
                 return 0;
             }
@@ -2540,9 +2754,20 @@ public sealed class RunEngine
         return -1;
     }
 
+    // Paying HP commits the player to choosing a doll. Older replays may
+    // contain a no-op skip here, so only new journeys reject it.
+    private bool RequiresDollChoice => RunProfile.Current.AdaptationRevision >= 12
+        && State.EventId == RunConstants.EventDollRoom && State.EventPage > 0;
+
+    // The first visit is optional. Accepting now or after refusing leads to
+    // the same binding verdict. Neither path reopens the generic leave action.
+    private bool RequiresTrialAnswer => WuxiaRules.Revision14
+        && State.EventId == RunConstants.EventTrial && State.EventPage is >= 1 and <= 4;
+
     private int StepEvent(int action, out bool terminal)
     {
         terminal = false;
+        if ((RequiresDollChoice || RequiresTrialAnswer) && action == RunConstants.EventSkipAction) return -1;
         // Event rewards belong to this event, never to a dismissed combat screen.
         // Do not change ClearRewardScreen: combat generation calls it while rewards
         // owed by that same combat are still being populated.
@@ -2562,7 +2787,7 @@ public sealed class RunEngine
                     RunNonCombatEffects.AddCardToDeck(
                         State,
                         new CardInstance(
-                            RunNonCombatEffects.NamedCard("PoorSleep"),
+                            RunNonCombatEffects.EventBurden(State, action),
                             Upgraded: false
                         )
                     );
@@ -2606,7 +2831,7 @@ public sealed class RunEngine
                 // shifted by NextFloat(-15, 15) off the event's own stream.
                 if (action == 0)
                 {
-                    State.PlayerHp = Math.Max(0, State.PlayerHp - 18);
+                    EventHealth.Lose(State, 18);
                     RunNonCombatEffects.GainGold(
                         State,
                         RunNonCombatEffects.JungleMazeSoloGold(State)
@@ -2712,7 +2937,7 @@ public sealed class RunEngine
                     );
                     RunNonCombatEffects.AddCardToDeck(
                         State,
-                        new CardInstance(RunNonCombatEffects.NamedCard("Greed"), Upgraded: false)
+                        new CardInstance(RunNonCombatEffects.EventBurden(State, action), Upgraded: false)
                     );
                 }
                 else if (action != RunConstants.EventSkipAction)
@@ -2742,7 +2967,11 @@ public sealed class RunEngine
                     // Rip offers a COLORLESS card reward -- three cards rolled from the
                     // colourless pool at the usual odds. Three card ids stood here,
                     // hard-written, which is the same reward whatever the seed.
-                    State.PlayerHp = Math.Max(0, State.PlayerHp - 5);
+                    EventHealth.Lose(State, 5);
+                    // The terminal guard will close the event. A card offer
+                    // the player cannot see must not use rewards or charges.
+                    if (WuxiaRules.Revision14 && State.PlayerHp <= 0) return 0;
+                    if (WuxiaRules.Revision14) State.EventAwaitingProceed = true;
                     State.RewardGold = 0;
                     State.RewardPotion = 0;
                     State.RelicReward = 0;
@@ -2757,6 +2986,7 @@ public sealed class RunEngine
                         State.RewardCards[i] = offered[i];
                         State.RewardUpgraded[i] = false;
                     }
+                    RunRewardGenerator.FinalizeCustomCardOffer(State);
 
                     State.RewardCardPending = true;
                     State.Phase = RunPhase.RelicReward;
@@ -2808,12 +3038,13 @@ public sealed class RunEngine
                 }
                 else if (action == 1)
                 {
-                    if (State.PlayerHp <= 8)
+                    if (State.PlayerHp <= 8 || (WuxiaRules.Revision14 && !RunRewardGenerator.CanAddPotion(State)))
                     {
                         return -1;
                     }
 
-                    State.PlayerHp -= 8;
+                    if (WuxiaRules.Revision14) EventHealth.Lose(State, 8);
+                    else State.PlayerHp -= 8;
                     OfferPotionRewards(0);
                     return 0;
                 }
@@ -2848,7 +3079,7 @@ public sealed class RunEngine
                     // and RunNonCombatEffects already rolled it. The handler was paying a
                     // flat 80, which is inside the range and so looked right in every
                     // capture that never checked the number.
-                    State.PlayerHp = Math.Max(0, State.PlayerHp - 8);
+                    EventHealth.Lose(State, 8);
                     RunNonCombatEffects.GainGold(
                         State,
                         RunNonCombatEffects.DenseVegetationGold(State)
@@ -2880,7 +3111,7 @@ public sealed class RunEngine
                         DeckSelection.Remove,
                         0,
                         count: 2,
-                        followUpCard: RunNonCombatEffects.NamedCard("SporeMind"),
+                        followUpCard: RunNonCombatEffects.EventBurden(State, action),
                         followUpCount: 1
                     )
                         ? 0
@@ -2919,7 +3150,9 @@ public sealed class RunEngine
                 if (action == 0)
                 {
                     HealPlayer(9);
-                    RunNonCombatEffects.BeginDeckSelection(State, DeckSelection.Upgrade, 0);
+                    if (!RunNonCombatEffects.BeginDeckSelection(State, DeckSelection.Upgrade, 0)
+                        && WuxiaRules.Revision14)
+                        State.EventId = RunConstants.EventResultPending;
                     return 0;
                 }
 
@@ -2956,7 +3189,7 @@ public sealed class RunEngine
                         State,
                         RunNonCombatEffects.SunkenStatueGold(State)
                     );
-                    State.PlayerHp = Math.Max(0, State.PlayerHp - 7);
+                    EventHealth.Lose(State, 7);
                 }
                 else if (action != RunConstants.EventSkipAction)
                 {
@@ -3009,7 +3242,7 @@ public sealed class RunEngine
                         DeckSelection.Remove,
                         0,
                         count: 1,
-                        followUpCard: RunNonCombatEffects.NamedCard("Guilty"),
+                        followUpCard: RunNonCombatEffects.EventBurden(State, action),
                         followUpCount: 1
                     )
                         ? 0
@@ -3167,7 +3400,7 @@ public sealed class RunEngine
                     // GenerateGrabSomethingOffTheBeltOption locks the grab below the
                     // price, so a run that cannot pay is not offered it and must not be
                     // allowed to take it.
-                    if (State.Gold < RunConstants.ConveyorGrabCost)
+                    if (!CanBuyConveyorDish())
                     {
                         return -1;
                     }
@@ -3254,7 +3487,7 @@ public sealed class RunEngine
                 {
                     RunNonCombatEffects.AddCardToDeck(
                         State,
-                        new CardInstance(RunNonCombatEffects.NamedCard("Injury"), Upgraded: false)
+                        new CardInstance(RunNonCombatEffects.EventBurden(State, action), Upgraded: false)
                     );
                     State.RewardGold = 0;
                     State.RewardPotion = 0;
@@ -3300,7 +3533,7 @@ public sealed class RunEngine
                 // pools -- the emulator had the two options' costs and prizes crossed.
                 if (action == 0)
                 {
-                    State.PlayerHp = Math.Max(0, State.PlayerHp - 8);
+                    EventHealth.Lose(State, 8);
                     RunNonCombatEffects.ApplyRelicPickup(
                         State,
                         RunNonCombatEffects.TrashHeapRelic(State)
@@ -3384,7 +3617,7 @@ public sealed class RunEngine
                 {
                     RunNonCombatEffects.AddCardToDeck(
                         State,
-                        new CardInstance(RunNonCombatEffects.NamedCard("Debt"), Upgraded: false)
+                        new CardInstance(RunNonCombatEffects.EventBurden(State, action), Upgraded: false)
                     );
                     RunNonCombatEffects.OpenCrystalSphere(State, 6);
                     return 0;
@@ -3426,7 +3659,7 @@ public sealed class RunEngine
                     // What the HP buys is the CHOICE, on a second page: five for two
                     // dolls, fifteen for all three. Costing the HP and finishing there
                     // charged the player for a decision they never got to make.
-                    State.PlayerHp = Math.Max(0, State.PlayerHp - (action == 1 ? 5 : 15));
+                    EventHealth.Lose(State, action == 1 ? 5 : 15);
                     State.EventPage = action;
                     if(BalanceSimulationProfile.SourceEventOffers) RunNonCombatEffects.DollRoomOffer(State, action==1?2:3);
                     return 0;
@@ -3481,7 +3714,7 @@ public sealed class RunEngine
             case RunConstants.EventRanwidTheElder:
                 if (action == 0)
                 {
-                    int slot = Array.FindIndex(State.PotionSlots, potion => potion != 0);
+                    int slot = RunNonCombatEffects.ElderPotionSlot(State);
                     if (slot < 0)
                     {
                         return -1;
@@ -3499,7 +3732,7 @@ public sealed class RunEngine
                     // LoseGold floors at zero, so a player with 99 hands over 99 and
                     // still gets the relic. Refusing below 100 made the option look
                     // unaffordable when the game never priced it that way.
-                    State.Gold = Math.Max(0, State.Gold - 100);
+                    State.Gold -= RunNonCombatEffects.ElderGoldPrice(State);
                     RunNonCombatEffects.ApplyRelicPickup(
                         State,
                         RunRewardGenerator.NextRelic(State)
@@ -3588,7 +3821,7 @@ public sealed class RunEngine
                 }
                 else if (action == 1)
                 {
-                    State.PlayerHp = Math.Max(0, State.PlayerHp - 14);
+                    EventHealth.Lose(State, 14);
                     RunNonCombatEffects.ApplyRelicPickup(
                         State,
                         RunNonCombatEffects.NamedRelic("ChosenCheese")
@@ -3620,10 +3853,7 @@ public sealed class RunEngine
                     // moves -- so 3, then 4, then 5 -- and each hold re-rolls which card
                     // the bridge is threatening. Holding on was a flat 3 that never
                     // escalated and never changed the card, which makes it free to repeat.
-                    State.PlayerHp = Math.Max(
-                        0,
-                        State.PlayerHp - RunNonCombatEffects.SlipperyBridgeHpLoss(State)
-                    );
+                    EventHealth.Lose(State, RunNonCombatEffects.SlipperyBridgeHpLoss(State));
                     State.EventPage++;
                     // GetNewRandomCard() again -- the re-roll is an explicit step now that
                     // the named card is remembered rather than recomputed per read.
@@ -3639,17 +3869,18 @@ public sealed class RunEngine
 
                 break;
             case RunConstants.EventStoneOfAllTime:
-                // Lift drinks a potion for 10 Max HP, not 5. Push costs 6 HP, not 10, and
-                // enchants an Attack with Vigorous 8 rather than upgrading whatever came
-                // first -- and the HP is taken BEFORE the selector opens.
+                // One bottle is lost, without using its effect. Only the accepted
+                // action draws, after any inventory changes made on this page.
                 if (action == 0)
                 {
-                    int slot = Array.FindIndex(State.PotionSlots, potion => potion != 0);
-                    if (slot < 0)
+                    var slots = RunNonCombatEffects.StonePaymentSlots(State).ToArray();
+                    if (slots.Length == 0)
                     {
                         return -1;
                     }
-
+                    int slot = WuxiaRules.Revision13
+                        ? RunNonCombatEffects.EventStream(State, "STONE_OF_ALL_TIME").NextItem(slots)
+                        : slots[0];
                     State.PotionSlots[slot] = 0;
                     RunNonCombatEffects.GainMaxHp(State, 10);
                 }
@@ -3666,7 +3897,7 @@ public sealed class RunEngine
                         return -1;
                     }
 
-                    State.PlayerHp = Math.Max(0, State.PlayerHp - 6);
+                    EventHealth.Lose(State, 6);
                     return 0;
                 }
                 else if (action != RunConstants.EventSkipAction)
@@ -3806,7 +4037,7 @@ public sealed class RunEngine
                 // the event's own stream rather than a generic 55 +/- 15 off UpFront.
                 if (action == 0)
                 {
-                    State.PlayerHp = Math.Max(0, State.PlayerHp - 6);
+                    EventHealth.Lose(State, 6);
                     RunNonCombatEffects.GainGold(State, RunNonCombatEffects.ThisOrThatGold(State));
                 }
                 else if (action == 1)
@@ -3817,7 +4048,7 @@ public sealed class RunEngine
                     );
                     RunNonCombatEffects.AddCardToDeck(
                         State,
-                        new CardInstance(RunNonCombatEffects.NamedCard("Clumsy"), Upgraded: false)
+                        new CardInstance(RunNonCombatEffects.EventBurden(State, action), Upgraded: false)
                     );
                 }
                 else if (action != RunConstants.EventSkipAction)
@@ -3834,6 +4065,11 @@ public sealed class RunEngine
                 // gets to open the other one as well -- ShouldGetSecondReward. The key
                 // has a card id now that the negative-cost cards are extracted, so the
                 // deck is where that is read from rather than being assumed away.
+                if (WuxiaRules.Revision14 && action != RunConstants.EventSkipAction
+                    && (!RunNonCombatEffects.RepyOwesASecondReward(State)
+                        || State.EventPage == 1 && action != 1
+                        || State.EventPage == 2 && action != 0))
+                    return -1;
                 if (action == 0)
                 {
                     RunNonCombatEffects.SpendLanternKey(State);
@@ -3852,8 +4088,19 @@ public sealed class RunEngine
                 else if (action == 1)
                 {
                     RunNonCombatEffects.SpendLanternKey(State);
-                    // The chest carries TWO potions and TWO relics; the emulator's
-                    // reward screen carries one of each, so this offers half of it.
+                    if (WuxiaRules.Revision14)
+                    {
+                        if (State.EventPage == 0 && RunNonCombatEffects.RepyOwesASecondReward(State))
+                            State.EventPage = 2;
+                        State.EventAwaitingProceed = true;
+                        for (int i = 0; i < 2; i++)
+                            State.PendingPotionRewards.Add(RunRewardGenerator.NextPotion(State, State.PlayerRng.Rewards));
+                        for (int i = 0; i < 2; i++)
+                            State.PendingBonusRelicRewards.Add(RunRewardGenerator.NextRelic(State));
+                        RunRewardGenerator.OpenRewardScreen(State);
+                        return 0;
+                    }
+                    // Historical journeys only populated one row of each.
                     State.RewardGold = 0;
                     State.RewardPotion = RunRewardGenerator.NextPotion(
                         State,
@@ -4085,14 +4332,14 @@ public sealed class RunEngine
                             DeckSelection.Remove,
                             0,
                             count: 2,
-                            followUpCard: RunNonCombatEffects.NamedCard("Normality"),
+                            followUpCard: RunNonCombatEffects.EventBurden(State, action),
                             followUpCount: 1
                         )
                     )
                     {
                         RunNonCombatEffects.AddCardToDeck(
                             State,
-                            new CardInstance(RunNonCombatEffects.NamedCard("Normality"), false)
+                            new CardInstance(RunNonCombatEffects.EventBurden(State, action), false)
                         );
                         State.EventId = RunConstants.EventResultPending;
                     }
@@ -4153,7 +4400,7 @@ public sealed class RunEngine
                 {
                     RunNonCombatEffects.AddCardToDeck(
                         State,
-                        new CardInstance(RunNonCombatEffects.NamedCard("Decay"), false)
+                        new CardInstance(RunNonCombatEffects.EventBurden(State, action), false)
                     );
                     RunNonCombatEffects.ApplyRelicPickup(
                         State,
@@ -4212,7 +4459,7 @@ public sealed class RunEngine
                         )
                     )
                     {
-                        State.PlayerHp = Math.Max(0, State.PlayerHp - 10);
+                        EventHealth.Lose(State, 10);
                         State.EventId = RunConstants.EventResultPending;
                     }
 
@@ -4381,7 +4628,7 @@ public sealed class RunEngine
                     // take the enchantment.
                     RunNonCombatEffects.AddCardToDeck(
                         State,
-                        new CardInstance(RunNonCombatEffects.NamedCard("Decay"), false)
+                        new CardInstance(RunNonCombatEffects.EventBurden(State, action), false)
                     );
                     RunNonCombatEffects.BeginDeckSelection(
                         State,
@@ -4463,7 +4710,7 @@ public sealed class RunEngine
                     // Unblockable and Unpowered, so no block and no Vulnerable apply --
                     // and at 11 it can end a run that walked in under 12, which is what
                     // the event's `CurrentHp >= 12` IsAllowed is there to prevent.
-                    State.PlayerHp = Math.Max(0, State.PlayerHp - 11);
+                    EventHealth.Lose(State, 11);
                     RunNonCombatEffects.ApplyRelicPickup(
                         State,
                         RunRewardGenerator.NextRelic(State)
@@ -4651,26 +4898,26 @@ public sealed class RunEngine
     /// </summary>
     private int StepOfferSelect(int action)
     {
-        if (State.PendingOfferOptional && action == State.PendingOfferCards.Length)
+        if (State.PendingOfferOptional && action == State.PendingOffer.Length)
         {
             // The confirm. `CardSelectCmd.FromSimpleGridForRewards` hands back whatever
             // was chosen, which may be nothing at all.
             return CloseOfferGrid();
         }
 
-        if ((uint)action >= (uint)State.PendingOfferCards.Length)
+        if ((uint)action >= (uint)State.PendingOffer.Length)
         {
             return -1;
         }
 
         RunNonCombatEffects.AddCardToDeck(
             State,
-            new CardInstance(State.PendingOfferCards[action], Upgraded: false)
+            State.PendingOffer[action]
         );
-        State.PendingOfferCards = [.. State.PendingOfferCards.Where((_, index) => index != action)];
+        State.PendingOffer = [.. State.PendingOffer.Where((_, index) => index != action)];
         State.PendingOfferPicks--;
 
-        if (State.PendingOfferPicks > 0 && State.PendingOfferCards.Length > 0)
+        if (State.PendingOfferPicks > 0 && State.PendingOffer.Length > 0)
         {
             return 0;
         }
@@ -4681,7 +4928,7 @@ public sealed class RunEngine
     /// <summary>Shuts the offer grid and runs whatever was waiting behind it.</summary>
     private int CloseOfferGrid()
     {
-        State.PendingOfferCards = [];
+        State.PendingOffer = [];
         State.PendingOfferPicks = 0;
         State.PendingOfferOptional = false;
 
@@ -4747,6 +4994,7 @@ public sealed class RunEngine
             // is built in, which is the order the screen offers them.
             State.PendingBonusRelicRewards.Add(RunNonCombatEffects.NamedRelic("FakeMerchantsRug"));
             State.PendingBonusRelicRewards.AddRange(stall.Where(relicId => relicId != 0));
+            if (WuxiaRules.Revision14) stall.Clear();
             return StartCombatWithDeck(
                 State.Deck,
                 RunConstants.FakeMerchantEncounterId,
@@ -4857,7 +5105,7 @@ public sealed class RunEngine
         // there is a range -- and that draw sits between the piles and the card offers.
         var golds = new List<int>();
         int relic = 0;
-        var offers = new List<int[]>();
+        var offers = new List<CardInstance[]>();
         foreach (var item in revealed)
         {
             switch (item.Kind)
@@ -4895,19 +5143,14 @@ public sealed class RunEngine
         State.PendingGoldRewards.AddRange(golds);
         RunRewardGenerator.OfferNextGold(State);
         State.PendingPotionRewards.AddRange(potions);
-        OfferNextRestPotion();
+        RunRewardGenerator.OfferNextPotion(State);
         State.RelicReward = relic;
         if (offers.Count > 0)
         {
-            Array.Clear(State.RewardCards);
-            Array.Clear(State.RewardUpgraded);
-            for (int i = 0; i < State.RewardCards.Length && i < offers[0].Length; i++)
-            {
-                State.RewardCards[i] = offers[0][i];
-            }
+            RunRewardGenerator.ShowCardOffer(State, offers[0]);
 
             State.RewardCardPending = true;
-            State.PendingCardOffers.AddRange(offers.Skip(1));
+            State.CardOfferQueue.AddRange(offers.Skip(1));
         }
 
         State.Phase = RunPhase.RelicReward;
@@ -4965,10 +5208,14 @@ public sealed class RunEngine
         return AdvanceAfterNode(out terminal);
     }
 
+    // The sentinel immediately after the last deck slot is never a card.
+    public bool CanFinishDeckSelection => State.Phase == RunPhase.TransformSelect
+        && State.PendingSelectionKind != DeckSelection.None && State.PendingSelectionOptional;
+
     private int StepTransformSelect(int action, out bool terminal)
     {
         terminal = false;
-        if (State.PendingOfferCards.Length > 0)
+        if (State.PendingOffer.Length > 0)
         {
             return StepOfferSelect(action);
         }
@@ -4985,24 +5232,32 @@ public sealed class RunEngine
 
             State.Deck[action] = State.Deck[action] with { Upgraded = true };
             State.PendingRestUpgrade = false;
-            State.RestResultPending = true;
-            State.RestOptionsTaken = 0;
+            if (WuxiaRules.Revision14) FinishRestOption(RunConstants.RestUpgradeAction);
+            else
+            {
+                State.RestResultPending = true;
+                State.RestOptionsTaken = 0;
+            }
             State.Phase = RunPhase.Rest;
             return 0;
         }
 
         if (State.PendingSelectionKind != DeckSelection.None)
         {
-            if (!RunNonCombatEffects.ApplyDeckSelection(State, action))
+            if (State.ShopRemovalPending && State.Gold < State.ShopCosts[RunConstants.ShopRemoveAction]) return -1;
+            bool finish = CanFinishDeckSelection && action == State.Deck.Count;
+            if (!finish && !RunNonCombatEffects.ApplyDeckSelection(State, action))
             {
                 return -1;
             }
+
+            if (State.ShopRemovalPending) ChargeShopRemoval(State.ShopCosts[RunConstants.ShopRemoveAction]);
 
             // A selection for two cards stays on the screen for the second -- unless the
             // deck has run out of cards it would take, which is where the game's own
             // selector stops too.
             if (
-                State.PendingSelectionCount > 0
+                !finish && State.PendingSelectionCount > 0
                 && Enumerable
                     .Range(0, State.Deck.Count)
                     .Any(i => RunNonCombatEffects.CanSelectCard(State, i))
@@ -5176,7 +5431,7 @@ public sealed class RunEngine
                 // Merchant, Guilty: a Regret, and TWO relics off the front of the pool.
                 RunNonCombatEffects.AddCardToDeck(
                     State,
-                    new CardInstance(RunNonCombatEffects.NamedCard("Regret"), false)
+                    new CardInstance(RunNonCombatEffects.EventBurden(State, action), false)
                 );
                 for (int i = 0; i < 2; i++)
                 {
@@ -5192,7 +5447,7 @@ public sealed class RunEngine
                 // Merchant, Innocent: a Shame, then TWO cards the player upgrades.
                 RunNonCombatEffects.AddCardToDeck(
                     State,
-                    new CardInstance(RunNonCombatEffects.NamedCard("Shame"), false)
+                    new CardInstance(RunNonCombatEffects.EventBurden(State, action), false)
                 );
                 if (
                     RunNonCombatEffects.BeginDeckSelection(
@@ -5218,7 +5473,7 @@ public sealed class RunEngine
                 // Noble, Innocent: a Regret and 300 gold, flat.
                 RunNonCombatEffects.AddCardToDeck(
                     State,
-                    new CardInstance(RunNonCombatEffects.NamedCard("Regret"), false)
+                    new CardInstance(RunNonCombatEffects.EventBurden(State, action), false)
                 );
                 RunNonCombatEffects.GainGold(State, 300);
                 break;
@@ -5230,7 +5485,7 @@ public sealed class RunEngine
                 // so the second waits behind it the way a second relic does.
                 RunNonCombatEffects.AddCardToDeck(
                     State,
-                    new CardInstance(RunNonCombatEffects.NamedCard("Doubt"), false)
+                    new CardInstance(RunNonCombatEffects.EventBurden(State, action), false)
                 );
                 // Both offers are rolled HERE, in order, because that is when the game
                 // rolls them: `RewardsCmd.OfferCustom` populates every reward as the screen
@@ -5251,9 +5506,10 @@ public sealed class RunEngine
                 {
                     State.RewardCards[i] = first[i];
                 }
+                RunRewardGenerator.FinalizeCustomCardOffer(State);
 
                 State.RewardCardPending = true;
-                State.PendingCardOffers.Add(second);
+                State.CardOfferQueue.Add(Array.ConvertAll(second, id => new CardInstance(id, false)));
                 State.Phase = RunPhase.CardReward;
                 return 0;
             }
@@ -5264,7 +5520,7 @@ public sealed class RunEngine
                 // not the Transformations one.
                 RunNonCombatEffects.AddCardToDeck(
                     State,
-                    new CardInstance(RunNonCombatEffects.NamedCard("Doubt"), false)
+                    new CardInstance(RunNonCombatEffects.EventBurden(State, action), false)
                 );
                 if (
                     RunNonCombatEffects.BeginDeckSelection(
@@ -5398,8 +5654,6 @@ public sealed class RunEngine
     /// </remarks>
     private void OfferColorfulPhilosopherRewards(int[] pool)
     {
-        Array.Clear(State.RewardCards);
-        Array.Clear(State.RewardUpgraded);
         var offers = new[] { CardRarity.Common, CardRarity.Uncommon, CardRarity.Rare }
             .Select(rarity =>
                 RunRewardGenerator.GenerateFixedRarityCardOffer(
@@ -5411,13 +5665,10 @@ public sealed class RunEngine
                 )
             )
             .ToList();
-        for (int i = 0; i < State.RewardCards.Length && i < offers[0].Length; i++)
-        {
-            State.RewardCards[i] = offers[0][i];
-        }
+        RunRewardGenerator.ShowCardOffer(State, offers[0]);
 
         State.RewardCardPending = true;
-        State.PendingCardOffers.AddRange(offers.Skip(1));
+        State.CardOfferQueue.AddRange(offers.Skip(1));
         State.Phase = RunPhase.CardReward;
     }
 
@@ -5427,10 +5678,7 @@ public sealed class RunEngine
     /// </summary>
     private void ColossalFlowerDig()
     {
-        State.PlayerHp = Math.Max(
-            0,
-            State.PlayerHp - RunConstants.ColossalFlowerDigDamage[State.EventPage]
-        );
+        EventHealth.Lose(State, RunConstants.ColossalFlowerDigDamage[State.EventPage]);
     }
 
     private void AddEventRewardCard(bool upgraded = false)
@@ -5466,11 +5714,15 @@ public sealed class RunEngine
         }
     }
 
+    private bool CanBuyConveyorDish() => State.Gold >= RunConstants.ConveyorGrabCost
+        && (!WuxiaRules.Revision14 || State.EventValue0 != RunNonCombatEffects.DishSuspiciousCondiment
+            || RunRewardGenerator.CanAddPotion(State));
+
     private void WriteEventActionMask(Span<int> mask)
     {
         bool compulsoryFight = State.EventPage == 1 && State.EventId is
             RunConstants.EventDenseVegetation or RunConstants.EventPunchOff or RunConstants.EventTheLanternKey;
-        if (!compulsoryFight && !(State.EventId == RunConstants.EventTinkerTime && State.EventPage is 1 or 2))
+        if (!compulsoryFight && !RequiresDollChoice && !RequiresTrialAnswer && !(State.EventId == RunConstants.EventTinkerTime && State.EventPage is 1 or 2))
             SetMask(mask, RunConstants.EventSkipAction);
         switch (State.EventId)
         {
@@ -5562,7 +5814,9 @@ public sealed class RunEngine
                 break;
             case RunConstants.EventTheLegendsWereTrue:
                 SetMask(mask, 0);
-                if (State.PlayerHp > 8 && State.UsablePotionSlots().Any(potion => potion == 0))
+                if (State.PlayerHp > 8 && (WuxiaRules.Revision14
+                    ? RunRewardGenerator.CanAddPotion(State)
+                    : State.UsablePotionSlots().Any(potion => potion == 0)))
                 {
                     SetMask(mask, 1);
                 }
@@ -5673,6 +5927,13 @@ public sealed class RunEngine
                 }
 
                 break;
+            case RunConstants.EventWarHistorianRepy when WuxiaRules.Revision14:
+                if (RunNonCombatEffects.RepyOwesASecondReward(State))
+                {
+                    if (State.EventPage != 1) SetMask(mask, 0);
+                    if (State.EventPage != 2) SetMask(mask, 1);
+                }
+                break;
             case RunConstants.EventWarHistorianRepy when State.EventPage == 1:
                 // Repy's second page offers only the door the player has not opened.
                 SetMask(mask, 1);
@@ -5686,7 +5947,7 @@ public sealed class RunEngine
                 // Grabbing is locked below its price; the second option is Observe the
                 // Chef on the first page and Leave on every later one, and neither costs
                 // anything.
-                if (State.Gold >= RunConstants.ConveyorGrabCost)
+                if (CanBuyConveyorDish())
                 {
                     SetMask(mask, 0);
                 }
@@ -5716,22 +5977,20 @@ public sealed class RunEngine
                 SetMask(mask, 0);
                 SetMask(mask, 1);
                 break;
+            case RunConstants.EventSapphireSeed when WuxiaRules.Revision14:
+                SetMask(mask, 0);
+                if (RunNonCombatEffects.CanBeginDeckSelection(State, DeckSelection.Enchant, (int)Enchantment.Sown))
+                    SetMask(mask, 1);
+                break;
             case RunConstants.EventStoneOfAllTime:
-                // Lift needs a potion to drink; Push needs a card Vigorous can enchant,
-                // which Vigorous.CanEnchantCardType limits to Attacks. The emulator does
-                // not model Vigorous itself, so "already enchanted" is not checked --
-                // pinned approximation, and it only ever over-offers a card the game
-                // would have skipped past.
-                if (State.PotionSlots.Any(potion => potion != 0))
+                if (RunNonCombatEffects.StonePaymentSlots(State).Any())
                 {
                     SetMask(mask, 0);
                 }
 
-                if (
-                    State.Deck.Any(card =>
-                        GeneratedData.Cards.Get(card.DefId).Type == CardType.Attack
-                    )
-                )
+                if (WuxiaRules.Revision14
+                    ? RunNonCombatEffects.CanBeginDeckSelection(State, DeckSelection.Enchant, (int)Enchantment.Vigorous)
+                    : State.Deck.Any(card => GeneratedData.Cards.Get(card.DefId).Type == CardType.Attack))
                 {
                     SetMask(mask, 1);
                 }
@@ -5905,7 +6164,8 @@ public sealed class RunEngine
 
         if (State.RewardPotion != 0)
         {
-            SetMask(mask, action++);
+            if (!WuxiaRules.Revision13 || RunRewardGenerator.CanAddPotion(State)) SetMask(mask, action);
+            action++;
         }
 
         if (State.RelicReward != 0)
@@ -5917,7 +6177,7 @@ public sealed class RunEngine
         {
             SetMask(mask, action++);
         }
-        else if (State.PendingCardOffers.Count > 0)
+        else if (State.CardOfferQueue.Count > 0)
         {
             SetMask(mask, action++);
         }

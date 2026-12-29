@@ -35,7 +35,7 @@ export async function referenceAction(page,action){
   if(s.scene==='reward'){
     if(v.phase==='BundleSelect'){action??=v.bundle.selected<0?0:2;await referencePress(page,button(action===2?'收下整组':'第 '+(action+1)+' 组'));return;}
     const candidate=s.reward.options.find(o=>o.enabled);action??=candidate?.action;
-    const skip=['CardReward','RelicReward'].includes(v.phase)?3:v.combat?.selection?.cards.length??(v.choose?.optional?(v.choose.offer.length||v.deck.length):null);
+    const skip=['CardReward','RelicReward'].includes(v.phase)?3:v.combat?.selection?.cards.length??(v.choose?.done??(v.choose?.optional?(v.choose.offer.length||v.deck.length):null));
     if(action===skip&&s.reward.referenceHideSkip===false){await referencePress(page,button(s.reward.referenceSkipLabel));return;}
     // Direct choices (spoils, mouse card drafts, offered cards) commit on the press itself.
     const direct=s.reward.referenceDirect;await seek('choice-'+action);if(direct)return;

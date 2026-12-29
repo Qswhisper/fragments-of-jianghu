@@ -64,9 +64,7 @@ internal static class RulerPolicyV2
     }
     static double Partial(CombatState c)
     {
-        double incoming = c.Enemies.Where(e => e.Hp > 0).Sum(e =>
-            (e.CurrentIntent.Type == IntentType.Attack || e.CurrentIntent.CarriesDamage)
-            ? Math.Max(0, e.CurrentIntent.AnnouncedDamage(e.Buffs, c.PlayerBuffs)) * e.CurrentIntent.Hits : 0);
+        double incoming = BalanceStrategy.Incoming(c);
         return Value(c) + Math.Min(c.PlayerBlock, incoming) * 8 + c.Energy * .5 + c.Hand.Count * .15;
     }
     internal static BalanceMove Fight(RunEngine engine, BalanceRun run)
@@ -113,7 +111,7 @@ internal static class RulerPolicyV2
         var s = engine.State;
         if (s.Phase == RunPhase.Combat) return Fight(engine, run);
         var legal = BalancePolicy.Legal(engine);
-        int Best(Func<int, double> score) => legal.OrderByDescending(score).ThenBy(i => i).First();
+        int Best(Func<int, double> score) => legal.OrderByDescending(i => engine.CanFinishDeckSelection && i == s.Deck.Count ? double.NegativeInfinity : score(i)).ThenBy(i => i).First();
         double Quality(int i) => CardValue(s.Deck[i].DefId, s.Deck[i].Upgraded);
         int action;
         switch (s.Phase)
@@ -133,7 +131,7 @@ internal static class RulerPolicyV2
                     : legal.Contains(RunConstants.RestUpgradeAction) ? RunConstants.RestUpgradeAction : legal[0]; break;
             case RunPhase.Shop:
                 action = Best(i => i == RunConstants.ShopSkipAction ? 0
-                    : i == RunConstants.ShopRemoveAction ? s.Deck.Any(c => Data.Cards.Get(c.DefId).Type == CardType.Curse) ? 1 : s.Deck.Count >= 12 ? .12 : -.1
+                    : i == RunConstants.ShopRemoveAction ? BalanceStrategy.ShopRemovalScore(s, ruler: true)
                     : i < 7 ? (Need(s, s.ShopCards[i]) - 16) / Math.Max(1, s.ShopCosts[i])
                     : i < 10 ? 25.0 / Math.Max(1, s.ShopCosts[i]) : 6.0 / Math.Max(1, s.ShopCosts[i])); break;
             case RunPhase.Map:

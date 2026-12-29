@@ -3182,7 +3182,7 @@
       "template": "act3_elite_shen_lie",
       "weapon": "blade",
       "variants": [],
-      "portraitFacing": "right"
+      "portraitFacing": "left"
     },
     "20": {
       "key": "CUBEX_CONSTRUCT",

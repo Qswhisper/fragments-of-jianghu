@@ -1,0 +1,317 @@
+{
+  "recipe": "art/audio-elevenlabs/foley-20261218-2112/mix.py",
+  "sourceManifest": "art/audio-elevenlabs/foley-20261218-2112/manifest.json",
+  "assets": {
+    "blade.wav": {
+      "seconds": 1.22,
+      "LUFS": -9.7,
+      "dBTP": -1.7,
+      "monoLossDb": -0.24,
+      "layers": [
+        "chop",
+        "cut",
+        "draw",
+        "edge",
+        "ferrule",
+        "gauntlet",
+        "steel"
+      ],
+      "sha256": "2fd0732f06b0291dc4acd8d36cd343636f76cd03303ca276598b4d22a3e1d024"
+    },
+    "dirty.wav": {
+      "seconds": 1.05,
+      "LUFS": -10.4,
+      "dBTP": -1.7,
+      "monoLossDb": -0.32,
+      "layers": [
+        "cuff",
+        "dart",
+        "flight",
+        "jab",
+        "needles",
+        "pin",
+        "smash",
+        "throw",
+        "whoosh"
+      ],
+      "sha256": "83e294d6415cfe9de0395c7f82a15f5e88622e248aaeee4351235213957d9a06"
+    },
+    "iron.wav": {
+      "seconds": 1.37,
+      "LUFS": -10.3,
+      "dBTP": -1.7,
+      "monoLossDb": -0.24,
+      "layers": [
+        "bell",
+        "brace",
+        "chainmail",
+        "edge",
+        "ferrule",
+        "gauntlet",
+        "snap",
+        "stamp"
+      ],
+      "sha256": "616d420a1f97f71aa897b6b5be98798deb3bd0b1ff00e7526e330e944e6b4485"
+    },
+    "combo.wav": {
+      "seconds": 1.02,
+      "LUFS": -13.4,
+      "dBTP": -1.7,
+      "monoLossDb": -0.23,
+      "layers": [
+        "chop",
+        "coat",
+        "cross",
+        "cuff",
+        "cut",
+        "hook",
+        "jab",
+        "smack",
+        "strike",
+        "whoosh"
+      ],
+      "sha256": "106c317c284cd1d3b0e390ce1e69e220ea032bc898c6a3d87fd3c9ff20649349"
+    },
+    "patrol.ogg": {
+      "seconds": 59,
+      "LUFS": -23.2,
+      "dBTP": -11.5,
+      "monoLossDb": -0.1,
+      "layers": [
+        "air",
+        "breeze",
+        "cart",
+        "finch",
+        "flag",
+        "horse",
+        "murmur",
+        "shoes"
+      ],
+      "sha256": "f64ca0a628530d6c9c3801708153be22b1863e40c86fa05050351e0db6305f9f"
+    },
+    "lane.ogg": {
+      "seconds": 53,
+      "LUFS": -23.2,
+      "dBTP": -11.9,
+      "monoLossDb": -0.14,
+      "layers": [
+        "breeze",
+        "cart",
+        "horse",
+        "murmur",
+        "rainfall",
+        "shoes"
+      ],
+      "sha256": "e17a266563470dfbd851c1ad85cd73e92ae1bab28d734e07922c84da6fb2013a"
+    },
+    "postroad.ogg": {
+      "seconds": 61,
+      "LUFS": -23.2,
+      "dBTP": -11.4,
+      "monoLossDb": -0.12,
+      "layers": [
+        "air",
+        "breeze",
+        "crows",
+        "flag",
+        "horse",
+        "rainfall"
+      ],
+      "sha256": "588c567be235b9e12bb3e91dedd7e1a1658dbb847bd145da5174556844443feb"
+    },
+    "landing.ogg": {
+      "seconds": 57,
+      "LUFS": -23.2,
+      "dBTP": -10.3,
+      "monoLossDb": -0.12,
+      "layers": [
+        "breeze",
+        "finch",
+        "oar",
+        "shore",
+        "wharf"
+      ],
+      "sha256": "b1d5a9164790577b9d1ffd5f0d63bbf89793bf0c5a15a0de607a8e9fd4eea8c7"
+    },
+    "eaves.ogg": {
+      "seconds": 58,
+      "LUFS": -23.2,
+      "dBTP": -12.6,
+      "monoLossDb": -0.17,
+      "layers": [
+        "breeze",
+        "finch",
+        "horse",
+        "murmur",
+        "rainfall",
+        "shoes"
+      ],
+      "sha256": "6dde7bc09a1231506a1bc6a0122b28ad0a6bad57288e073c43837963531fea2c"
+    },
+    "cinders.ogg": {
+      "seconds": 56,
+      "LUFS": -23.1,
+      "dBTP": -10.2,
+      "monoLossDb": -0.11,
+      "layers": [
+        "air",
+        "breeze",
+        "crows",
+        "flag",
+        "hearth",
+        "leaves"
+      ],
+      "sha256": "b48e7ee4b1395b0eea327e608d214c01a58dfe9aa5f28bc8187c16e04542c343"
+    },
+    "pier.ogg": {
+      "seconds": 55,
+      "LUFS": -23.2,
+      "dBTP": -11.1,
+      "monoLossDb": -0.16,
+      "layers": [
+        "breeze",
+        "estuary",
+        "flag",
+        "oar",
+        "wharf"
+      ],
+      "sha256": "d7b932a860632dbae29f7e999ca76418e9f6523ebd4b76f1bae254361922def2"
+    },
+    "street.ogg": {
+      "seconds": 52,
+      "LUFS": -23.2,
+      "dBTP": -11.3,
+      "monoLossDb": -0.1,
+      "layers": [
+        "air",
+        "breeze",
+        "cart",
+        "finch",
+        "horse",
+        "murmur",
+        "shoes"
+      ],
+      "sha256": "e45e8567e625d011b604ab6633fc92fb33639430a329fae144e8db2d0dcda688"
+    },
+    "stalls.ogg": {
+      "seconds": 54,
+      "LUFS": -23.1,
+      "dBTP": -11.5,
+      "monoLossDb": -0.11,
+      "layers": [
+        "breeze",
+        "cart",
+        "horse",
+        "murmur",
+        "rainfall",
+        "shoes"
+      ],
+      "sha256": "58498de90a70a3789c64aa628c4416b8e468bb261914b20d286d801971dc0c94"
+    },
+    "coals.ogg": {
+      "seconds": 47,
+      "LUFS": -23.1,
+      "dBTP": -10.3,
+      "monoLossDb": -0.13,
+      "layers": [
+        "breeze",
+        "hearth",
+        "rainfall",
+        "shoes"
+      ],
+      "sha256": "7aefe66a53b6fbce3b3453ca2a4f27ca8682a5595a2398ed0790a11ad0e16cdb"
+    },
+    "attic.ogg": {
+      "seconds": 51,
+      "LUFS": -23.2,
+      "dBTP": -11.3,
+      "monoLossDb": -0.11,
+      "layers": [
+        "air",
+        "breeze",
+        "finch",
+        "murmur",
+        "rainfall",
+        "shoes"
+      ],
+      "sha256": "492da280dfea7860ab566cc94f7cb6a75713584b3baf1c47d8824f7c30e8f114"
+    },
+    "temple.ogg": {
+      "seconds": 61,
+      "LUFS": -23.2,
+      "dBTP": -11.5,
+      "monoLossDb": -0.12,
+      "layers": [
+        "air",
+        "breeze",
+        "finch",
+        "leaves",
+        "rainfall",
+        "woods"
+      ],
+      "sha256": "889db8ba0689ba8906064d3276fe3d067701925ed383dc16828e06a4cea1f493"
+    },
+    "woodland.ogg": {
+      "seconds": 56,
+      "LUFS": -23.2,
+      "dBTP": -12.0,
+      "monoLossDb": -0.12,
+      "layers": [
+        "breeze",
+        "finch",
+        "leaves",
+        "rainfall",
+        "shore",
+        "woods"
+      ],
+      "sha256": "a0c2ec0245a698069222a7288cf84fef19768c63a23cfd55914b2f41417526ef"
+    },
+    "canal.ogg": {
+      "seconds": 49,
+      "LUFS": -23.2,
+      "dBTP": -10.6,
+      "monoLossDb": -0.16,
+      "layers": [
+        "breeze",
+        "estuary",
+        "finch",
+        "horse",
+        "murmur",
+        "oar"
+      ],
+      "sha256": "8abbaed242fc248d148de2130b745952f2a56623984e7b0fb9b0c6838b774d94"
+    },
+    "ford.ogg": {
+      "seconds": 53,
+      "LUFS": -23.2,
+      "dBTP": -10.6,
+      "monoLossDb": -0.14,
+      "layers": [
+        "breeze",
+        "estuary",
+        "finch",
+        "leaves",
+        "oar",
+        "shore"
+      ],
+      "sha256": "b345bf32b4bb9569071109b183e2a3c278971f9ef955abb8c9122e9693d18ef9"
+    },
+    "ridge.ogg": {
+      "seconds": 58,
+      "LUFS": -23.2,
+      "dBTP": -11.0,
+      "monoLossDb": -0.11,
+      "layers": [
+        "air",
+        "breeze",
+        "crows",
+        "flag",
+        "leaves",
+        "rainfall"
+      ],
+      "sha256": "6f7c5c526d69d1409d5e798315ee4eea57b732873855605e664969eed5597ba3"
+    }
+  },
+  "ambienceRecipe": "art/audio-elevenlabs/palette-20261221-1355/rooms.py",
+  "ambienceReceipts": "art/audio-elevenlabs/palette-20261221-1355/manifest.json"
+}

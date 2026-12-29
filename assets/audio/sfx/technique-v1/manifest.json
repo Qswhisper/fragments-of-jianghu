@@ -1,0 +1,201 @@
+{
+  "manifests": [
+    "art/audio-elevenlabs/technique-20261217-2050/manifest.json",
+    "art/audio-elevenlabs/technique-20261217-2050-stance/manifest.json",
+    "art/audio-elevenlabs/journey-20261217-1726/manifest.json",
+    "art/audio-elevenlabs/strike-20261217-1906-contact/manifest.json",
+    "art/audio-elevenlabs/strike-20261217-1906-cloth/manifest.json",
+    "art/audio-elevenlabs/contact-20261217-183842-wood/manifest.json"
+  ],
+  "recipe": "art/audio-elevenlabs/technique-20261217-2050/craft.py",
+  "layers": {
+    "brace": {
+      "path": "art/audio-elevenlabs/strike-20261217-1906-contact/originals/brace.mp3",
+      "sha256": "e899fcfe72683eced2cdc7eaba05d9e599a36b4a9717651bccfa596b7a6ba74d"
+    },
+    "breath": {
+      "path": "art/audio-elevenlabs/technique-20261217-2050-stance/originals/breath.mp3",
+      "sha256": "f2d8df375e40b8d4ffecf605b54c5ea9f227d76f1bc439c50af2a210a5b3b4a1"
+    },
+    "cotton": {
+      "path": "art/audio-elevenlabs/strike-20261217-1906-cloth/originals/cotton.mp3",
+      "sha256": "a95eef2a911ac54f0bd0e740a22e0657387c398e21aaf4ac5ed1259ebb65396a"
+    },
+    "dust": {
+      "path": "art/audio-elevenlabs/technique-20261217-2050/originals/dust.mp3",
+      "sha256": "35977d6387fe4d87b3428291e929a1bb9642dcbeef58f2ffd40b72c3e933c46b"
+    },
+    "flask": {
+      "path": "art/audio-elevenlabs/journey-20261217-1726/originals/flask.mp3",
+      "sha256": "5ea70a5ea7e1be18d610f7663d130813d3b08176c824ec3df352807e8a47d0c8"
+    },
+    "mallet": {
+      "path": "art/audio-elevenlabs/contact-20261217-183842-wood/originals/mallet.mp3",
+      "sha256": "b83ce71ad4c29cc0198eac23a8bda97f8db6b8f49e61b2e77ae923a4153bb975"
+    },
+    "pins": {
+      "path": "art/audio-elevenlabs/technique-20261217-2050/originals/pins.mp3",
+      "sha256": "9cadfba61d7a851ff7424d5c547c8d22d7567082a4bab63520a79e83682e584d"
+    },
+    "skid": {
+      "path": "art/audio-elevenlabs/strike-20261217-1906-cloth/originals/skid.mp3",
+      "sha256": "92eaac68a88bd09e98e8d62fc3a12fb661cf97584bfab08c52b0094c64d9d00c"
+    },
+    "slump": {
+      "path": "art/audio-elevenlabs/technique-20261217-2050-stance/originals/slump.mp3",
+      "sha256": "c37191fc6bdf2e8fac6913c39363849733f93298c6cf5e6492045bd77c5883a9"
+    },
+    "stand": {
+      "path": "art/audio-elevenlabs/technique-20261217-2050-stance/originals/stand.mp3",
+      "sha256": "07c64bb76c71bcb206c050e3906cc9cfbceff008dee7d6b82e61f4d88fc2c794"
+    },
+    "wrist": {
+      "path": "art/audio-elevenlabs/technique-20261217-2050-stance/originals/wrist.mp3",
+      "sha256": "7c441a824f7771686b95ec5d0b430a060b07c498c92c8a2fc243bafd51459c78"
+    }
+  },
+  "excluded": [
+    "alley",
+    "bind",
+    "block",
+    "brazier",
+    "case",
+    "crack",
+    "cut",
+    "fall",
+    "finish",
+    "folio-close",
+    "folio-open",
+    "guard",
+    "hilt",
+    "knock",
+    "leaf",
+    "pad",
+    "palm",
+    "purse",
+    "rock",
+    "rush",
+    "seal",
+    "shelter",
+    "sleeve",
+    "slice",
+    "spread",
+    "steps",
+    "stick",
+    "tension",
+    "thump",
+    "tile",
+    "whip",
+    "wood",
+    "wrap"
+  ],
+  "assets": [
+    {
+      "file": "stance.wav",
+      "layers": [
+        "cotton",
+        "wrist",
+        "slump",
+        "stand"
+      ],
+      "seconds": 0.412,
+      "peak": -2.9,
+      "rms": -14.8,
+      "sha256": "ab119c916c16eeaa81c37253395ea948191cb113041f29123b4f485d6268c2e2"
+    },
+    {
+      "file": "venom.wav",
+      "layers": [
+        "flask",
+        "dust",
+        "cotton"
+      ],
+      "seconds": 0.521,
+      "peak": -2.5,
+      "rms": -14.0,
+      "sha256": "2d7071a2a7912aa7704b3afd0956e531771062573f8baca229c31988c22a7e2b"
+    },
+    {
+      "file": "pins.wav",
+      "layers": [
+        "cotton",
+        "pins"
+      ],
+      "seconds": 0.525,
+      "peak": -1.3,
+      "rms": -17.0,
+      "sha256": "7d0bae5bf7bc1f406943d706c31f0863d549c03ae604ab9553b88168fcff4a82"
+    },
+    {
+      "file": "breath.wav",
+      "layers": [
+        "breath",
+        "cotton"
+      ],
+      "seconds": 0.428,
+      "peak": -3.8,
+      "rms": -16.0,
+      "sha256": "c2679f38e6d67fdf22973f5f92dc89420cd2cb15200ebfd5d78aee2a66a5be7a"
+    },
+    {
+      "file": "plant.wav",
+      "layers": [
+        "brace",
+        "stand",
+        "slump"
+      ],
+      "seconds": 0.367,
+      "peak": -1.2,
+      "rms": -16.0,
+      "sha256": "4f591839d669a8a71da9a730f3c2ab13bb9120d2c1b73b079669dd2663bce963"
+    },
+    {
+      "file": "settle.wav",
+      "layers": [
+        "skid",
+        "slump",
+        "cotton",
+        "stand"
+      ],
+      "seconds": 0.592,
+      "peak": -1.9,
+      "rms": -15.9,
+      "sha256": "6d792aaa2d7152304d1fa67ab0b21a14db77851f7629bfe00ea487c0699582c6"
+    },
+    {
+      "file": "strain.wav",
+      "layers": [
+        "wrist",
+        "slump",
+        "cotton"
+      ],
+      "seconds": 0.295,
+      "peak": -2.1,
+      "rms": -15.6,
+      "sha256": "08792c111699d07c77f3698415421ffb8fcf1b487ce860d2a847f6ab9ca5a912"
+    },
+    {
+      "file": "sleeves.wav",
+      "layers": [
+        "cotton",
+        "wrist",
+        "brace"
+      ],
+      "seconds": 0.196,
+      "peak": -1.7,
+      "rms": -15.3,
+      "sha256": "cac773133ddbab9e45808c02cdd1ee917079c7b3cb97714280eb111a75d70e61"
+    },
+    {
+      "file": "knock.wav",
+      "layers": [
+        "mallet",
+        "cotton"
+      ],
+      "seconds": 0.226,
+      "peak": -2.0,
+      "rms": -15.6,
+      "sha256": "03436f03f03e857176b6c38a2c38222b781e110a825792ffebdc650a0cbf0a09"
+    }
+  ]
+}

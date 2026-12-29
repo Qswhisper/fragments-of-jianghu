@@ -371,3 +371,168 @@ html[data-kgame-product] #reader.starter-reading .reference-card-tile small {mar
     #72523214 calc(var(--closing-crease) - 5%),
     #654a2b50 var(--closing-crease),#e4cda13b calc(var(--closing-crease) + 1.5%),transparent calc(var(--closing-crease) + 5%));
 }
+
+html[data-kgame-product] dialog#reader.item-reading.help-panel {
+  background:linear-gradient(100deg,#0a0a09b3,#161818f2),url('/assets/ui/combat_panel_rotten_wood_plank_gpt4ovip_01.png') center/cover #191714;
+  border-color:#876f4d;box-shadow:inset 0 0 15px #0006,0 8px 28px #000a;
+}
+html[data-kgame-product] #reader.item-reading.help-panel h2{font-family:'KGame Song',serif;font-weight:700}
+/* Entry desks use the same painted cloth and worn brass as the travel kit.
+   Only the body scrolls, so the way back stays visible on short windows. */
+html[data-kgame-product] dialog#reader:is(.credits-reading,.starter-reading,.seed-reading,.settings-reading,.run-import)[open] {
+  display:flex;flex-direction:column;overflow:hidden;max-height:calc(100dvh - 26px);
+  padding:clamp(18px,3.1vh,34px) clamp(26px,3.6vw,52px) clamp(23px,4.4vh,45px);
+  background:#161718 url('/assets/journey/north-20261215/roll.webp') center/100% 100% no-repeat;
+  border:0;box-shadow:0 22px 75px #000b;color:#e8d9bf;font-family:'KGame Song',serif;
+}
+html[data-kgame-product] #reader:is(.credits-reading,.starter-reading,.seed-reading,.settings-reading,.run-import) header {
+  flex:none;gap:16px;padding:0 0 9px;margin:0 0 18px;border:0;
+  background:linear-gradient(90deg,#b4956490,#b4956433 70%,transparent) left bottom / 100% 1px no-repeat;
+}
+html[data-kgame-product] #reader:is(.credits-reading,.starter-reading,.seed-reading,.settings-reading,.run-import) #reader-body {
+  min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#92765260 transparent;overscroll-behavior:contain;
+}
+html[data-kgame-product] #reader:is(.credits-reading,.starter-reading,.seed-reading,.settings-reading,.run-import) #reader-close {
+  color:#ddc6a1;min-height:44px;min-width:52px;border:none;padding:0 2px;background:none;font:600 17px 'KGame Song',serif;
+}
+html[data-kgame-product] #reader:is(.credits-reading,.starter-reading,.seed-reading,.settings-reading,.run-import) h2 {
+  font:700 clamp(22px,2.2vw,31px)/1.4 'KGame Song',serif;color:#f3e5c9;letter-spacing:.09em;
+}
+html[data-kgame-product] dialog#reader.credits-reading {width:min(966px,95vw)}
+#reader.credits-reading .credit-spread {display:grid;grid-template-columns:39% 1fr;gap:4.5%;line-height:1.6}
+#reader.credits-reading .credit-cover {
+  display:flex;flex-direction:column;justify-content:flex-end;padding:26px 10%;min-height:306px;
+  background:linear-gradient(0deg,#0e0d0cf7 0%,#100d0a87 36%,transparent 61%),url('/assets/era-1911/epilogue-archive.jpg') 34% center/cover;
+  box-shadow:inset 0 0 0 1px #b9925c39,inset 0 0 28px #0b0907a6;text-shadow:0 2px 6px #000;
+}
+html[data-kgame-product] #reader .credit-cover h3{font:700 clamp(28px,3.3vw,46px)/1.35 'KGame Song',serif;letter-spacing:.12em;margin:0;color:#f2e2c5}
+html[data-kgame-product] #reader .credit-cover p{font-size:clamp(14px,1.3vw,18px);letter-spacing:.07em;margin:4px 0}
+#reader .credit-cover small{color:#bca17e;letter-spacing:.12em}
+html[data-kgame-product] #reader .credit-sources h3{margin:16px 0 6px;color:#f1dfbc;font-weight:700;letter-spacing:.08em}
+html[data-kgame-product] #reader .credit-sources h3:first-child{margin-top:4px}
+#reader .credit-links{display:grid;grid-template-columns:minmax(0,1.45fr) 1fr;column-gap:14px}
+html[data-kgame-product] #reader .credit-sources .notice-link {
+  text-decoration:none;border-bottom:1px solid #b79b693b;color:#ddc5a3;font-weight:600;
+  background:none;min-width:0;padding:8px 0;font-size:clamp(15px,1.35vw,17px);
+}
+#reader .credit-links .notice-link:nth-child(-n+3){grid-column:1}
+#reader .credit-links .notice-link:nth-child(n+4){grid-column:2}
+#reader .credit-links .notice-link:nth-child(4){grid-row:1}
+#reader .credit-links .notice-link:nth-child(5){grid-row:2}
+#reader .credit-links .notice-link:nth-child(6){grid-row:3}
+#reader .credit-sources .notice-link::after{content:'›';margin-left:.65em;color:#a7895e}
+#reader .credit-sources .notice-link:focus-visible{outline-offset:-2px}
+#reader.credits-reading .license-document{overflow-wrap:anywhere;line-height:1.65;padding:0 10px}
+#reader.credits-reading .license-document h2{font-size:21px}
+html[data-kgame-product] dialog#reader.starter-reading {width:min(1120px,96vw)}
+html[data-kgame-product] #reader.starter-reading #reader-body {
+  display:grid;grid-template-columns:minmax(182px,24%) minmax(0,1fr);align-items:center;gap:3.4%;padding:4px 5px;
+}
+#reader .starter-school{font-size:clamp(15px,1.34vw,18px);line-height:1.65;align-self:center}
+#reader .starter-school h3{font:700 clamp(26px,2.6vw,38px)/1.3 'KGame Song',serif;letter-spacing:.1em;color:#f2dfb8;margin:0}
+html[data-kgame-product] #reader .starter-school .starter-stats{font-weight:600;color:#d3b382;margin:6px 0 10px}
+#reader .starter-keepsake{margin-top:16px;padding-top:15px;border-top:1px solid #b3965e50;display:grid;grid-template-columns:64px 1fr;gap:0 12px;align-items:center}
+#reader .starter-keepsake img{width:64px;height:64px;object-fit:contain;filter:drop-shadow(1px 3px 4px #0008)}
+#reader .starter-keepsake strong{font-size:1.15em;color:#eed6ae}
+#reader .starter-keepsake p{grid-column:1/-1}
+html[data-kgame-product] #reader.starter-reading #reader-body .cards {
+  display:grid;align-self:center;align-items:start;grid-template-columns:repeat(var(--starter-columns),minmax(0,1fr));
+  max-width:calc(var(--starter-columns)*min(211px,37vh) + (var(--starter-columns) - 1)*14px);
+  gap:clamp(8px,1.15vw,16px);margin:4px auto;
+}
+html[data-kgame-product] #reader.starter-reading .reference-card-tile {
+  min-height:0;min-width:0;padding:0;border:0;line-height:1.3;filter:drop-shadow(0 3px 3px #0008);
+}
+html[data-kgame-product] #reader.starter-reading .reference-card-tile:is(:hover,:focus-visible){filter:brightness(1.12)}
+html[data-kgame-product] #reader.starter-reading .reference-card-tile small{color:#ebd3a9;font:600 clamp(15px,1.4vw,19px)/1.4 'KGame Song',serif;margin:7px 0 0}
+html[data-kgame-product] #reader.seed-reading .seed {margin:5px 0}
+html[data-kgame-product] #reader.seed-reading #seed {display:block;width:100%;margin-top:8px;background:#100f0e94;color:#f0dfb9;letter-spacing:.08em}
+html[data-kgame-product] #reader.seed-reading #reader-body button,
+html[data-kgame-product] #reader.run-import .import-confirm {
+  background:linear-gradient(#35190977,#200e07ab),url('/assets/ui/combat_end_turn_rosewood_block_gpt4ovip_01.png') center/cover;
+  border:1px solid #92744d;color:#f3ddbc;width:100%;min-height:44px;
+}
+@media(max-height:540px),(max-width:860px){
+  html[data-kgame-product] dialog#reader:is(.credits-reading,.starter-reading,.seed-reading,.settings-reading,.run-import)[open]{padding:12px 27px 21px;max-height:calc(100dvh - 16px)}
+  html[data-kgame-product] #reader:is(.credits-reading,.starter-reading,.seed-reading,.settings-reading,.run-import) header{padding:0;margin:0 0 9px}
+  html[data-kgame-product] #reader .starter-keepsake{margin-top:8px;padding-top:8px;grid-template-columns:45px 1fr}
+  html[data-kgame-product] #reader .starter-keepsake img{width:45px;height:45px}
+  html[data-kgame-product] #reader .starter-school p{margin:4px 0;line-height:1.5}
+  html[data-kgame-product] #reader.starter-reading #reader-body{grid-template-columns:minmax(162px,25%) minmax(0,1fr);gap:2.4%}
+  html[data-kgame-product] #reader .credit-spread{font-size:15px;grid-template-columns:33% 1fr;gap:4%}
+  html[data-kgame-product] #reader .credit-cover{padding:16px 8%;min-height:0}
+  html[data-kgame-product] #reader .credit-sources h3{font-size:18px;margin:8px 0 3px}
+  html[data-kgame-product] #reader .credit-sources p{margin:3px 0}
+  html[data-kgame-product] #reader .credit-sources .notice-link{min-height:42px;padding:6px 0}
+  html[data-kgame-product] #reader.settings-reading .sound-setting{margin:6px 0}
+}
+@media(max-height:360px){
+  html[data-kgame-product] #reader.settings-reading header{margin-bottom:4px}
+  html[data-kgame-product] #reader.settings-reading .sound-setting{margin:0}
+  html[data-kgame-product] #reader.settings-reading .settings-import{padding:0;margin-top:0}
+}
+@media(max-width:600px){
+  html[data-kgame-product] #reader .credit-spread,html[data-kgame-product] #reader.starter-reading #reader-body{display:block}
+  html[data-kgame-product] #reader .credit-cover{background-position:0 0,30% 64%}
+  html[data-kgame-product] #reader .credit-links{display:block}
+  html[data-kgame-product] #reader.starter-reading #reader-body .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media(max-height:380px) and (min-width:601px){
+  html[data-kgame-product] #reader.starter-reading #reader-body {grid-template-columns:minmax(176px,30%) minmax(0,1fr);padding-block:0}
+  html[data-kgame-product] #reader .starter-school p{font-size:14px;line-height:1.4;margin:3px 0}
+  html[data-kgame-product] #reader .starter-school h3{font-size:23px}
+  html[data-kgame-product] #reader .starter-school .starter-stats{margin:2px 0 5px}
+  html[data-kgame-product] #reader .starter-keepsake{margin-top:5px;padding-top:5px}
+  html[data-kgame-product] #reader .credit-spread{grid-template-columns:29% 1fr;gap:3%}
+  html[data-kgame-product] #reader .credit-cover h3{letter-spacing:.03em;font-size:25px}
+  html[data-kgame-product] #reader .credit-cover p{letter-spacing:0;font-size:13px;text-wrap:balance}
+  html[data-kgame-product] #reader .credit-sources h3{font-size:17px;line-height:1.25;margin:5px 0 3px}
+  html[data-kgame-product] #reader .credit-sources p{font-size:14px;line-height:1.35}
+  html[data-kgame-product] #reader .credit-sources .notice-link{min-height:40px;padding:3px 0;font-size:14px}
+}
+
+/* Show feedback alongside the active input, including native modal dialogs. */
+html[data-kgame-product] #reader.seed-reading input[aria-invalid=true]{border-color:#d7825c}
+html[data-kgame-product] #reader.seed-reading .seed:has([aria-invalid=true])+.seed-tip{color:#ffb18c}
+html[data-kgame-product] dialog#reader.run-import[open]{width:min(700px,94vw)}
+html[data-kgame-product] #reader.run-import #reader-body p{
+  margin:7px 0;line-height:1.45;font-size:17px;overflow-wrap:anywhere
+}
+html[data-kgame-product] #reader.run-import #reader-body .run-compare{
+  color:#e2c499;font-variant-numeric:tabular-nums;border-block:1px solid #ab854e59;padding:7px 0
+}
+html[data-kgame-product] #reader.replace-run #reader-body .run-compare+.run-compare{border-top:0;margin-top:-7px}
+html[data-kgame-product] #reader.run-import #reader-body .import-status{color:#f1d59f;font-size:17px}
+html[data-kgame-product] #reader.replace-run .actions{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin:16px 0 0}
+html[data-kgame-product] #reader.replace-run .actions button{
+  min-width:116px;min-height:44px;border:1px solid #bea06d75;padding:7px 16px;
+  font:600 18px 'KGame Song',serif;background:#0e111393;color:#ead9b8
+}
+html[data-kgame-product] #reader.replace-run .actions button+button{
+  background:linear-gradient(#38120b88,#160e0cbb),url('/assets/ui/combat_end_turn_rosewood_block_gpt4ovip_01.png') center/cover;
+}
+html[data-kgame-product] #reader.replace-run .actions button:focus-visible{outline:2px solid #e6bd79;outline-offset:-3px}
+html[data-kgame-product] #busy:not(:empty){
+  color:#f5ddb5;font:600 clamp(15px,2.3vh,19px)/1.5 'KGame Song',serif;
+  background:linear-gradient(90deg,#0a0c0bf2,#161615dc),url('/assets/journey/north-20261215/roll.webp') center/cover;
+  border-block:1px solid #bd996766;padding:7px 18px;box-shadow:0 3px 10px #07050370
+}
+@media (max-height:420px){
+  html[data-kgame-product] #reader.run-import #reader-body p{font-size:16px;margin:4px 0}
+  html[data-kgame-product] #reader.run-import #reader-body input[type=file]{padding-block:4px}
+  html[data-kgame-product] #reader.run-import #reader-body .import-confirm{min-height:44px;height:44px;margin-top:3px;padding:4px}
+  html[data-kgame-product] #reader.replace-run .actions{margin-top:6px}
+}
+
+
+/* A failed save stays actionable even after the ordinary toast disappears. */
+#game-shell #save-warning,#reader.pause-root #reader-body .pause-save {
+  border:1px solid #c58b5a;color:#ffe7b4;min-height:44px;padding:6px 11px;
+  font:600 clamp(14px,1.55cqw,18px)/1.4 'KGame Song',serif;
+  background:linear-gradient(#38120b88,#160e0cbb),url('/assets/ui/combat_end_turn_rosewood_block_gpt4ovip_01.png') center/cover;
+  box-shadow:0 2px 8px #0008;
+}
+#game-shell #save-warning {position:absolute;z-index:15;top:calc(1.4% + 48px);right:1.6%;}
+#game-shell #save-warning:focus-visible {outline:2px solid #e2be84;outline-offset:2px}
+#reader.pause-root #reader-body .pause-save {margin-bottom:6px}

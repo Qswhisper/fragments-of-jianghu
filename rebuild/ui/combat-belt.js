@@ -70,21 +70,36 @@ window.KGameCombatBelt = hooks => {
   }
   function render(view) {
     const relics = view.relics || [], potions = view.potions || [];
-    const next = JSON.stringify([relics.map(r => [r.defId, r.counter]), potions, !!view.combat?.selection]);
+    // Leave the first intent visible when the back rank starts beside the round plaque.
+    const dense = view.combat?.enemies.length > 3;
+    const mobile = !!window.KGAME_MOBILE;
+    const battle = !!view.combat;
+    const next = JSON.stringify([dense, mobile, battle, relics.map(r => [r.defId, r.counter]), potions, !!view.combat?.selection]);
     node.hidden = false;
     if (next === key) return;
     key = next;
     hideTip();
     const medicine = document.createElement('div');
     medicine.className = 'belt-group belt-medicine';
-    potions.forEach((id, i) => {
+    // Keep the round and intent seals clear. The final socket opens the
+    // first occupied overflow slot. All slots remain in the medicine reader.
+    const limit = mobile ? (battle ? (dense ? 5 : 7) : 6) : 10;
+    const visible = potions.length > limit ? limit - 1 : potions.length;
+    potions.slice(0, visible).forEach((id, i) => {
       if (!id) { medicine.append(item({kind: 'potion', label: '', title: '空药位', cls: 'empty', disabled: true})); return; }
       const d = hooks.item('potions', id), def = hooks.def('potions', id);
       medicine.append(item({kind: 'potion', label: glyph(d.name, 'potion'), title: d.name, text: d.text, note: '点开即可使用', cls: tone(def?.rarity), icon: hooks.icon?.('potions', id), onPress: () => hooks.openPotion(i)}));
     });
+    if (visible < potions.length) {
+      const extra = potions.length - visible;
+      const index = potions.findIndex((id, i) => i >= visible && id);
+      medicine.append(item({kind:'potion', label:'+'+extra, title:'药囊 · 另有 '+extra+' 个药位',
+        text:'点开查看全部 '+potions.length+' 个药位。', cls:'belt-more', onPress:()=>hooks.openPotion(index < 0 ? visible : index)}));
+    }
     const kept = document.createElement('div');
     kept.className = 'belt-group belt-relics';
-    const cap = window.KGAME_MOBILE ? 5 : 9, shown = relics.length > cap ? relics.slice(0, cap - 1) : relics;
+    const cap = Math.max(1,Math.min(mobile?5:9,(mobile?(dense?6:8):(dense?11:13))-medicine.childElementCount));
+    const shown = relics.length > cap ? relics.slice(0, cap - 1) : relics;
     shown.forEach(r => {
       const d = hooks.item('relics', r.defId), def = hooks.def('relics', r.defId);
       kept.append(item({kind: 'relic', label: glyph(d.name, 'relic'), title: d.name, text: d.text, note: rarityWord(def?.rarity), cls: tone(def?.rarity), count: r.counter > 0 ? String(r.counter) : '', icon: hooks.icon?.('relics', r.defId), onPress: hooks.openRelics}));

@@ -1,3 +1,4 @@
+import { BASE_VIEWPORT, canvasMouse } from './desktop-viewport.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -14,7 +15,7 @@ try { browser = await chromium.launch({channel: 'chrome', headless: true, args: 
 catch (e) { if (!/not found|doesn't exist|ENOENT/i.test(e.message)) throw e; browser = await chromium.launch({channel: 'msedge', headless: true, args: ['--mute-audio']}); }
 const errors = [], checks = [];
 try {
-  const p = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+  const p = await browser.newPage({ viewport: BASE_VIEWPORT });
   p.on('pageerror', e => errors.push(e.message));
   p.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
   p.on('requestfailed', r => { if (r.failure()?.errorText !== 'net::ERR_ABORTED') errors.push(r.url()); });
@@ -23,8 +24,9 @@ try {
   await p.waitForFunction(() => ['background-gate','background-market','background-temple','player-blade','player-iron','player-dirty','player-combo','player-blade-rear-v3','player-iron-rear-v3','player-dirty-rear-v3','player-combo-rear-v3','enemy-blade-front-v3','enemy-rifle-front-v3','enemy-boxer-front-v3'].every(id => G.render.assets.getImageEntry('assets/woodcut/' + id + '.png').loaded));
   const state = () => p.evaluate(() => G.main.getState());
   const settle = () => p.evaluate(() => advanceTime(1200));
-  const click = async b => { await p.mouse.click(b.x + b.width / 2, b.y + b.height / 2, { delay: 40 }); await settle(); };
-  const shot = async name => { await settle(); await p.mouse.move(1270, 710); await p.screenshot({ path: path.join(output, name + '.png') }); };
+  const mouse = await canvasMouse(p);
+  const click = async b => { await mouse.click(b.x + b.width / 2, b.y + b.height / 2, { delay: 40 }); await settle(); };
+  const shot = async name => { await settle(); await mouse.move(1270, 710); await p.screenshot({ path: path.join(output, name + '.png') }); };
   const titleBox = key => p.evaluate(key => G.scenes.title.getLayout()[key], key);
   await p.evaluate(() => { G.storage.clearAll(); reset_game_state(); });
   await shot('01-menu');

@@ -94,7 +94,7 @@ G.scenes = G.scenes || {};
   }
 
   function buildUpgradeStacks(deckEntries) {
-    var grouped = {};
+    var grouped = Object.create(null);
     var stacks = [];
 
     deckEntries.forEach(function (entry) {
@@ -104,11 +104,14 @@ G.scenes = G.scenes || {};
         return;
       }
 
-      key = entry.deckName || entry.name || String(entry.index);
+      // The name is a label, not the identity of a grown or enchanted card.
+      var name = entry.deckName || entry.name || String(entry.index);
+      key = entry.referenceUpgradeKey || name;
       if (!grouped[key]) {
         grouped[key] = {
           deckIndex: entry.index,
-          deckName: key,
+          deckName: name,
+          label: entry.referenceUpgradeLabel || name,
           count: 0,
           entry: entry
         };

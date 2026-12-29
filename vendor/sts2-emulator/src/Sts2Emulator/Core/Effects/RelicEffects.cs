@@ -447,6 +447,9 @@ public static class RelicEffects
         }
 
         state.MusicBoxUsedThisTurn = true;
+        if (state.AtHardHandLimit) return;
+        // The played original keeps its slot. A stolen copy cannot wager it.
+        if (WuxiaRules.Revision14) card = card with { DeckOrigin = -1 };
         state.Hand.Add(card with { EtherealForCombat = true });
     }
 
@@ -606,9 +609,12 @@ public static class RelicEffects
             {
                 var selection = CardEffects.CardSelectionRngFor(state, rng);
                 int chosen = powers[selection.Next(powers.Count)];
-                var card = state.DrawPile[chosen];
-                state.DrawPile.RemoveAt(chosen);
-                state.Hand.Add(card with { FreeThisTurn = true });
+                if (!state.AtHardHandLimit)
+                {
+                    var card = state.DrawPile[chosen];
+                    state.DrawPile.RemoveAt(chosen);
+                    state.Hand.Add(card with { FreeThisTurn = true });
+                }
             }
         }
 
@@ -757,7 +763,7 @@ public static class RelicEffects
         {
             // USABLE slots only: the array is the run's capacity wide, and the ones past
             // MaxPotionSlots are not free, they do not exist yet.
-            for (int i = 0; i < Math.Min(state.MaxPotionSlots, state.PotionSlots.Length); i++)
+            for (int i = 0; i < state.UsablePotionSlotCount; i++)
             {
                 if (state.PotionSlots[i] == 0)
                 {
@@ -1805,7 +1811,7 @@ public static class RelicEffects
     /// The counter is incremented in `BeforeCardPlayed`, so the tenth card sees a counter
     /// that has just wrapped to zero.
     /// </summary>
-    internal static int CardDamageMultiplier(CombatState state, CardDef def)
+    internal static int CardDamageMultiplier(CombatState state, CardDef def, bool includeTemporary = true)
     {
         // `VitruvianMinion.ModifyDamageMultiplicative` returns a flat 2 for a card tagged
         // Minion, whatever its TYPE -- so it is read before the Attack gate rather than
@@ -1814,7 +1820,7 @@ public static class RelicEffects
         // Minion Sacrifice, and the relic doubles whichever half each one pays.
         int minion = def.MinionTag && HasRelic(state, VitruvianMinion) ? 2 : 1;
 
-        if (def.Type != CardType.Attack)
+        if (def.Type != CardType.Attack || !includeTemporary)
         {
             return minion;
         }
@@ -1898,6 +1904,11 @@ public static class RelicEffects
         _ = rng;
     }
 
+    internal static bool GrantsDiamondDiadem(CombatState state) =>
+        HasRelic(state, DiamondDiadem)
+        && state.CardsPlayedThisTurn <= DiamondDiademCardThreshold
+        && !BuffSystem.Has(state.PlayerBuffs, BuffId.DiamondDiadem);
+
     /// <summary>
     /// `RippleBasin.BeforeSideTurnEnd`: 4 unpowered block if the owner played NO Attack
     /// this turn. The emulator counts attacks per turn already.
@@ -1913,17 +1924,11 @@ public static class RelicEffects
         // `DiamondDiadem.BeforeSideTurnEnd`: two cards or fewer this turn and the owner
         // gains the power. A turn that plays NOTHING qualifies -- the comparison is <=, so
         // the relic pays best when it is doing the least.
-        if (
-            HasRelic(state, DiamondDiadem)
-            && state.CardsPlayedThisTurn <= DiamondDiademCardThreshold
-        )
+        if (GrantsDiamondDiadem(state))
         {
             // `PowerStackType.Single`: it is on or off, so a second grant is not a second
             // stack. Two quiet turns in a row leave the same one power.
-            if (!BuffSystem.Has(state.PlayerBuffs, BuffId.DiamondDiadem))
-            {
-                BuffSystem.Apply(state.PlayerBuffs, BuffId.DiamondDiadem, 1);
-            }
+            BuffSystem.Apply(state.PlayerBuffs, BuffId.DiamondDiadem, 1);
         }
 
         // `PaelsTears.BeforeSideTurnEnd` records whether energy was left over; the
@@ -2850,6 +2855,10 @@ public static class RelicEffects
         state.BurningSticksUsed = true;
         if (state.Hand.Count < CardEffects.MaxCardsInHand)
         {
+            // The original stays in exhaust. Copy its earned block without
+            // letting the temporary copy raise that deck card a second time.
+            if (WuxiaRules.Revision14 || WuxiaRules.Revision13 && card.DefId == CardEffects.GeneticAlgorithmId)
+                card = card with { DeckOrigin = -1 };
             state.Hand.Add(card with { FreeThisTurn = false });
         }
     }
@@ -2871,7 +2880,7 @@ public static class RelicEffects
             return;
         }
 
-        bool shouldHold = !state.PotionSlots.Any(slot => slot != 0);
+        bool shouldHold = !state.PotionSlots.Take(state.UsablePotionSlotCount).Any(slot => slot != 0);
         if (shouldHold == state.BeltBuckleApplied)
         {
             return;

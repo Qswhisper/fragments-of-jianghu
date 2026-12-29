@@ -15,8 +15,23 @@ window.KGameHeritage = (() => {
     const ctx=document.querySelector('#game-canvas').getContext('2d');
  
 
-    function paint(){G.render.worldViewport?.begin({scene:'entry',entry:mode});repaint=()=>{if(!entry.hidden&&shell.dataset.entry===mode)paint();};
-      ctx.fillStyle='#101112';ctx.fillRect(0,0,1280,720);if(!A.getImageEntry(paths[mode]).loaded){frame=requestAnimationFrame(paint);return;}A.drawImageCover(ctx,paths[mode],0,0,1280,720);const shade=ctx.createLinearGradient(mode==='menu'?0:640,0,1280,0);shade.addColorStop(0,mode==='menu'?'#04060726':'#04060700');shade.addColorStop(mode==='menu'?.45:.5,mode==='menu'?'#04060700':'#04060719');shade.addColorStop(1,mode==='menu'?'#04060700':'#04060761');ctx.fillStyle=shade;ctx.fillRect(0,0,1280,720);}
+    const art=A.getImageEntry(paths[mode]),preview=mode==='menu'&&paths.preview&&A.getImageEntry(paths.preview);
+    function paint(){
+      G.render.worldViewport?.begin({scene:'entry',entry:mode});
+      ctx.fillStyle='#101112';ctx.fillRect(0,0,1280,720);
+      const image=art.loaded?paths[mode]:preview?.loaded?paths.preview:null;
+      if(image)A.drawImageCover(ctx,image,0,0,1280,720);
+      const shade=ctx.createLinearGradient(mode==='menu'?0:640,0,1280,0);
+      shade.addColorStop(0,mode==='menu'?'#04060726':'#04060700');
+      shade.addColorStop(mode==='menu'?.45:.5,mode==='menu'?'#04060700':'#04060719');
+      shade.addColorStop(1,mode==='menu'?'#04060700':'#04060761');
+      ctx.fillStyle=shade;ctx.fillRect(0,0,1280,720);
+    }
+    const refresh=()=>{if(repaint===refresh&&!entry.hidden&&shell.dataset.entry===mode)paint();};
+    repaint=refresh;
+    for(const source of [preview,art]){
+      if(source&&!source.loaded&&!source.failed)source.image.addEventListener('load',refresh,{once:true});
+    }
     paint();
   }
   function menu({saved,newRun,resume,settings,credits,quit,practice,special,sights}){
@@ -73,7 +88,7 @@ window.KGameHeritage = (() => {
     let path='assets/journey/entry-20261002/title-empty-v1.png';
     if(phase==='Map')path='assets/journey/route-20261003/act-'+act+'.png';
     else if(phase==='Shop'||phase==='FakeMerchant')path='assets/journey/redesign-20261005/shop-interior.png';
-    else if(phase==='Rest')path='assets/journey/material-light-20261002/rest-background.png';
+    else if(phase==='Rest')path=G.render.realisticJourney.art.idle;
     else if(phase==='Ancient')path=G.render.journeyArt.rewardArt(view)||G.render.journeyStory.paths.arrival;
     else if(phase==='Complete')path=G.render.journeyStory.paths[view.won?'victory':'defeat'];
     else if(phase==='CardReward'||phase==='RelicReward')path=G.render.journeyArt.rewardArt(view)||G.render.journeyArt.places['act'+act+'-street'].rewardPath;

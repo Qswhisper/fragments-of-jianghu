@@ -25,10 +25,8 @@ public static class CombatObservation
     public const int PotionSlotSize = 2;
 
     /// <summary>
-    /// Potion slots the observation carries. Fixed at the run's capacity rather than at
-    /// the three a run starts combat with: Alchemical Coffer alone takes a run to six,
-    /// and an observation three wide cannot show the potions it bought. Widening the
-    /// layout is why this was recorded rather than done in passing -- see O15.
+    /// The flat observation keeps six slots so the following buff and enemy fields
+    /// retain their offsets. The player-facing session projects the whole owned belt.
     /// </summary>
     public const int MaxPotions = Run.RunConstants.PotionSlotCapacity;
     public const int PotionOffset = HandOffset + MaxHand * CardSlotSize;
@@ -146,9 +144,10 @@ public static class CombatObservation
         }
 
         int offset = PotionOffset;
+        int slots = WuxiaRules.Revision13 ? s.UsablePotionSlotCount : s.PotionSlots.Length;
         for (int i = 0; i < MaxPotions; i++)
         {
-            int potion = i < s.PotionSlots.Length ? s.PotionSlots[i] : 0;
+            int potion = i < slots ? s.PotionSlots[i] : 0;
             obs[offset + i * PotionSlotSize] = potion;
             obs[offset + i * PotionSlotSize + 1] = potion != 0 ? 1 : 0;
         }

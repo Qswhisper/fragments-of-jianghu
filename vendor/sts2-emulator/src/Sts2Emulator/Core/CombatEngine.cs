@@ -54,6 +54,14 @@ public static partial class CombatEngine
         }
         else if (action < endTurnAction)
         {
+            // A stale target from a previous single-target selection cannot
+            // steer a newly widened attack or its on-play riders.
+            if (WuxiaRules.Revision14 && state.TargetEnemyIndex >= 0)
+            {
+                var def = GeneratedData.Cards.Get(state.Hand[action].DefId);
+                if (def.Target != WuxiaCardResolution.EffectiveTarget(def, state))
+                    state.TargetEnemyIndex = state.TargetMemberSerial = -1;
+            }
             // SurroundedPower.BeforeCardPlayed, and it fires BEFORE the card resolves.
             TurnPlayerTowardTarget(state, state.Hand[action]);
             result = PlayCard(state, action, rng);
@@ -63,7 +71,7 @@ public static partial class CombatEngine
             int potionSlot = action - endTurnAction - 1;
             // SurroundedPower.BeforePotionUsed, the same rule for a targeted potion. The
             // potion's own target is not tracked, so this uses the aimed-at enemy.
-            TurnPlayerTowardTarget(state, card: null);
+            if (!WuxiaRules.Revision14) TurnPlayerTowardTarget(state, card: null);
             result = UsePotion(state, potionSlot, rng);
         }
 
@@ -92,6 +100,13 @@ public static partial class CombatEngine
         state.AutoPlayTargetIndex = -1;
         state.AutoPlayTargetMemberSerial = -1;
 
+        // End-of-turn damage (notably Lightning) can finish the fight before
+        // the enemy phase takes its death snapshot. Release the hold there too,
+        // without running unrelated death triggers or restoring a second copy.
+        if (WuxiaRules.Revision14)
+            foreach (var enemy in state.Enemies)
+                if (enemy.Hp <= 0 && enemy.StolenCard.HasValue && !enemy.Escaped)
+                    EnemyAI.ReleaseHeldCard(enemy);
         if (WuxiaRules.Mechanics && result.Terminal) state.InfernoReserve.Clear();
         ReferenceObserver?.Invoke("end",state,null);
         return result;
@@ -701,9 +716,7 @@ public static partial class CombatEngine
         var effectDiscards = new List<(int order, CardInstance card)>();
         var discards = new List<(int order, CardInstance card)>();
         var retains = new List<(int order, CardInstance card)>();
-        bool Retains(CardInstance card) => retainHand > 0 || card.IsRetained()
-            || GeneratedData.Cards.Get(card.DefId).Name == "Shiv"
-                && BuffSystem.Get(state.PlayerBuffs, BuffId.PhantomBlades) > 0;
+        bool Retains(CardInstance card) => retainHand > 0 || card.IsRetainedInCombat(state);
         static CardInstance Clean(CardInstance card, bool retained) => card with
         {
             FreeThisTurn = false, SlyThisTurn = false,
@@ -734,7 +747,7 @@ public static partial class CombatEngine
                 // its slot for Centennial Puzzle's draw at a ten-card hand limit.
                 state.Hand.RemoveAt(index);
                 Effects.CardEffects.ApplyTurnEndInHand(state, def, batch.Length, rng);
-                if (Retains(card)) state.Hand.Insert(Math.Min(index, state.Hand.Count), card);
+                if (Retains(card) && !state.AtHardHandLimit) state.Hand.Insert(Math.Min(index, state.Hand.Count), card);
                 else
                 {
                     consumed[i] = true;
@@ -853,6 +866,12 @@ public static partial class CombatEngine
         // before their damage was rolled.
         AutoPlayStampedeAttacks(state, rng);
         AutoPlayHowlsFromExhaust(state, rng);
+
+        // Automatic attacks can spend the player's last HP while killing
+        // the last enemy. Resolve survival before victory and its rewards.
+        if (WuxiaRules.Revision14 && PlayerIsDead(state))
+            return new StepResult(true, false,
+                ComputeReward(state, true, NoPrimaryEnemyLeft(state), playerHpBefore, enemyHpsBefore));
 
         Effects.RelicEffects.ApplyEndOfPlayerTurn(state, rng);
         Effects.RelicEffects.ApplyBeforeEndOfPlayerTurnShared(state, rng);
@@ -1366,7 +1385,7 @@ public static partial class CombatEngine
             && state.LastAttackOrSkillLastTurn is { } encore
         )
         {
-            state.AutoPlayQueue.Add(encore);
+            state.AutoPlayQueue.Add(WuxiaRules.Revision14 ? encore with { DeckOrigin = -1 } : encore);
         }
 
         Effects.CardEffects.TriggerAllOrbAfterTurnStartPassives(state, rng);
@@ -1921,13 +1940,15 @@ public static partial class CombatEngine
 
     private static StepResult UsePotion(CombatState state, int slot, Random? rng)
     {
-        if (slot < 0 || slot >= state.PotionSlots.Length || state.PotionSlots[slot] == 0)
+        if (slot < 0 || slot >= state.UsablePotionSlotCount || state.PotionSlots[slot] == 0)
         {
             return StepResult.Invalid;
         }
 
         int potionId = state.PotionSlots[slot];
         if (Effects.ReferencePotions.Active && !Effects.ReferencePotions.Usable(potionId, state)) return StepResult.Invalid;
+        if (WuxiaRules.Revision14 && Effects.ReferencePotions.Targeted(potionId))
+            TurnPlayerTowardTarget(state, card: null);
         var hpBefore = state.Enemies.Select(e => e.Hp).ToArray();
         state.PotionSlots[slot] = 0;
         if (Effects.ReferencePotions.Active) Effects.ReferencePotions.Apply(potionId, state, rng ?? new Random(0));
@@ -1966,7 +1987,7 @@ public static partial class CombatEngine
             return false;
         }
 
-        int slot = Array.IndexOf(state.PotionSlots, FairyInABottlePotionId);
+        int slot = Array.IndexOf(state.PotionSlots, FairyInABottlePotionId, 0, state.UsablePotionSlotCount);
         if (slot < 0)
         {
             return true;
@@ -2451,7 +2472,7 @@ public static partial class CombatEngine
 
         actions.Add(state.Hand.Count); // end turn always valid
 
-        for (int s = 0; s < state.PotionSlots.Length; s++)
+        for (int s = 0; s < state.UsablePotionSlotCount; s++)
         {
             if (state.PotionSlots[s] != 0 && (!Effects.ReferencePotions.Active || Effects.ReferencePotions.Usable(state.PotionSlots[s], state)))
             {
@@ -2642,7 +2663,7 @@ public static partial class CombatEngine
                 // a single count sets min and max alike -- so the screen reopens until the
                 // picks are spent, the way Well Laid Plans' does. Every other caller asks
                 // for one and never reaches this.
-                if (selection.Amount > 1 && state.DrawPile.Count > 0)
+                if (selection.Amount > 1 && state.DrawPile.Count > 0 && !state.AtHardHandLimit)
                 {
                     var more = new List<int>();
                     for (int i = 0; i < state.DrawPile.Count; i++)
@@ -2689,7 +2710,7 @@ public static partial class CombatEngine
                 }
                 break;
             case CardSelectionKind.DiscardToHand:
-                if (index < state.DiscardPile.Count)
+                if (index < state.DiscardPile.Count && !state.AtHardHandLimit)
                 {
                     var recovered = state.DiscardPile[index];
                     state.DiscardPile.RemoveAt(index);
@@ -3190,9 +3211,11 @@ public static partial class CombatEngine
             // checked here exactly as it is for the Heist above.
             if (state.Enemies[i].StolenCard is { } swiped && !state.Enemies[i].Escaped)
             {
-                state.StolenBackCards.Add(swiped);
-                state.Enemies[i].StolenCard = null;
-                BuffSystem.Remove(state.Enemies[i].Buffs, BuffId.Swipe);
+                // r14 never removed the run original. Releasing it has no
+                // on-acquire effects and cannot make a combat copy permanent.
+                if (!WuxiaRules.Revision14)
+                    state.StolenBackCards.Add(swiped);
+                EnemyAI.ReleaseHeldCard(state.Enemies[i]);
             }
 
             if (state.Enemies[i].DefId == KE.SlitheringStrangler)
@@ -3464,7 +3487,7 @@ public static partial class CombatEngine
         if (card is not null)
         {
             var def = GeneratedData.Cards.Get(Math.Abs(card.Value.DefId));
-            if (def.Target != CardTarget.AnyEnemy)
+            if (WuxiaCardResolution.EffectiveTarget(def, state) != CardTarget.AnyEnemy)
             {
                 return;
             }
@@ -3704,6 +3727,7 @@ public static partial class CombatEngine
         int stampede = BuffSystem.Get(state.PlayerBuffs, BuffId.Stampede);
         for (int i = 0; i < stampede && state.Enemies.Any(e => e.Hp > 0); i++)
         {
+            if (WuxiaRules.Revision14 && PlayerIsDead(state)) return;
             var attackIndexes = state
                 .Hand.Select((card, index) => (card, index))
                 .Where(item =>
@@ -3755,7 +3779,7 @@ public static partial class CombatEngine
             var card in state.ExhaustPile.Where(c => c.DefId == Effects.IC.HowlFromBeyond).ToList()
         )
         {
-            if (NoPrimaryEnemyLeft(state))
+            if (NoPrimaryEnemyLeft(state) || (WuxiaRules.Revision14 && PlayerIsDead(state)))
             {
                 return;
             }
@@ -3764,8 +3788,8 @@ public static partial class CombatEngine
             // to its result pile -- the discard, for a card with no Exhaust keyword.
             // Leaving it in place while auto-playing it keeps the exhausted copy AND adds
             // a discarded one, so the card would swing every turn forever.
-            RemoveFirstMatchingCard(state.ExhaustPile, card);
-            AutoPlay(state, card, rng);
+            if (RemoveFirstMatchingCard(state.ExhaustPile, card) || !WuxiaRules.Revision14)
+                AutoPlay(state, card, rng);
         }
     }
 
@@ -3798,8 +3822,8 @@ public static partial class CombatEngine
             // to its result pile -- which for an Exhaust card is the exhaust pile again.
             // Leaving it in place while auto-playing it adds a second copy every turn, so
             // the pile grows and next turn plays two.
-            RemoveFirstMatchingCard(state.ExhaustPile, card);
-            AutoPlay(state, card, rng);
+            if (RemoveFirstMatchingCard(state.ExhaustPile, card) || !WuxiaRules.Revision14)
+                AutoPlay(state, card, rng);
         }
     }
 
@@ -3814,10 +3838,54 @@ public static partial class CombatEngine
         }
     }
 
+    // A return is a move, not a clone. Temporaries of the same name may
+    // coexist with each other and a permanent original. Give each temporary
+    // play its own negative key, shared by repeats and discarded on return.
+    internal static CardInstance TrackReturningCopy(CombatState state, CardInstance card) =>
+        WuxiaRules.Revision14 && card.DeckOrigin < 0
+            && card.DefId is Effects.CL.Bolas or Effects.CL.ThrummingHatchet
+            ? card with { DeckOrigin = -2 - state.ReturnToHandBeforeDraw.Count }
+            : card;
+
+    private static void MoveQueuedReturn(CombatState state, CardInstance queued)
+    {
+        bool Matches(CardInstance card) => card.DeckOrigin == queued.DeckOrigin && card.DefId == queued.DefId;
+        CardInstance ClearKey(CardInstance card) => card.DeckOrigin < -1 ? card with { DeckOrigin = -1 } : card;
+        int inHand = state.Hand.FindIndex(Matches);
+        if (inHand >= 0)
+        {
+            state.Hand[inHand] = ClearKey(state.Hand[inHand]);
+            return;
+        }
+        foreach (var pile in new[] { state.DiscardPile, state.DrawPile, state.ExhaustPile })
+        {
+            int index = pile.FindIndex(Matches);
+            if (index < 0) continue;
+            var actual = pile[index];
+            if (state.AtHardHandLimit)
+            {
+                // A failed return leaves the card in its pile, but its one-turn identity expires.
+                pile[index] = ClearKey(actual);
+                return;
+            }
+            if (ReferenceEquals(pile, state.DrawPile)) state.RemoveFromDrawPileAt(index);
+            else pile.RemoveAt(index);
+            state.Hand.Add(ClearKey(actual) with { FreeThisTurn = false });
+            return;
+        }
+        // Missing includes cards held by a thief. Don't rebuild the queued
+        // snapshot and don't take another card of the same name instead.
+    }
+
     private static void ReturnQueuedCardsToHandBeforeDraw(CombatState state)
     {
         foreach (var card in state.ReturnToHandBeforeDraw)
         {
+            if (WuxiaRules.Revision14)
+            {
+                MoveQueuedReturn(state, card);
+                continue;
+            }
             RemoveFirstMatchingCard(state.DiscardPile, card);
             RemoveFirstMatchingCard(state.DrawPile, card);
             RemoveFirstMatchingCard(state.ExhaustPile, card);
@@ -3984,15 +4052,14 @@ public static partial class CombatEngine
             );
     }
 
-    private static void RemoveFirstMatchingCard(List<CardInstance> pile, CardInstance card)
+    private static bool RemoveFirstMatchingCard(List<CardInstance> pile, CardInstance card)
     {
-        int index = pile.FindIndex(pileCard =>
+        int index = WuxiaRules.Revision14 ? pile.IndexOf(card) : pile.FindIndex(pileCard =>
             pileCard.DefId == card.DefId && pileCard.Upgraded == card.Upgraded
         );
-        if (index >= 0)
-        {
-            pile.RemoveAt(index);
-        }
+        if (index < 0) return false;
+        pile.RemoveAt(index);
+        return true;
     }
 
     private static void AutoPlayCardFromHand(CombatState state, int handIndex, Random rng)
@@ -4130,6 +4197,25 @@ public static partial class CombatEngine
         ApplyAfterCardPlayedPowers(state, def, rng);
         Effects.RelicEffects.ApplyAfterPlayerHpChanged(state);
         FinishWuxiaAttack(state, def, rng);
+    }
+
+    // An attack played inside another effect has no WuxiaPlayFrame of its
+    // own. Keep its per-copy changes, repeat count and return key together.
+    // Its caller remains responsible for disposal and the enclosing turn.
+    internal static CardInstance ResolveInlineAttack(CombatState state, CardInstance card, CardDef def, Random rng)
+    {
+        card = TrackReturningCopy(state, card);
+        int repeats = WuxiaCardResolution.EnchantedRepeats(card) + card.ReplayCount;
+        bool aimed = WuxiaCardResolution.EffectiveTarget(def, state) == CardTarget.AnyEnemy;
+        var target = aimed ? Effects.CardEffects.TargetedEnemyFor(state) : null;
+        for (int i = 0; i <= repeats; i++)
+        {
+            if (i > 0 && (PlayerIsDead(state) || NoPrimaryEnemyLeft(state)
+                || (aimed && Effects.CardEffects.TargetedEnemyFor(state) != target))) break;
+            card = WuxiaCardResolution.Resolve(state, card, def, rng);
+        }
+        QueueAttackPlayLifecycleEffects(state, card);
+        return card;
     }
 
     private static void QueueAttackPlayLifecycleEffects(CombatState state, CardInstance card)
@@ -4529,8 +4615,9 @@ public static partial class CombatEngine
             // `GetTarget`: AnyEnemy takes `HittableEnemies.FirstOrDefault()`, the LEFTMOST,
             // and it is GIVEN to AutoPlay rather than left null -- so the CombatTargets
             // stream is NOT drawn from here. Rolling one would desync every later target.
-            int target = def.Target == CardTarget.AnyEnemy ? FirstHittableEnemy(state) : -1;
-            if (def.Target == CardTarget.AnyEnemy && target < 0)
+            bool aiming = WuxiaCardResolution.EffectiveTarget(def, state) == CardTarget.AnyEnemy;
+            int target = aiming ? FirstHittableEnemy(state) : -1;
+            if (aiming && target < 0)
             {
                 // AutoPlay files an untargetable AnyEnemy card away without playing it.
                 // Nothing living is targetable, so no later card would fare better either.

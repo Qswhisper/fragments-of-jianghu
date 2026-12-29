@@ -43,3 +43,596 @@ html[data-kgame-product] #reader.pause-root .pause-belongings .pause-count{margi
  #reader.relic-reading .relic-text p{font-size:15px;line-height:1.6}
  #reader.relic-reading .relic-count{font-size:13px;margin-top:3px}
 }
+
+/* North city. These textures are plain props. Text and button labels stay live. */
+dialog#reader.prepared-reading.clarity-reading {
+  width:min(94vw,143vh,1170px);height:fit-content;max-height:93dvh;
+  padding:clamp(23px,4.3vh,40px) clamp(32px,4.4vw,68px);
+  border:0;border-radius:0;background:#111416 url('/assets/journey/north-20261215/roll.webp') center/100% 100%;box-shadow:0 20px 65px #000a;
+}
+#reader.prepared-reading>header{padding:0 0 8px;margin:0;border:0}
+#reader.prepared-reading #reader-title{font:600 clamp(24px,3.7vh,34px)/1.4 'KGame Song',serif;color:#efd9af;letter-spacing:.11em}
+#reader.prepared-reading #reader-body.r8-reading{--cols:25% 42% 33%;display:block;position:relative;padding:0 4px 2px 0;max-height:none;color:#dfd4bf;line-height:1.52}
+#reader .route-tally,#reader .route-slots{display:flex;align-items:center;gap:12px}
+#reader .route-tally{min-height:42px;padding-right:114px;color:#cfbea3;font:600 17px/1.4 'KGame Song',serif}
+#reader .route-slots{gap:6px;flex-wrap:wrap}
+#reader .route-slots .route-socket{display:inline-block;min-height:0;flex:none;width:13px;height:13px;border:1px solid #856c46;border-radius:50%;background:#100f10;box-shadow:0 1px 2px #0008,inset 0 1px 3px #000b;padding:0}
+#reader .route-slots .filled{background:#c19b62;box-shadow:inset 0 1px 2px #ead9a7,inset 0 -2px 2px #664427}
+#reader .route-focus summary{position:absolute;top:0;right:4px;color:#e2c28c;padding:7px 0;line-height:28px;cursor:pointer}
+#reader .route-labels,#reader .route-row{display:grid;grid-template-columns:var(--cols);align-items:center}
+#reader .route-labels{border-block:1px solid #c9a56654;padding:8px 0;font-size:15px;color:#c2ab84;letter-spacing:.1em}
+#reader .route-labels span{padding-left:5px}
+#reader .prepared-list{display:block;margin:0}
+#reader .route-row{min-height:clamp(68px,10.3vh,86px);border:0;border-bottom:1px solid #c6ae823b;background:none;padding:5px 0}
+#reader .route-row h3,#reader .route-auto{display:flex;align-items:center;gap:10px;margin:0}
+#reader .route-row h3{font:600 22px/1.4 'KGame Song',serif;color:#f3dfba}
+#reader .route-row h3 img{width:clamp(45px,7.6vh,65px);height:auto;mask-image:radial-gradient(ellipse,#000 48%,#000c 59%,transparent 74%);mix-blend-mode:screen}
+#reader .route-row h3 small{color:#f1d6ae;background:#833d2e;padding:3px 5px;font:500 14px/1.2 'KGame Song',serif;white-space:nowrap}
+#reader .route-auto small{font:600 15px/1.4 'KGame Song',serif;white-space:nowrap;color:#bba480}
+#reader .route-row p{margin:0;padding-right:10px;color:#ded6c6;font:500 clamp(16px,1.46vw,20px)/1.5 'KGame Song',serif}
+#reader .route-row b{font:700 1.21em/1 'KGame Sans',sans-serif;color:#e5c697;margin:0 .16em}
+#reader .route-evoke b{color:#efaf7e}
+#reader .route-explain{margin-top:12px;font-size:16px;color:#c5ae8b}
+#reader .route-explain summary{padding:4px 0;cursor:pointer}
+#reader.prepared-reading details .reading-block{display:block;padding:7px 0;border:0;border-top:1px solid #ad966438;background:none}
+#reader.prepared-reading details h3{color:#ddc091;font-size:18px;margin:0}
+#reader.prepared-reading details p{margin:5px 0 9px;font-size:16px;color:#d3c9b6}
+#reader.prepared-reading .reading-term{color:inherit;text-decoration:none}
+#reader .route-empty{margin:15px 0;padding:28px 0;border-block:1px solid #ad966449;color:#c5b59f}
+@media(max-height:570px),(max-width:930px){
+  dialog#reader.prepared-reading.clarity-reading{width:93vw;padding:18px 4vw}
+  #reader.prepared-reading #reader-body.r8-reading{--cols:24% 42% 34%}
+  #reader .route-row{min-height:56px}
+  #reader .route-row h3,#reader .route-auto{gap:5px}
+  #reader .route-row h3{font-size:18px}
+  #reader .route-row h3 img{width:39px}
+  #reader .route-row p{font-size:15px}
+  #reader .route-row h3 small,#reader .route-auto small{font-size:13px}
+}
+@media(max-width:680px){
+  #reader .route-labels{display:none}
+  #reader .route-row{grid-template-columns:32% 68%}
+  #reader .route-row h3{grid-row:span 2;flex-wrap:wrap}
+  #reader .route-evoke{display:flex;align-items:center;gap:5px}
+  #reader .route-evoke::before{content:'激发';color:#efaf7e;white-space:nowrap;font-size:13px}
+}
+/* Travel wallet: a side sheet. Retain the native dialog and its return stack. */
+html[data-kgame-product] dialog#reader.pause-root {
+  zoom:1;inset:0 4vw 0 auto;margin:auto 0;width:min(500px,52vw,74vh);max-width:96vw;
+  height:fit-content;max-height:94dvh;overflow:auto;overscroll-behavior:contain;
+  padding:clamp(25px,5.6vh,52px) clamp(30px,4vw,60px);
+  /* Preserve the fasteners and binding when the reader switches to two columns. */
+  --leather:min(.55px,.077dvh,.07vw);
+  color:#f0dfbc;border:0;border-radius:0;box-shadow:none;
+  background:linear-gradient(#191a17,#191a17) center/calc(100% - 18px) calc(100% - 14px) no-repeat;
+  filter:drop-shadow(-5px 10px 18px #000c);
+  scrollbar-width:thin;scrollbar-color:#907452 transparent
+}
+html[data-kgame-product] dialog#reader.pause-root::before{
+  content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+  border-image:url('/assets/journey/north-20261215/satchel.webp') 176 96 88 96 fill /
+    calc(176 * var(--leather)) calc(96 * var(--leather)) calc(88 * var(--leather)) stretch;
+  clip-path:polygon(4px 9px,12px 2px,calc(100% - 14px) 1px,calc(100% - 10px) 10px,calc(100% - 1px) 20px,
+    calc(100% - 2px) calc(100% - 14px),calc(100% - 10px) calc(100% - 1px),12px calc(100% - 1px),2px calc(100% - 10px));
+}
+html[data-kgame-product] #reader.pause-root::backdrop{background:linear-gradient(90deg,#070a0c33,#0608084d 43%,#060808ad)}
+html[data-kgame-product] #reader.pause-root>header{margin:0;padding:0;border:0}
+html[data-kgame-product] #reader.pause-root #reader-body{max-height:none;padding:0;overflow:visible}
+html[data-kgame-product] #reader.pause-root #reader-title{font:600 29px/1.3 'KGame Song',serif;letter-spacing:.2em}
+html[data-kgame-product] #reader.pause-root #reader-close{font:500 16px/1.3 'KGame Song',serif;color:#d3c5a8;padding-right:0}
+html[data-kgame-product] #reader.pause-root .pause-summary{margin:3px 0 12px;color:#c6b598;font-size:16px}
+html[data-kgame-product] #reader.pause-root .pause-actions .pause-resume{font:600 29px/1.4 'KGame Song',serif;letter-spacing:.13em;color:#f1d294;border-block:1px solid #c9a97760;padding:13px 0}
+html[data-kgame-product] #reader.pause-root .pause-belongings,html[data-kgame-product] #reader.pause-root .pause-records{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;align-items:stretch;padding:14px 0}
+/* heritage.css spans first buttons across rows in the old flat menu. */
+html[data-kgame-product] #reader.pause-root .pause-actions nav button{grid-column:auto}
+html[data-kgame-product] #reader.pause-root .pause-belongings button{position:relative;--kit:clamp(54px,10vh,86px);text-align:center;font:600 19px/1.4 'KGame Song',serif;padding:calc(var(--kit) + 9px) 0 6px;color:#ecdaba}
+html[data-kgame-product] #reader.pause-root .pause-belongings button::before{content:'';display:block;position:absolute;top:0;left:50%;transform:translateX(-50%);width:var(--kit);height:var(--kit);background:url('/assets/journey/north-20261215/kit.webp') left center/300% auto no-repeat;filter:drop-shadow(0 4px 3px #0009);margin-bottom:6px}
+html[data-kgame-product] #reader.pause-root .pause-belongings button:nth-child(2)::before{background-position:center}
+html[data-kgame-product] #reader.pause-root .pause-belongings button:nth-child(3)::before{background-position:right center}
+html[data-kgame-product] #reader.pause-root .pause-belongings button:hover::before{filter:brightness(1.22) drop-shadow(0 3px 3px #000d)}
+html[data-kgame-product] #reader.pause-root .pause-records{padding:5px 0 19px}
+html[data-kgame-product] #reader.pause-root .pause-records button{background:#61534255;color:#ebd7ae;border-block:1px solid #bca07066;font:600 18px/1.5 'KGame Song',serif;text-align:center;padding:8px 0}
+html[data-kgame-product] #reader.pause-root .pause-records button:hover{background:#96533677;color:#fff0cb}
+html[data-kgame-product] #reader.pause-root .pause-utilities{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;padding-top:9px;border-top:1px solid #b59c7059}
+html[data-kgame-product] #reader.pause-root .pause-utilities button{font:500 16px/1.4 'KGame Song',serif;text-align:center;min-height:38px;color:#d4c6ad;padding:4px 0}
+html[data-kgame-product] #reader.pause-root .pause-actions .pause-utilities .pause-main{grid-column:span 2;border-top:1px solid #b59c7045;margin-top:8px;padding:12px 0 0;color:#d69878}
+html[data-kgame-product] #reader.pause-root .pause-actions button:hover{color:#fff4d4;text-shadow:0 0 12px #f4cb8277}
+@media(max-height:655px),(max-width:800px){
+  html[data-kgame-product] dialog#reader.pause-root{width:min(520px,70vw);padding:20px 38px;max-height:96dvh}
+  html[data-kgame-product] #reader.pause-root .pause-summary{margin:0 0 3px}
+  html[data-kgame-product] #reader.pause-root .pause-actions .pause-resume{font-size:23px;padding:5px 0}
+  html[data-kgame-product] #reader.pause-root .pause-belongings,html[data-kgame-product] #reader.pause-root .pause-records{padding:4px 0}
+  html[data-kgame-product] #reader.pause-root .pause-belongings button::before{margin:0}
+  html[data-kgame-product] #reader.pause-root .pause-belongings button{--kit:43px;font-size:17px}
+  html[data-kgame-product] #reader.pause-root .pause-utilities{padding-top:2px}
+  html[data-kgame-product] #reader.pause-root .pause-utilities button{min-height:34px}
+  html[data-kgame-product] #reader.pause-root .pause-utilities .pause-main{margin-top:3px;padding:3px 0}
+}
+@media(max-width:570px){html[data-kgame-product] dialog#reader.pause-root{width:92vw;padding:22px 7vw}}
+/* On short landscapes keep the exit on the page and away from Resume.
+   The kit and the record book share the left leaf, utility actions the right. */
+@media (min-width:570px) and (max-height:493px){
+  html[data-kgame-product] dialog#reader.pause-root[open]{
+    width:min(790px,94vw);margin:auto;inset:0;padding:clamp(14px,5dvh,23px) clamp(28px,5vw,46px);
+    max-height:97dvh;
+  }
+  html[data-kgame-product] #reader.pause-root>header{min-height:42px;align-items:center}
+  html[data-kgame-product] #reader.pause-root #reader-close{min-height:42px;padding:2px 0 2px 12px}
+  html[data-kgame-product] #reader.pause-root #reader-title{font-size:25px}
+  html[data-kgame-product] #reader.pause-root #reader-body{position:static}
+  html[data-kgame-product] #reader.pause-root .pause-summary{
+    position:absolute;top:calc(clamp(14px,5dvh,23px) + 11px);left:calc(clamp(28px,5vw,46px) + 88px);
+    margin:0;font-size:16px;line-height:23px
+  }
+  html[data-kgame-product] #reader.pause-root .pause-actions{
+    display:grid;grid-template-columns: minmax(0,1.75fr) minmax(156px,1fr);
+    gap:0 clamp(14px,3vw,32px);align-items:stretch
+  }
+  html[data-kgame-product] #reader.pause-root .pause-actions>:not(.pause-utilities){grid-column:1}
+  html[data-kgame-product] #reader.pause-root .pause-actions .pause-utilities{
+    grid-area:1/2/4/3;grid-template-columns:1fr;gap:0;
+    border-left:1px solid #d7b87659;padding:0 0 0 clamp(10px,2vw,25px)
+  }
+  html[data-kgame-product] #reader.pause-root .pause-actions .pause-utilities button{min-height:clamp(40px,12dvh,51px);padding:2px;font-size:17px}
+  html[data-kgame-product] #reader.pause-root .pause-actions .pause-utilities .pause-main{grid-column:1;margin:0;padding:2px}
+  html[data-kgame-product] #reader.pause-root .pause-actions .pause-records button{font-size:17px;min-height:42px;padding:4px 0}
+  html[data-kgame-product] #reader.pause-root .pause-belongings button{--kit:clamp(40px,13vh,60px)}
+}
+@media (min-width:570px) and (max-height:460px){
+  html[data-kgame-product] dialog#reader.potion-reading[open]:is(:has(.potion-empty),:has(.potion-spread)){
+    width:min(740px,94vw)!important;padding:14px 30px 16px!important
+  }
+  html[data-kgame-product] #reader.potion-reading header{padding:0 0 4px;margin-bottom:3px}
+  html[data-kgame-product] #reader.potion-reading #reader-body{
+    display:grid;grid-template-columns:minmax(0,1fr) 68px;column-gap:16px;align-items:center;
+    overflow-y:auto;max-height:calc(90dvh - 84px)
+  }
+  #reader.potion-reading #reader-body>:not(.potion-belt){grid-column:1}
+  #reader.potion-reading .potion-spread:not(.potion-empty){grid-template-columns:27% minmax(0,1fr);gap:8px}
+  #reader.potion-reading .potion-entry h3{margin:2px 0 4px;font-size:23px}
+  #reader.potion-reading .potion-effect{font-size:17px;line-height:1.5}
+  #reader.potion-reading .potion-actions{margin-top:6px}
+  #reader.potion-reading .potion-actions button{min-height:43px;padding-block:3px;font-size:20px}
+  #reader.potion-reading .potion-belt{
+    grid-area:1/2/4/3;display:flex;flex-direction:column;align-self:start;align-items:center;
+    gap:5px;flex-wrap:nowrap;margin:0;padding:2px 0 2px 8px;border:0;border-left:1px solid #b7945655;
+    max-height:calc(90dvh - 94px);overflow-y:auto;position:sticky;top:0;scrollbar-width:thin
+  }
+  html[data-kgame-product] #reader.potion-reading .potion-slot{width:54px;height:clamp(48px,14dvh,60px);flex:none}
+  html[data-kgame-product] #reader.potion-reading .potion-slot img{width:44px;height:44px}
+  #reader.potion-reading .reserve-fold{margin:0;padding:0}
+}
+/* The printed slip and the ruled page have independent, physical margins. */
+/* Keep CSS material requests on the same stylesheet as their final backgrounds.
+   Warm the small travel kit only in a run, and the two papers on opening it. */
+html[data-kgame-product] #open-pause:not([hidden])::after,
+html[data-kgame-product] #reader.pause-root[open] .pause-records::after{
+  content:'';position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;
+  background-image:url('/assets/journey/north-20261215/satchel.webp'),url('/assets/journey/north-20261215/kit.webp')
+}
+html[data-kgame-product] #reader.pause-root[open] .pause-records::after{
+  background-image:url('/assets/journey/north-20261215/folio.webp'),url('/assets/journey/north-20261215/roll.webp')
+}
+/* Both columns remain legible even if the book itself fails to load. */
+dialog#reader.pursuit-reading{background:url('/assets/journey/north-20261215/folio.webp') center/100% 100% no-repeat,
+  linear-gradient(#e6cca6,#d0b187) 8% 52%/18% 54% no-repeat,
+  linear-gradient(90deg,#2b261f 31%,#d4bc96 31%) center/100% 100%;font-family:'KGame Song',serif;container-type:inline-size}
+#reader.pursuit-reading #reader-title{left:3%;width:24%;top:13.5%;text-align:center;color:#ebd9ae;font:600 3cqw/1.4 'KGame Song',serif;letter-spacing:.16em;text-shadow:1px 2px 2px #0009}
+#reader.pursuit-reading #reader-close{right:2%;top:0;height:7.6%;min-height:0;padding:0 1.3%;font:600 max(14px,1.5cqw)/1.2 'KGame Song',serif;color:#f0dbb1;text-shadow:1px 2px 3px #130a04;background:#1a100bbd;z-index:2}
+#reader.pursuit-reading .pursuit-identity{left:6.9%;width:16.7%;top:30.2%;bottom:22%;text-align:center;padding:0 .3%;color:#44301d;scrollbar-color:#946d46 transparent;overscroll-behavior:contain}
+#reader.pursuit-reading .pursuit-eyebrow{color:#825135;font:600 max(12px,1.18cqw)/1.5 'KGame Song',serif;letter-spacing:.12em}
+#reader.pursuit-reading .pursuit-identity h3{margin:1cqw 0 .7cqw;font:600 3.05cqw/1.3 'KGame Song',serif;color:#342319;letter-spacing:.14em;text-indent:.14em}
+#reader.pursuit-reading .pursuit-identity p{color:#503722;font:600 max(13px,1.42cqw)/1.58 'KGame Song',serif;margin:.4cqw 0}
+#reader.pursuit-reading .pursuit-identity p.pursuit-origin{color:#704729;font-size:max(12px,1.25cqw);margin:0 0 .9cqw;padding:0 0 .9cqw;border-bottom:1px solid #93533366}
+#reader.pursuit-reading .pursuit-identity .pursuit-count{color:#8b3622}
+#reader.pursuit-reading .pursuit-rule,#reader.pursuit-reading .pursuit-identity .pursuit-warrants{font:600 max(13px,1.27cqw)/1.6 'KGame Song',serif;color:#7a3d26;margin:.72cqw 0}
+#reader.pursuit-reading .pursuit-identity .pursuit-warrants li :is(b,span){color:#563821}
+#reader.pursuit-reading .pursuit-content{left:35%;top:14%;right:6%;bottom:18%;padding:0 1% 0 0;scrollbar-color:#966747 transparent}
+#reader.pursuit-reading .pursuit-content h3{display:flex;align-items:center;gap:1.25cqw;color:#513321;font:600 max(19px,2.2cqw)/1.5 'KGame Song',serif;margin:0 0 .7cqw;letter-spacing:.15em}
+#reader.pursuit-reading .pursuit-content h3::after{content:'';height:4px;flex:1;border-block:1px solid #96483275}
+#reader.pursuit-reading .pursuit-content p,#reader.pursuit-reading .pursuit-entry p{font:600 max(14px,1.53cqw)/1.6 'KGame Song',serif;color:#493321;margin:.36cqw 0}
+#reader.pursuit-reading .pursuit-notes{display:flex;flex-wrap:wrap;column-gap:2.3cqw}
+#reader.pursuit-reading .pursuit-notes details[open]{flex-basis:100%}
+#reader.pursuit-reading .pursuit-notes .pursuit-rule{margin:.4cqw 0}
+#reader.pursuit-reading .pursuit-content .pursuit-rule p{font-size:max(13px,1.36cqw);color:#62432c}
+#reader.pursuit-reading .pursuit-history{margin-top:1.25cqw}
+#reader.pursuit-reading .pursuit-entry{margin-bottom:1cqw;padding:0 0 .45cqw;border-bottom:1px solid #99482c52}
+#reader.pursuit-reading .pursuit-entry:last-child{margin-bottom:0;border:0}
+/* Leave the last line of a single encounter above the page number. */
+@media(max-height:430px) and (orientation:landscape){
+  #reader.pursuit-reading .pursuit-content:has(>.case-page:only-child) p{line-height:1.44;margin-block:.2cqw}
+  #reader.pursuit-reading .pursuit-content:has(>.case-page:only-child) .pursuit-history{margin-top:.8cqw}
+}
+#reader.pursuit-reading .pursuit-entry header strong{font:600 max(16px,1.8cqw)/1.45 'KGame Song',serif}
+#reader.pursuit-reading .pursuit-result{color:#902f1d;font:600 max(14px,1.45cqw)/1.5 'KGame Song',serif}
+#reader.pursuit-reading .case-pages{position:absolute;left:35%;right:11%;bottom:10.6%;height:7%;display:flex;gap:2cqw;align-items:center;justify-content:center;color:#704c31;pointer-events:auto;font:600 max(12px,1.25cqw)/1.3 'KGame Song',serif}
+#reader.pursuit-reading .case-pages button{color:#773423;font:600 max(14px,1.5cqw)/1.3 'KGame Song',serif;min-height:32px;padding:.45cqw 1cqw;border:0;background:none;box-shadow:none}
+#reader.pursuit-reading .case-pages button:disabled{opacity:.4}
+#reader.pursuit-reading .case-pages button:enabled:hover,#reader.pursuit-reading summary:hover{text-decoration:underline;text-underline-offset:.24em}
+#reader.pursuit-reading .case-page[hidden],#reader.pursuit-reading .case-pages button[hidden]{display:none}
+
+/* The atlas has its own surface. Neither the current room nor its
+   selected offer needs to be torn down while reading. */
+html[data-kgame-product] #reader.pause-root .pause-records:has(.pause-atlas){grid-template-columns:repeat(4,minmax(0,1fr))}
+html[data-kgame-product] dialog#reader.subpage-reading:has(.atlas-reading)[open]{
+  zoom:1!important;width:min(97vw,171dvh)!important;max-width:none!important;height:auto!important;
+  max-height:100dvh!important;min-height:0!important;overflow:hidden;margin:auto!important;
+  position:fixed;inset:0!important;padding:0!important;border:1px solid #92734e
+}
+#reader.subpage-reading:has(.atlas-reading) >header{
+  position:absolute;z-index:2;right:1%;top:1%;margin:0!important;padding:0!important;
+  border:0!important;min-height:0;height:auto
+}
+#reader.subpage-reading:has(.atlas-reading) #reader-close{
+  min-width:66px;min-height:40px;padding:0 10px;line-height:1.4;color:#f1ddbb;border:1px solid #876441;
+  background:linear-gradient(#24170dcc,#160f0bcc),url('/assets/ui/combat_panel_rotten_wood_plank_gpt4ovip_01.png') center/cover
+}
+html[data-kgame-product] #reader.subpage-reading:has(.atlas-reading) #reader-body{
+  position:static;display:block;padding:0!important;margin:0;max-height:none!important;overflow:hidden!important
+}
+#reader.subpage-reading:has(.atlas-reading) #reader-title,.atlas-live{
+  position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap
+}
+#reader .atlas-reading{position:relative;container-type:inline-size;aspect-ratio:16/9;width:100%;line-height:1.4}
+#reader .atlas-reading canvas{display:block;width:100%;height:100%}
+#reader .atlas-reading .atlas-note{position:absolute;left:3.28125%;top:23.611%;width:21.25%;height:28.056%;
+  white-space:pre-wrap;overflow:auto;scrollbar-width:thin;color:#33271b;font:600 1.95cqw/1.42 'KGame Song',serif}
+#reader .atlas-reading button{position:absolute;padding:0;margin:0;min-width:0;min-height:0;
+  border:0;box-shadow:none;background:none;color:transparent;font-size:0}
+#reader .atlas-reading button:focus-visible{outline:2px solid #742c1f;outline-offset:2px}
+#reader .atlas-reading button.atlas-page{color:#edd8b7;font:600 1.92cqw/1.35 'KGame Song',serif;
+  background:linear-gradient(#23180dcc,#1b1209bb),url('/assets/ui/combat_panel_rotten_wood_plank_gpt4ovip_01.png') center/cover}
+#reader .atlas-reading button.atlas-page:disabled{opacity:.45}
+#reader .atlas-reading button.atlas-page:hover:enabled{color:#fff2d5}
+
+/* A card and its complete rules share a spread. Only long notes scroll. */
+html dialog#reader.subpage-reading.card-reading[open]{
+  --spread-height:calc(92dvh / var(--reader-zoom,1));
+  --notes-height:calc(var(--spread-height) - 126px);
+  width:min(720px,calc(93vw / var(--reader-zoom,1)))!important;
+  max-width:calc(93vw / var(--reader-zoom,1))!important;
+  height:fit-content!important;max-height:var(--spread-height)!important;
+  padding:26px 37px 30px!important;border:0;
+  background:#111416 url('/assets/journey/north-20261215/roll.webp') center/100% 100%!important;
+}
+html #reader.subpage-reading.card-reading>header{margin:0 0 12px!important;padding:0 0 8px!important}
+html #reader.card-reading.subpage-reading #reader-body{
+  display:grid;grid-template-columns:min(206px,32%,calc(var(--notes-height) * .64)) minmax(0,1fr);
+  gap:24px;align-items:center;max-height:var(--notes-height)!important;padding:0!important;overflow:hidden!important;
+}
+#reader.card-reading .card-original .reference-card-tile{display:block;max-width:none;width:100%;margin:0;padding:0;box-shadow:none}
+#reader.card-reading .card-original canvas{width:100%;height:auto;aspect-ratio:210/320;display:block}
+#reader.card-reading .card-note-column{min-width:0;min-height:0;max-height:var(--notes-height)}
+#reader.card-reading .card-note-column:has(.event-card-buttons) .card-notes{max-height:calc(var(--notes-height) - 54px)}
+#reader.card-reading .event-card-buttons{display:flex;gap:12px;align-items:center;margin-top:6px}
+#reader.card-reading .event-card-buttons button{min-height:40px;padding:6px 16px;font:600 16px/1.25 'KGame Song',serif}
+#reader.card-reading .card-notes .event-card-terms{color:#efcd99}
+#reader.card-reading .card-note-more:not([hidden]){
+  display:block;background:none;box-shadow:none;border:0;border-top:1px solid #bda07840;
+  color:#edca8b;font:600 16px/1.4 'KGame Song',serif;width:100%;text-align:right;
+  padding:7px 10px 3px;margin:4px 0 0;cursor:pointer
+}
+#reader.card-reading .card-note-more:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:3px}
+#reader.card-reading .card-notes{min-height:0;max-height:var(--notes-height);overflow:auto;scrollbar-width:thin;padding:0 10px 0 0;box-sizing:border-box;color:#e8dcc4}
+#reader.card-reading .card-notes h3{font:600 19px/1.5 'KGame Song',serif;color:#edca8b;letter-spacing:.08em;margin:0 0 8px}
+#reader.card-reading .card-notes p{font-size:18px;line-height:1.62;margin:0 0 8px;text-wrap:balance}
+#reader.deck-reading .deck-hint{font-size:16px;line-height:1.5;color:#d4bd96;margin:0 0 9px}
+#reader.deck-reading .cards button.reference-card-tile{width:100%;padding:0!important;cursor:pointer;box-shadow:none;clip-path:none;background:none;border:0}
+#reader.deck-reading .cards button.reference-card-tile:is(:hover,:focus-visible){outline:2px solid #e8c78b;outline-offset:-2px;filter:brightness(1.1)}
+@media(max-height:500px),(max-width:680px){
+  html dialog#reader.subpage-reading.card-reading[open]{--notes-height:calc(var(--spread-height) - 108px);padding:18px 25px 22px!important}
+  html #reader.card-reading.subpage-reading #reader-body{gap:14px}
+  #reader.card-reading .card-notes p{font-size:16px;line-height:1.45}
+}
+/* The three tools share the luggage cloth, with a separate measure for each spread. */
+html dialog#reader:is(.mission-reading,.onboarding-reading,.potion-reading)[open]{
+  background:#171819 url('/assets/journey/north-20261215/roll.webp') center/100% 100%!important;
+  border:0!important;box-shadow:0 18px 54px #0009!important;box-sizing:border-box;
+  padding:26px 42px 34px!important;display:flex;flex-direction:column;overflow:hidden;
+  max-height:calc(89dvh / var(--reader-zoom,1))!important;
+}
+html dialog#reader:is(.mission-reading,.onboarding-reading,.potion-reading)>header{
+  flex:none;margin:0 0 12px!important;padding:0 0 9px!important;
+  border-bottom:1px solid #b4976059!important;align-items:center
+}
+html dialog#reader:is(.mission-reading,.onboarding-reading,.potion-reading) #reader-body{
+  min-height:0;overflow:auto;scrollbar-color:#8a7454 transparent;max-height:none!important;overscroll-behavior:contain;
+}
+html dialog#reader.mission-reading[open]{width:min(720px,calc(90vw / var(--reader-zoom,1)))!important;height:fit-content!important;min-height:0!important}
+html dialog#reader.potion-reading #reader-body{padding-bottom:3px}
+#reader.potion-reading .potion-belt{padding-bottom:2px}
+#reader.mission-reading .mission-lead{display:flex;align-items:baseline;gap:18px}
+#reader.mission-reading .mission-lead strong,#reader.mission-reading h3{font:600 21px/1.4 'KGame Song',serif;color:#ebc187;flex:none}
+#reader.mission-reading #reader-body p{font:18px/1.62 'KGame Song',serif;margin:4px 0;color:#e2d7c4}
+#reader.mission-reading h3{font-size:19px;margin:12px 0 0}
+.mission-stages{list-style:none;padding:8px 0;margin:14px 0;border-block:1px solid #bf986443}
+.mission-stages li{display:flex;gap:19px;align-items:center;min-height:43px;padding:0 15px;font:18px/1.5 'KGame Song',serif}
+.mission-stages li span{flex:none;padding:0 .5em;letter-spacing:.1em;font-size:16px}
+.mission-stages li strong{font-weight:500}
+.mission-stages .done{color:#a4b6a8}
+.mission-stages .later{color:#b8ae9c}
+.mission-stages .current{color:#ffdeb0}
+.mission-stages .current strong{font-size:21px;font-weight:600}
+.mission-stages .current span{color:#ffe8c6;box-shadow:inset 0 0 0 1px #dcad76ad;background:linear-gradient(#923d26a6,#752a1bcc),url('/assets/ui/combat_end_turn_rosewood_block_gpt4ovip_01.png') center/cover}
+html dialog#reader.potion-reading[open]{width:min(630px,calc(94vw / var(--reader-zoom,1)))!important}
+html dialog#reader.potion-reading[open]:has(.potion-empty){width:min(490px,calc(94vw / var(--reader-zoom,1)))!important}
+#reader.potion-reading .potion-spread{min-height:176px;gap:14px}
+#reader.potion-reading .potion-spread.potion-empty{min-height:66px}
+#reader.potion-reading .potion-portrait{height:176px}
+#reader.potion-reading .potion-portrait img{max-height:168px}
+#reader.potion-reading .potion-empty h3{margin:10px 0;color:#c3b498;font-size:23px}
+#reader.potion-reading .potion-empty-slot{color:#b7aa91}
+#reader.potion-reading .potion-slot{border:1px solid #a07e4847;box-shadow:inset 0 2px 18px #05050588}
+#reader.potion-reading .potion-slot[aria-pressed=true]{border-color:#d6b376;border-bottom-width:3px}
+#reader.potion-reading .potion-slot-number{color:#d8c299}
+#reader.potion-reading .potion-actions{gap:14px;flex-wrap:wrap}
+#reader.onboarding-reading .onboarding-handbook-actions{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:0 0 14px!important}
+#reader.onboarding-reading .onboarding-handbook-actions p{margin:0!important;font-size:16px!important;line-height:1.55}
+#reader.onboarding-reading .onboarding-handbook-actions button{flex:none}
+#reader.onboarding-reading .onboarding-handbook section{border-top:1px solid #ae8c594d;padding:14px 4px!important}
+#reader.onboarding-reading .onboarding-handbook section h3{margin:0 0 8px!important}
+#reader.onboarding-reading .onboarding-handbook section p{font-size:17px!important;color:#dbcebb!important}
+#reader.pursuit-reading .case-pages{gap:1.6cqw;font-size:max(14px,1.4cqw);font-variant-numeric:tabular-nums}
+#reader.pursuit-reading .case-pages button{min-height:38px;padding:.45cqw 1.3cqw;font-size:max(16px,1.6cqw);font-weight:700}
+#reader.pursuit-reading .case-pages button:enabled{color:#792617;border-block:1px solid #93452a94}
+#reader.pursuit-reading .case-pages button:disabled{opacity:.58}
+#reader.pursuit-reading .case-prev::before{content:'‹ ';font-family:serif}
+#reader.pursuit-reading .case-next::after{content:' ›';font-family:serif}
+@media(max-width:750px),(max-height:560px){
+  html dialog#reader:is(.mission-reading,.onboarding-reading,.potion-reading)[open]{padding:17px 27px 21px!important}
+  #reader.mission-reading .mission-lead{gap:10px}
+  #reader.mission-reading .mission-stages li{min-height:36px}
+  #reader.potion-reading .potion-spread:not(.potion-empty){grid-template-columns:32% minmax(0,1fr);min-height:134px}
+  #reader.potion-reading .potion-portrait{height:125px}
+  #reader.potion-reading .potion-portrait img{max-height:125px}
+  #reader.potion-reading .potion-actions{margin-top:10px}
+  #reader.potion-reading .potion-slot{height:60px;width:60px}
+  #reader.potion-reading .potion-slot img{width:52px;height:52px}
+  #reader.pursuit-reading .case-pages{gap:1cqw;white-space:nowrap}
+  #reader.pursuit-reading .case-pages button{padding:0 3px}
+}
+dialog#reader.subpage-reading.recollection-reading{width:min(560px,47vw)!important;height:fit-content!important;inset:0 4vw 0 auto!important;margin:auto 0!important}
+@media(max-width:760px){dialog#reader.subpage-reading.recollection-reading{width:86vw!important;inset:0!important;margin:auto!important}}
+#reader.relic-reading .relic-text .doubt-seal,.ledger-relic .doubt-seal,.ledger-trophy-tray .doubt-seal{display:inline-block;font:600 .7em/1.25 'KGame Song',serif;color:#edb097;border:1px solid currentColor;padding:1px 4px;letter-spacing:.08em;vertical-align:.1em;margin-left:.55em;white-space:nowrap}
+#journey-dialog.reference-ledger .doubt-seal{color:#803724}
+#journey-dialog.reference-ledger .ledger-recap .ledger-highlight{color:#642d20;font-weight:700;border-block:1px solid #704e323f;padding:.6em 0;margin:.5em 0;font-family:'KGame Song',serif}
+/* The entry slip sits in the same stitched folio as the journey papers.
+   Keep the live input, hint and validation inside the blank right-hand leaf. */
+html[data-kgame-product] dialog#reader.seed-reading[open]{
+  --folio:min(714px,93vw,157dvh);
+  width:var(--folio);height:calc(var(--folio)*.5625);max-width:none;max-height:none;
+  padding:0;overflow:hidden;display:block;container-type:inline-size;
+  background:#271b13 url('/assets/journey/north-20261215/folio.webp') center/100% 100% no-repeat;
+  color:#472d19;box-shadow:0 20px 70px #000b
+}
+html[data-kgame-product] #reader.seed-reading header{display:contents}
+html[data-kgame-product] #reader.seed-reading #reader-title{
+  position:absolute;left:9.1%;top:28%;width:12%;height:50%;display:grid;place-items:center;
+  writing-mode:vertical-rl;color:#412516;font:700 4.8cqw/1.15 'KGame Song',serif;letter-spacing:.28em;text-indent:.28em
+}
+html[data-kgame-product] #reader.seed-reading #reader-close{
+  position:absolute;right:6.3%;top:10%;z-index:1;color:#6a4128;font-size:max(16px,2.55cqw);
+  text-decoration:underline;text-decoration-color:#8e532c80;text-underline-offset:.35em
+}
+html[data-kgame-product] #reader.seed-reading #reader-body{
+  position:absolute;inset:23% 8% 11% 35.5%;padding:0 .4cqw;display:flex;flex-direction:column;align-items:stretch;
+  justify-content:safe center;gap:1.9cqw;scrollbar-color:#93603669 transparent
+}
+html[data-kgame-product] #reader.seed-reading .seed{margin:0}
+html[data-kgame-product] #reader.seed-reading #seed{
+  box-sizing:border-box;width:100%;margin:0;text-align:center;outline:none;border:0;border-radius:0;
+  background:transparent;border-bottom:2px solid #825537;color:#301a10;caret-color:#902e17;
+  font:700 max(16px,3.4cqw)/1.5 Consolas,monospace;letter-spacing:.045em;padding:1.2cqw .2cqw;
+}
+html[data-kgame-product] #reader.seed-reading #seed:focus{border-color:#922e18;box-shadow:inset 0 -3px #9c301619;background:linear-gradient(transparent,#fff1cc4d)}
+html[data-kgame-product] #reader.seed-reading #seed::selection{background:#80341f;color:#ffead0}
+html[data-kgame-product] #reader.seed-reading #reader-body .seed-tip{
+  margin:0;color:#664127;font:600 max(14px,2.42cqw)/1.55 'KGame Song',serif;text-align:center;text-wrap:balance
+}
+html[data-kgame-product] #reader.seed-reading #reader-body .seed:has([aria-invalid=true])+.seed-tip{color:#912708}
+html[data-kgame-product] #reader.seed-reading #reader-body button{
+  align-self:center;flex:none;width:24cqw;min-height:44px;height:8.7cqw;margin:.7cqw 0 0;padding:0;
+  background:linear-gradient(#370c0591,#2209029c),url('/assets/ui/combat_end_turn_rosewood_block_gpt4ovip_01.png') center/131% 444% #6c2917;
+  border:1px solid #582719;box-shadow:0 2px 4px #48210977,inset 0 0 0 2px #e9b26966;text-shadow:0 2px 3px #1d0802,0 0 7px #150600;color:#ffedcb;font:700 max(18px,3cqw)/1.3 'KGame Song',serif;
+  letter-spacing:.3em;text-indent:.3em
+}
+html[data-kgame-product] #reader.seed-reading button:focus-visible{outline:2px solid #98371e;outline-offset:-3px}
+@media(max-width:520px),(max-height:285px){
+  html[data-kgame-product] dialog#reader.seed-reading[open]{--folio:min(93vw,570px);height:min(94dvh,310px)}
+  html[data-kgame-product] #reader.seed-reading #reader-body{inset:26% 6% 10% 34%;gap:6px}
+  html[data-kgame-product] #reader.seed-reading #seed{font-size:16px;letter-spacing:0}
+  html[data-kgame-product] #reader.seed-reading #reader-close{top:7%}
+}
+
+/* Carved wood from the combat HUD, with the same three objects as the
+   luggage menu. Keep the header fixed while a long inventory scrolls. */
+html[data-kgame-product] dialog#reader:is(.starter-reading,.deck-reading,.relic-reading,.potion-reading,.card-reading,.recollection-reading,.subpage-reading:not(.mission-reading,.onboarding-reading),.item-reading.help-panel)[open]{
+  --tray:linear-gradient(105deg,#170f09aa,#100c09bf 45%,#110d0ab5),url('/assets/ui/combat_panel_rotten_wood_plank_gpt4ovip_01.png') center/105% 108% no-repeat #23180f;
+  background:var(--binding,var(--tray))!important;border:0;box-shadow:0 18px 56px #000b,inset 0 0 24px #0b070477;
+  color:#eadbc0
+}
+html[data-kgame-product] dialog#reader:is(.deck-reading,.relic-reading)[open]{overflow:hidden}
+html[data-kgame-product] dialog#reader:is(.deck-reading,.relic-reading)[open]{
+  display:flex;flex-direction:column;width:min(1060px,calc(91vw / var(--reader-zoom,1)))!important;
+  max-width:calc(91vw / var(--reader-zoom,1))!important;max-height:calc(88dvh / var(--reader-zoom,1))!important;
+  padding:25px 45px 33px!important;height:fit-content!important
+}
+html[data-kgame-product] #reader:is(.starter-reading,.deck-reading,.relic-reading,.potion-reading,.card-reading,.recollection-reading) >header{
+  flex:none;min-height:46px;gap:12px;margin:0 0 14px!important;padding:0 0 9px!important;
+  border:0;border-bottom:1px solid #bc9b664d;background:none;color:#e8cca6
+}
+html[data-kgame-product] #reader:is(.starter-reading,.deck-reading,.relic-reading,.potion-reading,.card-reading,.recollection-reading) #reader-title{
+  display:flex;align-items:center;gap:.48em;font:700 clamp(23px,2.3vw,31px)/1.35 'KGame Song',serif;
+  color:#f4deb6;letter-spacing:.1em;text-shadow:0 2px 3px #000c
+}
+html[data-kgame-product] #reader:is(.starter-reading,.deck-reading,.relic-reading,.potion-reading) #reader-title::before{
+  content:'';width:1.57em;height:1.43em;flex:none;display:block;
+  background:url('/assets/journey/north-20261215/kit.webp') left center/300% auto no-repeat;filter:drop-shadow(1px 3px 3px #0009)
+}
+html[data-kgame-product] #reader.relic-reading #reader-title::before{background-position:center}
+html[data-kgame-product] #reader.potion-reading #reader-title::before{background-position:right center}
+html[data-kgame-product] #reader:is(.starter-reading,.deck-reading,.relic-reading,.potion-reading,.card-reading,.recollection-reading) #reader-close{
+  flex:none;min-height:44px;min-width:54px;padding:0 5px;color:#e5c699;background:none;border:0;
+  font:600 17px/1.3 'KGame Song',serif;letter-spacing:.08em;text-decoration:underline;text-underline-offset:6px;text-decoration-color:#c59d6166
+}
+html[data-kgame-product] #reader:is(.deck-reading,.relic-reading) #reader-body{
+  min-height:0;max-height:none!important;overflow:auto!important;padding:1px 5px 3px!important;overscroll-behavior:contain;scrollbar-color:#99714377 transparent;scrollbar-width:thin
+}
+html[data-kgame-product] #reader.deck-reading #reader-body .cards{
+  grid-template-columns:repeat(auto-fill,minmax(182px,1fr));margin:0;gap:15px 14px;align-items:start
+}
+html[data-kgame-product] #reader.deck-reading .cards .reference-card-tile{max-width:226px;min-width:0;justify-self:center;min-height:0}
+html[data-kgame-product] #reader.deck-reading .deck-hint{color:#d4bc94;font:500 16px/1.4 'KGame Song',serif;margin:0 0 12px}
+html[data-kgame-product] #reader.relic-reading .relic-grid{gap:0 24px}
+html[data-kgame-product] #reader.relic-reading .relic-icon,
+html[data-kgame-product] #reader.starter-reading .starter-keepsake img{
+  background:url('/assets/ui/belt-20261128/relic-tile.png') center/100% 100% no-repeat;padding:5px;filter:drop-shadow(1px 3px 3px #000a)
+}
+html[data-kgame-product] #reader.relic-reading .relic-text p{font-size:17px;color:#eadcc3;line-height:1.6;text-align:start}
+html[data-kgame-product] #reader.relic-reading .relic-entry{border-bottom-color:#d5b58238}
+html[data-kgame-product] #reader.starter-reading .starter-school{border-right:1px solid #b899614a;padding-right:7%}
+html[data-kgame-product] #reader.starter-reading .starter-school p{color:#e3d1b3}
+html[data-kgame-product] #reader.starter-reading .reference-card-tile small{color:#edd4a6}
+html[data-kgame-product] dialog#reader.potion-reading[open]{width:min(710px,calc(92vw / var(--reader-zoom,1)))!important}
+html[data-kgame-product] #reader.potion-reading .potion-slot{
+  background:url('/assets/ui/belt-20261128/potion-socket.png') center/contain no-repeat;border:none;box-shadow:none;outline:none;
+  display:grid;place-items:center;overflow:visible
+}
+html[data-kgame-product] #reader.potion-reading .potion-slot[aria-pressed=true]{
+  filter:drop-shadow(0 0 3px #e6aa57aa) brightness(1.2)
+}
+html[data-kgame-product] #reader.potion-reading .potion-slot:focus-visible{outline:2px solid #e9cd93;outline-offset:-3px}
+html[data-kgame-product] #reader.potion-reading .potion-slot img{max-width:82%;max-height:82%;object-fit:contain}
+html[data-kgame-product] #reader.potion-reading .potion-empty-slot{font-size:14px;padding:0;color:#bcab8b}
+html[data-kgame-product] #reader.potion-reading .potion-slot-number{right:0;bottom:1px;color:#f7dcac;text-shadow:0 1px 3px #000,0 0 4px #000}
+html[data-kgame-product] #reader.potion-reading .potion-effect{color:#eee0c7}
+html[data-kgame-product] #reader.potion-reading .potion-portrait img{filter:drop-shadow(0 5px 6px #090502)}
+@media(max-height:540px),(max-width:860px){
+  html[data-kgame-product] dialog#reader:is(.deck-reading,.relic-reading)[open]{
+    width:92vw!important;max-width:92vw!important;max-height:93dvh!important;padding:12px 28px 17px!important
+  }
+  html[data-kgame-product] #reader:is(.starter-reading,.deck-reading,.relic-reading,.potion-reading,.card-reading,.recollection-reading) >header{
+    min-height:40px;margin:0 0 6px!important;padding:0 0 3px!important
+  }
+  html[data-kgame-product] #reader:is(.starter-reading,.deck-reading,.relic-reading,.potion-reading) #reader-title{font-size:23px}
+  html[data-kgame-product] #reader.relic-reading .relic-text p{font-size:16px}
+  html[data-kgame-product] #reader.deck-reading #reader-body .cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,clamp(134px,42dvh,174px)),1fr));gap:12px}
+  html[data-kgame-product] #reader.deck-reading .cards .reference-card-tile{max-width:clamp(136px,43dvh,182px)}
+  html[data-kgame-product] #reader.deck-reading .deck-hint{position:absolute;top:23px;right:109px;margin:0;font-size:15px}
+  html[data-kgame-product] #reader.starter-reading .starter-school{padding-right:4%}
+  html[data-kgame-product] #reader.starter-reading .starter-school p{font-size:15px;line-height:1.43;margin:3px 0}
+  html[data-kgame-product] #reader.starter-reading .starter-keepsake{margin-top:6px;padding-top:6px}
+  html[data-kgame-product] #reader.potion-reading .potion-portrait img{max-height:116px}
+}
+@media(min-width:570px) and (max-height:460px){
+  html[data-kgame-product] #reader.starter-reading #reader-body{grid-template-columns:minmax(176px,26%) minmax(0,1fr);gap:2%;padding-block:0}
+  html[data-kgame-product] #reader.starter-reading .starter-school h3{font-size:23px}
+  html[data-kgame-product] #reader.starter-reading .starter-school .starter-stats{margin:1px 0 4px}
+  html[data-kgame-product] #reader.starter-reading .starter-keepsake{grid-template-columns:39px 1fr;column-gap:7px}
+  html[data-kgame-product] #reader.starter-reading .starter-keepsake img{width:39px;height:39px}
+  html[data-kgame-product] #reader.potion-reading #reader-body{grid-template-columns:minmax(0,1fr) 78px;gap:2px 10px}
+  html[data-kgame-product] #reader.potion-reading .potion-belt{
+    padding:3px 6px 3px 8px;justify-content:flex-start;overflow-x:hidden;max-height:calc(90dvh - 98px)
+  }
+  html[data-kgame-product] #reader.potion-reading .potion-slot{width:50px;height:clamp(46px,14dvh,55px)}
+  html[data-kgame-product] #reader.potion-reading .potion-empty-slot{font-size:13px}
+}
+@media(max-width:550px){
+  html[data-kgame-product] #reader.deck-reading .deck-hint{position:static;margin-bottom:10px}
+  html[data-kgame-product] #reader.starter-reading .starter-school{padding-right:0;border-right:0}
+}
+
+/* The three objects from the satchel open onto cloth, worn leather and the
+   medicine chest. Artwork comes from the same inventory and combat atlases. */
+html[data-kgame-product] dialog#reader:is(.starter-reading,.deck-reading,.card-reading,.battle-reading){
+  --binding:#151618 url('/assets/journey/north-20261215/roll.webp') center/100% 100% no-repeat
+}
+html[data-kgame-product] dialog#reader.relic-reading{
+  --binding:linear-gradient(#170f0866,#09080499),url('/assets/journey/north-20261215/satchel.webp') center/100% 100% no-repeat #22190f
+}
+html[data-kgame-product] #reader:is(.starter-reading,.deck-reading,.card-reading)::after{
+  content:'';position:absolute;pointer-events:none;inset:12% auto 12% 1.8%;width:9px;
+  background:repeating-linear-gradient(to bottom,#ccaf7caa 0 2px,transparent 2px 32px);
+  border-right:1px solid #bc975568;box-shadow:2px 0 2px #000a
+}
+html[data-kgame-product] #reader:is(.starter-reading,.deck-reading,.relic-reading,.card-reading,.battle-reading) >header{
+  border-image:linear-gradient(90deg,#bb9458a8,#a4824f38 80%,#a4824f91) 1
+}
+html[data-kgame-product] #reader.deck-reading .deck-empty{
+  margin:18px auto 28px;text-align:center;color:#dbcaac;font:600 18px/1.6 'KGame Song',serif
+}
+html[data-kgame-product] dialog#reader.deck-reading:has(.deck-empty)[open]{
+  width:min(470px,88vw)!important;min-height:0!important
+}
+html[data-kgame-product] #reader.card-reading .card-notes{
+  padding-inline:14px 8px;border-left:1px solid #bfa16a47
+}
+html[data-kgame-product] #reader.card-reading .card-notes p{color:#eadcc5;text-align:left}
+html[data-kgame-product] #reader.potion-reading .potion-portrait{
+  background:url('/assets/ui/belt-20261128/potion-socket.png') center/contain no-repeat;filter:drop-shadow(0 4px 7px #070504c9)
+}
+html[data-kgame-product] #reader.potion-reading .potion-portrait img{width:81%;height:81%;min-height:0}
+html[data-kgame-product] #reader.potion-reading .potion-entry h3{color:#f6d99e;letter-spacing:.09em}
+html[data-kgame-product] #reader.potion-reading .potion-effect{text-align:left;text-wrap:pretty}
+html[data-kgame-product] #reader.potion-reading .potion-use{
+  background:linear-gradient(#2e100799,#250a02b0),url('/assets/ui/combat_end_turn_rosewood_block_gpt4ovip_01.png') center/134% 370% #592317;
+  color:#ffebbc;border:1px solid #bf9660;box-shadow:inset 0 0 0 2px #1e0b06;text-shadow:0 2px 3px black
+}
+html[data-kgame-product] #reader.potion-reading .potion-slot[aria-pressed=true]::after{
+  content:'';position:absolute;inset:3%;border:2px solid #dfbb78;border-radius:50%;pointer-events:none
+}
+html[data-kgame-product] #reader.battle-reading[open]{
+  display:flex;flex-direction:column;padding:24px 40px!important;height:fit-content!important;min-height:0!important;overflow:hidden
+}
+html[data-kgame-product] #reader.battle-reading >header{flex:none;margin:0 0 8px!important;padding:0 0 5px!important}
+html[data-kgame-product] #reader.battle-reading #reader-body{padding:0 4px 8px!important;min-height:0;max-height:none!important;overflow:auto;overscroll-behavior:contain}
+html[data-kgame-product] #reader.battle-reading .battle-sides{display:grid;grid-template-columns:1fr 1fr;gap:4%;margin-bottom:8px}
+html[data-kgame-product] #reader.battle-reading .battle-sides section+section{padding-left:8%;border-left:1px solid #c2a6714a}
+html[data-kgame-product] #reader.battle-reading .battle-sides h3{color:#ebcb97;font:700 21px/1.45 'KGame Song',serif;margin:5px 0}
+html[data-kgame-product] #reader.battle-reading .battle-sides p{margin:4px 0 10px;color:#e9dcc3;line-height:1.5;text-align:left}
+html[data-kgame-product] #reader.battle-reading .battle-log{white-space:pre-line;font:16px/1.65 'KGame Song',serif;border-top:1px solid #b794564d;padding-top:9px}
+html[data-kgame-product] #reader.battle-reading #reader-body>button{color:#f1d49c;background:none;border:0;border-bottom:1px solid #ad8d5e;min-height:42px}
+html[data-kgame-product] #reader.settings-reading input[type=range]{
+  -webkit-appearance:none;background:transparent;cursor:pointer
+}
+html[data-kgame-product] #reader.settings-reading input[type=range]::-webkit-slider-runnable-track{
+  height:6px;background:#100b0799;border-block:1px solid #a78553a6;box-shadow:inset 0 1px 4px black
+}
+html[data-kgame-product] #reader.settings-reading input[type=range]::-webkit-slider-thumb{
+  appearance:none;margin-top:-11px;width:26px;height:26px;border-radius:50%;border:2px solid #bc975c;
+  background:url('/assets/ui/belt-20261128/potion-socket.png') center/105% no-repeat;box-shadow:1px 3px 6px #000b
+}
+@media(max-height:540px),(max-width:860px){
+  html[data-kgame-product] #reader.battle-reading[open]{padding:13px 29px 18px!important}
+  html[data-kgame-product] #reader.battle-reading .battle-sides h3{font-size:19px}
+  html[data-kgame-product] #reader.deck-reading #reader-title{font-size:clamp(17px,2.7vw,22px);letter-spacing:.03em}
+  html[data-kgame-product] #reader.deck-reading:has(.deck-empty) #reader-body{padding-bottom:0!important}
+  html[data-kgame-product] #reader.potion-reading .potion-entry h3{font-size:23px;line-height:1.25}
+  html[data-kgame-product] #reader.potion-reading .potion-actions{margin-top:7px}
+  html[data-kgame-product] #reader.potion-reading .potion-portrait{height:118px}
+}
+@media(min-width:570px) and (max-height:460px){
+  html[data-kgame-product] #reader.starter-reading .starter-school .starter-stats{
+    position:absolute;right:102px;top:21px;margin:0;white-space:nowrap
+  }
+  html[data-kgame-product] #reader.starter-reading .starter-school p{line-height:1.37}
+  html[data-kgame-product] #reader.starter-reading .starter-keepsake{padding-top:4px;margin-top:5px}
+  html[data-kgame-product] #reader.starter-reading .starter-keepsake strong{font-size:17px}
+  html[data-kgame-product] #reader.starter-reading .reference-card-tile small{margin-top:3px}
+  html[data-kgame-product] #reader.starter-reading #reader-body{align-items:safe center}
+  html[data-kgame-product] #reader.starter-reading .starter-school{align-self:safe center}
+}
+@media(min-width:570px) and (max-height:354px){
+  html[data-kgame-product] #reader.starter-reading .starter-school h3{
+    position:absolute;left:186px;top:21px;margin:0;font-size:18px;letter-spacing:.06em;
+    color:#d9b77e;border-left:1px solid #b99a625e;padding-left:14px
+  }
+  html[data-kgame-product] #reader.starter-reading .starter-school .starter-stats{right:88px}
+}
+@media(max-width:680px){
+  html[data-kgame-product] #reader.deck-reading .deck-hint{position:static;margin-bottom:8px}
+}
+@media(max-width:540px){
+  html[data-kgame-product] #reader.battle-reading .battle-sides{display:block}
+  html[data-kgame-product] #reader.battle-reading .battle-sides section+section{padding:8px 0 0;border:0;border-top:1px solid #c2a6714a}
+}

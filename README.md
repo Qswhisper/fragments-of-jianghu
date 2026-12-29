@@ -10,7 +10,7 @@
 
 </div>
 
-![渡口遇敌](docs/media/v1.8-battle.png)
+![左右迎敌](docs/media/v2.0-battle.png)
 
 你带着一份残卷，穿过三程险路。挑选招式与旧物，在追兵、旧识和人情之间，走完这趟送卷路。
 
@@ -18,16 +18,18 @@
 
 ## 版本与安装
 
-当前版本 **1.8.0**。下载完整游戏包即可游玩。
+当前版本 **[2.0.0](https://github.com/Qswhisper/fragments-of-jianghu/releases/tag/v2.0.0)** · [这次更新](docs/RELEASE_NOTES.md)
 
 | 平台 | 安装方式 |
 | --- | --- |
-| [Windows 64位](https://github.com/Qswhisper/fragments-of-jianghu/releases/download/v1.8.0/Jianghu-1.8.0-Windows.exe) | 运行下载包解压，打开文件夹中的“江湖残卷.exe” |
-| [Android 8及以上](https://github.com/Qswhisper/fragments-of-jianghu/releases/download/v1.8.0/Jianghu-1.8.0-Android.apk) | 下载APK，安装后横屏游玩 |
+| [Windows 64 位](https://github.com/Qswhisper/fragments-of-jianghu/releases/download/v2.0.0/Jianghu-2.0.0-Windows.exe) | 运行下载包解压，再打开文件夹里的「江湖残卷.exe」 |
+| [Android 8 及以上（64 位）](https://github.com/Qswhisper/fragments-of-jianghu/releases/download/v2.0.0/Jianghu-2.0.0-Android.apk) | 安装 APK，横屏游玩 |
 
-两个包各约2 GB，Windows版解压后约2.5 GB，请先留出空间。游戏可离线运行，进度保存在本机。
+两个包各约 2 GB，Windows 版解压后约 2.5 GB。游戏可离线游玩，进度保存在本机。游戏画面至少需要 1600 × 900 的可用空间。
 
-从1.5.0升级，直接装新版，进度与设置都还在。1.0.x的存档不通用；安卓若无法覆盖安装，需先卸载旧版，卸载会清除旧进度。
+Windows 包未签名，首次运行可能收到系统提示。可用 [SHA256SUMS.txt](https://github.com/Qswhisper/fragments-of-jianghu/releases/download/v2.0.0/SHA256SUMS.txt) 核对下载文件。安卓版已在模拟器上验证，真机如遇问题，欢迎[反馈机型和系统版本](https://github.com/Qswhisper/fragments-of-jianghu/issues)。
+
+从 1.8.0 升级，Windows 版请解压到新文件夹，安卓版直接覆盖安装。建议先在行程菜单里导出存档。旧行程沿用原来的规则，1.0.x 的存档不通用。
 
 ## 玩法
 
@@ -40,13 +42,13 @@
 
 ## 游戏画面
 
-| 城根交卷 | 图上藏银 |
+| 选门入城 | 北城时局 |
 | --- | --- |
-| ![老陈交出密约原件](docs/media/v1.8-story.png) | ![地图上盖着藏字印](docs/media/v1.8-map.png) |
+| ![四门杀法与起手招式](docs/media/v2.0-school.png) | ![宣统三年，北城](docs/media/v2.0-start.png) |
 
-| 暗巷黑市 | 乱葬岗秘图 |
+| 舆图选路 | 末回交手 |
 | --- | --- |
-| ![黑市陈列](docs/media/v1.8-shop.png) | ![路上的奇遇](docs/media/v1.8-event.png) |
+| ![首程舆图](docs/media/v2.0-map.png) | ![从账簿回看最后一回合](docs/media/v2.0-exchange.png) |
 
 ## 从源码运行
 

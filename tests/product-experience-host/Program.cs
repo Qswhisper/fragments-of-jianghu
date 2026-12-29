@@ -41,7 +41,14 @@ app.MapMethods("/api/{name}", ["GET", "POST"], async (HttpContext context, strin
     using var reader = new StreamReader(context.Request.Body);
     var body = await reader.ReadToEndAsync();
     ApiReply reply;
-    if (name == "run" && System.Text.Json.JsonSerializer.Deserialize<StartRequest>(body, RunApi.Json)?.Seed == "AUDITPOTION")
+    if (name == "run" && System.Text.Json.JsonSerializer.Deserialize<StartRequest>(body, RunApi.Json) is { Seed: not null } setup
+        && P2Cases.Create(setup) is { } p2)
+    {
+        fixture = p2;
+        using var profile = RunProfile.Use(p2.Profile);
+        reply = new(200, System.Text.Json.JsonSerializer.Serialize(p2.View(), RunApi.Json));
+    }
+    else if (name == "run" && System.Text.Json.JsonSerializer.Deserialize<StartRequest>(body, RunApi.Json)?.Seed == "AUDITPOTION")
     {
         fixture = PotionChoice();
         using var scope = RunProfile.Use(RunProfile.For("ironclad", 8));
@@ -49,7 +56,8 @@ app.MapMethods("/api/{name}", ["GET", "POST"], async (HttpContext context, strin
     }
     else if (name == "step" && fixture is not null && System.Text.Json.JsonSerializer.Deserialize<StepRequest>(body, RunApi.Json) is { } move && move.Id == fixture.Id)
     {
-        using var scope = RunProfile.Use(RunProfile.For("ironclad", 8));
+        using var scope = RunProfile.Use(fixture.Seed == "AUDITPOTION" ? RunProfile.For("ironclad", 8) : fixture.Profile);
+        if (move.Revision != fixture.Revision) return Results.StatusCode(409);
         fixture.Apply(move.Action, move.Target);
         reply = new(200, System.Text.Json.JsonSerializer.Serialize(fixture.View(), RunApi.Json));
     }

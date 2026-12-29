@@ -1,0 +1,1329 @@
+{
+  "recipe": "art/audio-elevenlabs/palette-20261221-1355/mix.py",
+  "sources": {
+    "take:wood": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/wood.mp3",
+      "sha256": "ce874a7d630d3b4e905934a3029e5356a1fed1d002542dd3f13ac19ba11e632d"
+    },
+    "take:ivory": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/ivory.mp3",
+      "sha256": "b2884d6f23b16cf645d2c19eba9454658b6c10cc0497936423a0e0cf80889937"
+    },
+    "take:snapfit": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/snapfit.mp3",
+      "sha256": "f87f0a30e5d8ae540ad5058a0e975897f5ceeeb75ff91eb78bf4a1ea1de98d8b"
+    },
+    "take:box": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/box.mp3",
+      "sha256": "093557802767905d2ba2e792baebf9574ff8824104d84ccf6a1f8f59b95f267f"
+    },
+    "take:jade": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/jade.mp3",
+      "sha256": "6516a69ee89f9b71a162e583e40a4d213806855737c076aec7f603dc07d5b924"
+    },
+    "take:stash": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/stash.mp3",
+      "sha256": "d5740c976719473193e10cb6f4b900ef92d4d66bf95858d6f301dcb3907c4e42"
+    },
+    "take:stamp": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/stamp.mp3",
+      "sha256": "e01a9956f0e2cf6fbc67f0195ff69a3a8266cd59d6914610e9866fef31ee5f46"
+    },
+    "take:pass": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/pass.mp3",
+      "sha256": "6181df41508b903c1d5f5ff12fb0f4ff91fdcdbc1bd9907f3a9ed37d04ddbc37"
+    },
+    "take:bucklepin": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/bucklepin.mp3",
+      "sha256": "07354bed826da86efb74a3c6b7a6d99ba63f0f1fcbb5868cc23f810387f655b2"
+    },
+    "take:journal": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/journal.mp3",
+      "sha256": "463867ddb46072929a6d4099acf8d1249b7ed9b894b935127d2196115018d700"
+    },
+    "take:shut": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/shut.mp3",
+      "sha256": "5aae743c89240e7eae9d2eeada394c12b8db1ee5430dc318036cef4559e04611"
+    },
+    "take:leaf": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/leaf.mp3",
+      "sha256": "6533882cbec24c2b077918a721fa7aee3a37f66ef2b4894b76c07589d7156ef0"
+    },
+    "take:page": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/page.mp3",
+      "sha256": "4d547685dd87b5aaf34d52bdb5de25f14a0870081dcdfbd443e403464dc7e969"
+    },
+    "take:handbook": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/handbook.mp3",
+      "sha256": "03df68c64adf12a64fe327425ca8d5bff64b1329620ca67033adeb8cd5574470"
+    },
+    "take:spread": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/spread.mp3",
+      "sha256": "ad679f58c2547e8144d5e5f6413db06e21216f6c55662bb71e51fe6291e5dfff"
+    },
+    "take:slide": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/slide.mp3",
+      "sha256": "0dd7f7ef708c57597a6ce54a14104315a8fa7d305a56e7c039cb7723d89e1524"
+    },
+    "take:flutter": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/flutter.mp3",
+      "sha256": "ddafbcd7fd0774691c81e911b584c863d3b990c86ecc0ba09343251be9953edb"
+    },
+    "take:collect": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/collect.mp3",
+      "sha256": "6e8fda3f7a62e9e0d5422dfb5a1decba3598301633f7e092c98c4a433592c6a5"
+    },
+    "take:trail": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/trail.mp3",
+      "sha256": "037e3533873fbc0f98aead2014244b8bc6148ad4de0f109b09c7697914ef4579"
+    },
+    "take:kickstep": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/kickstep.mp3",
+      "sha256": "44275acb02eb3c05619659455dc0625008848414208b19e960d2b1c6f8649d1e"
+    },
+    "take:money": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/money.mp3",
+      "sha256": "1002d782a44ae272ef2cff6e54055412727c01a1679f7df7bfe0c92effb942cb"
+    },
+    "take:payout": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/payout.mp3",
+      "sha256": "1a287ac32432683dd59a41f135b36abe7f5bb3f0fa08a590830132fbb1b9db91"
+    },
+    "take:porcelain": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/porcelain.mp3",
+      "sha256": "6969eef33eb9b0e409ffeec883e5e463588aaa6039f1463d91d7939d587593dc"
+    },
+    "take:tonic": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/tonic.mp3",
+      "sha256": "76e970d96af3051d543da69349a717709cdfc9ee2d8eefe0d51d2c605a03b4d9"
+    },
+    "take:venom": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/venom.mp3",
+      "sha256": "a9b8579403a51ff5916646eaf2533ccacddd681feb6cd3c2f69a616ff8c1bfbd"
+    },
+    "take:rest": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/rest.mp3",
+      "sha256": "94dbdf8514abae6b720d49cea170f3a5797672354eed96dcbbc55f413caa9724"
+    },
+    "take:forge": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/forge.mp3",
+      "sha256": "37a35720b86ac4ed6e9b71ef5af551a5ea449e422da6ceffd1ddef58c9ec94dd"
+    },
+    "take:sever": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/sever.mp3",
+      "sha256": "258b0ebfa17a87c55ed4d3317a1b696f4317d21a54cb3c6d325594ad0ca05991"
+    },
+    "take:parcel": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/parcel.mp3",
+      "sha256": "3580ca7e9ef629f751f2b1df7027dc298d026fec6b74325d416328bef6b9d5c5"
+    },
+    "take:cover": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/cover.mp3",
+      "sha256": "9776e23bf3c34536b742d5b02dfa8c924b83764bb7b518d775959420d716a9c0"
+    },
+    "take:bound": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/bound.mp3",
+      "sha256": "90030bd6acaf6a2555b99e212c21bc723fe2e4d15187c99bb097fe4600231336"
+    },
+    "take:ebony": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/ebony.mp3",
+      "sha256": "b633ee457b0872eaef74930d077e5780d5cef38f51def28c7719179199b1e3c8"
+    },
+    "take:tin": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/tin.mp3",
+      "sha256": "bba3a8ffdb638738dcfddeb34760b2dc2ccdd81a6767e596c1e00c68f69715d0"
+    },
+    "take:hide": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/hide.mp3",
+      "sha256": "f8829bd71eea2e152ea145e90d01636d77731f871c18a8f6a9c9ab40ff969381"
+    },
+    "take:cloth": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/cloth.mp3",
+      "sha256": "4381b2a88fd3b0985952c58788fd84e445de7fbfe1decb1ad5337e2783e57e93"
+    },
+    "take:folio": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/folio.mp3",
+      "sha256": "a62c8943cbfda68340a8c4ce41cc3fe16de593a75b414574b1bef440dc940d14"
+    },
+    "take:cock": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/cock.mp3",
+      "sha256": "f542f612236cdefeba7217dc389f5d5bab5f605318bf0711d0d496af40a2db6e"
+    },
+    "take:bolt": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/bolt.mp3",
+      "sha256": "0672ec2a98e52624123fc7a8f4649ab407e90394b87bf0cea01b0fc83dc04540"
+    },
+    "take:magazine": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/magazine.mp3",
+      "sha256": "98337cef9307f0baed070ef94f01b11b7d370077c244b10bcba5df702ec01c95"
+    },
+    "take:detent": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/detent.mp3",
+      "sha256": "8ce5c7850590df1553cb3a691bcd97897b708d0e150ddf823b50f60362b0a6ec"
+    },
+    "take:breech": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/breech.mp3",
+      "sha256": "3cb9a6e1fffc1fc3d825393c2a7efe7a94212a098d9122408791c3fb143fe3f2"
+    },
+    "take:puff": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/puff.mp3",
+      "sha256": "6a29368073b662f09abd403a7f8615520ebaa60950ea564ab42c606fe28a9595"
+    },
+    "take:cloud": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/cloud.mp3",
+      "sha256": "76e157f2ce55db67288ddf2eab1be515489d0afabcc7f879725f07eef598c8b5"
+    },
+    "take:flour": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/flour.mp3",
+      "sha256": "7543b0e262adbbde35ef2c15c405aaf569fc78a9ca03016ced6dbe7c7387c5d1"
+    },
+    "take:dropper": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/dropper.mp3",
+      "sha256": "62edac1b06c73430b4fd39c8a7e47861ebf53e29e7d800f3eaa322048132e3ab"
+    },
+    "take:toxic": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/toxic.mp3",
+      "sha256": "6ec4aeb7ae97f0a2362b01132330e33e07611f2e9c1b8d4963d94b429bc462df"
+    },
+    "take:debuff": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/debuff.mp3",
+      "sha256": "db6aa6973bff85596048304936bb39bcc9f7638c85bc33d00ed4a875a5275fee"
+    },
+    "take:pinbox": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/pinbox.mp3",
+      "sha256": "9fc1d9efb52a8c255f41d80aec0607d4919a4e6f6c690cee35df00f895b2b27a"
+    },
+    "take:point": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/point.mp3",
+      "sha256": "965bba5601e79af43f5ea4989433324744c9e931b093f52ab9412e97040155f4"
+    },
+    "take:shiv": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/shiv.mp3",
+      "sha256": "c2ee1bab2c465d3fbb7765877980fdcb3eb40b5ea9c2319c952b5e7096b64314"
+    },
+    "take:prick": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/prick.mp3",
+      "sha256": "3e3be90141e920bab6423221c6bb0d4aa079ecca0646beb96e9dbbfd9039c123"
+    },
+    "take:cuff": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/cuff.mp3",
+      "sha256": "d82d06bece700d79ff11f38e2ffc3a7f5a9aae185613e116d20c2cbde33eef66"
+    },
+    "take:silk": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/silk.mp3",
+      "sha256": "51190561696cfd8490151dd60369b2939ca03e831792dcd5afea4570cc98b622"
+    },
+    "take:stance": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/stance.mp3",
+      "sha256": "a997ce63983e818b73fc10904f90e75eea0c10b810257cc9120e6a3ad346086a"
+    },
+    "take:stand": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/stand.mp3",
+      "sha256": "efc53bcc3e3da4d1bcc27cd8e5575086548b136939627283d235007b3aeaab01"
+    },
+    "take:knife": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/knife.mp3",
+      "sha256": "ca3a4f1b4347faf50a0be2ab7c0043fea82fbec05a8228d19f9c32a191b422ce"
+    },
+    "take:slash": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/slash.mp3",
+      "sha256": "60168c5ddfabda592486974e95a7e13fd251826fd34ace9df423f55c2118e313"
+    },
+    "take:fallbody": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/fallbody.mp3",
+      "sha256": "1f3fd2d83c70564bdd222c8346a33fe574bd96c9de1c47829e613d3f42e1f050"
+    },
+    "take:robe": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/robe.mp3",
+      "sha256": "34cccca20d4b27dd90cc7cfd668cd877b6741a9aa9d6daa2719a88945dec8c87"
+    },
+    "take:collapse": {
+      "src": "art/audio-elevenlabs/palette-20261221-1355/originals/collapse.mp3",
+      "sha256": "18079ec675b45373f4f009672e2ea2f2609879cc86587d146d77a39e4b96c1e7"
+    }
+  },
+  "assets": {
+    "touch.wav": {
+      "seconds": 0.24399,
+      "dBTP": -3.25,
+      "hot20msDb": -15.0,
+      "layers": [
+        "take:wood"
+      ],
+      "trimMs": [
+        1,
+        245
+      ],
+      "highpassHz": 86,
+      "lowpassHz": 4400,
+      "fadeMs": 65,
+      "offsetMs": 0,
+      "levelDb": 3.74,
+      "sha256": "03d6345c9599701fed2441fed618c1cb9add9cb5ccc6755daada3635bd0d60a5"
+    },
+    "choose.wav": {
+      "seconds": 0.17601,
+      "dBTP": -3.37,
+      "hot20msDb": -15.7,
+      "layers": [
+        "take:ivory"
+      ],
+      "trimMs": [
+        39,
+        215
+      ],
+      "highpassHz": 115,
+      "lowpassHz": 4200,
+      "fadeMs": 42,
+      "offsetMs": 0,
+      "levelDb": -6.45,
+      "sha256": "b0667fbeee8c7f3019e4e41831c5425b9b2de72cd3f7c7abc384727e12183fd6"
+    },
+    "toggle.wav": {
+      "seconds": 0.12898,
+      "dBTP": -2.6,
+      "hot20msDb": -19.49,
+      "layers": [
+        "take:snapfit"
+      ],
+      "trimMs": [
+        116,
+        245
+      ],
+      "highpassHz": 100,
+      "lowpassHz": 5900,
+      "fadeMs": 33,
+      "offsetMs": 0,
+      "levelDb": -2.24,
+      "sha256": "dd21fce913256fcfa7ae6ceb75571997bbc5b1f38044e7520fa2ca84dc5c68c6"
+    },
+    "accept.wav": {
+      "seconds": 0.268,
+      "dBTP": -6.97,
+      "hot20msDb": -15.0,
+      "layers": [
+        "take:box"
+      ],
+      "trimMs": [
+        0,
+        268
+      ],
+      "highpassHz": 76,
+      "lowpassHz": 4500,
+      "fadeMs": 50,
+      "offsetMs": 0,
+      "levelDb": -11.18,
+      "sha256": "c179e44a5bd7b676c9c740dc84fcfb476e9c8aeb12f1ed8e0bb4d0b7cd1de7f4"
+    },
+    "releasekey.wav": {
+      "seconds": 0.21,
+      "dBTP": -5.8,
+      "hot20msDb": -16.0,
+      "layers": [
+        "take:jade"
+      ],
+      "trimMs": [
+        2,
+        212
+      ],
+      "highpassHz": 70,
+      "lowpassHz": 3000,
+      "fadeMs": 59,
+      "offsetMs": 0,
+      "levelDb": 6.66,
+      "sha256": "e5d62395933d8d0548f7c248b5a638c13318701239438cf1244518f7de32b265"
+    },
+    "inspect.wav": {
+      "seconds": 0.14,
+      "dBTP": -2.6,
+      "hot20msDb": -19.18,
+      "layers": [
+        "take:stash"
+      ],
+      "trimMs": [
+        66,
+        206
+      ],
+      "highpassHz": 98,
+      "lowpassHz": 4440,
+      "fadeMs": 28,
+      "offsetMs": 0,
+      "levelDb": -3.01,
+      "sha256": "9c5b4ae8ee71ae59d6e07c2bc39d89e9b386f74a5062b91bae2955338c35e030"
+    },
+    "stamp.wav": {
+      "seconds": 0.19299,
+      "dBTP": -3.23,
+      "hot20msDb": -13.0,
+      "layers": [
+        "take:stamp"
+      ],
+      "trimMs": [
+        0,
+        193
+      ],
+      "highpassHz": 62,
+      "lowpassHz": 4380,
+      "fadeMs": 52,
+      "offsetMs": 0,
+      "levelDb": -6.7,
+      "sha256": "a055f8a5f687e6b0a0e3217c27afeb3e9fb25da63d628857e380bd816be1cdcf"
+    },
+    "endturn.wav": {
+      "seconds": 0.18698,
+      "dBTP": -4.87,
+      "hot20msDb": -13.4,
+      "layers": [
+        "take:pass"
+      ],
+      "trimMs": [
+        95,
+        282
+      ],
+      "highpassHz": 69,
+      "lowpassHz": 4770,
+      "fadeMs": 61,
+      "offsetMs": 0,
+      "levelDb": -9.75,
+      "sha256": "18ef21e5f337df0c26ea1b2f0eb582b4ca2fb7c3d2e5460b0de7504f956ad788"
+    },
+    "catch.wav": {
+      "seconds": 0.30401,
+      "dBTP": -6.59,
+      "hot20msDb": -15.0,
+      "layers": [
+        "take:bucklepin"
+      ],
+      "trimMs": [
+        32,
+        336
+      ],
+      "highpassHz": 99,
+      "lowpassHz": 4230,
+      "fadeMs": 61,
+      "offsetMs": 0,
+      "levelDb": -10.02,
+      "sha256": "bb59282316442395047a2dcdeca4fe412fa1d21714dd99ed645e8d464e9772e3"
+    },
+    "openbook.wav": {
+      "seconds": 0.628,
+      "dBTP": -2.6,
+      "hot20msDb": -18.3,
+      "layers": [
+        "take:journal"
+      ],
+      "trimMs": [
+        50,
+        678
+      ],
+      "highpassHz": 102,
+      "lowpassHz": 4270,
+      "fadeMs": 60,
+      "offsetMs": 0,
+      "levelDb": -0.71,
+      "sha256": "272a0f22f736678a4d9dd07e0399e22d452c530cc0d153899cc01a2061742fca"
+    },
+    "closebook.wav": {
+      "seconds": 0.339,
+      "dBTP": -2.66,
+      "hot20msDb": -14.8,
+      "layers": [
+        "take:shut"
+      ],
+      "trimMs": [
+        218,
+        557
+      ],
+      "highpassHz": 72,
+      "lowpassHz": 4330,
+      "fadeMs": 59,
+      "offsetMs": 0,
+      "levelDb": -4.57,
+      "sha256": "0cd155336a1975296fb4195255a4b9f8848271d82bd2c62121b64efbc60c10bd"
+    },
+    "leaf-a.wav": {
+      "seconds": 0.23701,
+      "dBTP": -2.6,
+      "hot20msDb": -17.72,
+      "layers": [
+        "take:leaf"
+      ],
+      "trimMs": [
+        70,
+        307
+      ],
+      "highpassHz": 130,
+      "lowpassHz": 3850,
+      "fadeMs": 38,
+      "offsetMs": 0,
+      "levelDb": -2.03,
+      "sha256": "19eb58e10a2b0e9423796b2ce47458526a6398aa0e89f313ea6d6778c8ccb84e"
+    },
+    "leaf-b.wav": {
+      "seconds": 0.26599,
+      "dBTP": -2.6,
+      "hot20msDb": -17.73,
+      "layers": [
+        "take:page"
+      ],
+      "trimMs": [
+        195,
+        461
+      ],
+      "highpassHz": 121,
+      "lowpassHz": 3810,
+      "fadeMs": 46,
+      "offsetMs": 0,
+      "levelDb": 13.02,
+      "sha256": "055c6442cf7b251543c439a98b1cb14343fbe532298d8da981473597dc5cf169"
+    },
+    "manual.wav": {
+      "seconds": 0.51601,
+      "dBTP": -4.27,
+      "hot20msDb": -15.1,
+      "layers": [
+        "take:handbook"
+      ],
+      "trimMs": [
+        179,
+        695
+      ],
+      "highpassHz": 89,
+      "lowpassHz": 4030,
+      "fadeMs": 53,
+      "offsetMs": 0,
+      "levelDb": -6.55,
+      "sha256": "fc38968bc6dca66f89132f308c03aa7e9aa6d30c5f51784659d660075cd7521d"
+    },
+    "fan.wav": {
+      "seconds": 0.77002,
+      "dBTP": -2.6,
+      "hot20msDb": -16.21,
+      "layers": [
+        "take:spread"
+      ],
+      "trimMs": [
+        5,
+        775
+      ],
+      "highpassHz": 110,
+      "lowpassHz": 4750,
+      "fadeMs": 60,
+      "offsetMs": 0,
+      "levelDb": -0.14,
+      "sha256": "4f6b71d66508e84344fb67df9f46c9c23a4c4a0884df9f28e1bd91f605c8e7e1"
+    },
+    "discard.wav": {
+      "seconds": 0.17,
+      "dBTP": -3.23,
+      "hot20msDb": -15.7,
+      "layers": [
+        "take:slide"
+      ],
+      "trimMs": [
+        0,
+        170
+      ],
+      "highpassHz": 92,
+      "lowpassHz": 3890,
+      "fadeMs": 35,
+      "offsetMs": 0,
+      "levelDb": -3.85,
+      "sha256": "5f30eab3ef4da574a29dd4c1d80b99b6d16ed7376193709ef6060d5c368bec36"
+    },
+    "tuck.wav": {
+      "seconds": 0.388,
+      "dBTP": -3.41,
+      "hot20msDb": -15.4,
+      "layers": [
+        "take:flutter"
+      ],
+      "trimMs": [
+        488,
+        876
+      ],
+      "highpassHz": 88,
+      "lowpassHz": 3700,
+      "fadeMs": 64,
+      "offsetMs": 0,
+      "levelDb": -0.88,
+      "sha256": "70988601abdc5a2aa17643adcd4a0760f471669f283df40dbfa62caa6bb7199c"
+    },
+    "receive.wav": {
+      "seconds": 0.231,
+      "dBTP": -4.69,
+      "hot20msDb": -14.0,
+      "layers": [
+        "take:collect"
+      ],
+      "trimMs": [
+        0,
+        231
+      ],
+      "highpassHz": 81,
+      "lowpassHz": 5600,
+      "fadeMs": 51,
+      "offsetMs": 0,
+      "levelDb": -7.01,
+      "sha256": "a7dc467b9d4ec2c141a2a982be15c3a6c709716aa2dac787c57d322b19a76325"
+    },
+    "step-a.wav": {
+      "seconds": 0.89701,
+      "dBTP": -2.6,
+      "hot20msDb": -14.83,
+      "layers": [
+        "take:trail"
+      ],
+      "trimMs": [
+        103,
+        1000
+      ],
+      "highpassHz": 70,
+      "lowpassHz": 3570,
+      "fadeMs": 62,
+      "offsetMs": 0,
+      "levelDb": 3.46,
+      "sha256": "634b8f945e60a0bc10ad12b42309f8a877788e22059516a258e93629d6a3cd88"
+    },
+    "step-b.wav": {
+      "seconds": 0.871,
+      "dBTP": -4.82,
+      "hot20msDb": -15.1,
+      "layers": [
+        "take:kickstep"
+      ],
+      "trimMs": [
+        238,
+        1109
+      ],
+      "highpassHz": 64,
+      "lowpassHz": 3480,
+      "fadeMs": 72,
+      "offsetMs": 0,
+      "levelDb": -8.94,
+      "sha256": "16a7b5e87e5191c56a9b766323c68ffa20392c587a32c35d9b6faefdf9c02433"
+    },
+    "coins.wav": {
+      "seconds": 0.532,
+      "dBTP": -6.44,
+      "hot20msDb": -15.2,
+      "layers": [
+        "take:money"
+      ],
+      "trimMs": [
+        140,
+        672
+      ],
+      "highpassHz": 82,
+      "lowpassHz": 6100,
+      "fadeMs": 75,
+      "offsetMs": 0,
+      "levelDb": -9.2,
+      "sha256": "db014c6cff7571ce432a2505f8c77fa9a419f20bce4d49c15a5a63c91167f21d"
+    },
+    "spend.wav": {
+      "seconds": 0.74299,
+      "dBTP": -3.9,
+      "hot20msDb": -15.5,
+      "layers": [
+        "take:payout"
+      ],
+      "trimMs": [
+        0,
+        743
+      ],
+      "highpassHz": 99,
+      "lowpassHz": 4840,
+      "fadeMs": 85,
+      "offsetMs": 0,
+      "levelDb": -0.46,
+      "sha256": "cd3837829a58a74f40c0e25f43c872cf2fad3c4e1a1a667dff26e1709da48010"
+    },
+    "vial.wav": {
+      "seconds": 0.79302,
+      "dBTP": -2.6,
+      "hot20msDb": -17.43,
+      "layers": [
+        "take:porcelain"
+      ],
+      "trimMs": [
+        105,
+        898
+      ],
+      "highpassHz": 101,
+      "lowpassHz": 5650,
+      "fadeMs": 72,
+      "offsetMs": 0,
+      "levelDb": -5.77,
+      "sha256": "9dd457280657a6a43607ddebc5f0f1afa68810b820f9643095ab7d652e5ead5d"
+    },
+    "dose.wav": {
+      "seconds": 0.371,
+      "dBTP": -7.42,
+      "hot20msDb": -14.6,
+      "layers": [
+        "take:tonic"
+      ],
+      "trimMs": [
+        395,
+        766
+      ],
+      "highpassHz": 124,
+      "lowpassHz": 4820,
+      "fadeMs": 54,
+      "offsetMs": 0,
+      "levelDb": 7.95,
+      "sha256": "3291ef0aacf0872a6ef27cab2acdb8e35a8ec11686eb617eca7d5efc514321ef"
+    },
+    "splash.wav": {
+      "seconds": 0.382,
+      "dBTP": -2.6,
+      "hot20msDb": -17.63,
+      "layers": [
+        "take:venom"
+      ],
+      "trimMs": [
+        0,
+        382
+      ],
+      "highpassHz": 94,
+      "lowpassHz": 3450,
+      "fadeMs": 78,
+      "offsetMs": 0,
+      "levelDb": -1.44,
+      "sha256": "a7458cf49014d25a9b7597435d4abc00fe5b25a36681ed5fe77ec3a344b52e44"
+    },
+    "rest.wav": {
+      "seconds": 1.03601,
+      "dBTP": -4.94,
+      "hot20msDb": -15.7,
+      "layers": [
+        "take:rest"
+      ],
+      "trimMs": [
+        91,
+        1127
+      ],
+      "highpassHz": 134,
+      "lowpassHz": 4740,
+      "fadeMs": 156,
+      "offsetMs": 0,
+      "levelDb": 5.03,
+      "sha256": "12d8514c6e1808d3d5707b20e5fc355348ea5178e4c4f4c723d05da9b3813ff5"
+    },
+    "temper.wav": {
+      "seconds": 0.70601,
+      "dBTP": -7.63,
+      "hot20msDb": -16.4,
+      "layers": [
+        "take:forge"
+      ],
+      "trimMs": [
+        0,
+        706
+      ],
+      "highpassHz": 142,
+      "lowpassHz": 3350,
+      "fadeMs": 278,
+      "offsetMs": 0,
+      "levelDb": 15.47,
+      "sha256": "2c4ef95371f4c5c30180e63e143308f5b971ff350c5c49c32de351e1eee12d5b"
+    },
+    "snip.wav": {
+      "seconds": 0.15599,
+      "dBTP": -2.6,
+      "hot20msDb": -18.49,
+      "layers": [
+        "take:sever"
+      ],
+      "trimMs": [
+        106,
+        262
+      ],
+      "highpassHz": 114,
+      "lowpassHz": 5300,
+      "fadeMs": 58,
+      "offsetMs": 0,
+      "levelDb": 1.11,
+      "sha256": "9ee6100b8725ce220f67b7430cf2f7e7a8b4ca31ee5d5a9fbe7bc56d4b685c11"
+    },
+    "parcel.wav": {
+      "seconds": 0.46601,
+      "dBTP": -3.47,
+      "hot20msDb": -15.0,
+      "layers": [
+        "take:parcel"
+      ],
+      "trimMs": [
+        0,
+        466
+      ],
+      "highpassHz": 81,
+      "lowpassHz": 3550,
+      "fadeMs": 85,
+      "offsetMs": 0,
+      "levelDb": -0.06,
+      "sha256": "66c9b02b90ce2b4e042153e670e560939de9e62693456b646ce7d8c7ad482ff8"
+    },
+    "lead.wav": {
+      "seconds": 0.378,
+      "dBTP": -4.02,
+      "hot20msDb": -13.4,
+      "layers": [
+        "take:cover"
+      ],
+      "trimMs": [
+        0,
+        378
+      ],
+      "highpassHz": 54,
+      "lowpassHz": 3330,
+      "fadeMs": 93,
+      "offsetMs": 0,
+      "levelDb": -5.84,
+      "sha256": "408353b5474e1e7e15ced9de06de15a74c002d3cff8abe6436a3b1d985d6bb69"
+    },
+    "stone.wav": {
+      "seconds": 0.148,
+      "dBTP": -2.6,
+      "hot20msDb": -15.13,
+      "layers": [
+        "take:bound"
+      ],
+      "trimMs": [
+        774,
+        922
+      ],
+      "highpassHz": 70,
+      "lowpassHz": 5150,
+      "fadeMs": 54,
+      "offsetMs": 0,
+      "levelDb": -7.05,
+      "sha256": "b2eee351caab22748d6cf43692844487142b064ae289bff072f201e640362d7a"
+    },
+    "bamboo.wav": {
+      "seconds": 0.15898,
+      "dBTP": -5.51,
+      "hot20msDb": -14.1,
+      "layers": [
+        "take:ebony"
+      ],
+      "trimMs": [
+        55,
+        214
+      ],
+      "highpassHz": 104,
+      "lowpassHz": 4170,
+      "fadeMs": 46,
+      "offsetMs": 0,
+      "levelDb": -9.29,
+      "sha256": "29aa39689dc4ee74ff07f8b490e538b9a199ef7ed7d4317dbf17c9a075f84678"
+    },
+    "bronze.wav": {
+      "seconds": 0.462,
+      "dBTP": -8.72,
+      "hot20msDb": -15.3,
+      "layers": [
+        "take:tin"
+      ],
+      "trimMs": [
+        0,
+        462
+      ],
+      "highpassHz": 77,
+      "lowpassHz": 4200,
+      "fadeMs": 146,
+      "offsetMs": 0,
+      "levelDb": 8.69,
+      "sha256": "a770090c99297b7a3943143a8eac0746e1ecdf28996a4add85b958b49777def1"
+    },
+    "bundle.wav": {
+      "seconds": 0.43299,
+      "dBTP": -3.89,
+      "hot20msDb": -15.4,
+      "layers": [
+        "take:hide"
+      ],
+      "trimMs": [
+        161,
+        594
+      ],
+      "highpassHz": 106,
+      "lowpassHz": 4860,
+      "fadeMs": 63,
+      "offsetMs": 0,
+      "levelDb": 0.47,
+      "sha256": "860e1451a5881a08d877b05a57b525c1f1608110b3eae60717dfdec4647f2c43"
+    },
+    "cloth.wav": {
+      "seconds": 0.368,
+      "dBTP": -4.05,
+      "hot20msDb": -14.5,
+      "layers": [
+        "take:cloth"
+      ],
+      "trimMs": [
+        0,
+        368
+      ],
+      "highpassHz": 78,
+      "lowpassHz": 3680,
+      "fadeMs": 63,
+      "offsetMs": 0,
+      "levelDb": -2.74,
+      "sha256": "ac498798b7d63fb327851da1911a9ef8cd7459c7735e641b2c7e9a575a8f6785"
+    },
+    "paper.wav": {
+      "seconds": 0.289,
+      "dBTP": -2.6,
+      "hot20msDb": -16.49,
+      "layers": [
+        "take:folio"
+      ],
+      "trimMs": [
+        99,
+        388
+      ],
+      "highpassHz": 88,
+      "lowpassHz": 4550,
+      "fadeMs": 67,
+      "offsetMs": 0,
+      "levelDb": -2.52,
+      "sha256": "3d59de9d3d2d11588cad0f0a65dd48f21d901ea629577000a331171e31f6551c"
+    },
+    "hammer.wav": {
+      "seconds": 0.21,
+      "dBTP": -2.6,
+      "hot20msDb": -16.56,
+      "layers": [
+        "take:cock"
+      ],
+      "trimMs": [
+        0,
+        210
+      ],
+      "highpassHz": 114,
+      "lowpassHz": 4830,
+      "fadeMs": 46,
+      "offsetMs": 0,
+      "levelDb": -4.52,
+      "sha256": "eb1447eda192b476cb2a71b108a25ceb08dcbda067fc8e6fc53910973116c8dc"
+    },
+    "bolt.wav": {
+      "seconds": 0.44399,
+      "dBTP": -6.43,
+      "hot20msDb": -14.5,
+      "layers": [
+        "take:bolt"
+      ],
+      "trimMs": [
+        370,
+        814
+      ],
+      "highpassHz": 107,
+      "lowpassHz": 5660,
+      "fadeMs": 68,
+      "offsetMs": 0,
+      "levelDb": -9.83,
+      "sha256": "c1331b5a1c43e304fc15a4105624f1a65d3a765f9013fd417b916795907e79de"
+    },
+    "slide.wav": {
+      "seconds": 0.51599,
+      "dBTP": -2.6,
+      "hot20msDb": -15.15,
+      "layers": [
+        "take:magazine"
+      ],
+      "trimMs": [
+        526,
+        1042
+      ],
+      "highpassHz": 100,
+      "lowpassHz": 5600,
+      "fadeMs": 57,
+      "offsetMs": 0,
+      "levelDb": -5.1,
+      "sha256": "f5ef41d19fc9fad2606b2a0dfe69043ac1438ad70419a8517dcd22556ba3308d"
+    },
+    "lever.wav": {
+      "seconds": 0.49499,
+      "dBTP": -2.6,
+      "hot20msDb": -17.87,
+      "layers": [
+        "take:detent"
+      ],
+      "trimMs": [
+        210,
+        705
+      ],
+      "highpassHz": 96,
+      "lowpassHz": 4900,
+      "fadeMs": 60,
+      "offsetMs": 0,
+      "levelDb": 2.87,
+      "sha256": "8ad3a6c1ae404bc71c5bcb88e1701468b074e8e445206c656c9eda8370eea9c3"
+    },
+    "breech.wav": {
+      "seconds": 0.55299,
+      "dBTP": -7.63,
+      "hot20msDb": -15.0,
+      "layers": [
+        "take:breech"
+      ],
+      "trimMs": [
+        0,
+        553
+      ],
+      "highpassHz": 61,
+      "lowpassHz": 3660,
+      "fadeMs": 165,
+      "offsetMs": 0,
+      "levelDb": -11.48,
+      "sha256": "f298f905304109385ed2763f441641ac34fdbd11dd2d91a2e2d461ea4ac93a2f"
+    },
+    "powder-a.wav": {
+      "seconds": 0.178,
+      "dBTP": -6.27,
+      "hot20msDb": -14.4,
+      "layers": [
+        "take:puff"
+      ],
+      "trimMs": [
+        0,
+        178
+      ],
+      "highpassHz": 67,
+      "lowpassHz": 5060,
+      "fadeMs": 39,
+      "offsetMs": 0,
+      "levelDb": 8.75,
+      "sha256": "5b72f7e17a933d67c3fe5948f9d6befa4919b207dfd603bed66fa33f35487b4c"
+    },
+    "powder-b.wav": {
+      "seconds": 0.37,
+      "dBTP": -5.97,
+      "hot20msDb": -14.6,
+      "layers": [
+        "take:cloud"
+      ],
+      "trimMs": [
+        49,
+        419
+      ],
+      "highpassHz": 83,
+      "lowpassHz": 4650,
+      "fadeMs": 76,
+      "offsetMs": 0,
+      "levelDb": -8.77,
+      "sha256": "490a369fadd655866b433e94d6b3dc5efdbb101e1fb1389d682a030f56b8dfe1"
+    },
+    "powder-c.wav": {
+      "seconds": 0.279,
+      "dBTP": -2.6,
+      "hot20msDb": -15.38,
+      "layers": [
+        "take:flour"
+      ],
+      "trimMs": [
+        5,
+        284
+      ],
+      "highpassHz": 82,
+      "lowpassHz": 4970,
+      "fadeMs": 63,
+      "offsetMs": 0,
+      "levelDb": -2.06,
+      "sha256": "e9ca627d005f14c01b3b60c50720bcd759da740121e8562d47192057f78c3e76"
+    },
+    "toxin.wav": {
+      "seconds": 0.53601,
+      "dBTP": -7.96,
+      "hot20msDb": -15.7,
+      "layers": [
+        "take:dropper"
+      ],
+      "trimMs": [
+        0,
+        536
+      ],
+      "highpassHz": 132,
+      "lowpassHz": 3640,
+      "fadeMs": 94,
+      "offsetMs": 0,
+      "levelDb": 8.02,
+      "sha256": "85be18b7e1816a8924284318218e825c005388f9e7067f77eccf22cf84462cf7"
+    },
+    "poison.wav": {
+      "seconds": 0.22,
+      "dBTP": -2.6,
+      "hot20msDb": -17.17,
+      "layers": [
+        "take:toxic"
+      ],
+      "trimMs": [
+        28,
+        248
+      ],
+      "highpassHz": 96,
+      "lowpassHz": 3400,
+      "fadeMs": 49,
+      "offsetMs": 0,
+      "levelDb": -4.95,
+      "sha256": "160d8d136a92736a3b1c3b4fbe039335471a511acff61a2804f33f6c2eec5c58"
+    },
+    "debuff.wav": {
+      "seconds": 0.319,
+      "dBTP": -2.6,
+      "hot20msDb": -19.29,
+      "layers": [
+        "take:debuff"
+      ],
+      "trimMs": [
+        13,
+        332
+      ],
+      "highpassHz": 87,
+      "lowpassHz": 4520,
+      "fadeMs": 59,
+      "offsetMs": 0,
+      "levelDb": 3.37,
+      "sha256": "f232f22b0362a3c62c3c6cdc5654019b71c7a480886071c2a8456223b3092751"
+    },
+    "pins.wav": {
+      "seconds": 0.53601,
+      "dBTP": -2.6,
+      "hot20msDb": -19.12,
+      "layers": [
+        "take:pinbox"
+      ],
+      "trimMs": [
+        112,
+        648
+      ],
+      "highpassHz": 107,
+      "lowpassHz": 5450,
+      "fadeMs": 104,
+      "offsetMs": 0,
+      "levelDb": -4.26,
+      "sha256": "8d6d3d45f294d46cb806b68afdac77b963ab2ec5027cfa02c4af89e009387ab5"
+    },
+    "needle-a.wav": {
+      "seconds": 0.16701,
+      "dBTP": -3.21,
+      "hot20msDb": -13.1,
+      "layers": [
+        "take:point"
+      ],
+      "trimMs": [
+        0,
+        167
+      ],
+      "highpassHz": 113,
+      "lowpassHz": 5370,
+      "fadeMs": 54,
+      "offsetMs": 0,
+      "levelDb": -0.79,
+      "sha256": "26f1d1fd26ac39281f784c303ad2ba55557c807d26d7f6b668399e6ff7199211"
+    },
+    "needle-b.wav": {
+      "seconds": 0.242,
+      "dBTP": -8.49,
+      "hot20msDb": -15.0,
+      "layers": [
+        "take:shiv"
+      ],
+      "trimMs": [
+        0,
+        242
+      ],
+      "highpassHz": 109,
+      "lowpassHz": 3670,
+      "fadeMs": 65,
+      "offsetMs": 0,
+      "levelDb": -12.79,
+      "sha256": "08ca38eeb3f513a3b6d2b583ee4476bd74f583479bbedf35b21b2aca71f7b61f"
+    },
+    "needle-c.wav": {
+      "seconds": 0.17599,
+      "dBTP": -2.82,
+      "hot20msDb": -13.4,
+      "layers": [
+        "take:prick"
+      ],
+      "trimMs": [
+        8,
+        184
+      ],
+      "highpassHz": 89,
+      "lowpassHz": 4660,
+      "fadeMs": 66,
+      "offsetMs": 0,
+      "levelDb": -2.64,
+      "sha256": "b8f85037aa129a4db8f1a7de03549de9ce1c79ce5ea0f2a33db2841148e6bc5b"
+    },
+    "guard.wav": {
+      "seconds": 0.21701,
+      "dBTP": -3.61,
+      "hot20msDb": -14.4,
+      "layers": [
+        "take:cuff"
+      ],
+      "trimMs": [
+        10,
+        227
+      ],
+      "highpassHz": 65,
+      "lowpassHz": 4250,
+      "fadeMs": 54,
+      "offsetMs": 0,
+      "levelDb": -7.98,
+      "sha256": "67eef891dd1803237f28688671d0a56985a9dbdbde09186f09464bcd9092a433"
+    },
+    "sleeve.wav": {
+      "seconds": 0.29299,
+      "dBTP": -4.5,
+      "hot20msDb": -14.2,
+      "layers": [
+        "take:silk"
+      ],
+      "trimMs": [
+        76,
+        369
+      ],
+      "highpassHz": 71,
+      "lowpassHz": 3490,
+      "fadeMs": 63,
+      "offsetMs": 0,
+      "levelDb": -8.14,
+      "sha256": "29c07549a4fbc8fc79d6ffe70226d7d5dd9d655794c0377cafff426b0200abe9"
+    },
+    "stance.wav": {
+      "seconds": 0.399,
+      "dBTP": -3.51,
+      "hot20msDb": -14.4,
+      "layers": [
+        "take:stance"
+      ],
+      "trimMs": [
+        0,
+        399
+      ],
+      "highpassHz": 69,
+      "lowpassHz": 3980,
+      "fadeMs": 59,
+      "offsetMs": 0,
+      "levelDb": -3.52,
+      "sha256": "deffbb3e442e1aaac0383e8da4aec8f41f2a4cdaa782a17bcb5a0d4528c4c367"
+    },
+    "plant.wav": {
+      "seconds": 0.522,
+      "dBTP": -9.85,
+      "hot20msDb": -13.5,
+      "layers": [
+        "take:stand"
+      ],
+      "trimMs": [
+        0,
+        522
+      ],
+      "highpassHz": 54,
+      "lowpassHz": 3420,
+      "fadeMs": 169,
+      "offsetMs": 0,
+      "levelDb": 7.9,
+      "sha256": "8af2135e795bd5221e438ba6e8f14957a520aba3048607e3029652505588f8c6"
+    },
+    "edge-a.wav": {
+      "seconds": 0.29,
+      "dBTP": -6.38,
+      "hot20msDb": -14.7,
+      "layers": [
+        "take:knife"
+      ],
+      "trimMs": [
+        40,
+        330
+      ],
+      "highpassHz": 94,
+      "lowpassHz": 3320,
+      "fadeMs": 68,
+      "offsetMs": 0,
+      "levelDb": -8.05,
+      "sha256": "327d38100865a47a5d4c51b8ffbc8c3a9ebcdbd31e063ef747e2e89536c0e617"
+    },
+    "edge-b.wav": {
+      "seconds": 0.26399,
+      "dBTP": -4.97,
+      "hot20msDb": -13.5,
+      "layers": [
+        "take:slash"
+      ],
+      "trimMs": [
+        0,
+        264
+      ],
+      "highpassHz": 83,
+      "lowpassHz": 4100,
+      "fadeMs": 79,
+      "offsetMs": 0,
+      "levelDb": -11.2,
+      "sha256": "f17e3567c5f0e058766387bc86fb354c30d0777c149056ba0becd6c0d05d3e92"
+    },
+    "fall.wav": {
+      "seconds": 0.53601,
+      "dBTP": -7.24,
+      "hot20msDb": -13.7,
+      "layers": [
+        "take:fallbody"
+      ],
+      "trimMs": [
+        0,
+        536
+      ],
+      "highpassHz": 54,
+      "lowpassHz": 2850,
+      "fadeMs": 120,
+      "offsetMs": 0,
+      "levelDb": -13.05,
+      "sha256": "e91188a7df9165df42674db0266a7f2554d2484796de1745243714f51e6c4d9d"
+    },
+    "strain.wav": {
+      "seconds": 0.32499,
+      "dBTP": -2.6,
+      "hot20msDb": -13.83,
+      "layers": [
+        "take:robe"
+      ],
+      "trimMs": [
+        0,
+        325
+      ],
+      "highpassHz": 62,
+      "lowpassHz": 4300,
+      "fadeMs": 84,
+      "offsetMs": 0,
+      "levelDb": -4.82,
+      "sha256": "f05ac7153cd73ac66eaa8e705abc6fe678de6ed1380f51d0ed88b9c6a1c4e715"
+    },
+    "settle.wav": {
+      "seconds": 0.37,
+      "dBTP": -6.55,
+      "hot20msDb": -13.8,
+      "layers": [
+        "take:collapse"
+      ],
+      "trimMs": [
+        0,
+        370
+      ],
+      "highpassHz": 57,
+      "lowpassHz": 3850,
+      "fadeMs": 102,
+      "offsetMs": 0,
+      "levelDb": -4.85,
+      "sha256": "7070d62c5fc2f804574dce485cf7379b5b89793a440d80b3c48aaf6c548859fe"
+    }
+  },
+  "receipts": "art/audio-elevenlabs/palette-20261221-1355/manifest.json",
+  "cuts": "art/audio-elevenlabs/palette-20261221-1355/cuts.txt"
+}

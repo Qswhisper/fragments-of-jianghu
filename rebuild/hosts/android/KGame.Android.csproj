@@ -6,8 +6,8 @@
     <Nullable>enable</Nullable>
     <ApplicationId>com.kgame.jianghu</ApplicationId>
     <ApplicationTitle>江湖残卷</ApplicationTitle>
-    <ApplicationVersion>110047</ApplicationVersion>
-    <ApplicationDisplayVersion>1.8.0</ApplicationDisplayVersion>
+    <ApplicationVersion>110056</ApplicationVersion>
+    <ApplicationDisplayVersion>2.0.0</ApplicationDisplayVersion>
     <SupportedOSPlatformVersion>26</SupportedOSPlatformVersion>
     <RuntimeIdentifiers>android-x64;android-arm64</RuntimeIdentifiers>
     <EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>

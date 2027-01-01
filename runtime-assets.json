@@ -1,11 +1,11 @@
 {
-  "version": "2.0.0",
-  "tag": "v2.0.0",
+  "version": "2.1.0",
+  "tag": "v2.1.0",
   "scope": "Runtime resources for the complete Fragments of Jianghu game; individual asset terms remain applicable.",
   "archive": {
-    "fileName": "Jianghu-2.0.0-Android.apk",
-    "bytes": 2063996288,
-    "sha256": "1f1bc936e7d40f4de01f406d02d349da6e799ce3fa9a8201b99cb4dbc417c0c7",
+    "fileName": "Jianghu-2.1.0-Android.apk",
+    "bytes": 2063992192,
+    "sha256": "16f5b1f9637a9e0a5e95b24f5cb19ee9a11aa2c56859f9fd87208030e17f2884",
     "entryPrefix": "assets/game/"
   },
   "files": [

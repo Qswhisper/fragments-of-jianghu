@@ -38,15 +38,23 @@
   function card(c,entry,b,rotation=0,draw=true){
     c.save();c.translate(b.x+b.width/2,b.y+b.height/2);c.rotate(rotation);
     if(draw&&G.main.getSceneName()!=='shop'){B.card(c,entry,box(-b.width/2,-b.height/2,b.width,b.height));c.restore();return;}
-    const U=G.render.canvasUtils,pad=24,density=U.density(c),key='counter-card-v3:'+(entry.referenceCard?[entry.id,entry.name,entry.text,entry.cost,entry.artPath].join('|'):entry.name)+':'+b.x+':'+b.y+':'+b.width+':'+b.height;
+    const U=G.render.canvasUtils,pad=24,density=U.density(c),key='counter-card-v4:'+(entry.referenceCard?[entry.id,entry.name,entry.text,entry.cost,entry.artPath,entry.referenceRarity].join('|'):entry.name)+':'+b.x+':'+b.y+':'+b.width+':'+b.height;
     const layer=U.cachedLayer(key,b.width+pad*2,b.height+pad*2,density,brush=>{
       brush.save();brush.translate(pad,pad);brush.shadowColor='#070402b0';brush.shadowBlur=12;brush.shadowOffsetX=8;brush.shadowOffsetY=9;
 
 
-      const k=b.width/150;brush.fillStyle='#2c2114';brush.fillRect(20*k,b.height-16*k,b.width-34*k,7);brush.shadowColor='transparent';B.card(brush,entry,box(0,0,b.width,b.height));
+      const k=b.width/150;brush.fillStyle='#2c2114';brush.fillRect(20*k,b.height-16*k,b.width-34*k,7);brush.shadowColor='transparent';
+      // The counter already caches this entire card. Paint the face directly
+      // into it so the lettering is sampled only once when the card tilts.
+      // Prewarming may run while the map is still the active scene.
+      B.card(brush,{...entry,skipCache:true,counterFrame:true},box(0,0,b.width,b.height));
       // Lantern at x550: warmer/brighter tops near it, darker contact edge below.
-      brush.globalCompositeOperation='source-atop';const shade=brush.createLinearGradient(0,0,b.width,b.height),distance=Math.min(1,Math.abs(b.x+b.width/2-550)/550);
-      shade.addColorStop(0,'rgba(127,85,39,'+(.10+distance*.17)+')');shade.addColorStop(.55,'rgba(116,80,43,.08)');shade.addColorStop(1,'rgba(34,22,14,.24)');brush.globalCompositeOperation='multiply';brush.fillStyle=shade;brush.fillRect(0,0,b.width,b.height);brush.restore();
+      const shade=brush.createLinearGradient(0,0,b.width,b.height),distance=Math.min(1,Math.abs(b.x+b.width/2-550)/550);
+      shade.addColorStop(0,'rgba(127,85,39,'+(.10+distance*.17)+')');shade.addColorStop(.55,'rgba(116,80,43,.08)');shade.addColorStop(1,'rgba(34,22,14,.24)');
+      // Multiply also paints empty pixels. Keep the light inside the metal rim.
+      const edge=window.KGameCardRarity?.tier(entry.referenceRarity)?KGameCardRarity.counterInset*k:0;
+      brush.globalCompositeOperation='multiply';brush.fillStyle=shade;
+      brush.fillRect(edge,edge,b.width-2*edge,b.height-2*edge);brush.restore();
     });if(draw)c.drawImage(layer,-b.width/2-pad,-b.height/2-pad,b.width+pad*2,b.height+pad*2);c.restore();return layer;
   }
   function priceDisplay(offer,unit,soldProgress){
@@ -392,13 +400,21 @@
     const draftWidth=count=>B.offerSize(count).width;
     function cardSurface(c,entry,w){
       const pad=cardPadding,h=cardHeight;
-      const identity=JSON.stringify([entry.id,entry.name,entry.cost,entry.text,entry.referenceFaceText,entry.referenceStarCost,entry.referenceSynergyTags,entry.artPath,entry.referenceArtFraming]);
+      const identity=JSON.stringify([entry.id,entry.name,entry.cost,entry.text,entry.referenceFaceText,entry.referenceStarCost,entry.referenceSynergyTags,entry.artPath,entry.referenceArtFraming,entry.referenceRarity]);
       return U.cachedLayer('reward-draft:'+identity,w+2*pad,h+2*pad,U.density(c),brush=>
         B.card(brush,{...entry,skipCache:true},box(pad,pad,w,h)));
     }
     function stampedCard(c,entry,b,w){
       const pad=cardPadding,h=cardHeight,surface=cardSurface(c,entry,w);
       scale(c,b,w,h,()=>c.drawImage(surface,-pad,-pad,w+2*pad,h+2*pad));
+    }
+    function choiceCard(c,entry,b){
+      // A stationary choice can land half a pixel off at 125% or 150%.
+      // Blit its cached pixels 1:1. Keep continuous motion and hitboxes intact.
+      if(b.height!==cardHeight)return stampedCard(c,entry,b,b.width);
+      const surface=cardSurface(c,entry,b.width),d=U.density(c);
+      const pixel=x=>Math.round((x-cardPadding)*d)/d;
+      c.drawImage(surface,pixel(b.x),pixel(b.y),surface.width/d,surface.height/d);
     }
     function dimCard(c,b,amount){
       if(amount<=0)return;
@@ -456,7 +472,8 @@
         const shape=shift(b,0,20*(1-appearance));
         trace['cardBox'+i]=shape;
         layer(c,'card'+i,appearance,()=>{
-          stampedCard(c,entry,shape,b.width);
+          if(appearance===1)choiceCard(c,entry,b);
+          else stampedCard(c,entry,shape,b.width);
           dimCard(c,shape,style.dim);
           layer(c,'selection'+i,style.border,()=>selectionBorder(c,b));
         });
@@ -537,7 +554,7 @@
     function paintExtraControls(c,reward){
       (reward.referenceExtras||[]).forEach((label,i)=>M.action(c,box(444+i*240,reward.referenceSpoilsOverview?668:658,224,42),label));
     }
-    return {recordCover,content,change,active,reset:()=>{cue=null;stock=null;picked=null;trace={};},
+    return {recordCover,content,choiceCard,change,active,reset:()=>{cue=null;stock=null;picked=null;trace={};},
       warm(c,entries){
         entries.forEach(entry=>cardSurface(c,entry,draftWidth(entries.length)));
         const layer=U.createLayer(250,350,U.density(c));
@@ -565,7 +582,7 @@
       ink(c,'已收入牌组',444,118+(M.rewardDrop?.('head')||0),27,'#e3d5ba');
       options.forEach((entry,i)=>{
         const b=R.cardBox({options,referenceStablePlacement:true,reviewSelectedIndex:null,mode:'card'},i);
-        c.save();if(i!==index)c.globalAlpha*=.28;card(c,entry,b);c.restore();
+        c.save();if(i!==index)c.globalAlpha*=.28;draftMotion.choiceCard(c,entry,b);c.restore();
         if(i===index)M.seal(c,b.x+b.width-24,b.y+b.height-28,44,'收',.96);
       });
       receipt.lines.forEach((s,i)=>wrap(c,s,58,(M.barOn?.()?M.headingTop():66)+75+i*68,312,21,'#dac8a8',2));
@@ -614,7 +631,8 @@
         if(r.mode==='relic'){
           const readable=!!window.KGameRules?.modern(state.referenceRules);
           goodsSlip(c,b,Number.isFinite(o.coins)?{...o,name:M.currencyLabel(state)}:o,{readable,overview:readable&&r.referenceSpoilsOverview});
-        }else card(c,o,b);
+        }else if(r.referenceDecisionDraft&&r.mode==='card')draftMotion.choiceCard(c,o,b);
+        else card(c,o,b);
         if(selected){c.strokeStyle='#cba36b';c.lineWidth=2;c.strokeRect(b.x-3,b.y-3,b.width+6,b.height+6);}});});
     const choice=Number.isInteger(r.reviewSelectedIndex)?r.options[r.reviewSelectedIndex]:null;ink(c,r.referenceGroup?(r.referenceGroupSelected?'已选整组三式':'选择一组后确认'):choice?'已选 · '+choice.name:!state.referenceView&&G.journeyPreparation?.canDraft(state)?r.basicDraftAct?'本门补招每卷一次；确认带走时使用。':'点选后确认；菜单→招式可改选本门补招。':(r.referenceSelectionHint??''),contactCards?420:444,contactCards?588:(r.referenceSpoilsOverview?586:r.mode==='card'?529:516)+bd,21,'#ccbda3');
     if(r.referenceContact){c.restore();c.save();c.globalAlpha*=window.KGameClosingMotion?.contactAlpha('action')??1;}

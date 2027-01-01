@@ -180,7 +180,7 @@
       const t=ease(f.age/f.duration),x=mix(f.from.x+f.from.width/2,f.to.x,t),y=mix(f.from.y+f.from.height/2,f.to.y,t)-Math.sin(t*Math.PI)*(f.shop?16:70),scale=mix(1,f.scaleTo??(f.shop?.62:.12),t);
       ctx.save();ctx.globalAlpha=opacity*clamp((1-t)*4);ctx.translate(x,y);ctx.rotate((f.shop?-.055:-.025)*(1-t)+Math.sin(t*Math.PI)*.06);ctx.scale(scale,scale);
       if(f.type==='relic')G.render.woodcut.image(ctx,G.render.assets.getRelicPath(f.card.id),{x:-f.from.width/2,y:-f.from.height/2,width:f.from.width,height:f.from.height});
-      else if(G.render.journeyBook)G.render.journeyBook.card(ctx,f.card,{x:-f.from.width/2,y:-f.from.height/2,width:f.from.width,height:f.from.height});
+      else if(G.render.journeyBook)G.render.journeyBook.card(ctx,f.shop?{...f.card,counterFrame:true}:f.card,{x:-f.from.width/2,y:-f.from.height/2,width:f.from.width,height:f.from.height});
       else G.render.woodcut.card(ctx,{...f.card,sourceCard:f.card,x:-f.from.width/2,y:-f.from.height/2,width:f.from.width,height:f.from.height,playable:true,skipMotion:true,disableBaseShadow:true});
       ctx.restore();
       if(!f.shop&&!f.rewardRelic&&t>.6){ctx.globalAlpha=opacity*clamp((1-t)*3);G.render.woodcut.text(ctx,f.type==='relic'?'+1 旧物':'+1 招式',1096,83-18*(t-.6),14,'#d4bc93','center');ctx.globalAlpha=1;}

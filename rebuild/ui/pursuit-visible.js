@@ -8,18 +8,18 @@
 window.KGamePursuit = (() => {
   const TYPE = {Attack: '攻', Skill: '技', Power: '蓄'};
   const MAP = {
-    unknown: '尚无旧报，{头目}照原令派人。',
-    攻: '旧报说你惯用攻招，{头目}据此调防。',
-    技: '旧报说你善用巧技，{头目}据此调防。',
-    蓄: '旧报说你惯于蓄势，{头目}据此调防。',
-    intercepted: '暗线已动，下回强敌仍照原令出战。'
+    unknown: '{头目}还没摸清你的招路，照原令派人。',
+    攻: '{头目}看过旧报，叫手下提防你的攻招。',
+    技: '{头目}看过旧报，叫手下当心你的巧招。',
+    蓄: '{头目}看过旧报，叫手下防你蓄势。',
+    intercepted: '已托人截报。这批追兵照原令出战。'
   };
   const ORDER = {
-    unknown: {body: '{地}有密要经行，{敌}且去探探虚实。', sign: '{头目}令'},
-    攻: {body: '{地}截杀，{敌}莫与硬拼，化其猛劲。', sign: '{头目}手谕'},
-    技: {body: '此人身法滑溜。{敌}速往{地}，锁死四方。', sign: '{头目}手书'},
-    蓄: {body: '缓进最是难缠。{敌}至{地}，以快打慢。', sign: '{头目}令'},
-    intercepted: {body: '旧令难更，{敌}依原计，守住{地}。', sign: '{头目}旧令'}
+    unknown: {body: '送卷人要过{地}。先探探他的底细。', sign: '{头目}令'},
+    攻: {body: '去{地}拦人。他出手猛，别跟他硬拼。', sign: '{头目}手谕'},
+    技: {body: '此人善用巧招。去{地}堵住他的退路。', sign: '{头目}手书'},
+    蓄: {body: '到{地}就动手，别给他蓄势的工夫。', sign: '{头目}令'},
+    intercepted: {body: '照原令守住{地}。', sign: '{头目}旧令'}
   };
   const REMEMBER = '此事有人记在心上';
   const head = (words,c) => window.KGameContinuity.chief(words,c.generation||0);
@@ -38,10 +38,10 @@ window.KGamePursuit = (() => {
     const count = ['', '一', '二', '三', '四'][view.nextEliteSize];
     let body = fill(ORDER[kind].body, values);
     if (count) {
-      const prior = {攻:'惯用攻招', 技:'善用巧技', 蓄:'惯于蓄势'}[kind];
-      const report = kind === 'intercepted' ? (c.memory?'暗线待命，仍照原令。':'原无旧报，仍照原令。') :
-        prior ? (source ? source+'，' : '') + prior + '。' : '来人底细未明。';
-      body = report + '下回拦截，先遣' + count + '人。';
+      const prior = {攻:'惯用攻招', 技:'善用巧招', 蓄:'惯于蓄势'}[kind];
+      const report = kind === 'intercepted' ? (c.memory?'照原令办。':'招路不明。照原令办。') :
+        prior ? (source ? source+'，' : '') + '此人' + prior + '。' : '此人招路不明。';
+      body = report + '派' + count + '人拦截。';
     }
     return {kind, body, sign: fill(ORDER[kind].sign, values)};
   }

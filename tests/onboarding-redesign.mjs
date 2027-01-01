@@ -1,4 +1,4 @@
-import { BASE_VIEWPORT, PC_VIEWPORTS } from './desktop-viewport.mjs';
+import { BASE_VIEWPORT, PC_VIEWPORTS, checkGameCanvas } from './desktop-viewport.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -30,7 +30,17 @@ try{
  }
  const press=n=>page.getByRole('button',{name:n,exact:true}).click();
  const ready=()=>page.waitForFunction(()=>KGameReference.getView()&&document.querySelector('#busy').hidden&&!KGameSceneHandoff.debug().active&&!G.render.sceneEntry.active()&&!G.render.journeyMotion.debug().transition&&!G.scenes.combat.feedback.isBusy()&&!G.render.rewardDraftMotion.locksControls(KGameReference.getState()));
- const shot=async n=>{await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));await page.screenshot({path:path.join(out,n+'.png')});};
+ // Current source is tested at DPR 1. Historical bundles retain their original raster.
+ const checkRaster=async size=>{
+  await checkGameCanvas(page);
+  if(baseline||native)return;
+  await page.waitForFunction(({width,height})=>{
+   const c=document.querySelector('#game-canvas'),t=c.getContext('2d').getTransform();
+   return c.width===width&&c.height===height&&c.logicalWidth===1280&&c.logicalHeight===720&&
+    c.renderScale===width/1280&&t.a===c.renderScale&&t.d===c.renderScale;
+  },size,{timeout:5000});
+ };
+ const shot=async n=>{await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));await checkRaster(page.viewportSize());await page.screenshot({path:path.join(out,n+'.png')});};
  const checkpoint=async n=>report.checkpoints[n]=canonical(await page.evaluate(()=>KGameReference.getView()));
  await page.waitForFunction(()=>!KGameSceneHandoff.debug().active&&G.render.assets.getImageEntry(G.render.journeyEntry.paths.menu).loaded);
  await shot('01-menu');await press('设置');await shot('02-settings');if(!baseline)assert.equal(await page.locator('.settings-onboarding').count(),0);await page.locator('#reader-close').click();
@@ -43,7 +53,22 @@ try{
  await referenceAction(page);await ready();await shot('06-contact');await referenceAction(page,1);await ready();await referenceAction(page);await ready();await shot('07-map');
  await page.locator('[data-reference-action="route-1:1"]').click();await shot('08-route-preview');await press('前往此处');await ready();await checkpoint('combat');
  await page.waitForFunction(()=>!document.querySelector('#onboarding-layer').hidden);await shot('09-combat');
- if(!baseline){for(const size of [...PC_VIEWPORTS].reverse()){await page.setViewportSize(size);await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));const layout=await page.locator('.onboarding-coach').evaluate(p=>{const r=p.getBoundingClientRect();return{left:r.left,right:r.right,top:r.top,bottom:r.bottom,overflow:p.scrollWidth-p.clientWidth,viewport:[innerWidth,innerHeight]};});assert.ok(layout.left>=0&&layout.right<=size.width+1&&layout.top>=0&&layout.bottom<size.height*.76&&layout.overflow<=1,JSON.stringify(layout));(report.layouts??=[]).push(layout);if(size.width===BASE_VIEWPORT.width)await shot('09-combat-1600');}report.checks.push('Notes fit 1600, 1920 and 2560 widths without covering the hand or action controls');}
+ if(!baseline){
+  for(const size of [...PC_VIEWPORTS].reverse()){
+   await page.setViewportSize(size);
+   await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+   await checkRaster(size);
+   const layout=await page.locator('.onboarding-coach').evaluate(p=>{
+    const r=p.getBoundingClientRect();
+    return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,overflow:p.scrollWidth-p.clientWidth,viewport:[innerWidth,innerHeight]};
+   });
+   assert.ok(layout.left>=0&&layout.right<=size.width+1&&layout.top>=0&&layout.bottom<size.height*.76&&layout.overflow<=1,JSON.stringify(layout));
+   (report.layouts??=[]).push(layout);
+   if(size.width===BASE_VIEWPORT.width)await shot('09-combat-1600');
+  }
+  report.checks.push('Notes fit 1600, 1920 and 2560 widths without covering the hand or action controls');
+  if(!native)report.checks.push('Canvas backing pixels follow window size through combat, spoils and card choice');
+ }
  const move=async key=>{const v=await page.evaluate(()=>KGameReference.getView()),i=key==='end'?v.combat.hand.length:v.combat.hand.findIndex(c=>c.key===key);assert.ok(i>=0);await clickRegentMove(page,{action:i,target:key!=='end'&&v.combat.hand[i].target==='AnyEnemy'?v.combat.enemies.findIndex(e=>e.hp>0):-1});await ready();};
  await move('STRIKE_IRONCLAD');await checkpoint('attack');await shot('10-attack');
  await move('DEFEND_IRONCLAD');await checkpoint('defend');await shot('11-defend');
@@ -55,6 +80,33 @@ try{
  }
  assert.equal((await page.evaluate(()=>KGameReference.getView())).phase,'RelicReward');await checkpoint('spoils');await shot('13-spoils');
  await referenceAction(page,1);await ready();await page.waitForFunction(()=>KGameReference.getState()?.reward?.mode==='card'&&document.querySelector('[data-reference-action^="choice-"]'));await checkpoint('cards');await shot('14-card-choice');
+ if(!baseline&&!native){
+  // This draft mixes tagged and untagged cards. Check the painted paper, not
+  // just the hitboxes, which stay aligned even if a sheet covers the bottom rail.
+  const margins=await page.evaluate(()=>{
+   const c=document.querySelector('#game-canvas'),ctx=c.getContext('2d'),box=c.getBoundingClientRect();
+   const scale=c.width/box.width;
+   return Array.from(document.querySelectorAll('[data-reference-action^="choice-"]'),button=>{
+    const b=button.getBoundingClientRect(),w=b.width*scale;
+    const bottom=Math.round((b.bottom-box.top)*scale),depth=Math.round(w*.12);
+    const x=Math.round((b.left-box.left)*scale+w*.25),span=Math.round(w*.5);
+    const pixels=ctx.getImageData(x,bottom-depth,span,depth).data;
+    for(let row=depth-1;row>=0;row--){
+     let paper=0;
+     for(let col=0;col<span;col++){
+      const i=4*(row*span+col);
+      if(pixels[i]>150&&pixels[i+1]>110)paper++;
+     }
+     if(paper>span/2)return depth-1-row;
+    }
+    return -1;
+   });
+  });
+  assert.equal(margins.length,3);
+  assert.ok(Math.min(...margins)>0&&Math.max(...margins)-Math.min(...margins)<=2,JSON.stringify(margins));
+  report.draftMargins=margins;
+  report.checks.push('Tagged and untagged draft cards keep the same exposed bottom rail');
+ }
  await referenceAction(page,1);await ready();await checkpoint('new-card');await shot('15-new-card');
  if(!baseline){
   if(process.argv.includes('--compare')){const prior=JSON.parse(await fs.readFile(path.resolve(root,arg('--compare')),'utf8'));for(const [name,v]of Object.entries(report.checkpoints))assert.deepEqual(v,prior.checkpoints[name],name+' rules diverged');report.checks.push('Seven real rule checkpoints and choices match 110027 exactly');}

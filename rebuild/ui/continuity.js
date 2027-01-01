@@ -67,13 +67,13 @@ window.KGameContinuity = (() => {
     const key=entry.key||'root:'+entry.chain,a=entry.choice;
     // Even when someone promised medicine, the player may have declined it.
     const lines={
-      'echo:family:shelter':a===0?'葛木匠在客栈后巷掀开药车，任你取药。':'葛木匠替你撬开了药车上的暗格。',
-      'echo:transport:joined':a===0?'在山坳与骆把头会合，同行人拿出樟脑毒烟。':'在山坳与骆把头会合，你撬开了车板暗格。',
-      'echo:school:fellowship':'邓教头的同门在祠堂留下拳经，你读了'+['封底','内页','总纲'][a]+'。',
-      'echo:informer:allies':'掌柜说余九的口供已递出。你翻开拳经，读了'+['封底','内页','总纲'][a]+'。',
-      'echo:school:divided':'在义庄，你把一瓶药交给邓教头的同门，请他拆招。'
+      'echo:family:shelter':a===0?'葛木匠给你看了车上的樟脑毒烟。':'葛木匠帮你打开了药车的暗格。',
+      'echo:transport:joined':a===0?'你在山坳遇到骆把头。驮队的人拿出三瓶樟脑毒烟供你挑选。':'你和骆把头在山坳会合，打开了官车的暗格。',
+      'echo:school:fellowship':'邓教头托同门给你留了本拳经。你读了'+['封底','内页','总纲'][a]+'。',
+      'echo:informer:allies':'掌柜说余九的口供已经递出去了。你读了拳经的'+['封底','内页','总纲'][a]+'。',
+      'echo:school:divided':'你交出一瓶药，老教习依约教你拆招。'
     };
-    return (lines[key]||'')+(lines[key]&&entry.support?'你也托了人去截报。':'');
+    return (lines[key]||'')+(lines[key]&&entry.support?'你还托人截下追缉报录。':'');
   }
   function witnessed(entry,fallback){
     const line=agreement(entry)||fallback||'';

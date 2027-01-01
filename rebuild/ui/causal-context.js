@@ -82,10 +82,18 @@ window.KGameCausality = (() => {
   function recollection(story,c,words,base,ui){
     const facts=recalledFacts(story,c);
     if(!facts.length||facts[0].chain!==String(story||'').split(':')[1])return [ui.unknownOrigin];
-    // The provisionally accepted two-paragraph passage belongs to these exact
-    // witnessed choices. Other exposed branches must not acquire a caravan past.
-    if(story==='echo:family:watched'&&facts.length===2&&facts[0].choice===1&&facts[0].helped&&facts[1].chain==='transport'&&facts[1].choice===0&&!facts[1].helped)return ui.recollection.familyWatched.slice();
-    return facts.map(f=>fact(f,words,base,ui).aftermath||ui.unknownOrigin);
+    const {causes,reasons}=ui.recollection,variant=story.split(':')[2];
+    const combined=['watched','divided','tracked','joined'].includes(variant);
+    const fits=f=>causes?.[f.chain]?.[f.choice]&&f.helped===(f.choice===(f.chain==='school'?0:1));
+    const helped=!['distance','closed','receipt','bargain'].includes(variant);
+    // Keep the receipt for each witnessed choice. Do not infer an accomplice,
+    // a particular order of events, or even a second event from a variant alone.
+    if(typeof reasons?.[story]!=='string'||!facts.every(fits)||helped!==facts[0].helped||combined!==(facts.length>1))
+      return facts.map(f=>fact(f,words,base,ui).aftermath||ui.unknownOrigin);
+    const lines=facts.map((f,i)=>witnessed(f,i===0&&ui.recollection.leads?.[story]||causes[f.chain][f.choice]));
+    const news=ui.recollection.schoolNews;
+    const reason=variant==='divided'?fmt(reasons[story],{旧事:facts.length===2?news[facts[1].chain]:news.several}):reasons[story];
+    return reason?[...lines,reason]:lines;
   }
   // Before r11 the combat flag did not cover every marked post in acts 2–3.
   // The journey consumed the order on entering the room in those runs too.

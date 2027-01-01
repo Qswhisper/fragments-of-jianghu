@@ -226,7 +226,7 @@ window.KGameSceneHandoff=(()=>{
       width:screen.width+'px',height:screen.height+'px'});
     paper.className='reference-map-paper';
     paper.style.transformOrigin=(selected.x/width*100)+'% '+(selected.y/height*100)+'%';
-    const sheet=G.render.canvasUtils.createLayer(width,height,1);
+    const sheet=G.render.canvasUtils.createLayer(width,height,canvas.renderScale||1);
     sheet.getContext('2d').drawImage(canvas,0,0,width,height);
     paper.append(sheet);
     const prose=shell.querySelector('#reference-scene-prose.map-prose');

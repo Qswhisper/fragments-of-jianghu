@@ -65,7 +65,7 @@ window.KGameHeritage = (() => {
   function styles({options,selected,select,back,start,loadout,seed,ascension}){
     if(window.KGAME_PRODUCT_MODE&&options.length===4&&G.render.stylePreparation){
       cancelAnimationFrame(frame);
- 
+      repaint=null;
       return G.render.stylePreparation.show({options,selected,select,back,start,loadout,seed,ascension});
     }
     const four=options.length>3;
@@ -98,5 +98,9 @@ window.KGameHeritage = (() => {
       const ctx=document.querySelector('#game-canvas').getContext('2d');ctx.fillStyle='#101112';ctx.fillRect(0,0,1280,720);
     }
   }
-  return {menu,styles,hide,surface};
+  function repaintEntry(){
+    if(repaint)repaint();
+    else if(shell.dataset.entry==='styles')G.render.stylePreparation?.repaint();
+  }
+  return {menu,styles,hide,surface,repaint:repaintEntry};
 })();

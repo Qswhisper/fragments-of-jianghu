@@ -32,7 +32,7 @@ window.KGameAscension=(()=>{
     10:'末程连闯两关，之间不领赏、不回血。'
   })[n];
   const unlockLine={first:'重述旧案时，可担第一道。',more:'重述旧案时，可多担一道。',topTitle:'十道俱破',top:'十道缉令之下，残卷仍已送达。'};
-  const seamWords={big:'休想过江',small:'又一名头目领人杀到'};
+  const seamWords={big:'封住渡口',small:'江防营的援兵到了'};
   const max=10,clamp=n=>Math.max(0,Math.min(max,Number.isInteger(n)?n:0));
   const label=n=>(n=clamp(n))>0?numerals[n]+'道缉令':none.name;
   const level=n=>levels[clamp(n)-1]||null;

@@ -96,8 +96,13 @@
   }
   function enemyFlip(enemy) { return enemyArt(enemy).includes('bayonet_scout'); }
   function figure(ctx, art, box, flip) {
-    // Alpha-only silhouette and soft lower edge: no color-keying and no opaque backplate.
-    ctx.save(); ctx.filter = 'saturate(.79) brightness(.91)';
+    // The courier has softer, cooler shadows than the other battle portraits.
+    // Keep his face readable in the foreground and leave non-combat art alone.
+    const courier = box.ground === 'hero' && art === root + players.dirty;
+    ctx.save();
+    ctx.filter = courier
+      ? 'saturate(1.12) contrast(1.18) brightness(.865) sepia(.18)'
+      : 'saturate(.79) brightness(.91)';
     W.figure(ctx, art, box, flip); ctx.restore();
   }
   function gunMuzzle(enemy, box) {

@@ -71,6 +71,7 @@
       // decode() can resolve before the asset cache marks the image loaded.
       // These book canvases have no game loop to replace a cached fallback.
       const redraw=()=>{if(canvas.isConnected)paint();};
+      window.KGameCardRarity?.onLoad(def,redraw);
       if(art&&!art.loaded&&!art.failed)art.image.addEventListener('load',redraw,{once:true});
       if(document.fonts.status!=='loaded')document.fonts.ready.then(redraw);
       return canvas;

@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   if(KGameHost.storageBlocked){KGameHost.storageUnavailable();return;}
-  const PRODUCT_VERSION='2.0.0';
+  const PRODUCT_VERSION='2.1.0';
   window.KGAME_MOBILE=matchMedia('(pointer:coarse)').matches;
   // The current rules live in rules-version.js. A new journey starts on RULES; a check of
   // a journey's own rules asks modern() (r8 or later), so an r8 save keeps its look after the rules move on.
@@ -475,6 +475,7 @@
     // A pending illustration must never hide the cost, title or effect. The
     // normal renderer already has a printable fallback. Repaint only on change.
     if(picture.isConnected)draw();else queueMicrotask(draw);
+    window.KGameCardRarity?.onLoad(d,draw);
     if(art&&!art.loaded&&!art.failed)art.image.addEventListener('load',draw,{once:true});
     const seal=KGameCardSeals.meta(d);
     if(seal){
@@ -1006,10 +1007,26 @@
   function syncCombatTools(){for(const {key,node:n} of combatTools){const b=!PRACTICE&&view?.phase==='Combat'?G.scenes.combat.debugGetLayout()[key]:null,visible=!!b&&!sceneAdapter.active&&!G.render.sceneEntry.active()&&!state?.combat?.presentation?.pendingScene;n.hidden=!visible;if(visible){Object.assign(n.style,{left:b.x/12.8+'%',top:b.y/7.2+'%',width:b.width/12.8+'%',height:b.height/7.2+'%'});n.disabled=busy;}}}
   const practice=PRACTICE?KGameBasicPractice({shell:document.querySelector('#game-shell'),canvas,state:()=>state,command:practiceCommand,exit:()=>leavePractice(false),returnLabel:practiceOrigin?'返回流派选择':null}):null;
   function drawWaiting(s,brush){if(!s.referenceWuxia||s.combat.enemies.some(e=>e.hp>0))return;const waiting=s.combat.enemies.map(e=>e.refBuffs.find(b=>b.id==='Reviving'&&b.magnitude>0)).filter(Boolean);const W=G.render.woodcut;waiting.forEach((b,i)=>{const x=990,y=294+i*110,size=window.KGAME_MOBILE?66:58;brush.save();brush.globalAlpha*=.88;brush.beginPath();brush.arc(x,y,size/2,0,Math.PI*2);brush.fillStyle='#29241b';brush.fill();brush.strokeStyle='#ae9672';brush.lineWidth=1.2;brush.stroke();W.text(brush,String(b.magnitude),x,y+9,window.KGAME_MOBILE?31:27,'#d9bd91','center',500,true);W.text(brush,powerName('Reviving'),x,y+size/2+25,window.KGAME_MOBILE?25:21,'#bba889','center',500,true);brush.restore();});}
+  // Use the visible playfield, excluding the extended scenery on wide screens.
+  // Resize only on a paint pass: changing the backing store clears the frame.
+  function fitGameCanvas(){
+    const width=canvas.getBoundingClientRect().width;
+    if(!width)return;
+    // Whole 16 × 9 blocks keep both axes and cached layers at the same density.
+    const units=Math.max(80,Math.min(160,Math.round(width*(window.devicePixelRatio||1)/16)));
+    const scale=units/80;
+    if(canvas.renderScale===scale||KGameSceneHandoff.holdingFrame()||
+       (!sceneAdapter.active&&state?.combat?.presentation?.pendingScene))return;
+    canvas.logicalWidth=1280;canvas.logicalHeight=720;canvas.renderScale=scale;
+    canvas.width=units*16;canvas.height=units*9;
+    ctx.setTransform(scale,0,0,scale,0,0);
+    // Entry screens are painted on demand, outside the scene renderers.
+    if(entryMode)KGameHeritage.repaint();
+  }
   function draw(dt=0){
     try{
+      if(window.KGAME_PRODUCT_MODE)fitGameCanvas();
       const combatVisible=!!state?.combat&&surface.hidden&&!sceneAdapter.active;
- 
 
       const stageArt=document.querySelector('#reference-story-stage:not([hidden])>.story-stage-art');
       G.render.worldViewport?.begin(sceneAdapter.state||(combatVisible?state:entryMode==='menu'||entryMode==='styles'?{scene:'entry',entry:entryMode}:{scene:'title',title:{mode:'menu'}}),{picture:!!stageArt});
@@ -1528,7 +1545,7 @@
         const value=settled.gains[key];
         if(value)lines.push(label+' '+(value>0?'+':'')+value);
       }
-      const body=settled.key==='RELIC_TRADER'?'老汉接过你递来的东西，从黑布下摸出一件旧物，搁在你手边。':
+      const body=settled.key==='RELIC_TRADER'?'老汉收下你的旧物，揭开黑布，把换来的东西交给你。':
         price===0?'你身无分文。老叟还是把脚边那件东西给了你。':entry.results?.[offer?.id]||'';
       sceneAdapter.result(view,{eventKey:settled.key,title:entry.name,choice,body,lines,goods,next:()=>act(3)});
       return;
@@ -2352,13 +2369,13 @@
     // The goal stays on the map for the whole leg instead of turning into the generic lead after
     // the first stop. 第一程 keeps its opening line (replay / retry their own) until the 原件 is in hand; after
     // that, and in later legs, the leg's task line from 千里送卷 says why the road goes on.
-    const first=continuityCopy.onboarding,goal=!hasContinuity()?copy.ui.mapLead:view.act===1&&!view.continuity.milestones?.includes(1)?(view.continuity.replay?'重走北城旧路。':view.continuity.retryAct?'前往城外转移点，取回原件。':first.openingGoal):continuityCopy.onboarding?.legGoals?.[view.act]||continuityCopy.ui.task?.[view.act-1]||copy.ui.mapLead;
+    const first=continuityCopy.onboarding,goal=!hasContinuity()?copy.ui.mapLead:view.act===1&&!view.continuity.milestones?.includes(1)?(view.continuity.replay?continuityCopy.contacts.replay.goal:view.continuity.retryAct?continuityCopy.contacts.retry.goal:first.openingGoal):continuityCopy.onboarding?.legGoals?.[view.act]||continuityCopy.ui.task?.[view.act-1]||copy.ui.mapLead;
     return {guardians,currency:contentCopy.ui.currencyLabel,lead:goal,firstFight:motive,visited:routeVisits.filter(p=>p.act===view.act).map(p=>p.x+':'+p.y),pursuit:hasContinuity()&&window.KGamePursuit?KGamePursuit.mapLine(view,continuityCopy):null,order:hasContinuity()&&window.KGamePursuit?KGamePursuit.mapOrder(view,continuityCopy,G.render.journeyArt.places['act'+(view.act===3?5:view.act)+'-street']?.name.split(' · ')[0],pursuitSourceLabel()):null};
   }
   function chapterIntro(v){
     const c=v.continuity;
     const opening=v.act===1&&!c.replay&&!c.retryAct?continuityCopy.onboarding:null;
-    if(opening)return opening.openingGoal+'\n\n'+opening.openingBody;
+    if(opening)return opening.openingBody+'\n\n'+opening.openingGoal;
     const body=v.act===1&&c.replay?continuityCopy.replayIntro:v.act===1&&c.retryAct?continuityCopy.retryIntro:
       continuityCopy.actIntros[v.act-1].replace('{report}',window.KGameEra?.hasReport(c)?continuityCopy.reportNote:'');
     return body.replace('{memory}',c.history?.length?continuityCopy.oldReports:'').replace(/([。！？])(?=.)/g,'$1\n');
@@ -2379,9 +2396,12 @@
       sceneAdapter.passage(view,{title:'第 '+view.act+' 程',body,next,...(window.KGameEra?.intro(view)||{})});
       return;
     }
-    if(view.ancient.proceed){sceneAdapter.passage(view,{title:copy.ui.ancientTitle,body:copy.ui.ancientDone+(lastReceipt?'\n\n'+lastReceipt:''),button:'启程',next:()=>act(view.actions[0])});return;}
+    const stop=hasContinuity()&&(view.act===1?
+      (view.continuity.replay?continuityCopy.contacts.replay:view.continuity.retryAct?continuityCopy.contacts.retry:continuityCopy.onboarding):
+      (modern(currentRules())?continuityCopy.contacts?.[view.act]:null));
+    if(view.ancient.proceed){sceneAdapter.passage(view,{title:copy.ui.ancientTitle,body:(stop?.contactDone??copy.ui.ancientDone)+(lastReceipt?'\n\n'+lastReceipt:''),button:'启程',next:()=>act(view.actions[0])});return;}
     const contact=modern(currentRules())&&view.act===1;
-    sceneAdapter.choices(view,{title:copy.ui.ancientTitle,lead:copy.ui.ancientIntro,ancient:contact||view.act===3,contact,goods:view.actions.map(a=>({...sceneAdapter.good('relics',view.ancient.options[a],a),enabled:true})),pick:o=>act(o.action),confirm:'收下旧物'});
+    sceneAdapter.choices(view,{title:copy.ui.ancientTitle,lead:stop?.contactLead??copy.ui.ancientIntro,ancient:contact||view.act===3,contact,goods:view.actions.map(a=>({...sceneAdapter.good('relics',view.ancient.options[a],a),enabled:true})),pick:o=>act(o.action),confirm:'收下旧物'});
   }
   // Cards offered by an encounter on this floor (五方讲席 and the like) are not 临阵所得.
   function contactReceipt(){
@@ -2528,7 +2548,7 @@
     const page=info.page>0?(copy.ui.eventPages?.[info.key+':'+info.page]||copy.ui.eventPages?.[info.key+':later']):null;
     let body=page?.body||e?.body||copy.ui.eventFallback,warning=!page?e?.risk:'';
     if(r14&&info.key==='RELIC_TRADER'){
-      body='天快亮了，街角的鬼市只剩一个蒙着脸的老汉。他掖紧摊上的黑布，指了指你腰间挂着的东西。';
+      body='鬼市上只剩一个蒙面老汉。他把旧物全盖在黑布下，换完才肯揭布。';
       warning=info.trade?.relics?.length?'选一件随身旧物交给他，换来的东西得过了手才知道。':'他没看中你身上的物件。';
     }
     if(r14&&info.key==='TRIAL'&&!page)warning='接令后须裁断一桩案子，可能有负担牌入组。';
@@ -2539,8 +2559,8 @@
     const payout=(amount,verb='收下')=>amount?verb+' '+amount+' 铜钱。':'受封脉膏所限，得不到铜钱。';
     const historian=r14&&info.key==='WAR_HISTORIAN_REPY';
     if(historian){
-      if(info.page===2)body='樟木箱已经开了。铁笼还锁着，手里还有一把暗门铜钥。';
-      else if(info.page===1)body='老儒已出了铁笼。手里还有一把暗门铜钥，正好能开樟木箱。';
+      if(info.page===2)body='你开了樟木箱，老先生还关在铁笼里。剩下的钥匙可以救他出来。';
+      else if(info.page===1)body='老先生已经出来了。你还有一把暗门铜钥，可以打开樟木箱。';
       const keys=view.deck.filter(c=>c.key==='LANTERN_KEY').length;
       warning=keys>1?'手里有 '+keys+' 把暗门铜钥，开一把锁用去一把。':'开锁会用去一把暗门铜钥。';
     }
@@ -2558,6 +2578,7 @@
       // additional rule actions and must not shift later paid choices or the exit.
       let o=page?.offers?.[info.offer?.[a]]||page?.options?.[a]||eventOption(view,e,a),name=a===3?'离开':result?'继续':o?.name||'继续',text=result?'':format(o?.text),risk=!page?o?.risk:null;
       if(risk==='无')risk=null;
+      if(!page&&info.key==='THE_LEGENDS_WERE_TRUE'&&a===0&&KGameRules.atLeast(view.rules,10)&&view.act<3)text='带走「赃银暗图」。下一程可按舆图上的标记找银子。';
       let trade=null;
       if(info.trade&&a<3){
         risk=null;
@@ -2752,18 +2773,23 @@
   }
   function outcomeText(){
     if(!hasContinuity())return view.hp>0&&view.won?copy.ui.victory:copy.ui.defeat;
-    if(!view.won&&view.phase==='Complete'){
-      const info=view.defeatEvent||(!view.defeatFight&&view.eventInfo);
-      if(info?.verdict||(info?.key==='TRIAL'&&info.page===4))
-        return '荒祠里，你把令签掷了回去，始终不肯替他们断人生死。这趟差事，断在了祠堂。';
-      if(info?.key&&copy.events?.[info.key]){
-        const place=eventCopy(info.key,info.story||'')?.name;
-        return '「'+place+'」一事耗尽了你的气血。这趟差事只走到这里。';
-      }
-      if(view.continuity.milestones.includes(4)&&!(view.act===3&&view.defeatFight?.opening.isBoss))
-        return '津门的签押已经核清，卷宗却没能送到接应人手里。你在南下途中力竭倒下。';
+    const c=storyView(view).continuity,again=!!c.retryAct&&!c.replay;
+    const words=continuityCopy.outcomes;
+    const summary=C.outcome(continuityCopy,c,again);
+    if(view.won||view.phase!=='Complete')return summary;
+    const info=view.defeatEvent||(!view.defeatFight&&view.eventInfo);
+    let text=summary;
+    if(info?.verdict||(info?.key==='TRIAL'&&info.page===4)){
+      text=words.verdict;
+    }else if(info?.key&&copy.events?.[info.key]){
+      const place=eventCopy(info.key,info.story||'')?.name;
+      const injury=({'root:family':words.family,'root:school':words.school,'root:transport':words.transport})[info.story];
+      const progress=c.milestones.includes(4)?words.verified:c.milestones.includes(1)?words.carrying:again?words.outside:words.before;
+      text=(injury||words.event.replace('{事}',place))+progress;
+    }else if(c.milestones.includes(4)&&!(view.act===3&&view.defeatFight?.opening.isBoss)){
+      text=words.road;
     }
-    return C.outcome(continuityCopy,view.continuity,!!C.carryField(initialContinuity,'retryact')&&!C.carryField(initialContinuity,'caseclosed'));
+    return c.replay?text+'\n'+words.retold:text;
   }
   function pursuitSource(){
     return C.reportSource(view.continuity);
@@ -2788,7 +2814,7 @@
     if(!record?.opening?.foes?.length)return '';
     const model={...view,act:e.act,combat:record.opening};
     const names=record.opening.foes.map((foe,i)=>enemyTemplate(foe,i,model).name);
-    return '开阵对手为'+names.join('、')+'。';
+    return '开场对手　'+names.join('、')+'。';
   }
   function pursuitRecord(e){
     const head=C.name(continuityCopy,e.generation);
@@ -2817,7 +2843,8 @@
     const current=complete?-1:stages.findIndex((_,i)=>!c.milestones.includes(i+1));
     const pending=i=>stages[i].pending.replace(/^待办[：:]\s*/,'');
     const tasks=continuityCopy.ui.task;
-    const objective=[tasks[0],pending(1),tasks[1],pending(3),tasks[2]][current];
+    const first=c.retryAct&&!c.replay?continuityCopy.ui.retryTask:tasks[0];
+    const objective=[first,pending(1),tasks[1],pending(3),tasks[2]][current];
     const lead=el('div',null,'mission-lead');
     lead.append(el('strong',complete?'此行结局':'此行所向'),el('p',c.outcome==='victory'?ui.missionDone:complete?ui.missionFailed:objective));
     const list=el('ol',null,'mission-stages');
@@ -3042,7 +3069,7 @@
       const folio=el('div',null,'pursuit-folio'),identity=el('aside',null,'pursuit-identity'),body=el('div',null,'pursuit-content');
       const head=C.chief(continuityCopy,c.generation),origin=window.KGameEra?.origin(head);
       identity.append(el('span','现任追缉头目','pursuit-eyebrow'),el('h3',head),...(origin?[el('p',origin,'pursuit-origin')]:[]),el('p','第 '+(c.generation+1)+' 任'),el('p','已败退 '+c.defeats+' / 3 次','pursuit-count'));
-      const rule=el('details',null,'pursuit-rule');rule.append(el('summary','头目如何接任'),el('p',ui.retirement));
+      const rule=el('details',null,'pursuit-rule');rule.append(el('summary','什么时候换头目'),el('p',ui.retirement));
       window.KGameAscension?.pursuit(identity,view.ascension??0);
       body.tabIndex=0;body.setAttribute('aria-label','报录正文');
       const active=KGameCausality.atPost(view),blocked=c.blockPreparation||c.activeDisruption&&active;
@@ -3055,18 +3082,17 @@
       const source=pursuitSource();
       if(c.memory&&source){
         const when=pursuitSourceLabel();
-        intel.append(el('p',when+'，'+C.chief(continuityCopy,source.generation)+'的报录记下了你的「'+contentCopy.types[c.memory]+'」。'));
+        intel.append(el('p',when+'，'+C.chief(continuityCopy,source.generation)+'记下的招路是「'+contentCopy.types[c.memory]+'」。'));
       }
       if(blocked){const support=el('div',null,'pursuit-support');support.append(el('strong',newUi.supportTitle));for(const line of KGameCausality.support(view,continuityCopy,newUi,runHistory()))support.append(el('p',line));intel.append(support);}
       if(active)intel.append(el('p',newUi.actualEnemiesTitle+'：'+state.combat.enemies.filter(e=>e.hp>0).map(e=>e.name).join('、')));
       else if(clear)intel.append(el('p',newUi.noAhead));
       else if(!finished){
         if(!blocked&&!(c.memory&&source))intel.append(el('p',c.memory?contentCopy.memoryPending[c.memory]:newUi.noUsableMemory));
-        if(view.phase==='Map'&&view.nextEliteSize)intel.append(el('p','本程若遇强敌，开场有 '+view.nextEliteSize+' 人。'));
+        if(view.phase==='Map'&&view.nextEliteSize)intel.append(el('p',view.nextEliteSize===1?'这一路若碰上强敌，开场只有一个对手。':'这一路若碰上强敌，开场得对付'+(['','一','两','三','四'][view.nextEliteSize]||view.nextEliteSize)+'个人。'));
         else intel.append(el('p',newUi.pendingDeployment));
       }
-      const explanation=el('details',null,'pursuit-rule');explanation.append(el('summary',c.memory?'旧报录所载：'+({Attack:'攻击招式',Skill:'技艺周旋',Power:'久战蓄势'})[c.memory]:'调防依据'));
-      if(!finished&&!clear&&!active&&!blocked&&c.memory&&source)explanation.append(el('p',contentCopy.memoryPending[c.memory]));
+      const explanation=el('details',null,'pursuit-rule');explanation.append(el('summary',c.memory?'旧报 · '+({Attack:'攻击招式',Skill:'技艺周旋',Power:'久战蓄势'})[c.memory]:'调防依据'));
       if(active&&c.activePreparation)explanation.append(el('p',KGameCausality.fmt(newUi.historyPrior,{type:contentCopy.types[c.activePreparation]})));
       explanation.append(el('p',newUi.automaticActions));
       if(source&&source.generation<c.generation)explanation.append(el('p',ui.inherited));

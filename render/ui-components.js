@@ -1729,16 +1729,16 @@ G.render.ui = G.render.ui || {};
       ctx.restore();
     }
 
- 
-
-    if (isDetailLayout && window.KGameCardRarity) KGameCardRarity.board(ctx, { x: x, y: y, width: width, height: height, name: card.name, referenceRarity: card.referenceRarity }, sourceCard);
+    var mount = isDetailLayout && window.KGameCardRarity && KGameCardRarity.mount(card, sourceCard, x, y, artInsetX);
 
     ctx.save();
     ctx.shadowColor = card.shadowColor || "rgba(0, 0, 0, 0.6)";
     ctx.shadowBlur = typeof card.shadowBlur === "number" ? card.shadowBlur : 8;
     ctx.shadowOffsetX = typeof card.shadowOffsetX === "number" ? card.shadowOffsetX : 2;
     ctx.shadowOffsetY = typeof card.shadowOffsetY === "number" ? card.shadowOffsetY : 4;
-    if (G.render.assets && typeof G.render.assets.drawCombatCardSurface === "function") {
+    if (mount) {
+      KGameCardRarity.board(ctx, mount);
+    } else if (G.render.assets && typeof G.render.assets.drawCombatCardSurface === "function") {
       G.render.assets.drawCombatCardSurface(ctx, {
         x: x,
         y: y,
@@ -1786,31 +1786,41 @@ G.render.ui = G.render.ui || {};
     drawCardParchmentPatina(ctx, x, y, width, height);
 
     ctx.save();
-    var paperBodyHeight = bodyHeight + (cardSeal ? footerHeight + 6 : 0);
-    if (cardSeal) {
+    // The frame opening belongs to the illustration. Footer tags only reserve
+    // space for the ink; their presence must never change the size of the sheet.
+    // Unframed status/curse cards in the reader share the same paper, without
+    // acquiring a rarity border. Combat previews keep their hand treatment.
+    var fullSheet = mount || (isDetailLayout && cardSeal && sourceCard.referenceCard &&
+      !card.combatPreview && card.artRole !== "combat");
+    var paperX = fullSheet ? artX : bodyX;
+    var paperWidth = fullSheet ? artWidth : bodyWidth;
+    var paperY = fullSheet ? artY + artHeight - 1 : bodyY - 2;
+    var paperHeight = fullSheet ? y + height - artInsetY - paperY :
+      bodyHeight + (cardSeal ? footerHeight + 6 : 0) + 4;
+    if (mount || cardSeal) {
       // One continuous piece of old paper carries both rules and optional notes.
       // The transparent torn edge of the outer asset must not split off a footer.
       ctx.fillStyle = "#c7b596";
-      ctx.fillRect(bodyX, bodyY - 2, bodyWidth, paperBodyHeight + 4);
-      var bodyPaper = G.render.assets.getImageEntry("assets/ui/combat_card_torn_rice_paper_gpt4ovip_transparent_01.png");
+      ctx.fillRect(paperX, paperY, paperWidth, paperHeight);
+      var bodyPaper = G.render.assets.getImageEntry(G.render.assets.getCombatTexturePath("cardPaper"));
       if (bodyPaper.loaded) {
         ctx.save();
         ctx.globalAlpha *= .85;
         ctx.globalCompositeOperation = "multiply";
         ctx.drawImage(bodyPaper.image, bodyPaper.image.width * .08, bodyPaper.image.height * .15,
           bodyPaper.image.width * .84, bodyPaper.image.height * .7,
-          bodyX, bodyY - 2, bodyWidth, paperBodyHeight + 4);
+          paperX, paperY, paperWidth, paperHeight);
         ctx.restore();
       }
     }
-    bodyGradient = ctx.createLinearGradient(bodyX, bodyY - 2, bodyX, bodyY + paperBodyHeight + 4);
+    bodyGradient = ctx.createLinearGradient(bodyX, bodyY - 2, bodyX, paperY + paperHeight + 2);
     bodyGradient.addColorStop(0, card.playable ? "rgba(249, 244, 236, 0.36)" : "rgba(232, 228, 221, 0.22)");
     bodyGradient.addColorStop(1, bodyFill);
     ctx.fillStyle = bodyGradient;
-    ctx.fillRect(bodyX, bodyY - 2, bodyWidth, paperBodyHeight + 4);
+    ctx.fillRect(paperX, paperY, paperWidth, paperHeight);
     ctx.strokeStyle = bodyStroke;
     ctx.lineWidth = 1;
-    ctx.strokeRect(bodyX + 0.5, bodyY - 1.5, bodyWidth - 1, paperBodyHeight + 2);
+    ctx.strokeRect(paperX + 0.5, paperY + 0.5, paperWidth - 1, paperHeight - 2);
     ctx.restore();
 
     if (G.render.assets && typeof G.render.assets.drawCardArt === "function") {
@@ -1852,6 +1862,7 @@ G.render.ui = G.render.ui || {};
     }
 
     ctx.save();
+    if (mount) KGameCardRarity.trim(ctx, mount);
     titleGradient = ctx.createLinearGradient(bodyX, titleBandY, bodyX, titleBandY + titleBandHeight);
     titleGradient.addColorStop(0, "rgba(255, 250, 242, 0.12)");
     titleGradient.addColorStop(1, titleBandFill);

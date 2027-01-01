@@ -184,7 +184,9 @@ window.KGameEra = (() => {
   }
   function echoLine(e, x) {
     const variant = String(x.key).split(':')[2];
-    const text=(x.choice === 3 ? e.declined : e.echoes)[variant];
+    // Only the three cash-box choices with recorded support mention a promised interception.
+    const cover=x.choice===0&&x.support&&e.covered?.[variant];
+    const text=cover||(x.choice===3?e.declined:e.echoes)[variant];
     return window.KGameContinuity?.witnessed?.(x,text)??text;
   }
   function rows(view, until = Infinity) {
@@ -580,8 +582,7 @@ window.KGameEra = (() => {
         p.list.forEach(f => { const item = node('div', null, 'era-person'); item.append(node('strong', f.name), node('p', f.text)); body.append(item); });
       } else {
         const text = node('div', null, 'era-closing');
-        text.append(node('p', closing));
-        if(!friends.length)text.append(node('p', e.noPeople, 'era-quiet'));
+        for(const line of closing.split('\n'))text.append(node('p',line));
         text.append(node('p', e.final, 'era-final')); body.append(text);
       }
     };

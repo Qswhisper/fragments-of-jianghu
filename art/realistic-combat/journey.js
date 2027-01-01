@@ -443,7 +443,11 @@
     if(!contact)stats(ctx,state);
     paintPanel(ctx,()=>{
       comparisonHeading(ctx,state,entry,up,subtitle,contact);
-      combatCard(ctx,entry,box(614,224,236,346));combatCard(ctx,up,box(908,224,236,346));
+      if(state.referenceView&&state.scene==='rest'){
+        movingRestCard(ctx,entry,originalRest,true);movingRestCard(ctx,up,improvedRest,true);
+      }else{
+        combatCard(ctx,entry,originalRest);combatCard(ctx,up,improvedRest);
+      }
       if(!contact)button(ctx,B.restDeck,'翻看行囊');
       button(ctx,B.cancel,'再想想');button(ctx,B.accept,'确认精进',true,true);
     });
@@ -494,8 +498,10 @@
   const originalRestArt=box(originalRest.x+artwork.x,originalRest.y+artwork.y,artwork.width,artwork.height);
   function restCardLayer(ctx,entry,width,height){
     const buffers=G.render.canvasUtils,pad=movingCardPadding;
-    return buffers.cachedLayer('rest-motion:'+JSON.stringify([entry.id,entry.name,entry.cost,entry.text,entry.artPath,width,height]),
-      width+pad*2,height+pad*2,buffers.density(ctx),brush=>combatCard(brush,entry,box(pad,pad,width,height),true));
+    // The animation keeps this layer for the settled comparison as well.
+    // Paint the frame and type directly into it to avoid resampling a second raster.
+    return buffers.cachedLayer('rest-motion:'+JSON.stringify([entry.id,entry.name,entry.cost,entry.text,entry.artPath,entry.referenceRarity,width,height]),
+      width+pad*2,height+pad*2,buffers.density(ctx),brush=>combatCard(brush,{...entry,skipCache:true},box(pad,pad,width,height),true));
   }
   let warmedRows='';
   function prepareRestRows(ctx,rows){
@@ -509,9 +515,15 @@
       restCardLayer(ctx,entry.referenceUpgrade,236,346);
     }
   }
-  function movingRestCard(ctx,entry,destination){
+  function movingRestCard(ctx,entry,destination,settled=false){
     const {width,height}=originalRest;
     const layer=restCardLayer(ctx,entry,width,height),pad=movingCardPadding;
+    // At rest the left card can sit on a half pixel while the right one is sharp.
+    if(settled){
+      const d=G.render.canvasUtils.density(ctx),pixel=v=>Math.round((v-pad)*d)/d;
+      ctx.drawImage(layer,pixel(destination.x),pixel(destination.y),layer.width/d,layer.height/d);
+      return;
+    }
     const x=destination.width/width,y=destination.height/height;
     ctx.drawImage(layer,destination.x-pad*x,destination.y-pad*y,(width+pad*2)*x,(height+pad*2)*y);
   }
@@ -520,7 +532,7 @@
     const artBox=place.move(thumbnail,originalRestArt,progress),cardBox=cardAroundArt(artBox);
     place.note('restCardBox',cardBox);
     place.note('restArtBox',artBox);
-    place.layer(ctx,'restOriginal',alpha*place.ramp(progress,.08,.66),()=>movingRestCard(ctx,entry,cardBox));
+    place.layer(ctx,'restOriginal',alpha*place.ramp(progress,.08,.66),()=>movingRestCard(ctx,entry,cardBox,progress===1));
     place.layer(ctx,'restThumb',alpha*(1-place.ramp(progress,.23,.71)),()=>originalArt(ctx,entry,artBox));
   }
   function restImprovedAlpha(place,progress){return place.ramp(progress,.49,.98);}
@@ -534,7 +546,7 @@
     sample.layer(ctx,'restList',pose?1-sample.ramp(p,0,.48):0,()=>renderUpgradeList(ctx,pose.list,pose.list.rest,L,S.buildUpgradeStacks(pose.list.rest.deckEntries),false,pose.index));
     paintRestOriginal(ctx,sample,entry,pose?.row,p);
     const improved=restImprovedAlpha(sample,p);
-    sample.layer(ctx,'restImproved',improved,()=>movingRestCard(ctx,up,improvedRest),8*(1-improved));
+    sample.layer(ctx,'restImproved',improved,()=>movingRestCard(ctx,up,improvedRest,improved===1),8*(1-improved));
     sample.layer(ctx,'restLabels',sample.ramp(p,.53,.94),()=>{
       comparisonHeading(ctx,state,entry,up);
     });

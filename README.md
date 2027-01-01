@@ -2,73 +2,37 @@
 
 # 江湖残卷
 
-**Fragments of Jianghu**
+*Southbound, 1911*
 
-晚清武侠 · 单人卡牌构筑 · 离线游玩
+晚清武侠卡牌构筑游戏 · 单人离线
 
-[下载已发布版本](https://github.com/Qswhisper/fragments-of-jianghu/releases/latest) · [更新记录](docs/CHANGELOG.md) · [问题反馈](https://github.com/Qswhisper/fragments-of-jianghu/issues)
+[下载游戏（Windows / Android）](https://github.com/Qswhisper/southbound-1911/releases/latest)　·　[更新记录](docs/CHANGELOG.md)　·　[问题反馈](https://github.com/Qswhisper/southbound-1911/issues)
 
 </div>
 
-![左右迎敌](docs/media/v2.1-battle.png)
+![吹命刀与水道刀客在牌楼下交手](docs/media/duel.png)
 
-你带着一份残卷，穿过三程险路。挑选招式与旧物，在追兵、旧识和人情之间，走完这趟送卷路。
+宣统三年，追缉处已经照着密约副本上的人名抓人了，南边的内应还没收到消息。
 
-本作基于《杀戮尖塔 2》的玩法进行开发。
+你是营里的信差，得把老陈从火里抢出来的原件送到渡口。纸烧掉了一角，私印还在。接应人得验过这枚印，才能通知南边的内应撤离。
 
-## 版本与安装
+吹命刀、下三滥、外家横练、贴身短打，选一门上路。从北城经津门到渡口，走哪条路、战后留哪一招，都由你定。沿途收集旧物，精进招式，慢慢凑出一副合手的牌。
 
-当前版本 **[2.1.0](https://github.com/Qswhisper/fragments-of-jianghu/releases/tag/v2.1.0)** · [这次更新](docs/RELEASE_NOTES.md)
+追缉处会记下你与强敌交手时最常用的那类招式，下回照着你的路数派人来拦你。你先前帮过的人，有时会替你截下报录。
 
-**安卓旧版用户请先看这里。** 2.1.0 更换了应用签名，无法直接覆盖安装 2.0.0 或更早的旧签名版。卸载旧版可能清除本机进度。想保留当前行程，请先在旧版行程菜单中选择「导出本局存档」，确认能在应用目录之外找到备份文件，再决定是否卸载旧版、安装新版。本次未实测安卓跨版本存档导入。
+<p align="center">
+  <img src="docs/media/temple.png" alt="破庙暂歇，选择裹伤或练招" width="49%">
+  <img src="docs/media/pact.png" alt="城根交卷，老陈递来一碗茶" width="49%">
+</p>
 
-| 平台 | 安装方式 |
-| --- | --- |
-| [Windows 64 位](https://github.com/Qswhisper/fragments-of-jianghu/releases/download/v2.1.0/Jianghu-2.1.0-Windows.exe) | 将自解压包解压到新文件夹，打开其中的「江湖残卷.exe」。 |
-| [Android 8 及以上（64 位）](https://github.com/Qswhisper/fragments-of-jianghu/releases/download/v2.1.0/Jianghu-2.1.0-Android.apk) | 新装可直接使用 APK。已安装旧版的玩家请先阅读上方提示。 |
+## 下载与安装
 
-两个包各约 2 GB，Windows 版解压后约 2.5 GB。游戏可离线游玩，进度保存在本机。游戏画面至少需要 1600 × 900 的可用空间。
+[下载 Windows 或 Android 版](https://github.com/Qswhisper/southbound-1911/releases/latest)。游戏进度保存在本机。
 
-Windows 版未做代码签名，首次运行可能收到系统提示。可用 [SHA256SUMS.txt](https://github.com/Qswhisper/fragments-of-jianghu/releases/download/v2.1.0/SHA256SUMS.txt) 核对下载文件。安卓包已验签，尚未在实体设备或模拟器上试装。
+**Android 旧版玩家请先不要卸载。** 2.1.0 更换了签名，卸载旧版可能清除进度。请先查看[存档与升级说明](https://github.com/Qswhisper/southbound-1911/releases/tag/v2.1.0)。
 
-Windows 版已验证从 2.0.0 续局。建议先在行程菜单中导出存档。1.0.x 的存档不通用。
+## 源码与许可
 
-## 玩法
+从源码运行需要配套的游戏资源，详见[构建说明](docs/BUILDING.md)。
 
-- **四种流派**　吹命刀、下三滥、外家横练、贴身短打。同一个送卷人，四种打法。
-- **构筑取舍**　收集招式与旧物，升级、舍牌，围绕自己的打法调整行囊。
-- **三程行旅**　战斗、奇遇、黑市与歇脚交替推进，一路选择留下人情与旧事。
-- **宣统三年**　路上的日子连着当时的时局，沿途有报纸与时局图。帮过谁、误过谁，记进人情簿。
-- **追缉调防**　追缉处记下实际交锋，给后面的对手作准备。
-- **十道缉令**　逐级挑战更难的行程，各流派分别解锁。
-
-## 游戏画面
-
-| 选门入城 | 驿站报录 |
-| --- | --- |
-| ![四门杀法与起手招式](docs/media/v2.0-school.png) | ![北城的联络人送来报录](docs/media/v2.1-post.png) |
-
-| 舆图选路 | 末回交手 |
-| --- | --- |
-| ![首程舆图](docs/media/v2.0-map.png) | ![从账簿回看最后一回合](docs/media/v2.0-exchange.png) |
-
-## 从源码运行
-
-<details>
-<summary>展开运行与检查命令</summary>
-
-需要Node.js 20或更新版本、.NET 10 SDK、PowerShell 7及Python 3.11或更新版本。
-
-```powershell
-npm ci
-npm run assets:setup
-npm start
-```
-
-打开 `http://127.0.0.1:17658/rebuild/product.html`。检查命令为 `npm test`，详见[构建说明](docs/BUILDING.md)。
-
-</details>
-
-## 许可
-
-原创程序代码采用[MIT](LICENSE)。规则库、美术、音乐、音效与字体的来源和许可见[素材与第三方声明](THIRD_PARTY_NOTICES.md)。
+玩法参考《杀戮尖塔 2》，规则库改自 [evangambit/sts2](vendor/sts2-emulator/upstream-manifest.json)。原创程序代码采用 [MIT 许可证](LICENSE)。美术、音乐、音效与字体等另见[素材与第三方声明](THIRD_PARTY_NOTICES.md)。

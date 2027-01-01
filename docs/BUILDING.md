@@ -1,40 +1,53 @@
 # 构建与运行
 
-## 依赖
+要直接游玩，请[下载游戏](https://github.com/Qswhisper/southbound-1911/releases/latest)。以下步骤用于从公开源码运行《江湖残卷》（*Southbound, 1911*）。
 
-- Node.js 20 或更新版本，用 `npm ci` 安装锁定的依赖。
-- .NET 10 SDK。
-- Windows 源码启动脚本使用 PowerShell 7。
-- Android 构建另需对应的 .NET Android workload、Android SDK 与 JDK。
+## 开发环境
 
-## 源码预览
+- Node.js 20 或更新版本
+- Python 3.11 或更新版本
+- .NET 10 SDK
+- PowerShell 7（Windows 启动脚本）
 
-先运行 `npm ci` 和 `npm run assets:setup`。游戏可用区域至少为 1600 × 900 逻辑像素。
+构建 Android 版还需要 .NET Android workload、Android SDK 和 JDK。
 
-`npm start` 编译并启动 `rebuild/engine`，随后访问 `http://127.0.0.1:17658/rebuild/product.html`。资源通过本地 HTTP 读取，直接打开 HTML 文件不能代替此流程。
+## 从源码运行
 
-若端口已有预览服务，启动器会检查入口并复用可用服务，发现不匹配时会报告，不会自动终止其他服务。
+在仓库根目录执行以下命令。
 
-## 运行资源
+```powershell
+npm ci
+npm run assets:setup
+npm start
+```
 
-运行时使用 `assets/` 的图像、字体、音频，以及 `systems/music-library.js` 等资源模块。它们必须与当前源码匹配，只有代码不能完整运行游戏。
+打开 [本地游戏](http://127.0.0.1:17658/rebuild/product.html)。可用画面区域至少为 1600 × 900 逻辑像素。启动脚本会编译并运行本地规则服务，直接打开 HTML 文件无法启动游戏。
 
-从源码仓库下载后，先安装 Python 3.11 或更新版本，再运行 `npm run assets:setup`，按固定哈希下载并恢复 2.1.0 的配套运行资源。已有本版正式APK时可用 `python scripts/setup-assets.py --archive <APK路径>`，检查现有资源用 `python scripts/setup-assets.py --verify-only`。已有文件若不匹配会报告错误，不会覆盖。
+源码不含全部运行资源。第二条命令会从 [2.1.0 正式版](https://github.com/Qswhisper/southbound-1911/releases/tag/v2.1.0) 下载约 2 GB 的 Android 安装包，按 [资源清单](../runtime-assets.json) 校验并提取所需文件。此步骤无需安装 Android 应用。
 
-请使用 2.1.0 的资源清单和配套 APK。配套资源从本版正式APK中恢复，无需另下载独立资源包，单项素材仍遵守各自许可。
+已有同版 APK 时，可用下面的命令替代第二步。
+
+```powershell
+python scripts/setup-assets.py --archive "Jianghu-2.1.0-Android.apk"
+```
+
+只检查资源可运行 `python scripts/setup-assets.py --verify-only`。已有文件与清单不符时，脚本会停止并保留原文件。
 
 ## 检查
 
-`npm run test:windows` 检查离线文件读取和音频分段请求。`npm test` 先查见闻录的存储，再顺序执行 11 组检查。规则宿主编译到独立验证目录，浏览器检查使用系统 Chrome、隔离资料和静音后台模式，输出位于 `output/verification/`。
+- `npm test` 检查见闻录存储、游戏规则及界面。浏览器检查使用已安装的 Chrome，采用独立资料目录并静音运行。结果写入 `output/verification/`。
+- `npm run test:windows` 检查 Windows 离线文件读取和音频分段请求。
 
-共享规则库位于 `vendor/sts2-emulator/src/Sts2Emulator`，其测试项目位于同级 `Sts2Emulator.Tests`。项目来源及固定版本见 `vendor/sts2-emulator/upstream-manifest.json`。
+## 项目结构
 
-## 双端宿主
+| 路径 | 用途 |
+| --- | --- |
+| `rebuild/engine` | 本地 HTTP 服务 |
+| `rebuild/runtime` | 合法动作、存档回放与规则视图 |
+| `rebuild/hosts/pc` | Windows 版 Electron 宿主，入口为 `main.cjs` |
+| `rebuild/hosts/android` | Android 版 .NET 与 WebView 宿主 |
+| `vendor/sts2-emulator/src` | 两端共用的 C# 规则库与测试工程 |
 
-- Windows：`rebuild/hosts/pc` 是 Electron 宿主，启动 `rebuild/engine` 的规则服务。
-- Android：`rebuild/hosts/android` 是 .NET／WebView 宿主，在进程内使用同一规则库。
-- `rebuild/runtime` 提供合法动作、保存重放与规则视图。
+规则库的来源与版本见[上游清单](../vendor/sts2-emulator/upstream-manifest.json)。Windows 离线协议位于 `desktop/app/game-protocol.cjs`。`desktop/` 中保留的旧客户端包信息不代表当前游戏版本。
 
-打包时需明确完整运行资源清单，核对 Windows 与 Android 的资源字节及规则程序集一致，再核对版本身份和 Android 签名。2.1.0 换用新证书，不能覆盖安装旧签名版本。在独立测试环境验证新装和同签名升级，请保留个人设备上的应用和存档。
-
-本版 Windows 宿主入口为 `rebuild/hosts/pc/main.cjs`，离线协议在 `desktop/app/game-protocol.cjs`。`desktop/` 目录下旧版客户端的包信息不代表当前游戏版本。
+打包前须核对两端的运行资源、规则程序集和版本信息。Android 版从 2.1.0 起更换了签名，无法直接覆盖旧签名版本。请在独立环境中验证安装与升级。

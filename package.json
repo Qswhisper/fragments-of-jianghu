@@ -2,10 +2,10 @@
   "name": "kgame",
   "version": "2.1.0",
   "releaseVersion": "2.1",
-  "description": "江湖残卷：单机武侠卡牌构筑游戏",
+  "description": "江湖残卷（Southbound, 1911）是一款以晚清为背景的单机武侠卡牌构筑游戏。",
   "private": true,
   "scripts": {
-    "assets:setup": "python scripts/setup-assets.py --repo Qswhisper/fragments-of-jianghu",
+    "assets:setup": "python scripts/setup-assets.py --repo Qswhisper/southbound-1911",
     "start": "pwsh -NoProfile -File scripts/start-reference.ps1",
     "test": "node tests/sights-store.mjs && node scripts/verify.mjs rules",
     "test:product": "node tests/product-entry.mjs",

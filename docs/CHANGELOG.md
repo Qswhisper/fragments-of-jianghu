@@ -1,34 +1,9 @@
 # 更新记录
 
-## [2.1.0](https://github.com/Qswhisper/southbound-1911/releases/tag/v2.1.0)
-
-- 重写南下送卷的主线对话，修订四条人情支线、奇遇、报录、报纸及结局。
-- 改善选牌、黑市和招式精进时的卡牌清晰度，修正边框错位。
-- 调整「下三滥」主角的战斗色调。玩法与数值不变。
-
-Android 版更换了签名，无法直接覆盖旧签名版本。卸载前请先查看[存档与升级说明](https://github.com/Qswhisper/southbound-1911/releases/tag/v2.1.0)。
-
-## [2.0.0](https://github.com/Qswhisper/southbound-1911/releases/tag/v2.0.0)
-
-- 战败后可在账簿回看最后一回合。再入城时，默认选中上次的杀法。
-- 调整手牌、舆图和账簿，吹命刀的「格挡」换成横刀图。
-- 新开行程的手牌上限为十张，修正「偶得拳意」和「三才散」的联动。
-- 理顺余九的口供和旧书铺的前后经过，补全旧书摊选招时的数值说明。
-
-## [1.8.0](https://github.com/Qswhisper/southbound-1911/releases/tag/v1.8.0)
-
-- 故事发生在宣统三年，新增时局图、当日报纸、尾声、人情簿和见闻录。
-- 沿途结下的人情会在后两程有下文。赃银暗图可以兑付，第二程新增五方讲席。
-- 重写五十多处奇遇的开头与收尾，调整黑市、收获与奇遇页面，改善手机操作。
-- 修复选牌时抽牌堆显示错牌、回合开始时倒下的对手漏结算等问题。
-
-## [1.5.0](https://github.com/Qswhisper/southbound-1911/releases/tag/v1.5.0)
-
-- 重整四种流派和三程行旅，加入十道缉令。
-- 更新卡图、旧物、敌人与场景，调整战斗反馈和旅途界面。
-- 改善宽屏显示和手机选牌操作。
-- 修复结束回合异常，更正黑市中添水竹筒的购买说明。
-
-## [1.0.58](https://github.com/Qswhisper/southbound-1911/releases/tag/v1.0.58)
-
-本版的规则与路线和后续版本不同，存档不通用。
+| 版本 | 发布日期 | 主要变化 |
+| --- | --- | --- |
+| [2.1.0](https://github.com/Qswhisper/southbound-1911/releases/tag/v2.1.0) | 2027-01-01 | 重写南下送卷的主线与沿途故事，改善卡牌清晰度。Android 更换签名，升级前请先查看存档说明。 |
+| [2.0.0](https://github.com/Qswhisper/southbound-1911/releases/tag/v2.0.0) | 2026-12-29 | 新增「末回交手」，调整手牌与舆图。新行程最多持有十张手牌。 |
+| [1.8.0](https://github.com/Qswhisper/southbound-1911/releases/tag/v1.8.0) | 2026-12-12 | 新增时局图、报纸、人情簿和见闻录。沿途的人情会影响后续奇遇。 |
+| [1.5.0](https://github.com/Qswhisper/southbound-1911/releases/tag/v1.5.0) | 2026-12-05 | 重整四种流派与三程行旅，加入十道缉令。 |
+| [1.0.58](https://github.com/Qswhisper/southbound-1911/releases/tag/v1.0.58) | 2026-11-05 | 调整连环减费、奇遇选招与旧物结算，改善战斗和账簿显示。 |

@@ -13,7 +13,7 @@ internal static class P2Cases
     public static Session? Create(StartRequest request)
     {
         if (!request.Seed.StartsWith("P2", StringComparison.Ordinal) ||
-            request.Rules is not (WuxiaRules.FourteenthVersion or WuxiaRules.FifteenthVersion or WuxiaRules.Version)) return null;
+            request.Rules is not (WuxiaRules.FourteenthVersion or WuxiaRules.FifteenthVersion or WuxiaRules.SixteenthVersion or WuxiaRules.Version)) return null;
         var session = new Session(request.Character, request.Seed, request.Rules, request.Ascension);
         using var profile = RunProfile.Use(session.Profile);
         var run = session.Engine;

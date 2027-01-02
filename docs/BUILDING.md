@@ -23,12 +23,12 @@ npm start
 
 打开 [本地游戏](http://127.0.0.1:17658/rebuild/product.html)。可用画面区域至少为 1600 × 900 逻辑像素。启动脚本会编译并运行本地规则服务，直接打开 HTML 文件无法启动游戏。
 
-源码不含全部运行资源。第二条命令会从 [2.1.0 正式版](https://github.com/Qswhisper/southbound-1911/releases/tag/v2.1.0) 下载约 2 GB 的 Android 安装包，按 [资源清单](../runtime-assets.json) 校验并提取所需文件。此步骤无需安装 Android 应用。
+源码不含全部运行资源。第二条命令会从 [2.2.0 正式版](https://github.com/Qswhisper/southbound-1911/releases/tag/v2.2.0) 下载约 2 GB 的 Android 安装包，按 [资源清单](../runtime-assets.json) 校验并提取所需文件。此步骤无需安装 Android 应用。
 
 已有同版 APK 时，可用下面的命令替代第二步。
 
 ```powershell
-python scripts/setup-assets.py --archive "Jianghu-2.1.0-Android.apk"
+python scripts/setup-assets.py --archive "Southbound1911-2.2.0-Android.apk"
 ```
 
 只检查资源可运行 `python scripts/setup-assets.py --verify-only`。已有文件与清单不符时，脚本会停止并保留原文件。

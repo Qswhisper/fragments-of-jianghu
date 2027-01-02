@@ -1,8 +1,8 @@
 {
   "name": "fragments-of-jianghu-product",
   "productName": "江湖残卷",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "private": true,
   "main": "main.cjs",
-  "kgameBuild": 110057
+  "kgameBuild": 110058
 }

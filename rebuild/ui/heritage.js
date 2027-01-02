@@ -93,6 +93,7 @@ window.KGameHeritage = (() => {
     else if(phase==='Complete')path=G.render.journeyStory.paths[view.won?'victory':'defeat'];
     else if(phase==='CardReward'||phase==='RelicReward')path=G.render.journeyArt.rewardArt(view)||G.render.journeyArt.places['act'+act+'-street'].rewardPath;
     else if(phase==='Event')path=G.render.journeyStory.placeFor?.(view.eventInfo?.key)||G.render.journeyStory.paths.events[act-1];
+    else if(phase==='CrystalSphere')path=G.render.journeyStory.placeFor?.('CRYSTAL_SPHERE')||path;
     shell.style.setProperty('--place-art',`url('/${path}')`);
     if(view&&view.phase!=='Combat'&&!preserveCanvas){
       const ctx=document.querySelector('#game-canvas').getContext('2d');ctx.fillStyle='#101112';ctx.fillRect(0,0,1280,720);

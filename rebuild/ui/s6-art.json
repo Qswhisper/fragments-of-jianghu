@@ -1677,7 +1677,7 @@
     },
     "430": {
       "key": "SHIV",
-      "path": "assets/cards/s7c-repair-20261113-c1/1-abrasive.png",
+      "path": "assets/cards/s7c-repair-20261113-c1/25-backstab.png",
       "family": "s7c-silent-extra-430"
     },
     "431": {
@@ -1732,9 +1732,9 @@
     },
     "448": {
       "key": "SOVEREIGN_BLADE",
-      "path": "assets/cards/iron_bone_break_technique_20260330_v5.png",
+      "path": "assets/art/revision-20261008/cards/iron_plow.png",
       "family": "regent-main",
-      "art": "iron_bone_break"
+      "art": "iron_plow"
     },
     "450": {
       "key": "SPECTRUM_SHIFT",
@@ -2032,6 +2032,11 @@
       "path": "assets/cards/march-revival-20261128/520-tyranny.png",
       "family": "march-revival-20261128"
     },
+    "522": {
+      "key": "ULTIMATE_STRIKE",
+      "path": "assets/cards/polish-20270101/thunder.png",
+      "family": "polish-20270101"
+    },
     "525": {
       "key": "UNMOVABLE",
       "path": "assets/cards/march-revival-20261128/525-unmovable.png",
@@ -2302,7 +2307,7 @@
   "relics": {
     "52": {
       "key": "CRACKED_CORE",
-      "path": "assets/items-20261128/relic-52-cracked-core.png",
+      "path": "assets/items-20261128/polish-20270101/wraps.png",
       "family": "items-20261128"
     },
     "56": {
@@ -2317,7 +2322,7 @@
     },
     "64": {
       "key": "DIVINE_RIGHT",
-      "path": "assets/items-20261128/relic-64-divine-right.png",
+      "path": "assets/items-20261128/polish-20270101/tiger.png",
       "family": "items-20261128"
     },
     "73": {

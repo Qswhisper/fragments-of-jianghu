@@ -9,6 +9,8 @@
 #reference-story-stage{position:absolute;inset:0;z-index:7;overflow:hidden;isolation:isolate;color:#eee7dc;background:#191b19;container-type:size;font-family:'KGame Sans',sans-serif}
 .story-stage-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3}
 .story-stage-shade{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,transparent 43%,#10141320 54%,#101413b3 68%,#101413cb 100%)}
+.story-stage[data-story-event="echo_informer_allies"] .story-stage-shade{background:linear-gradient(90deg,transparent 41%,#10141320 48%,#101413b8 60%,#101413cb 100%)}
+.story-stage[data-story-event="echo_informer_allies"] .story-stage-receipt{text-align:left;word-break:keep-all;text-wrap:balance;overflow-wrap:anywhere}
 .story-stage-heading{position:absolute;left:60%;right:4.5%;top:12%;text-shadow:0 2px 8px #0006}
 .story-stage-act{font-size:clamp(12px,1.1cqw,17px);color:#c7b68f;letter-spacing:.16em}
 .story-stage-heading h1{font:400 clamp(27px,3.15cqw,44px)/1.3 'KGame Ink',serif;letter-spacing:.08em;margin:10px 0 0;color:#f5ead3}

@@ -9,6 +9,8 @@ window.KGAME_EVENT_BACKDROPS = {
   rain: ['canal-night', 'night-street', 'arrival-gate', 'ice-crossing'],
   // These choices depend on visible actors or terrain. Keep the shared place as a fallback.
   scenes: {
+    REFLECTIONS: {path:'assets/journey/encounters-20270102/glass-hall.png', place:'江北空宅'},
+    CRYSTAL_SPHERE: {path:'assets/journey/s6-content-20261111/ruined-store.png', place:'晓市货栈'},
     ROUND_TEA_PARTY: {path:'assets/journey/encounters-20261216/tea.webp', place:'江北破庙'},
     WATERLOGGED_SCRIPTORIUM: {path:'assets/journey/encounters-20261216/study.webp', place:'北城书楼'},
     SLIPPERY_BRIDGE: {path:'assets/journey/encounters-20261215/ice-crossing.jpg', place:'山道深涧'},
@@ -29,6 +31,6 @@ window.KGAME_EVENT_BACKDROPS = {
     DENSE_VEGETATION: 'old-forest', JUNGLE_MAZE_ADVENTURE: 'old-forest', LOST_WISP: 'old-forest', UNREST_SITE: 'old-forest', MORPHIC_GROVE: 'old-forest', WHISPERING_HOLLOW: 'old-forest',
     BUGSLAYER: 'mountain-road', TEA_MASTER: 'mountain-road', POTION_COURIER: 'mountain-road', ZEN_WEAVER: 'mountain-road', WELLSPRING: 'mountain-road', BYRDONIS_NEST: 'mountain-road', SLIPPERY_BRIDGE: 'mountain-road',
     FIELD_OF_MAN_SIZED_HOLES: 'burial-mounds', GRAVE_OF_THE_FORGOTTEN: 'burial-mounds', SYMBIOTE: 'burial-mounds', THE_LEGENDS_WERE_TRUE: 'burial-mounds', TABLET_OF_TRUTH: 'burial-mounds',
-    ABYSSAL_BATHS: 'kiln-yard', STONE_OF_ALL_TIME: 'kiln-yard', SPIRIT_GRAFTER: 'kiln-yard', HUNGRY_FOR_MUSHROOMS: 'kiln-yard', INFESTED_AUTOMATON: 'kiln-yard'
+    ABYSSAL_BATHS: 'kiln-yard', STONE_OF_ALL_TIME: 'kiln-yard', SPIRIT_GRAFTER: 'kiln-yard', HUNGRY_FOR_MUSHROOMS: 'kiln-yard', INFESTED_AUTOMATON: 'kiln-yard', BATTLEWORN_DUMMY: 'kiln-yard'
   }
 };

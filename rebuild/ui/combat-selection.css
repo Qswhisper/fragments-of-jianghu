@@ -4,7 +4,14 @@
 #reader.subpage-reading::backdrop,#reader.onboarding-reading::backdrop{background:#080b0870!important;backdrop-filter:none!important}#reader.subpage-reading>header,#reader.onboarding-reading>header{margin:0 0 12px!important;padding:0 0 10px!important;border-bottom:1px solid #a38b5a66}#reader.subpage-reading #reader-body,#reader.onboarding-reading #reader-body{max-height:calc(82vh - 100px)!important;overflow:auto!important;padding:0 4px 4px!important}#reader.subpage-reading #reader-close,#reader.onboarding-reading #reader-close{min-height:44px;min-width:60px}#reader.subpage-reading .cards{grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:12px}#reader.subpage-reading .reference-card-tile{max-width:180px;padding:0;background:none;border:0}
 @media(max-height:500px){.combat-choice{--choice-card-width:94px;--choice-gap:10px;--choice-min:360px;--choice-frame:30px;top:calc(23% - 10px);padding:10px 16px}.combat-choice h2{font-size:21px}.combat-choice-source{font-size:12px}.combat-choice-count{font-size:17px;padding:6px 8px}.combat-choice-cards{padding:9px 3px 6px;gap:10px}.combat-choice .reference-card-tile{flex-basis:var(--choice-card-width);width:var(--choice-card-width)}.combat-choice footer{gap:8px;margin-top:10px}.combat-choice footer button{padding:5px 12px;font-size:15px}.combat-choice-hint{font-size:13px}#reader.subpage-reading,#reader.onboarding-reading{padding:10px 16px!important;max-height:84vh!important}#reader.subpage-reading #reader-body,#reader.onboarding-reading #reader-body{max-height:calc(84vh - 74px)!important}}
 @media(prefers-reduced-motion:reduce){.combat-choice .reference-card-tile{transition:none}}
-.combat-tool-hit{position:absolute;z-index:4;background:transparent!important;border:0!important;padding:0!important;color:transparent;cursor:pointer}.combat-tool-hit[hidden]{display:none}.combat-tool-hit:focus-visible{outline:2px solid #e1be82;outline-offset:2px}
+.combat-tool-hit{position:absolute;z-index:4;background:transparent!important;border:0!important;padding:0!important;color:transparent;cursor:pointer}.combat-tool-hit[hidden]{display:none}
+.combat-tool-hit[data-hint]:not([data-hint=""])::after{
+  content:attr(data-hint);position:absolute;top:calc(100% + .35cqw);left:50%;transform:translateX(-50%);
+  white-space:nowrap;pointer-events:none;color:#f4d49c;font:600 1.4cqw/1.5 'KGame Song',serif;
+  text-shadow:0 1px 3px #090603,0 0 4px #090603;padding:0 1.5cqw;
+  background:linear-gradient(90deg,transparent,#17110cd9 15% 85%,transparent)
+}
+@media (pointer:coarse){.combat-tool-hit[data-hint]:not([data-hint=""])::after{font-size:1.6cqw}}.combat-tool-hit:focus-visible{outline:2px solid #e1be82;outline-offset:2px}
 .combat-choice-lead{font-size:15px;line-height:1.5;color:#c9bea6;margin:8px 0 0}@media(max-height:500px){.combat-choice-lead{font-size:13px;line-height:1.4;margin:6px 0 0}}
 .combat-choice{display:flex;flex-direction:column;max-height:calc(72% - 16px);overflow:hidden}.combat-choice header,.combat-choice footer,.combat-choice-lead{flex-shrink:0}.combat-choice-cards{min-height:0;flex:1 1 auto}@media(max-height:500px){.combat-choice{max-height:calc(77% - 2px)}}
 

@@ -86,6 +86,16 @@ public sealed class CrystalSphereGame
     /// <summary>Items fully uncovered, in the order they came out. Rewards roll in this order.</summary>
     public List<int> Revealed = [];
 
+    // Older journeys count searches. Only r17 spends work and pauses for collection.
+    public const int CashWork = 9;
+    public const int CreditWork = 16;
+    public const int LiftCost = 3;
+    public const int PickCost = 1;
+    public int TotalWork { get; private init; }
+    public bool UsesWork => TotalWork > 0;
+    public int Cost(CrystalSphereTool tool) =>
+        UsesWork && tool == CrystalSphereTool.Big ? LiftCost : PickCost;
+
     public int Divinations;
     public CrystalSphereTool Tool = CrystalSphereTool.Big;
 
@@ -108,9 +118,9 @@ public sealed class CrystalSphereGame
     /// Lays out a board, exactly as the game's constructor does: fog everywhere, the four
     /// corners cleared out to a two-step diamond, then the fifteen items placed in order.
     /// </summary>
-    public static CrystalSphereGame Create(GameRng rng, int divinations)
+    public static CrystalSphereGame Create(GameRng rng, int divinations, bool usesWork = false)
     {
-        var game = new CrystalSphereGame { Divinations = divinations };
+        var game = new CrystalSphereGame { Divinations = divinations, TotalWork = usesWork ? divinations : 0 };
         Array.Fill(game.Hidden, true);
         Array.Fill(game.CellItem, -1);
 
@@ -327,7 +337,7 @@ public sealed class CrystalSphereGame
     public List<int> Click(int x, int y)
     {
         var revealed = new List<int>();
-        Divinations--;
+        Divinations -= Cost(Tool);
         if (Tool != CrystalSphereTool.Big)
         {
             Clear(x, y, revealed);
@@ -351,6 +361,7 @@ public sealed class CrystalSphereGame
     /// </summary>
     public bool WouldUncover(int x, int y, CrystalSphereTool tool)
     {
+        if (Divinations < Cost(tool)) return false;
         if (tool == CrystalSphereTool.Big)
         {
             return Adjacent(x, y).Any(cell => Hidden[Index(cell.X, cell.Y)]);
@@ -510,6 +521,40 @@ public sealed class CrystalSphereGame
         return false;
     }
 
+    // Minimum work for this visible rectangle alone. A 3x3 can always be
+    // shifted into a corner of a <=4x4 item without losing any covered cell.
+    // Try just those four placements, then pick the remaining cells singly.
+    public int WorkToFinish(CrystalSphereItem item)
+    {
+        int missing = 0;
+        Span<int> lifts = stackalloc int[4];
+        lifts.Clear();
+        for (int x = 0; x < item.Width; x++)
+        for (int y = 0; y < item.Height; y++)
+        {
+            if (!IsHidden(item.X + x, item.Y + y)) continue;
+            int bit = 1 << (4*x + y);
+            missing |= bit;
+            for (int i = 0; i < 4; i++)
+            {
+                int dx = (i & 1) == 0 ? x : item.Width - 1 - x;
+                int dy = (i & 2) == 0 ? y : item.Height - 1 - y;
+                if (dx < 3 && dy < 3) lifts[i] |= bit;
+            }
+        }
+        int best = System.Numerics.BitOperations.PopCount((uint)missing) * PickCost;
+        for (int set = 1; set < 16 && best > LiftCost; set++)
+        {
+            int cost = System.Numerics.BitOperations.PopCount((uint)set) * LiftCost;
+            if (cost >= best) continue;
+            int rest = missing;
+            for (int i = 0; i < 4; i++)
+                if ((set & (1 << i)) != 0) rest &= ~lifts[i];
+            best = Math.Min(best, cost + System.Numerics.BitOperations.PopCount((uint)rest) * PickCost);
+        }
+        return best;
+    }
+
     public CrystalSphereGame Clone() =>
         new()
         {
@@ -518,6 +563,7 @@ public sealed class CrystalSphereGame
             Items = [.. Items.Select(item => item.Clone())],
             Revealed = [.. Revealed],
             Divinations = Divinations,
+            TotalWork = TotalWork,
             Tool = Tool,
             PlacedAllItems = PlacedAllItems,
         };

@@ -98,7 +98,7 @@ try {
   await page.getByRole('button', {name:'入城', exact:true}).click();
   await ready();
   assert.equal(await page.evaluate(() => KGameReference.productMode), true);
-  assert.equal((await snapshot()).view.rules, 'kgame-wuxia-0.107.1-r16');
+  assert.equal((await snapshot()).view.rules, 'kgame-wuxia-0.107.1-r17');
   assert.equal((await snapshot()).view.character, 'defect');
   for (let i = 0; i < 8 && (await snapshot()).save.actions.length === 0; i++) {
     await referenceAction(page);

@@ -131,7 +131,7 @@
         if(intel)W.wrap(ctx,'强敌：'+intel,48,493,252,phone?22:19,'#76543a',1);
         if(selected&&reachable.includes(focus.id)&&!review){
           if(state.referenceView&&!pin)W.text(ctx,'再点路标前往',300,381+detailOffset,phone?19:18,'#7c3423','right');
-          M.action(ctx,G.scenes.map.getPreviewConfirmBox(),'前往此处',{primary:true});
+          M.action(ctx,G.scenes.map.getPreviewConfirmBox(),focus.referenceTravelLabel||'前往此处',{primary:true});
         }
         else W.text(ctx,reachable.includes(focus.id)?(review?'下一站可达':'点选查看'):focus.id===m.currentNodeId?'当前所在':visited.includes(focus.id)?'已经走过':'尚不可达',48,m.referenceProseOverlay?610:565,phone?24:21,'#843c2e');
       }else{

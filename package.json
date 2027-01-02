@@ -1,7 +1,7 @@
 {
   "name": "kgame",
-  "version": "2.1.0",
-  "releaseVersion": "2.1",
+  "version": "2.2.0",
+  "releaseVersion": "2.2",
   "description": "江湖残卷（Southbound, 1911）是一款以晚清为背景的单机武侠卡牌构筑游戏。",
   "private": true,
   "scripts": {

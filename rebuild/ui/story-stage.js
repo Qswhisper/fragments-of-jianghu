@@ -5,14 +5,14 @@ window.KGameStoryStage = function (hooks) {
   root.id='reference-story-stage'; root.hidden=true; shell.append(root);
   const eventArts=KGameStoryStage.eventArts;
   const chen=KGameStoryStage.chenArt;
-  let model=null, content=null, mode='', selection=null, paragraph=0, pageKey='';
+  let model=null, content=null, mode='', selection=null, pageIndex=0, pageKey='';
   const node=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e;};
   const action=(text,fn,cls='')=>{const b=node('button',text,cls);b.type='button';b.onclick=e=>{if(!hooks.busy()){G.audio.handleUserGesture();fn(e);}};return b;};
   const eligible=v=>v?.continuity?.schema===1;
   const readingKey=()=>window.KGAME_STORAGE_NAMESPACE+'-scene-reading';
-  function remember(bookmark=paragraph){try{const all=JSON.parse(localStorage.getItem(readingKey())||'{}');delete all[pageKey];all[pageKey]=bookmark;localStorage.setItem(readingKey(),JSON.stringify(Object.fromEntries(Object.entries(all).slice(-24))));}catch{}}
+  function remember(bookmark=pageIndex){try{const all=JSON.parse(localStorage.getItem(readingKey())||'{}');delete all[pageKey];all[pageKey]=bookmark;localStorage.setItem(readingKey(),JSON.stringify(Object.fromEntries(Object.entries(all).slice(-24))));}catch{}}
   function base(v,data,type,art){
-    model=v;content=data;mode=type;selection=null;paragraph=0;
+    model=v;content=data;mode=type;selection=null;pageIndex=0;
     root.hidden=false;root.className='story-stage '+type;root.dataset.storyEvent=data.eventId||'';root.replaceChildren();
     // Reuse the decoded asset. A second <img src> would fetch again under the
     // local host's no-store policy and expose an empty scene during that fetch.
@@ -301,16 +301,20 @@ window.KGameStoryStage = function (hooks) {
     const first=data.id===1&&!v.continuity.replay&&data.art===KGameStoryStage.chenArt;
     const last=(data.id===5||v.phase==='Complete'&&v.won&&v.hp>0)&&data.art==='assets/journey/story-20261002/report-victory-v2.png';
     if(!first&&!last)return false;
-    base(v,data,'passage',KGameStoryStage.passageArt(v,data));content.paragraphs=String(data.body).split('\n').filter(Boolean);
-    pageKey=[v.seed,v.act,v.floor,data.title,data.body].join(':');try{paragraph=Math.max(0,Math.min(content.paragraphs.length-1,JSON.parse(localStorage.getItem(readingKey())||'{}')[pageKey]||0));}catch{}
+    base(v,data,'passage',KGameStoryStage.passageArt(v,data));
+    content.pages=data.id?KGameContinuity.passagePages(data.body):String(data.body).split('\n').filter(Boolean);
+    // Older bookmarks were keyed by the same pages with no internal line breaks.
+    const readingText=content.pages.map(text=>text.replaceAll('\n','')).join('\n');
+    pageKey=[v.seed,v.act,v.floor,data.title,readingText].join(':');
+    try{pageIndex=Math.max(0,Math.min(content.pages.length-1,JSON.parse(localStorage.getItem(readingKey())||'{}')[pageKey]||0));}catch{}
     readPassage();return true;
   }
   function readPassage(turn=false){
     // Only entering a scene warrants a fade. Keep text and controls visible on turns.
-    const p=section('story-stage-reading',!turn);p.append(prose(content.paragraphs[paragraph]));
-    const footer=node('footer'),prev=action('上一段',()=>{paragraph--;remember();readPassage(true);},'story-stage-back');prev.disabled=paragraph===0;
-    const last=paragraph===content.paragraphs.length-1,next=action(last?content.button:'继续',()=>{if(last){remember(0);content.next();}else{paragraph++;remember();readPassage(true);}},'story-stage-forward');next.dataset.storyNext='';
-    footer.append(prev,node('span',(paragraph+1)+' / '+content.paragraphs.length,'story-stage-page'),next);p.append(footer);
+    const p=section('story-stage-reading',!turn);p.append(prose(content.pages[pageIndex]));
+    const footer=node('footer'),prev=action('上一页',()=>{pageIndex--;remember();readPassage(true);},'story-stage-back');prev.disabled=pageIndex===0;
+    const last=pageIndex===content.pages.length-1,next=action(last?content.button:'继续',()=>{if(last){remember(0);content.next();}else{pageIndex++;remember();readPassage(true);}},'story-stage-forward');next.dataset.storyNext='';
+    footer.append(prev,node('span',(pageIndex+1)+' / '+content.pages.length,'story-stage-page'),next);p.append(footer);
   }
   function result(v,data){
     if(!eligible(v)||!eventArts[data.eventId])return false;
@@ -336,9 +340,9 @@ window.KGameStoryStage.chenArt = 'assets/journey/scene-style-20261110/chen-hando
 window.KGameStoryStage.eventArts = {
   act1_child_in_embers:'assets/journey/fire-gpt4k-20261111/fire-family.png',
   act2_overturned_caravan:"assets/journey/ambush-20261214/caravan.webp",
-  echo_school_fellowship:"assets/journey/art-refresh-20261013/echo_school_fellowship-dark.png",
+  echo_school_fellowship:"assets/journey/encounters-20270102/school-manual.png",
   echo_school_divided:"assets/journey/art-refresh-20261013/echo_school_divided.png",
-  echo_informer_allies:"assets/journey/art-refresh-20261013/echo_informer_allies-dark.png",
+  echo_informer_allies:"assets/journey/polish-20270101/under-counter.png",
   act1_teahouse_poison:"assets/journey/s6-content-20261111/school-root.png",
   act3_informer_confession:"assets/journey/ambush-20261214/kiln.webp",
   echo_family_shelter:"assets/journey/s6-content-20261111/potion-cart.png",

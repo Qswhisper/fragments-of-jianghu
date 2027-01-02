@@ -154,6 +154,9 @@ dialog.era-epilogue .era-close{position:absolute;z-index:3;top:4.2%;right:4.5%;m
 /* 人情簿, the people met: the name with whether you helped, then the deed and its echoes, each on its day. */
 .ledger-person strong{display:flex;align-items:baseline;gap:.75em;margin-bottom:.15em}
 .ledger-mark{font:400 clamp(12px,1.05cqw,16px)/1.4 'KGame Sans',sans-serif;letter-spacing:.14em;color:#b5aa95}
+.ledger-person .era-lines .era-mine{white-space:pre-line}
+.ledger-person .era-place{display:block;color:#c4b79d;letter-spacing:0;white-space:normal;font-size:.94em}
+.ledger-person .era-lines .era-receipt{display:block;color:#e1c798;font-size:clamp(14px,1.25cqw,20px);margin-top:.2em}
 .ledger-person .era-row{border:0;padding:.18em 0}
 /* 见闻录 contents: day, sight, place; the ones not seen yet keep their day and place, dimmed. */
 .sight-index{list-style:none;margin:0;padding:0}

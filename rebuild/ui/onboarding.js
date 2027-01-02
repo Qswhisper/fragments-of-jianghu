@@ -4,7 +4,7 @@
   // r8 or later, as rules-version.js reads it.
   const lessons=[
     {id:'intent',title:'看清来招',text:'对手头顶的印记是下一招。「攻」「枪」下的 3×2 是每次 3 点、连续两次。点对手可细看。已选牌或正在瞄药时，按住对手也能看。'},
-    {id:'cost',title:'出招与体力',text:'按住手牌细看费用和修习。牌面左上角标体力，另有余势花费时，两样都要够。攻击牌拖向对手，自身招式向上拖出。也可先点牌，再点目标或再点自身招式。'},
+    {id:'cost',title:'出招与体力',text:'按住手牌细看费用和修习。牌面左上角标体力，另有余势花费时，两样都要够。要选对手，拖牌到他身上，或点牌后点他。自身招式向上拖出，或连点同一张牌两次。'},
     {id:'block',title:'架势挡伤',text:'防御招式增加架势，用来抵挡本回合来招。对手行动后，以实际架势与气血变化为准。'},
     {id:'turn',title:'结束回合',text:'安排妥当即可结束回合，无须用尽体力。对手行动后，你会恢复体力并抽牌。'},
     {id:'shuffle',title:'牌堆循环',text:'需要抽牌而抽牌堆不足时，弃牌会洗回抽牌堆，再供抽取。'},
@@ -67,7 +67,7 @@
           text:hint+(costs?'这式需 '+costs+'。':'')+tip};
       }
       // 看清来招 is taught here, where it is first needed; no extra step.
-      if(id==='block')return {title:'看清来招',text:'对手头上的印记是它的下一招。防御招式立起架势，可先挡下。'};
+      if(id==='block')return {title:'看清来招',text:'看对手头上的印记。架势不够时，没挡住的伤害会扣气血。'};
       if(id==='turn')return {title:'出手完毕，结束回合',text:'点右下角结束回合，无须用尽体力。'};
       const short={shuffle:'抽牌不足时，弃牌会洗回再抽。',stars:'先看余势费用，再拖牌出招。',prepared:'先入招路的招式，会先被激发。'};return {...byId.get(id),text:short[id]||byId.get(id)?.text};
     }
@@ -124,7 +124,17 @@
         // The seal over the first attacking opponent: what the block answers.
         const foe=G.scenes.combat.getEnemyLayoutBoxes(state).find(b=>b.enemy.hp>0&&b.enemy.intent==='attack');if(!foe)return null;
         const a=mobile?G.render.mobileCombat.intentAnchor(foe):{x:foe.x+foe.width/2,y:foe.y+10},r=P.intentRadius(mobile,foe.referenceSlots>3||!!foe.enemy.refSide)+6;
-        return {x:a.x-r,y:Math.max(4,a.y-r),width:r*2,height:r*2};
+        const frame={x:a.x-r,y:Math.max(4,a.y-r),width:r*2,height:r*2};
+        if(foe.enemy.intentSecondary){
+          // Match the second seal on the HUD. The caption below needs an open bottom edge.
+          const r2=P.secondaryRadius(mobile,foe.referenceSlots>3||!!foe.enemy.refSide);
+          const sx=a.x+r-6+r2*.45,sy=a.y+(r-6)*.52;
+          const left=mobile&&sy-r2<82&&(sx+r2>534&&sx-r2<746||sx+r2>1186);
+          const extra=Math.ceil(r2*1.45);
+          if(left)frame.x-=extra;
+          frame.width+=extra;frame.pair=true;
+        }
+        return frame;
       }
       if(id==='stars'){
         // 余势: label and seal of the ledger row under the hero's health bar. presentation.js resourceLedger
@@ -196,6 +206,7 @@
       // Only shrink the sample when the coach actually reaches the queue.
       if(queue&&left<(queue.x+queue.width)*k&&left+width>queue.x*k&&box.y<queue.y+queue.height&&
          (panel.getBoundingClientRect().bottom-c.y)*720/c.height>queue.y-8)panel.classList.add('tight');
+      focus.classList.toggle('seal-pair',!!b?.pair);
       focus.hidden=!b;if(b)Object.assign(focus.style,{left:(c.x-s.x+b.x*k)+'px',top:(c.y-s.y+b.y*c.height/720)+'px',width:b.width*k+'px',height:b.height*c.height/720+'px'});
     }
     function observe(view,before=null,action=null){

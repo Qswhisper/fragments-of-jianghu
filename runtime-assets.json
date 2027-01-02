@@ -1,11 +1,11 @@
 {
-  "version": "2.1.0",
-  "tag": "v2.1.0",
+  "version": "2.2.0",
+  "tag": "v2.2.0",
   "scope": "Runtime resources for Southbound, 1911. Individual asset terms apply.",
   "archive": {
-    "fileName": "Jianghu-2.1.0-Android.apk",
-    "bytes": 2063992192,
-    "sha256": "16f5b1f9637a9e0a5e95b24f5cb19ee9a11aa2c56859f9fd87208030e17f2884",
+    "fileName": "Southbound1911-2.2.0-Android.apk",
+    "bytes": 2074122857,
+    "sha256": "19b838b8050713c12cc678c4b812eb2de33c07ca9ed046a41309c19c5c626242",
     "entryPrefix": "assets/game/"
   },
   "files": [
@@ -4150,6 +4150,11 @@
       "sha256": "ec534293f44d59e953b959af19e949cbef7383a439a4949d3e7a193acde4d41e"
     },
     {
+      "path": "assets/cards/polish-20270101/thunder.png",
+      "bytes": 1099489,
+      "sha256": "13ffe3bfecb40bad3730da6861d5c90dbc45cb6d81ba5c076e7c33d46b488fd4"
+    },
+    {
       "path": "assets/cards/s6-content-20261111/combo-breath.png",
       "bytes": 2207397,
       "sha256": "ba2b8b135b501e985fa65052cb6fbefbfddba6f7d6955d680bb35fcd3daecd99"
@@ -5123,6 +5128,16 @@
       "path": "assets/fonts/bundled-fonts.js",
       "bytes": 8551960,
       "sha256": "4cc79d30104cf5a368ea2e6fc5fbc4eb97ff3aaa0c1ccc059720da6e6a241df0"
+    },
+    {
+      "path": "assets/items-20261128/polish-20270101/tiger.png",
+      "bytes": 1311984,
+      "sha256": "072c266749f412faf2950459c75438a90d5fbbf52e85692075069f5bb6d0a7c6"
+    },
+    {
+      "path": "assets/items-20261128/polish-20270101/wraps.png",
+      "bytes": 1862007,
+      "sha256": "ce3b1651f7015829507ed6324336cf669cb266e0a0590217b195ab5a8f96a99b"
     },
     {
       "path": "assets/items-20261128/potion-1-ashwater.png",
@@ -6971,8 +6986,8 @@
     },
     {
       "path": "assets/journey/art-refresh-20261013/echo_transport_crossing.png",
-      "bytes": 6167988,
-      "sha256": "5e1822072191bde169cbc4af05df801dd055809717a04c7cee880346a789d8bd"
+      "bytes": 6063122,
+      "sha256": "c16d6d241ae8e160530240bb0834604f07670bd818087a4caec2450c41a433ef"
     },
     {
       "path": "assets/journey/art-refresh-20261013/reward-act1-gate.png",
@@ -7026,8 +7041,8 @@
     },
     {
       "path": "assets/journey/chapters-20261030/chen-handoff.png",
-      "bytes": 4003182,
-      "sha256": "58b37b8dff2f1a9bb8186c21a56d98c670d3bb66a87ecdfe63c78273eca2b81e"
+      "bytes": 3859366,
+      "sha256": "f061bb5c257b82559891c68d37196d3fa4f7b2314335fe27a212c8ca111a8706"
     },
     {
       "path": "assets/journey/chapters-20261030/post-report.png",
@@ -7051,8 +7066,8 @@
     },
     {
       "path": "assets/journey/defeat-20261121/rain-alley.png",
-      "bytes": 2400639,
-      "sha256": "661c43a0062b88c90d504bc7f81b4ca887ef39f5930253634891f3a3440c4874"
+      "bytes": 2228612,
+      "sha256": "faf6068f0c92a8934bf92c8a2586897cc92bd5c0553bcca85e1820268932d9a2"
     },
     {
       "path": "assets/journey/encounters-20261215/guildhall.jpg",
@@ -7080,19 +7095,29 @@
       "sha256": "625d43868f1e69744613a56929808f1b71e224154f5bc192442bcd44a45f01c6"
     },
     {
+      "path": "assets/journey/encounters-20270102/glass-hall.png",
+      "bytes": 1799620,
+      "sha256": "f4c34f3aefc8d83d8a5cd17b58b0e66f3000ed2e84b262b6cdc30e118665dd93"
+    },
+    {
+      "path": "assets/journey/encounters-20270102/school-manual.png",
+      "bytes": 1728347,
+      "sha256": "41c2738cf34db2b456c351c11e02356778d4a504752acf0f323cff25838b5020"
+    },
+    {
       "path": "assets/journey/ending-gpt4k-20261110/scroll-delivered.png",
       "bytes": 9768184,
       "sha256": "9b3224a543a4aa9f681ab905794d1b632da60e844dc65fb83ffa86f509fb5633"
     },
     {
       "path": "assets/journey/entry-20261002/preparation-blade-v1.png",
-      "bytes": 5196265,
-      "sha256": "96789de0d3aa03408fe15a837dc708b7973f38eb81b0a1c83d486d74fe7eb16e"
+      "bytes": 5080795,
+      "sha256": "d427d030c2825d6ac58ea8410c8f51abdbeecc6db0ac722febb1ea6c095cdf7f"
     },
     {
       "path": "assets/journey/entry-20261002/title-empty-v1.png",
-      "bytes": 5291634,
-      "sha256": "bba0f61bef6921bc6060e233954ca9e7cf188d036ee6fbca5bbac532e2b93594"
+      "bytes": 5183564,
+      "sha256": "ad87be311505a406b53f3fa2fb5e2cdd89bfd003cb8199845eaa60f86d4878e9"
     },
     {
       "path": "assets/journey/entry-20261002/title-preview-20261216.webp",
@@ -7131,13 +7156,13 @@
     },
     {
       "path": "assets/journey/events-20261027/act4_payroll_ruts.png",
-      "bytes": 5114150,
-      "sha256": "fc361eea085d43e1a52da594097693a9241ab4486ec0a0b13e454e13bec0a7c1"
+      "bytes": 4988258,
+      "sha256": "a120267fd667c7a7a43ead9c3070259988d42afecbe1b353087617d57e945beb"
     },
     {
       "path": "assets/journey/events-20261027/act5_last_letter.png",
-      "bytes": 5023034,
-      "sha256": "49a4cf27d94ad03da5992ed75cc7330a61966124967ccfe2e4686b00ed12d2e8"
+      "bytes": 4899583,
+      "sha256": "2f5d4dcc8d4c1bda6df59628fbd43305d1688c7371894812f82e002e707a826a"
     },
     {
       "path": "assets/journey/events-20261028/act1_execution_notice.png",
@@ -7206,18 +7231,18 @@
     },
     {
       "path": "assets/journey/expansion-20261007/battle-act2-gate.png",
-      "bytes": 6100974,
-      "sha256": "393b9d0bf26daead10cf7dae943b7f6a9fc3e7b6693400d3ab7b9edb635577e4"
+      "bytes": 5983673,
+      "sha256": "9b3ee66976c4c68f0ae47da59df1f364c4a0909daebd0d960868f90ccc07c079"
     },
     {
       "path": "assets/journey/expansion-20261007/battle-act2-street.png",
-      "bytes": 6468897,
-      "sha256": "9c23ba749ad21bf48a01bab7a790f21b3bf69f5c6095d8558e2c7a66d6a284c4"
+      "bytes": 6355816,
+      "sha256": "09e12c5dbbe7a09a542a56eb25dc40f30abd3db0e97510812ff6dd9b61bc8d84"
     },
     {
       "path": "assets/journey/expansion-20261007/battle-act3-gate.png",
-      "bytes": 6415729,
-      "sha256": "9e3fbd212e074c6b4f3b0ab45ead0fc657ae31ea86c92627a02ca1539342976b"
+      "bytes": 6301893,
+      "sha256": "7520236644f0c35d2abed468cd1ae0b226fdea12b13f03002665cfb298e60b03"
     },
     {
       "path": "assets/journey/expansion-20261007/battle-act3-street.png",
@@ -7226,23 +7251,23 @@
     },
     {
       "path": "assets/journey/expansion-20261007/battle-act4-gate.png",
-      "bytes": 6736271,
-      "sha256": "cd4a1ec8446a746d7baa1c4f2c80a5e8129f3ea07344157e90cc3cf2bf2b09d3"
+      "bytes": 6635599,
+      "sha256": "f252a090fd046142ce312f425f6ea712c7128fa078e5c08ada6f3a6507a31ff5"
     },
     {
       "path": "assets/journey/expansion-20261007/battle-act4-street.png",
-      "bytes": 6854978,
-      "sha256": "3f98216a807207b9e51611fbd43bcf43cdad4fc76f8c24e1d9218e26de4ae47a"
+      "bytes": 6751999,
+      "sha256": "6099ff7345838cf5b5f934b7e9d45ac6c25b7d45b04b25b8092f9c7d7999ff37"
     },
     {
       "path": "assets/journey/expansion-20261007/battle-act5-gate.png",
-      "bytes": 6026468,
-      "sha256": "cdb5e4dd9bf09463cd18be86d1e2b107a2d06d1027bafaa66e9d29b905209f19"
+      "bytes": 5911514,
+      "sha256": "ba37e122306fc1f64cba44e7cb6e4bec47a537102cd50ef567a55d9fc1923ae9"
     },
     {
       "path": "assets/journey/expansion-20261007/battle-act5-street.png",
-      "bytes": 5694960,
-      "sha256": "aec6983d9fcd46a1a949ede8915914c4197639cfaad2a44c660d8e7ffdac717f"
+      "bytes": 5577620,
+      "sha256": "32310167d894c2a32d324374bf3b089ff12e73f5c3e22626ba329c868552d890"
     },
     {
       "path": "assets/journey/fire-gpt4k-20261111/fire-family.png",
@@ -7370,9 +7395,14 @@
       "sha256": "8aa147a85b0983643a0a6303858f82dd1729125ce70746fc284b04528f2e92f6"
     },
     {
+      "path": "assets/journey/polish-20270101/under-counter.png",
+      "bytes": 1792911,
+      "sha256": "1a03f9012b1e726aefb41c336fab321ca225ddfce58f15810caff086c25783ea"
+    },
+    {
       "path": "assets/journey/redesign-20261005/arrival-alley.png",
-      "bytes": 6139641,
-      "sha256": "54fc161c99426060aa4dc1fdfb2df208c24042038198f0f01a599e2b85eaa04e"
+      "bytes": 6033016,
+      "sha256": "cf203f88a0f5cbc116f7195bb4f1ad24b85d75080dec59a838400fa4092f4b96"
     },
     {
       "path": "assets/journey/redesign-20261005/reward-ground.png",
@@ -7386,8 +7416,8 @@
     },
     {
       "path": "assets/journey/route-20261003/act-1.png",
-      "bytes": 8259588,
-      "sha256": "16b4ac361a1f9a331694e5c568269504d33addd4e741c0299e327f72e0dfcad1"
+      "bytes": 8179473,
+      "sha256": "564f7c249310f7708bd7c0f934a3faa6f31eb2a7d6d956fe82de5e054bdb6cbd"
     },
     {
       "path": "assets/journey/route-20261003/act-2.png",
@@ -7396,18 +7426,18 @@
     },
     {
       "path": "assets/journey/route-20261003/act-3.png",
-      "bytes": 8008413,
-      "sha256": "e38312b539783e30abb010656c0b49cb1453ac5d99b63e329c4e951591c84c25"
+      "bytes": 7919801,
+      "sha256": "7e571d8b9c4afd277cb7ae0e49fa778737b74a0f2c0922faa2edebf3fcf36aed"
     },
     {
       "path": "assets/journey/route-20261003/act-4.png",
-      "bytes": 7483678,
-      "sha256": "49e8131a26fb39391bc6065d2a1af0dd773f1260258747734a892ba30be81a82"
+      "bytes": 7387107,
+      "sha256": "307c580319bbf8d4eb84640bf7c5a01ad20e2b9d785ffb04cfb4aeb9d108fc48"
     },
     {
       "path": "assets/journey/route-20261003/act-5.png",
-      "bytes": 7569574,
-      "sha256": "2453798af7ad6d5a2d522ad64c3cf3a9dd2466184d05c7b61234502c3767e112"
+      "bytes": 7477754,
+      "sha256": "05818cb1404dcf949de35fe9c747a678582b1d2a091405376a53fe6d73932676"
     },
     {
       "path": "assets/journey/s6-content-20261111/hidden-boxes.png",
@@ -7536,8 +7566,8 @@
     },
     {
       "path": "assets/journey/shop-20261128/shop-shelves.png",
-      "bytes": 4591139,
-      "sha256": "ae435e000b71af23aa9eac5cfd2fac32a57c4086629038aff5380ccd330893fb"
+      "bytes": 4560419,
+      "sha256": "db3e06fa36743dd0bd665b6604211675047d6f86445758b7fd96abae659bf70e"
     },
     {
       "path": "assets/journey/spoils-20261117/act1-street.png",
@@ -7716,8 +7746,8 @@
     },
     {
       "path": "assets/portraits/commissioner-20261226/act5_boss_final-carbine-aim.png",
-      "bytes": 2300043,
-      "sha256": "287e8fa2d3694b552d75452389b68f78de1d97d29e681a1868c8befc6c73fe4d"
+      "bytes": 2082920,
+      "sha256": "53909d6cb6d44832f34cac7be13bda480435069844c890642f15ed58ae529de1"
     },
     {
       "path": "assets/portraits/enemy_act1_elite_mack_gpt15_02.png",
@@ -8206,8 +8236,8 @@
     },
     {
       "path": "assets/portraits/redraw-20261128/act2_boss_reaper-blade-blade.png",
-      "bytes": 2101588,
-      "sha256": "6b4e258d0f432df66f612a80fa13290253ba579e64964254e3e97bd5c24d9f3b"
+      "bytes": 2082674,
+      "sha256": "947450463d636b02e86b525174b3bef159e0380eeb2c80468445226b3746686e"
     },
     {
       "path": "assets/portraits/redraw-20261128/act2_cinder_looter-normal-ready-dyn.png",
@@ -8221,13 +8251,13 @@
     },
     {
       "path": "assets/portraits/redraw-20261128/act2_elite_han_bao-blade-blade-dyn.png",
-      "bytes": 2044405,
-      "sha256": "51aa72e8a76f564c2def4936ed47d3f00fae7a5df88bd2006ba0c866022d16a7"
+      "bytes": 2012079,
+      "sha256": "094520442427a5232fa279a2fa867659b0d83587d2e578936d8d01b7e323b8df"
     },
     {
       "path": "assets/portraits/redraw-20261128/act2_elite_han_bao-blade-blade.png",
-      "bytes": 2482011,
-      "sha256": "3538479291eaed6070b68a2b990b601a479707b70f1ef5a1483df54783c2b3c0"
+      "bytes": 2431497,
+      "sha256": "f179b935a03e6f3b107e5b85365cac8a056b9b5d59ffe5c3cf69122ad71ffd78"
     },
     {
       "path": "assets/portraits/redraw-20261128/act2_elite_zhuo_san-blade-blade-dyn.png",
@@ -8276,8 +8306,8 @@
     },
     {
       "path": "assets/portraits/redraw-20261128/act2_road_blade-normal-ready-dyn.png",
-      "bytes": 2542284,
-      "sha256": "8ce4fef1475bdb1ee8d7da612b0bedf96f9204042d60e3c60c7d012e27dedc90"
+      "bytes": 2513424,
+      "sha256": "4501361ae268e2ae25a71290dbc209873c6c3529464712cc39acd22ac3703e90"
     },
     {
       "path": "assets/portraits/redraw-20261128/act3_boss_chief_inspector-carbine-aim.png",
@@ -8306,8 +8336,8 @@
     },
     {
       "path": "assets/portraits/redraw-20261128/act3_boss_chief_inspector-revolver-ready.png",
-      "bytes": 2021182,
-      "sha256": "705b844cb6f04ca6a971f6568e94e72c6589b9df67afdbabcf0f58e0e0109a56"
+      "bytes": 2006145,
+      "sha256": "bcb1d5d701c3e512885abb551a2dd2b4178ba8ffed8fae7123bac320c7542a9d"
     },
     {
       "path": "assets/portraits/redraw-20261128/act3_elite_barlow-carbine-aim-dyn.png",
@@ -8361,28 +8391,28 @@
     },
     {
       "path": "assets/portraits/redraw-20261128/act4_boss_warlord-blade-blade.png",
-      "bytes": 2342649,
-      "sha256": "9e8887b2dfa76ba043e909b662c5da425ac1cc9f371a4531667f49261a1c3cfd"
+      "bytes": 2324831,
+      "sha256": "b83d3407e00ecebc4bb319361353fa7fe301c3676e267e6c298a1a8dae27c706"
     },
     {
       "path": "assets/portraits/redraw-20261128/act4_boss_warlord-revolver-aim-dyn.png",
-      "bytes": 2034228,
-      "sha256": "76b0aa7a5ea684d2e54339186734c9e9490669a5ff4c80f9c2c480efbe167aae"
+      "bytes": 2024957,
+      "sha256": "9f03ab9e0b712018d6e3c866ba430de0fbd0177389dbd5f4d555bfa15cab3cfd"
     },
     {
       "path": "assets/portraits/redraw-20261128/act4_boss_warlord-revolver-aim.png",
-      "bytes": 2587305,
-      "sha256": "2edd560a285b2c73968f0bc1ab63450d76d3644ae3d32c641d554acc3e04982d"
+      "bytes": 2560823,
+      "sha256": "cabbc10de2b41cf3d5b9a24edcdbad92877ca41622dcfd23fd32015cf0fed124"
     },
     {
       "path": "assets/portraits/redraw-20261128/act4_boss_warlord-revolver-ready-dyn.png",
-      "bytes": 2205565,
-      "sha256": "e098c54db914c458b08c0c90b3a72f6f9b6f378aa95cc4a4a1fbe36a13d6c7fa"
+      "bytes": 2174117,
+      "sha256": "6ca52a2bc32260900663fcd2a6b47709648e0112953bc1e8d82eb05784546fff"
     },
     {
       "path": "assets/portraits/redraw-20261128/act4_boss_warlord-revolver-ready.png",
-      "bytes": 2536984,
-      "sha256": "dfd8f19bc1bcd44ac97dec5f7299fa2aeac8182854377a58c3bf25a550095023"
+      "bytes": 2513921,
+      "sha256": "ed262dfea145d46d88844bbe80955d7512b29ed9bd5cb72abc209e9df09a2a23"
     },
     {
       "path": "assets/portraits/redraw-20261128/act4_elite_luo_wu-blade-blade-dyn.png",
@@ -8446,18 +8476,18 @@
     },
     {
       "path": "assets/portraits/redraw-20261128/act5_boss_final-blade-blade-dyn.png",
-      "bytes": 2152412,
-      "sha256": "7d86f226adb5de880a35394107447c42a318ba675b62d1799ba1b9fe378e3851"
+      "bytes": 2118674,
+      "sha256": "c383ae6280ca741b336ec3c6d3b306b296de879d45fde2e45ca8b8b89ddee934"
     },
     {
       "path": "assets/portraits/redraw-20261128/act5_boss_final-blade-blade.png",
-      "bytes": 2231110,
-      "sha256": "62e5f0ae34f75c4a6d74ab4e70ed06f65256e188296674eae940ae37f5becfef"
+      "bytes": 2203348,
+      "sha256": "80c59f17c36bed32b4a8852db7651542c3c98f4f31500e32deffc0d23fe1ab0d"
     },
     {
       "path": "assets/portraits/redraw-20261128/act5_boss_final-carbine-ready.png",
-      "bytes": 2258036,
-      "sha256": "c84500c334fbf0c392cf80605013d7ceb07a9708ebfe5fc014ced2def8cff505"
+      "bytes": 2230431,
+      "sha256": "a77f8209025e71cf8e33fd46c5a0852811eed48d5678fab4fc6aaa4de68c0dfb"
     },
     {
       "path": "assets/portraits/redraw-20261128/act5_elite_meng_kui-carbine-aim-dyn.png",
@@ -8511,8 +8541,8 @@
     },
     {
       "path": "assets/portraits/redraw-20261128/boss_guard_chief-blade-blade.png",
-      "bytes": 2130612,
-      "sha256": "30197024c13e7a29ea63754b85fc9619a100f8807f508bf0f9ba1735cbe5ff92"
+      "bytes": 2120681,
+      "sha256": "93827ae83b25dee693870d6d47b38856808574f1a35180504ccf81bebfe9ab6a"
     },
     {
       "path": "assets/portraits/redraw-20261128/boxer-normal-ready-dyn.png",
@@ -8536,8 +8566,8 @@
     },
     {
       "path": "assets/portraits/redraw-20261128/elite_mack-revolver-aim.png",
-      "bytes": 2222879,
-      "sha256": "2b2f7970d18b92e7ced5c54fb3e6a042a5c4ff851735be63bc012411fcc0b4cb"
+      "bytes": 2220613,
+      "sha256": "91f61c695a43348ce958bade6dec7ed1b1f8d69d59692999bddbe37fed724567"
     },
     {
       "path": "assets/portraits/redraw-20261128/elite_mack-revolver-ready-dyn.png",
@@ -8691,8 +8721,8 @@
     },
     {
       "path": "assets/ui/combat_background_checkpoint_gpt15_01.png",
-      "bytes": 5661330,
-      "sha256": "43ea3dac9f9ed5ccd55c73a217e29e7f5b27cf937e8812ede05bcd91d294aec7"
+      "bytes": 5544618,
+      "sha256": "d4b6a9398c0fb79b28f6579ed7486994d7b3b4afe11a741091db2f2cdfbb8fe7"
     },
     {
       "path": "assets/ui/combat_background_ruined_street_gpt4ovip_01.png",
@@ -8703,6 +8733,11 @@
       "path": "assets/ui/combat_card_red_stamp_gpt4ovip_transparent_02_cropped.png",
       "bytes": 1559035,
       "sha256": "fb60433e73cc648367a803c1aa3be7f2792112a3e8106c2e0c7c9276d97a2753"
+    },
+    {
+      "path": "assets/ui/combat_card_torn_rice_paper_gpt4ovip_01.png",
+      "bytes": 3321049,
+      "sha256": "2b5c0cfee70aef7c65eecce12ba85c3fbc40b016d930f9b65614c2ba47bf1803"
     },
     {
       "path": "assets/ui/combat_card_torn_rice_paper_gpt4ovip_transparent_01.png",

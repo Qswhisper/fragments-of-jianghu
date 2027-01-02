@@ -5,7 +5,9 @@ namespace Sts2Emulator.Core;
 /// <summary>Project-only rules. Legacy A0 and upstream profiles remain unchanged.</summary>
 public static class WuxiaRules
 {
-    public const string Version = "kgame-wuxia-0.107.1-r16";
+    public const string Version = "kgame-wuxia-0.107.1-r17";
+    public const string SixteenthVersion = "kgame-wuxia-0.107.1-r16";
+    public static bool Revision17 => RunProfile.Current.AdaptationRevision >= 17;
     public const string FifteenthVersion = "kgame-wuxia-0.107.1-r15";
     public static bool Revision16 => RunProfile.Current.AdaptationRevision >= 16;
     public const string FourteenthVersion = "kgame-wuxia-0.107.1-r14";
@@ -29,7 +31,7 @@ public static class WuxiaRules
     public static bool Active => RunProfile.Current.AdaptationRevision >= 1;
     // Only the synchronous balance laboratory may remove settlement adaptations.
     public static bool Mechanics => Active && !BalanceSimulationProfile.OriginalMechanics;
-    public static int Revision(string version) => version == Version ? 16 : version == FifteenthVersion ? 15 : version == FourteenthVersion ? 14 : version == ThirteenthVersion ? 13 : version == TwelfthVersion ? 12 : version == EleventhVersion ? 11 : version == TenthVersion ? 10 : version == NinthVersion ? 9 : version == EighthVersion ? 8 : version == SeventhVersion ? 7 : version == SixthVersion ? 6 : version == FifthVersion ? 5 : version == FourthVersion ? 4 : version == ThirdVersion ? 3 : version == PreviousVersion ? 2 : version == FirstVersion ? 1 : 0;
+    public static int Revision(string version) => version == Version ? 17 : version == SixteenthVersion ? 16 : version == FifteenthVersion ? 15 : version == FourteenthVersion ? 14 : version == ThirteenthVersion ? 13 : version == TwelfthVersion ? 12 : version == EleventhVersion ? 11 : version == TenthVersion ? 10 : version == NinthVersion ? 9 : version == EighthVersion ? 8 : version == SeventhVersion ? 7 : version == SixthVersion ? 6 : version == FifthVersion ? 5 : version == FourthVersion ? 4 : version == ThirdVersion ? 3 : version == PreviousVersion ? 2 : version == FirstVersion ? 1 : 0;
     internal static bool SpoilsRedemption => RunProfile.Current.AdaptationRevision >= 10;
     internal static bool EchoAlways => RunProfile.Current.AdaptationRevision >= 9 || BalanceSimulationProfile.EchoAlways;
     internal static bool PhilosophersRestored => RunProfile.Current.AdaptationRevision >= 9 || BalanceSimulationProfile.PhilosophersRestored;

@@ -48,6 +48,18 @@ app.MapMethods("/api/{name}", ["GET", "POST"], async (HttpContext context, strin
         using var profile = RunProfile.Use(p2.Profile);
         reply = new(200, System.Text.Json.JsonSerializer.Serialize(p2.View(), RunApi.Json));
     }
+    // The chapter fixture starts at the ferry, not at the seed's first room.
+    // Validate its moves against that same start. There is no recorded exchange
+    // for this constructed journey. Ordinary seed replays still go to RunApi.
+    else if (name == "read-last-exchange" &&
+        System.Text.Json.JsonSerializer.Deserialize<StartRequest>(body, RunApi.Json) is { Seed: "P2ROAD" } road &&
+        P2Cases.Create(road) is { } replay)
+    {
+        if (fixture is null || replay.Revision != fixture.Revision ||
+            replay.Engine.State.Phase != RunPhase.Complete || replay.Engine.State.PlayerHp != fixture.Engine.State.PlayerHp)
+            return Results.StatusCode(400);
+        reply = new(200, System.Text.Json.JsonSerializer.Serialize(new { exchange = (object?)null }, RunApi.Json));
+    }
     else if (name == "run" && System.Text.Json.JsonSerializer.Deserialize<StartRequest>(body, RunApi.Json)?.Seed == "AUDITPOTION")
     {
         fixture = PotionChoice();

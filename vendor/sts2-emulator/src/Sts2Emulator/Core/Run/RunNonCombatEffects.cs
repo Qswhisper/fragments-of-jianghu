@@ -1952,7 +1952,13 @@ public static class RunNonCombatEffects
     public static void OpenCrystalSphere(RunState state, int divinations)
     {
         EnsureCrystalSphereVars(state);
-        state.CrystalSphere = CrystalSphereGame.Create(state.CrystalSphereRng!, divinations);
+        int budget = !WuxiaRules.Revision17 ? divinations : divinations switch
+        {
+            3 => CrystalSphereGame.CashWork,
+            6 => CrystalSphereGame.CreditWork,
+            _ => throw new ArgumentOutOfRangeException(nameof(divinations))
+        };
+        state.CrystalSphere = CrystalSphereGame.Create(state.CrystalSphereRng!, budget, WuxiaRules.Revision17);
         state.Phase = RunPhase.CrystalSphere;
     }
 

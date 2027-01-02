@@ -81,7 +81,7 @@ G.render.referenceAtlas = (() => {
     const routes=departures(v,readOnly),posts=pursuit?nextPosts(v,routes):new Set();
     const currentPage=Math.min(pages-1,Math.floor(Math.max(0,(routes[0]?.y??v.position.y)-1)/stride));
     const choices=new Set(routes.map(key)),passed=new Set(visited);
-    const descriptions={5:'领取途中藏物。',8:'查看本程会面与选择。',...(guardians?{6:guardians}:{})};
+    const descriptions={5:'查看途中藏物。',8:'查看本程会面与选择。',...(guardians?{6:guardians}:{})};
     const graph=new Map();
     for(const raw of v.map){
       const [type,label,mark]=categories[raw.type]||categories[7];
@@ -94,6 +94,13 @@ G.render.referenceAtlas = (() => {
         referencePursuit:posts.has(id),referenceSpoilsMark:raw.spoilsMark===true,
         nextIds:raw.edges.map(key)};
       if(!readOnly)n.action=routes.find(r=>r.x===raw.x&&r.y===raw.y)?.action;
+      if(choices.has(id)){
+        const left=v.routePlan?.destinations?.find(p=>key(p)===id)?.bootsLeft;
+        if(Number.isInteger(left)){
+          n.referenceTravelLabel=left===0?'快靴改道 · 最后一次':'快靴改道 · 用后余'+left+'次';
+          n.referenceTravelCost='要用一次飞毛快靴，用后还剩 '+left+' 次。';
+        }
+      }
       graph.set(id,n);
     }
     const trails=new Map([...graph.values()].filter(n=>n.id!==here&&!passed.has(n.id)||choices.has(n.id)).map(n=>[n.id,trail(n,graph)]));
@@ -113,7 +120,7 @@ G.render.referenceAtlas = (() => {
         referenceProgress:trace?.line||'本程 '+v.position.y+' / '+maxRow+' 站',referenceStatus:'',
         reachableNodeIds:[...choices],visitedNodeIds:visited,currentNodeId:here,previewNodeId:preview,completed:false,
         referencePath:trace?.path||[],referenceForkId:trace?.fork||null,
-        referencePin:pin?{tier:pin.tier,label:pin.referenceLabel,caption:pin.referenceCaption}:null};
+        referencePin:pin?{tier:pin.tier,label:pin.referenceLabel,caption:pin.referenceCaption,cost:pin.referenceTravelCost}:null};
     }
     return {project,routes,maxRow,pages,currentPage};
   }
@@ -121,7 +128,7 @@ G.render.referenceAtlas = (() => {
   function label(n,m){
     const selected=m.previewNodeId===n.id;
     const go=!m.referenceReadOnly&&selected&&m.reachableNodeIds.includes(n.id);
-    const note=[n.referenceDescription,n.referenceFork,
+    const note=[n.referenceDescription,n.referenceFork,n.referenceTravelCost,
       m.referenceReadOnly?'只看路线，不会前往。':go?'再次按下即前往。':''].filter(Boolean).join(' ');
     return {name:(go?'前往':'查看')+n.referenceCaption,description:note,selected};
   }

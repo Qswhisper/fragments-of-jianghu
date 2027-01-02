@@ -44,6 +44,22 @@ dialog#reader { color:#d8c9b1; background:linear-gradient(120deg,#151616f5,#0e10
 #game-shell[data-phase='Ancient'] #surface,#game-shell[data-phase='Complete'] #surface { padding-left:57%; background:linear-gradient(90deg,#080d1000 25%,#080d10bd 70%),var(--place-art) center/cover; }
 #game-shell[data-phase='Ancient'] .event-body,#game-shell[data-phase='Complete'] .event-body { font-size:clamp(15px,1.6cqw,27px); }
 #game-shell[data-phase='Shop'] #surface { background:linear-gradient(#080d1080,#080d1088),var(--place-art) center/cover; }
+/* Anchor the search grid to the empty wall. A one-time receipt must not move the next target. */
+#game-shell[data-phase='CrystalSphere'] #surface:not([hidden]) {
+  display:grid;
+  grid-template-columns:min(34cqw, 600px);
+  grid-template-rows:auto minmax(52px,auto) auto auto;
+  align-content:center;
+  justify-content:end;
+  padding:2% 10%;
+  background:linear-gradient(90deg,#080d100d 15%,#080d1070 48%,#080d1080),var(--place-art) center/cover;
+}
+#game-shell[data-phase='CrystalSphere'] #surface h2 { margin-bottom:8px; }
+#game-shell[data-phase='CrystalSphere'] #surface .lead { grid-area:2/1; align-self:center; margin:0; }
+#game-shell[data-phase='CrystalSphere'] #surface .receipt { grid-area:2/1; justify-self:end; align-self:center; max-width:56%; padding:6px 14px; margin:0; }
+#game-shell[data-phase='CrystalSphere'] #surface .actions { margin:4px 0 16px; }
+#game-shell[data-phase='CrystalSphere'] #surface .sphere { max-width:none; width:100%; grid-auto-rows:1fr; aspect-ratio:1; }
+#game-shell[data-phase='CrystalSphere'] #surface .sphere button { padding:0; font-size:clamp(18px,1.2cqw,24px); }
 @media(max-width:900px) { #surface { padding:4% 5% 12%; } #surface h2 { margin-bottom:14px; } .cards { gap:12px; } .choices>button { min-width:130px; padding:12px; } #run-ledger { gap:14px; } #game-shell[data-phase='Rest'] .choices { margin-top:15px; gap:8px; } #game-shell[data-phase='Rest'] .choices>button { font-size:21px; } }
 @media(pointer:coarse) { #potionbar { top:49%; } #potionbar button { min-height:44px; font-size:16px; } }
 #reference-scene-controls { position:absolute; inset:0; z-index:6; pointer-events:none; }

@@ -92,7 +92,7 @@
     (r.summaryRows||[]).filter(row=>!['杀法','结局','止步'].includes(row.label)).forEach(row=>{const cell=element('div'),value=element('dd'),match=String(row.value).match(/^(\d+)\s*(张|件|个路线节点)$/);if(match)value.append(element('span',match[1]),element('small',match[2]));else value.textContent=String(row.value);cell.append(element('dt',row.label),value);list.append(cell);});
     recap.append(element('h2','本局回顾'));
     if(r.highlight)recap.append(element('p',r.highlight,'ledger-highlight'));
-    paragraph(r.prompt,recap);
+    if(r.prompt)paragraph(r.prompt,recap);
     const details=(r.detailLines||[]).filter(line=>line!==r.prompt&&line!==G.journeyNarrative?.preparation&&!(/存档|宿敌池|最后留在身上的旧物/.test(line)));
     if(r.sections?.length){
       for(const section of r.sections){const part=element('section',undefined,'ledger-memory-section');part.append(element('h2',section.title));section.lines.forEach(line=>paragraph(line,part));recap.append(part);}

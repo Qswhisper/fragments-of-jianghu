@@ -58,9 +58,14 @@ public class Session(string character, string seed, string rules=WuxiaRules.Lega
     // Session-local opening rosters. The carry keeps only its established history,
     // so older battles without a witnessed roster never acquire invented opponents.
     readonly List<object> pursuitOpenings=[];
-    void ObserveFight(RunState previous)
+    // Only the room that actually consumed the crucible effect gets this caption.
+    // Replaying moves reconstructs it, including on a save made inside the room.
+    bool emptyChest;
+    void ObserveFight(RunState previous, int action)
     {
         var now=Engine.State;
+        emptyChest = WuxiaRules.Revision14 && now.Phase == RunPhase.Treasure &&
+            !previous.SilverCrucibleChestOpened && now.SilverCrucibleChestOpened;
         if (WuxiaRules.Revision14 && now.Phase==RunPhase.Complete && !now.LastPlayerWon &&
             previous.Phase is RunPhase.Event or RunPhase.TransformSelect)
         {
@@ -71,7 +76,13 @@ public class Session(string character, string seed, string rules=WuxiaRules.Lega
                 var context = previous.Continuity;
                 string story = context is { ActiveEvent: > 0 } && context.StoryFloor==previous.Floor &&
                     Catalog.EventKey(context.ActiveEvent)==key ? context.ActiveStory : "";
-                defeatEvent = new { key, story, page=previous.EventPage, hpBefore=previous.PlayerHp,
+                // A fatal dig can still yield an item. Name it only for a single
+                // verified addition, never by guessing from the last inventory slot.
+                var dug = previous.EventId == RunConstants.EventTrashHeap && action == 0;
+                int? found = dug && now.Relics.Count == previous.Relics.Count + 1 &&
+                    previous.Relics.Select(r=>r.DefId).SequenceEqual(now.Relics.Take(previous.Relics.Count).Select(r=>r.DefId))
+                    ? now.Relics[^1].DefId : null;
+                defeatEvent = new { key, story, page=previous.EventPage, hpBefore=previous.PlayerHp, dug, found,
                     verdict=previous.EventId==RunConstants.EventTrial && previous.EventPage==4 };
             }
         }
@@ -243,6 +254,11 @@ public class Session(string character, string seed, string rules=WuxiaRules.Lega
         var node=JsonSerializer.SerializeToNode(new{id=s.EventId,key=Catalog.EventKey(s.EventId),page=s.EventPage,value0=s.EventValue0,value1=s.EventValue1,offer=s.EventRandomOffer,dolls=s.EventId==RunConstants.EventDollRoom && s.EventPage>0?s.EventRandomOffer:[],cost=s.EventId==RunConstants.EventTabletOfTruth?RunNonCombatEffects.TabletOfTruthCost(s):0},RunApi.Json)!.AsObject();
         if (WuxiaRules.Revision14 && s.Phase == RunPhase.Event)
         {
+            if (s.EventId == RunConstants.EventCrystalSphere && WuxiaRules.Revision17)
+                node["search"] = JsonSerializer.SerializeToNode(new {
+                    cash = CrystalSphereGame.CashWork, credit = CrystalSphereGame.CreditWork,
+                    lift = CrystalSphereGame.LiftCost, pick = CrystalSphereGame.PickCost
+                }, RunApi.Json);
             if (s.EventId == RunConstants.EventRelicTrader && s.EventRelicStock is { } stock)
                 node["trade"] = JsonSerializer.SerializeToNode(new {
                     relics=stock.Select(i=>s.Relics[i].DefId).ToArray()
@@ -298,6 +314,16 @@ public class Session(string character, string seed, string rules=WuxiaRules.Lega
         }
         if (s.Phase == RunPhase.Event && eventRescues.Count > 0)
             node["rescues"] = JsonSerializer.SerializeToNode(eventRescues, RunApi.Json);
+        if (WuxiaRules.Revision17 && s.EventId == RunConstants.EventCrystalSphere &&
+            s.Phase == RunPhase.RelicReward && s.CurrentNodeType == RunConstants.NodeEvent)
+        {
+            node["searchQueue"] = JsonSerializer.SerializeToNode(new {
+                gold = (s.RewardGold > 0 ? 1 : 0) + s.PendingGoldRewards.Count,
+                medicine = (s.RewardPotion > 0 ? 1 : 0) + s.PendingPotionRewards.Count,
+                cards = (s.RewardCardPending ? 1 : 0) + s.CardOfferQueue.Count,
+                noGold = RelicEffects.ModifyGoldGained(s.Relics,10) == 0
+            }, RunApi.Json);
+        }
         if(s.EventId==RunConstants.EventResultPending && eventSettlement!=null)
             node["settlement"]=JsonSerializer.SerializeToNode(eventSettlement,RunApi.Json);
         if(s.EventId==RunConstants.EventReflections) {
@@ -328,9 +354,16 @@ public class Session(string character, string seed, string rules=WuxiaRules.Lega
         var selection=c.PendingSelection; var selected=selection==null?[]:SelectionCards(c,selection);
         object InHand(CardInstance x) {
             var shown=Card(x,c);
-            if (WuxiaRules.Revision14 && duringAction is null && selection is null &&
-                shown is JsonObject row && CardEffects.GrowthAttackForecast(c,x) is { } hits)
-                row["firstHits"] = JsonSerializer.SerializeToNode(hits,RunApi.Json);
+            if (shown is JsonObject row)
+            {
+                if (x.Bound) row["bound"] = true;
+                if (WuxiaRules.Revision14 && duringAction is null && selection is null &&
+                    CardEffects.FirstHitForecast(c,x) is { } first)
+                {
+                    row["firstHits"] = JsonSerializer.SerializeToNode(first.Hits,RunApi.Json);
+                    row["firstLoss"] = JsonSerializer.SerializeToNode(first.Loss,RunApi.Json);
+                }
+            }
             return shown;
         }
         var result = new {
@@ -342,6 +375,10 @@ public class Session(string character, string seed, string rules=WuxiaRules.Lega
             };
         if(RunProfile.Current.AdaptationRevision<7)return result;
         var node=JsonSerializer.SerializeToNode(result,RunApi.Json)!.AsObject();node["stars"]=c.Stars;
+        // Turn limits outlive the last visible log entry and can include automatic plays.
+        if (BuffSystem.Get(c.PlayerBuffs, BuffId.Ringing) > 0)
+            node["ringingUsed"] = c.CardPlaysThisTurn > 0;
+        if (c.BoundCardPlayedThisTurn) node["boundUsed"] = true;
         if(WuxiaRules.Revision14)node["witherDamage"]=CardEffects.WitherDamage(c);
         if(RunProfile.Current.AdaptationRevision>=8)
         {
@@ -441,10 +478,44 @@ public class Session(string character, string seed, string rules=WuxiaRules.Lega
             RememberRescue(before.State, Engine.State, action);
             restUpgradeIndex=before.State.PendingRestUpgrade &&
                 (Engine.State.RestResultPending || WuxiaRules.Revision14 && Engine.State.Phase==RunPhase.Rest) ? action : null;
-            if (RunProfile.Current.AdaptationRevision>=11) ObserveFight(before.State);
+            if (RunProfile.Current.AdaptationRevision>=11) ObserveFight(before.State, action);
             Actions.Add(new(action,target)); Revision++;
         } catch {Rollback(before,priorActors);throw;} finally {CombatEngine.ReferenceObserver=null;}
     }
+    static object? SearchView(RunState s)
+    {
+        if (s.CrystalSphere is not { } game) return null;
+        var cells = Enumerable.Range(0, CrystalSphereGame.CellCount).Select(i =>
+            game.Hidden[i] ? "hidden" : game.CellItem[i] < 0 ? "empty" :
+            game.Items[game.CellItem[i]].Kind.ToString()).ToArray();
+        if (!game.UsesWork) return new { remaining = game.Divinations, cells };
+
+        // Only a touched parcel has a public footprint. Do not roll its contents
+        // or expose any location, rarity or id of an untouched parcel.
+        var visible = new HashSet<int>();
+        for (int i = 0; i < cells.Length; i++)
+            if (!game.Hidden[i] && game.CellItem[i] >= 0) visible.Add(game.CellItem[i]);
+        var goods = visible.Select(index => {
+            var item = game.Items[index];
+            return new {
+                kind = item.Kind.ToString(), x = item.X, y = item.Y, w = item.Width, h = item.Height,
+                gold = item.Kind == CrystalSphereItemKind.Gold ? (item.IsBigGold ? 30 : 10) : 0,
+                grade = item.Kind == CrystalSphereItemKind.CardReward ? ((CardRarity)item.Rarity).ToString() : null,
+                needed = game.WorkToFinish(item)
+            };
+        }).ToArray();
+        return new {
+            remaining = game.Divinations, total = game.TotalWork, cells, goods,
+            lift = game.Cost(CrystalSphereTool.Big), pick = game.Cost(CrystalSphereTool.Small),
+            fine = game.Tool == CrystalSphereTool.Small, offset = RunConstants.CrystalSphereSmallToolAction,
+            collect = game.IsFinished ? RunConstants.CrystalSphereCollect : (int?)null,
+            noGold = RelicEffects.ModifyGoldGained(s.Relics,10) == 0,
+            noMedicine = RelicEffects.Has(s.Relics,RelicEffects.Sozu),
+            freeSlots = s.UsablePotionSlots().Count(id => id == 0),
+            curseCount = RunNonCombatEffects.CopiesDeckAddition(s) ? 2 : 1
+        };
+    }
+
     public object View()
     {
         var s=Engine.State;var c=s.Phase==RunPhase.Combat?s.ActiveCombat:null;
@@ -480,7 +551,7 @@ public class Session(string character, string seed, string rules=WuxiaRules.Lega
             choose=new{kind=s.PendingSelectionKind.ToString(),remaining=s.PendingSelectionCount,rest=s.PendingRestUpgrade,offer=s.PendingOffer.Select(Incoming).ToArray(),optional=s.PendingOfferOptional,picks=s.PendingOfferPicks},
             bundle=new{cards=s.BundleOffer.Select(id=>Card(new(id,false))).ToArray(),selected=s.SelectedBundle},
             fakeMerchant=new{stock=WuxiaRules.Revision14 && s.EventId==RunConstants.EventRelicTrader ? new List<int>() : s.EventRelicStock??[],price=RunConstants.FakeMerchantRelicCost},
-            sphere=s.CrystalSphere==null?null:new{remaining=s.CrystalSphere.Divinations,cells=Enumerable.Range(0,121).Select(i=>s.CrystalSphere.Hidden[i]?"hidden":s.CrystalSphere.CellItem[i]<0?"empty":s.CrystalSphere.Items[s.CrystalSphere.CellItem[i]].Kind.ToString()).ToArray()},
+            sphere=SearchView(s),
             potionActions=s.Phase==RunPhase.Complete?[]:(c?.PotionSlots??s.PotionSlots).Take(c?.UsablePotionSlotCount??s.UsablePotionSlotCount).SelectMany((id,i)=>id==0?Array.Empty<int>():c==null && (Data.Potions.Get(id).Name is "FruitJuice" or "BloodPotion" || s.Phase==RunPhase.Shop&&Data.Potions.Get(id).Name=="FoulPotion")?new[]{1000+i,2000+i}:new[]{1000+i}).ToArray(),
             won=s.LastPlayerWon,restResult=s.RestResultPending,restUpgradeIndex,restHeal=Math.Min(s.PlayerMaxHp-s.PlayerHp,Engine.RestHealAmount())
         };
@@ -525,13 +596,20 @@ public class Session(string character, string seed, string rules=WuxiaRules.Lega
                 if(doubleGate && WuxiaRules.EncounterAllowed(s.SecondBossEncounterId))
                     guardians.Add(GateGuardians(s.SecondBossEncounterId));
             }
+            JsonObject Destination((int Col, int Row) p)
+            {
+                var dest = new JsonObject { ["x"] = p.Col, ["y"] = p.Row };
+                if (RunMapGenerator.BootsLeftAfterTravel(s,p) is int left) dest["bootsLeft"] = left;
+                return dest;
+            }
             node["routePlan"]=JsonSerializer.SerializeToNode(new {
-                destinations=RunMapGenerator.AvailableDestinations(s).Select(p=>new{x=p.Col,y=p.Row}),
+                destinations=RunMapGenerator.AvailableDestinations(s).Select(Destination),
                 guardians
             },options);
         }
         if(RunProfile.Current.AdaptationRevision>=11 && JourneyContinuityRules.NextEliteSize(s) is > 0 and var size)
             node["nextEliteSize"]=size;
+        if(emptyChest) node["emptyChest"]=true;
         if(defeat!=null) node["defeatFight"]=JsonSerializer.SerializeToNode(defeat,RunApi.Json);
         if(defeatEvent!=null) node["defeatEvent"]=JsonSerializer.SerializeToNode(defeatEvent,RunApi.Json);
         if(pursuitOpenings.Count>0) node["pursuitOpenings"]=JsonSerializer.SerializeToNode(pursuitOpenings,RunApi.Json);

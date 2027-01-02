@@ -50,7 +50,16 @@
     return openingFollowUp(view)&&view.phase==='TransformSelect'&&view.choose?.kind==='Upgrade';
   }
   function rewardArt(view){
+    if(view?.phase==='Treasure'&&view.emptyChest)return places['act'+(view.act===3?5:view.act)+'-street']?.path;
     if(openingFollowUp(view))return 'assets/era-1911/ledger-inn.jpg';
+    // At the Tianjin stop a gift can open several consecutive card choices.
+    // Stay indoors until the contact actually sees the courier out.
+    if(window.KGameRules?.modern(view?.rules)&&view.act===2&&view.position?.y===0){
+      const contact=view.phase==='Ancient';
+      if(contact&&view.ancient?.proceed)return 'assets/journey/story-20261002/event-act3.png';
+      if(contact||view.ancient?.proceed&&['TransformSelect','CardReward','RelicReward','BundleSelect'].includes(view.phase))
+        return 'assets/journey/events-20261028/act4_telegraph_station.png';
+    }
     if(!!window.KGameRules?.modern(view?.rules)&&view.act===1&&view.phase==='Ancient')
       return 'assets/journey/spoils-20261117/act1-street.png';
     if(!['RelicReward','CardReward'].includes(view?.phase))return null;
@@ -95,6 +104,9 @@
     const d=enemy.intentData||{},weapon=portraitStage(enemy,id,row.kind,row.behavior);
     const stages={...(row.stages[weapon]||row.stages.normal||{}),...(redraw?.enemies?.[id]?.stages?.[weapon]||{})};if(!Object.keys(stages).length)return null;
     const aim=weapon!=='blade'&&(d.gunPose==='aim'||d.firearm&&(id==='act5_boss_final'&&d.type==='attack'||d.damage>0||(d.firearmStep||0)>=(enemy.kind==='nemesis'&&weapon==='revolver'?2:1)));
+    // Keep the older portrait's paired stance and muzzle anchor through
+    // the shot, including after his partner falls.
+    if(id==='act2_rifle_cart'&&enemy.portraitActor%2===1)return row.stages.normal[aim?'aim':'ready'];
     return stages[weapon==='blade'?'blade':aim?'aim':'ready']||stages.ready||stages.blade||stages.aim;
   }
   // Normalized barrel tips in the original RGBA sprite, before portrait cropping.

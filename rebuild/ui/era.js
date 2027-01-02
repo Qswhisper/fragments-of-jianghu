@@ -179,10 +179,14 @@ window.KGameEra = (() => {
   // The double timeline. `until` (a dayValue) cuts it at today for the 人情簿; the 人情簿 also takes the few
   // extra dated world items in copy.ledger.world (all from the three newspapers or the setting's checked dates).
   function datedDeed(e,f) {
+    const record=window.KGameContinuity?.memory?.(f);
+    if(record)return record.day;
     const text=e.deeds[f.chain+(f.helped?'-help':'-not')];
     return window.KGameContinuity?.witnessed?.(f,text)??text;
   }
   function echoLine(e, x) {
+    const record=window.KGameContinuity?.memory?.(x);
+    if(record)return record.day;
     const variant = String(x.key).split(':')[2];
     // Only the three cash-box choices with recorded support mention a promised interception.
     const cover=x.choice===0&&x.support&&e.covered?.[variant];
@@ -650,9 +654,11 @@ window.KGameEra = (() => {
     // Each person: the deed on the road, then the echoes of it met since, each on its day.
     const folks = (c.facts || []).filter(f => e.people[f.chain]).sort(order).map(f => {
       const echoes = (c.echoes || []).filter(x => String(x.key).split(':')[1] === f.chain).sort(order);
-      const lines = [[dayAt(view,f), datedDeed(e,f)],
-        ...echoes.map(x => [dayAt(view,x), echoLine(e, x)])].filter(l => l[1]);
-      return {name: e.people[f.chain], mark: f.helped ? L.helped : L.notHelped, lines};
+      const lines=[f,...echoes].map(x=>{
+        const r=window.KGameContinuity?.memory?.(x);
+        return [dayAt(view,x), r?.story||(x===f?datedDeed(e,f):echoLine(e,x)),r];
+      }).filter(l=>l[1]);
+      return {name:e.people[f.chain],mark:lines[0]?.[2]?.mark||(f.helped?L.helped:L.notHelped),lines};
     });
     const pages = [{kind: 'timeline', eyebrow: L.title, title: L.timelineTitle, sub, art, desk, list: rows(view, dayValue(now.date)), item: '.era-row', cont: false},
       {kind: 'people', eyebrow: L.title, title: L.peopleTitle, sub, art, desk, list: folks, item: '.era-person', cont: false}];
@@ -662,9 +668,14 @@ window.KGameEra = (() => {
       p.list.forEach(f => {
         const item = node('div', null, 'era-person ledger-person'), name = node('strong', f.name);
         name.append(node('span', f.mark, 'ledger-mark')); item.append(name);
-        f.lines.forEach(([date, text]) => {
+        f.lines.forEach(([date, text, record]) => {
           const row = node('div', null, 'era-row'), lines = node('div', null, 'era-lines');
-          lines.append(node('em', text, 'era-mine')); row.append(node('span', date, 'era-day'), lines); item.append(row);
+          lines.append(node('em', text, 'era-mine'));
+          const note=(record?.study||'')+(record?.note||'');
+          if(note)lines.append(node('em',note.trim(),'era-receipt'));
+          const when=node('span',date,'era-day');
+          if(record?.place)when.append(node('small',record.place,'era-place'));
+          row.append(when,lines);item.append(row);
         });
         body.append(item);
       });

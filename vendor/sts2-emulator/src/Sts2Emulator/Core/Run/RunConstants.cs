@@ -97,7 +97,7 @@ public static class RunConstants
     /// so a deck grown past 32 cards had its later cards unselectable at a card-select
     /// screen, without a word. The Crystal Sphere is what forced the issue -- its board
     /// is 121 cells and each may be divined with either tool -- so the mask now covers
-    /// 242 and rounds up.
+    /// 242 cell actions plus the r17 settlement and rounds up.
     /// </summary>
     public const int MaxActions = 256;
 
@@ -112,6 +112,7 @@ public static class RunConstants
     /// action is a cycle an agent can ride forever.
     /// </summary>
     public const int CrystalSphereSmallToolAction = CrystalSphereCells;
+    public const int CrystalSphereCollect = 2 * CrystalSphereCells;
     public const int MapWidth = 7;
 
     /// <summary>

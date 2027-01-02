@@ -247,7 +247,7 @@
         const e=s.deckEntries.find(e=>e.index===s.removeSelectedIndex);checkout(c,state,e,true);
       }else{
       ink(c,'摊开行囊，选一式撤去。',106,197,25);ink(c,s.referenceRemovalPaid?'本次无需再付':'撤招费 '+s.removeCost+' '+M.currencyLabel(state),window.KGAME_MOBILE?630:106,window.KGAME_MOBILE?197:240,window.KGAME_MOBILE?24:20,'#bfa67e');
-      S.getRemoveBoxes(s.deckEntries,L,s.removePage).forEach(b=>{const e=s.deckEntries.find(e=>e.index===b.index);if(s.removeSelectedIndex!==b.index)card(c,e,b,b.rotation);tag(c,box(b.x,b.y+b.height+10,b.width,32),e.referenceLocked?'永恒 · 不可撤去':'第 '+(e.index+1)+' 张');});
+      S.getRemoveBoxes(s.deckEntries,L,s.removePage).forEach(b=>{const e=s.deckEntries.find(e=>e.index===b.index);if(s.removeSelectedIndex!==b.index)card(c,e,b,b.rotation);tag(c,box(b.x,b.y+b.height+10,b.width,32),e.referenceLocked?'不可撤去':'第 '+(e.index+1)+' 张');});
       const count=Math.ceil(s.deckEntries.length/S.getRemovePageSize()),page=s.removePage||0;
       M.action(c,L.removePrev,'前一叠',{enabled:page>0});M.action(c,L.removeNext,'后一叠',{enabled:page+1<count});ink(c,(page+1)+' / '+count,504,L.removeNext.y+L.removeNext.height/2,23,'#bfa67e','center');M.action(c,L.backButton,'收起行囊',{enabled:!s.referenceRemovalPaid});
       if(Number.isInteger(s.removeSelectedIndex)){const e=s.deckEntries.find(e=>e.index===s.removeSelectedIndex);checkout(c,state,e,true);}
@@ -277,7 +277,7 @@
         c.restore();if(goods?.shelf)shelfTag(c,b,o,unit,soldProgress,goods);else relicTag(c,b,o,unit,soldProgress);
       });
       c.save();const stockAlpha=1-.44*(local?.bill??0);c.globalAlpha*=stockAlpha;sample?.note('stockControls',stockAlpha);
-      if(!shopNoteShown(state)&&!s.purchaseSelection){
+      if(!shopNoteShown(state)&&!s.purchaseSelection&&s.referenceGreeting!==false){
         const y=window.KGAME_MOBILE?218:168;
         wash(c,box(15,y-23,336,46),.64);
         ink(c,'“看中了，就拿近些。”',52,y,window.KGAME_MOBILE?24:22,'#e5cfab');
@@ -330,8 +330,12 @@
     else{
       const blend=handoff?.paintSpoils(c,state)??null;
       if(blend===null)G.render.realisticCombat.stage(c,state);
-
-
+      if(receipt?.caption){
+        // The empty street has bright sky behind the otherwise dim receipt heading.
+        const sky=c.createLinearGradient(0,95,0,400);
+        sky.addColorStop(0,'rgba(8,13,15,.62)');sky.addColorStop(1,'rgba(8,13,15,0)');
+        c.save();c.fillStyle=sky;c.fillRect(0,0,1280,400);c.restore();
+      }
       if(M.barOn?.()){c.save();c.globalAlpha*=blend??1;M.pageShade(c,'reward');c.restore();}else wash(c,box(320,0,920,655),.57*(blend??1));
       c.save();
       c.globalAlpha*=content*(handoff?.spoilsFade(48,165)??1);
@@ -521,7 +525,7 @@
           if(entry){trace.received=receiptAt();stampedCard(c,entry,receiptAt(),exact?.width??draftWidth(3));}
         }
         layer(c,'receiptHeading',smooth(age,160,340),()=>{
-          M.pageTitle(c,receipt.title,54,titleY(),44);ink(c,'清点妥当，继续上路。',58,titleY()+50,22,'#caae7b');
+          M.pageTitle(c,receipt.title,54,titleY(),44);ink(c,receipt.caption||'清点妥当，继续上路。',58,titleY()+50,22,'#caae7b');
         });
         layer(c,'receiptLines',smooth(age,236,445),()=>receipt.lines.forEach((s,i)=>wrap(c,s,782,240+bd()+i*92,388,23,'#dfd0b4',3)));
         layer(c,'receiptButton',smooth(age,322,540),()=>M.action(c,R.boxes.accept,'继续上路',{primary:true,enabled:!receipt.lockMs}));
@@ -591,7 +595,7 @@
     }
     if(draftMotion.content(state,c,r,receipt))return;
     const bar=M.barOn?.(),hd=M.rewardDrop?.('head')||0,bd=M.rewardDrop?.('body',r)||0;
-    if(!r.referenceContact){const heading=receipt?receipt.title:r.referenceHeading||'战后拾遗';if(r.referenceUpgrade&&!receipt)M.pageTitle(c,heading,408,bar?M.headingTop():66,38,600);
+    if(!r.referenceContact){const heading=receipt?receipt.title:r.referenceHeading||'战后拾遗';if(r.referenceUpgrade&&!receipt)M.pageTitle(c,heading,408,(bar?M.headingTop():66)-(state.referenceEventArt&&r.referenceChoiceLabel?9:0),38,600);
       else M.pageTitle(c,heading,54,bar?M.headingTop():66,44,receipt?null:372);}
     if(state.referenceView&&!receipt){
       // Reference introductions are full prose, not the original one-line gold total.
@@ -599,7 +603,7 @@
       // The long-press reading now rides on the label row (scene-adapter), not a second line here.
       if(!r.referenceProseOverlay)wrap(c,r.referenceLead||'',58,126+hd,312,window.KGAME_MOBILE?26:23,'#caae7b',13);
     }else{
-      ink(c,receipt?'清点妥当，继续上路。':r.referenceLead??('此战所得  '+r.goldAward+' '+M.currencyLabel(state)),58,bar?136+hd:116,22,'#caae7b');
+      ink(c,receipt?receipt.caption||'清点妥当，继续上路。':r.referenceLead??('此战所得  '+r.goldAward+' '+M.currencyLabel(state)),58,bar?136+hd:116,22,'#caae7b');
     }
     if(receipt){
       const entry=receipt.cardName&&G.cards.getCardByName(receipt.cardName),coins=!entry&&coinGain(receipt.lines);
@@ -634,7 +638,7 @@
         }else if(r.referenceDecisionDraft&&r.mode==='card')draftMotion.choiceCard(c,o,b);
         else card(c,o,b);
         if(selected){c.strokeStyle='#cba36b';c.lineWidth=2;c.strokeRect(b.x-3,b.y-3,b.width+6,b.height+6);}});});
-    const choice=Number.isInteger(r.reviewSelectedIndex)?r.options[r.reviewSelectedIndex]:null;ink(c,r.referenceGroup?(r.referenceGroupSelected?'已选整组三式':'选择一组后确认'):choice?'已选 · '+choice.name:!state.referenceView&&G.journeyPreparation?.canDraft(state)?r.basicDraftAct?'本门补招每卷一次；确认带走时使用。':'点选后确认；菜单→招式可改选本门补招。':(r.referenceSelectionHint??''),contactCards?420:444,contactCards?588:(r.referenceSpoilsOverview?586:r.mode==='card'?529:516)+bd,21,'#ccbda3');
+    const choice=Number.isInteger(r.reviewSelectedIndex)?r.options[r.reviewSelectedIndex]:null;ink(c,r.referenceGroup?(r.referenceGroupSelected?'已选整组三式':'选择一组后确认'):choice?'已选 · '+choice.name+(choice.selectionNote?'　'+choice.selectionNote:''):!state.referenceView&&G.journeyPreparation?.canDraft(state)?r.basicDraftAct?'本门补招每卷一次；确认带走时使用。':'点选后确认；菜单→招式可改选本门补招。':(r.referenceSelectionHint??''),contactCards?420:444,contactCards?588:(r.referenceSpoilsOverview?586:r.mode==='card'?529:516)+bd,21,'#ccbda3');
     if(r.referenceContact){c.restore();c.save();c.globalAlpha*=window.KGameClosingMotion?.contactAlpha('action')??1;}
     if(!r.referenceDirect&&!r.referenceUpgrade)M.action(c,r.referenceContact?G.render.referencePolish.confirm:R.boxes.confirm,r.referenceConfirmLabel||(r.mode==='relic'?'收下旧物':'带走此式'),{primary:true,enabled:r.referenceGroup?r.referenceGroupSelected:!!choice});
     if(!r.referenceHideSkip)M.action(c,r.referenceContact?G.render.referencePolish.contactSkip:G.scenes.reward.getLayout(r.options.length).skip,r.referenceSkipLabel||(r.mode==='relic'?'不取旧物':'不取招式'));

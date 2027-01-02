@@ -135,19 +135,77 @@ window.KGameCausality = (() => {
     }
     return lines.filter(Boolean);
   }
-  function reportSections(v,words,base,ui,potionRarity,cardType=()=> '',attribution=()=> ''){
-    const c=v.continuity,ledger=ui.ledger;
-    const progress=[fmt(c.outcome==='victory'?ledger.delivered:ledger.stopped,v),...(v.lastFight?[v.lastFight]:[]),...c.milestones.map(m=>words.ui.progress[m-1]).filter(Boolean)];
-    const relationships=relationshipMemories(c,words,base,ui,potionRarity);
-    if(c.outcome&&c.blockPreparation)relationships.push(ui.supportUnused);
-    // A playable status/curse can be the only resolved card. In that case the
-    // rule layer carries its prior memory; LastCard alone does not prove a new bias.
-    const fights=c.history.map(e=>attribution(e)+fmt(ledger.fight,{...e,result:e.won?ledger.won:ledger.lost})+(e.lastCard&&['Attack','Skill','Power'].includes(cardType(e.lastCard))&&ledger.memory[e.memory]?ledger.memory[e.memory]:'')+(e.disrupted?(e.preparation?ledger.disrupted:ledger.emptyCover):''));
-    return [{title:ledger.progress,lines:progress},{title:ledger.relationships,lines:relationships.length?relationships:[ledger.noRelationships]},{title:ledger.fights,lines:fights.length?fights:[ledger.noFights]}];
+  function journalPeople(v,words,base,ui,potionRarity){
+    const c=v.continuity,C=window.KGameContinuity,lines=[];
+    const names={family:'葛木匠父子',school:'邓教头',transport:'骆把头',informer:'余九'};
+    const incoming=new Set();
+    for(const f of c.facts){
+      const r=C.memory(f),mine=c.echoes.filter(e=>e.key?.split(':')[1]===f.chain);
+      if(!r){lines.push(fact(f,words,base,ui).aftermath||ui.unknownOrigin);continue;}
+      const sent=f.chain==='informer'&&f.helped&&f.choice===1;
+      const confirmed=sent&&c.outcome==='victory'&&c.milestones.includes(5);
+      const shop=mine.some(e=>e.key==='echo:informer:allies');
+      let initial=r.day;
+      if(sent)initial=shop||confirmed?(r.note?'':'护着余九翻过后墙。'):'余九说要往南边递一份口供。';
+      else if(f.chain==='informer')initial='眼线带走了余九。';
+      const notes=[names[f.chain]+'　〔'+r.mark+'〕',r.place+'　'+initial+(initial&&r.note?'\n':'')+r.note];
+      for(const e of mine){
+        const m=C.memory(e);
+        if(!m)continue;
+        incoming.add(e);
+        const news=e.key==='echo:informer:allies'&&!confirmed?'掌柜说，余九的口供已递出。':'';
+        const tie=e.key==='echo:informer:receipt'?'认出门上和药车一样的烙印，':'';
+        notes.push(m.place+'　'+tie+news+(news?'\n':'')+m.deed+(m.note?'\n'+m.note:''));
+      }
+      if(confirmed)notes.push('江北水湾　接应人已收到余九的口供。');
+      lines.push(notes.join('\n'));
+    }
+    const unseen=c.echoes.filter(e=>!incoming.has(e));
+    if(unseen.length)lines.push(...relationshipMemories({facts:[],echoes:unseen},words,base,ui,potionRarity));
+    if(c.outcome&&c.blockPreparation)lines.push(ui.supportUnused);
+    return lines;
   }
-  function history(e,words){
+  function encounterLines(c,words,ledger,foes,cardName,types){
+    const C=window.KGameContinuity,lines=[];
+    let prior=null,priorStyle='';
+    for(const e of c.history){
+      const duty=e.disrupted?'当值':'签令',chief=C.chief(words,e.generation);
+      if(!prior||prior.generation!==e.generation||!!prior.disrupted!==!!e.disrupted){
+        lines.push(chief+'　第 '+(e.generation+1)+' 任'+duty);
+      }
+      const opponents=foes(e).replace(/^开场对手　/,'').replace(/。$/,'');
+      const place=fmt('第{act}程第{floor}站',e);
+      const observed=C.observedStyle(e),last=e.lastCard&&cardName(e.lastCard);
+      let result=e.turns+' 回合'+(e.won?ledger.won:ledger.lost)+'　战后气血 '+e.hp;
+      if(e.won&&e.hp>0&&e.hp<=5)
+        result=e.turns+' 回合险胜。'+(last?'末招是「'+last+'」，':'')+'收手时只剩 '+e.hp+' 点气血。';
+      if(e.disrupted)result+='\n'+(e.preparation?'暗线截了报，追兵照原令出战。':'当时没有旧报，这一仗也用掉了掩护。');
+      if(observed&&priorStyle&&priorStyle!==observed)
+        result+='\n招路从「'+types[priorStyle]+'」转为「'+types[observed]+'」。';
+      lines.push(place+(opponents?'　'+opponents:'')+'\n'+result);
+      prior=e;priorStyle=observed;
+    }
+    if(prior&&c.generation>prior.generation)lines.push(C.chief(words,c.generation)+'随后接任。');
+    return lines;
+  }
+  function reportSections(v,words,base,ui,potionRarity,foes,cardName,types){
+    const c=v.continuity,ledger=ui.ledger;
+    const where=fmt('第{act}程第{floor}站',v);
+    const status=c.outcome==='victory'?'密约和名单都已送到。':
+      c.milestones.includes(4)?'密约和名单没能交到接应人手里。':
+      c.milestones.includes(3)?'已取得津门名单，没能送到江北水湾。':
+      c.milestones.includes(1)?'密约已到手，津门的签押还没核清。':'密约尚未到手。';
+    const progress=[where+'　'+status,...c.milestones.map(m=>words.ui.progress[m-1]).filter(Boolean)];
+    const relationships=journalPeople(v,words,base,ui,potionRarity);
+    const fights=encounterLines(c,words,ledger,foes,cardName,types);
+    return [{title:ledger.progress,lines:progress},{title:ledger.relationships,lines:relationships},{title:ledger.fights,lines:fights}].filter(s=>s.lines.length);
+  }
+  function history(e,words,context=''){
     const prior=e.preparation?fmt(words.ui.historyPrior,{type:words.types[e.preparation]||words.ui.sourceUnknown}):words.ui.historyNoPrior;
     const observed=window.KGameContinuity?.observedStyle?.(e);
+    if(observed&&observed===e.preparation&&!e.disrupted){
+      return [observed===context?'此战最常用的招路与战前旧报相符。':'旧报和此战的招路相符，都是「'+words.types[observed]+'」。'];
+    }
     return [prior,...(!e.lastCard?[words.ui.historyNoNewPlay]:
       observed&&words.types[observed]?[fmt(words.ui.historyObserved,{type:words.types[observed]})]:[]),
       ...(e.disrupted?[e.preparation?words.ui.historyDisrupted:words.ui.historyEmptyCover]:[])];

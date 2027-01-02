@@ -395,6 +395,8 @@ dialog#reader.subpage-reading.recollection-reading{width:min(560px,47vw)!importa
 @media(max-width:760px){dialog#reader.subpage-reading.recollection-reading{width:86vw!important;inset:0!important;margin:auto!important}}
 #reader.relic-reading .relic-text .doubt-seal,.ledger-relic .doubt-seal,.ledger-trophy-tray .doubt-seal{display:inline-block;font:600 .7em/1.25 'KGame Song',serif;color:#edb097;border:1px solid currentColor;padding:1px 4px;letter-spacing:.08em;vertical-align:.1em;margin-left:.55em;white-space:nowrap}
 #journey-dialog.reference-ledger .doubt-seal{color:#803724}
+#journey-dialog.reference-ledger .ledger-memory-section p,
+#journey-dialog.reference-ledger .ledger-recap .ledger-highlight{white-space:pre-line;text-wrap:pretty}
 #journey-dialog.reference-ledger .ledger-recap .ledger-highlight{color:#642d20;font-weight:700;border-block:1px solid #704e323f;padding:.6em 0;margin:.5em 0;font-family:'KGame Song',serif}
 /* The entry slip sits in the same stitched folio as the journey papers.
    Keep the live input, hint and validation inside the blank right-hand leaf. */

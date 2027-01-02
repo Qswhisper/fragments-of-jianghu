@@ -893,6 +893,11 @@ public sealed class RunEngine
                 break;
 
             case RunPhase.CrystalSphere when State.CrystalSphere is not null:
+                if (State.CrystalSphere.UsesWork && State.CrystalSphere.IsFinished)
+                {
+                    SetMask(mask, RunConstants.CrystalSphereCollect);
+                    break;
+                }
                 // Cells that would uncover nothing are left out. The game lets a
                 // divination be spent on clear ground and simply wastes it; nothing an
                 // agent could learn makes that worth offering.
@@ -5026,15 +5031,17 @@ public sealed class RunEngine
         return 0;
     }
 
-    /// tool, 121..241 the small one -- and the last one spent settles up.
+    /// tool, 121..241 the small one. In r17 only action 242 settles a finished search.
     /// </summary>
     private int StepCrystalSphere(int action, out bool terminal)
     {
         terminal = false;
         var game = State.CrystalSphere;
-        if (game is null || game.IsFinished)
+        if (game is null) return -1;
+        if (game.IsFinished)
         {
-            return -1;
+            return game.UsesWork && action == RunConstants.CrystalSphereCollect
+                ? CompleteCrystalSphere(out terminal) : -1;
         }
 
         if (action < 0 || action >= 2 * RunConstants.CrystalSphereCells)
@@ -5060,7 +5067,9 @@ public sealed class RunEngine
             RunNonCombatEffects.RevealCrystalSphereItem(State, game.Items[index]);
         }
 
-        if (!game.IsFinished)
+        // In r17 keep the last reveal on screen. No reward RNG is consumed
+        // until the single collect action, including after save and replay.
+        if (game.UsesWork || !game.IsFinished)
         {
             return 0;
         }

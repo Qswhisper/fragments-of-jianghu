@@ -1,5 +1,6 @@
 .onboarding-layer{position:absolute;inset:0;pointer-events:none;z-index:14}
 .onboarding-layer[hidden],.onboarding-focus[hidden]{display:none}
+.onboarding-focus.seal-pair{border-bottom:0;outline:none;box-shadow:none}
 .onboarding-focus{position:absolute;box-sizing:border-box;border:1px solid #c4aa73;outline:1px solid #191b17;outline-offset:2px;box-shadow:0 0 0 3px #c4aa7317;pointer-events:none}
 /* The coach stands between the two fighters and scales with the canvas: onboarding.js sets its
    font-size from the canvas width, and everything inside is in em. Same dark slip, a little more see-through. */

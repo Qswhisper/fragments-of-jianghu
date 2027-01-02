@@ -155,7 +155,7 @@
   }
   function upgradeBackdrop(){return art.study;}
   function stage(ctx,state,kind=state.scene){
-    const scene=kind==='reward'?'reward':'rest',background=scene==='reward'?upgradeBackdrop():art.background;
+    const scene=kind==='reward'?'reward':'rest',background=scene==='reward'?state.referenceEventArt||upgradeBackdrop():art.background;
     G.render.worldViewport?.restore(background);
     if(scene==='rest'){templeStage(ctx,state);return;}
     const density=G.render.canvasUtils.density(ctx);
@@ -166,7 +166,8 @@
       // Both the list and comparison use one in-camera portrait. Leave
       // the face outside the four-card row and the top travel bar.
       const image=entry.image;
-      c.drawImage(image,0,image.height*.125,image.width*.755,image.height*.755,0,0,1280,720);
+      if(state.referenceEventArt)A.drawImageCover(c,background,0,0,1280,720);
+      else c.drawImage(image,0,image.height*.125,image.width*.755,image.height*.755,0,0,1280,720);
       const shade=c.createLinearGradient(335,0,770,0);
       shade.addColorStop(0,'rgba(5,8,10,0)');shade.addColorStop(1,'rgba(5,8,10,.42)');
       c.fillStyle=shade;c.fillRect(0,0,1280,720);

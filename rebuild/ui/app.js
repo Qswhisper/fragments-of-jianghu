@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   if(KGameHost.storageBlocked){KGameHost.storageUnavailable();return;}
-  const PRODUCT_VERSION='2.1.0';
+  const PRODUCT_VERSION='2.2.0';
   window.KGAME_MOBILE=matchMedia('(pointer:coarse)').matches;
   // The current rules live in rules-version.js. A new journey starts on RULES; a check of
   // a journey's own rules asks modern() (r8 or later), so an r8 save keeps its look after the rules move on.
@@ -365,6 +365,10 @@
   function regentCost(o){return '体力 '+o.cost+(o.referenceStarCost!=null?' · '+regentCopy.ui.starLabel+' '+(o.referenceStarX?'X（当前'+o.referenceStarCost+'）':o.referenceStarCost):'');}
   function symbols(text){return String(text).replace(/\[energy:(\d+)\]/g,(token,n,at,all)=>(/(?:[0-9点]|\{amount\})\s*$/.test(all.slice(0,at))?'':n)+'体力');}
   function item(kind,id){const def=(kind==='cards'?cardDefs:kind==='relics'?relicDefs:potionDefs).get(id)||{}, key=(isWuxia()?wuxiaArt[kind]?.[id]?.key:null)||def.entry||String(def.name||'').replace(/([a-z0-9])([A-Z])/g,'$1_$2').toUpperCase(),item={...def,...(copy[kind]?.[key]||{}),key};for(const field of ['text','upgradeText'])if(item[field])item[field]=item[field].replace(/\[\/?(?:blue|gold|red|green|purple|orange|pink|gray|grey|yellow|white)\]/gi,'');if(isWuxia())for(const field of ['text','upgradeText'])if(item[field])item[field]=symbols(item[field]);
+    if(isWuxia()&&kind==='relics'&&view?.character&&['LEAFY_POULTICE','LARGE_CAPSULE'].includes(key)){
+      const style=view.character.toUpperCase(),strike=copy.cards['STRIKE_'+style],guard=copy.cards['DEFEND_'+style];
+      if(strike&&guard)item.text=item.text.replace('本门的打击和格挡','「'+strike.name+'」和「'+guard.name+'」');
+    }
     // FreeThisTurn only waives a fixed energy cost. X effects and stars still resolve.
     if(kind==='potions'&&key==='OROBIC_ACID'&&KGameRules.atLeast(currentRules(),14))
       item.text='攻击牌、技法牌、心法牌各随机入手1张，手满即止。这些牌本回合各免一次固定体力耗费，X与余势另计。';
@@ -553,8 +557,20 @@
     if(card.starCost>0||card.starX||card.printedStarCost>=0)costs.push((card.starX?'X':card.starCost||0)+' 余势');
     return costs;
   }
+  function attackFactors(c,enemy){
+    const labels=(list,keys,side)=>list.filter(b=>b.magnitude&&keys.includes(b.id)).map(b=>side+powerName(b.id));
+    return [...labels(c.buffs,['Shrink','Weak','Strength','Vigor'],'我方'),
+      ...labels(enemy.refBuffs,['Vulnerable','Tainted'],'对方')];
+  }
+  function playLimit(c,card){
+    if(c.ringingUsed!=null)return c.ringingUsed?'耳鸣 · 本回合已出一张牌，不能再出':'耳鸣 · 本回合只能出一张牌';
+    if(card?card.bound:c.hand.some(x=>x.bound))
+      return c.boundUsed?'本回合已出过一张受缚牌':'本回合只能出一张受缚牌';
+    return '';
+  }
   function unavailableReason(card){
     const c=view.combat;
+    if(c.ringingUsed||card.bound&&c.boundUsed)return playLimit(c,card)+'。';
     const stars=!card.starX&&card.starCost>c.stars,energy=!card.x&&card.cost>c.energy;
     if(stars&&energy)return '体力和余势都不足。';
     if(stars)return regentCopy.ui.insufficientStars+'，还差 '+(card.starCost-c.stars)+' 点。';
@@ -575,6 +591,23 @@
         const costs=combatCosts(card);
         const held=c.energy+' 体力'+(costs.length>1?'、'+c.stars+' 余势':'');
         if(costs.length)notes.append(el('p','需 '+costs.join('、')+'　现有 '+held,'combat-card-costs'));
+        if(!c.selection&&c.hand.includes(card)){
+          const limit=playLimit(c,card);
+          if(limit)notes.append(el('p',(card.bound?'此牌受缚。':'')+limit+'。','combat-card-costs'));
+          if(card.type==='Attack'&&view.actions.includes(c.hand.indexOf(card))){
+            const targets=state.combat.enemies.filter(e=>e.hp>0);
+            if(card.firstHits){
+              for(const e of targets){
+                const i=e.refIndex,loss=card.firstLoss?.[i];
+                const factors=attackFactors(c,e);
+                const line=e.name+'　首击伤害 '+card.firstHits[i]+(factors.length?'（'+factors.join('、')+'）':'')+
+                  (e.block?'，架势挡下 '+Math.min(e.block,card.firstHits[i]):'')+
+                  (Number.isInteger(loss)?'，失血 '+loss:'')+'。';
+                notes.append(el('p',line));
+              }
+            }else if(card.damage>0)notes.append(el('p','牌面为基础伤害，实际伤害随战况变化。点上方回合牌可查战况。'));
+          }
+        }
       }
       if(decision){
         notes.append(el('p',decision.prompt,'event-card-terms'));
@@ -582,7 +615,7 @@
         button('确认选择',()=>{reader.close();decision.commit();},controls);
         button('返回',()=>reader.close(),controls);
         column.append(controls);
-      }else notes.append(el('h3','效果说明'));
+      }else notes.append(el('h3',card.firstHits?'牌面效果':'效果说明'));
       KGameReadingClarity.item(notes,d.text);
       fitCardNotes(notes,more,tile);
     },true);
@@ -794,17 +827,28 @@
   function presentationState(model,prior=null,omitted=null){
     const c=model.combat,showRegent=model.character==='regent'||c.stars>0||[...c.hand,...c.draw,...c.discard,...c.exhaust].some(x=>x.key!=='DEBRIS'&&regentCopy.cards?.[x.key]),library={},used=new Set(),style=model.character==='defect'?'combo':model.character==='regent'?'iron':model.character==='silent'?'dirty':'blade';
     // During the last hit, the next screen's action indices already belong to rewards.
-    const hand=c.hand.map((card,i)=>{const d=sceneAdapter.describeCard(card);const existing=prior?.combat.hand.find(h=>h.refKey===card.key&&!used.has(h.id)&&h.id!==omitted);const id=existing?.id||'reference_card_'+(++cardSerial);used.add(id);const h={id,refKey:card.key,name:d.name,text:d.text,...(d.referenceFaceText?{referenceFaceText:d.referenceFaceText}:{}),...(d.referenceSynergyTags?{referenceSynergyTags:d.referenceSynergyTags}:{}),cost:card.x?c.energy:Math.max(0,card.cost),referenceEnergyX:card.x,referenceStarsShort:!card.starX&&card.starCost>c.stars,referenceEnergyShort:!card.x&&card.cost>c.energy,referenceStarCost:card.printedStarCost>=0||card.starX?card.starCost:null,referenceStarX:card.starX,referenceStarLabel:regentCopy.ui?.starLabel,baseCost:card.cost,style,type:card.type.toLowerCase(),target:card.target==='AnyEnemy'?'enemy':'self',referenceTarget:card.target,exhaust:card.exhaust,retain:card.retain,playable:model.phase==='Combat'&&model.actions.includes(i),upgraded:card.upgraded,artPath:d.artPath,referenceArtFraming:d.referenceArtFraming,referenceCard:true,referenceRules:model.rules,damage:card.damage,block:card.block,sourceIndex:i};library[h.name]={...h,id:'ref-'+card.key,cardTarget:card.target};return h;});
-    const enemies=c.enemies.map((e,i)=>{const t=enemyTemplate(e,i,model),gun=t.referenceWeapon&&t.referenceWeapon!=='normal'&&t.referenceWeapon!=='blade'||/rifle|gunner|machine_loader|quick_officer/.test(t.behavior||'')||/act[2-5]_elite_(qin_biao|meng_kui)|elite_mack/.test(t.id);const attacks=e.intent.attacks;return {id:'ref-enemy-'+e.actor,refIndex:i,portraitActor:t.id==='act2_cinder_looter'||c.encounter===13||c.encounter===36||c.encounter===72||c.encounter===82?e.actor:undefined,refPortraitFacing:t.referencePortraitFacing,templateId:t.id,baseId:t.id,name:t.name,kind:c.isElite?'nemesis':t.kind||'normal',behavior:t.behavior,hp:e.hp,maxHp:e.maxHp,block:e.block,refSide:isWuxia(model)?(e.buffs.some(b=>b.id==='BackAttackLeft')?'left':e.buffs.some(b=>b.id==='BackAttackRight')?'right':null):null,firearmStage:t.referenceWeapon&&t.referenceWeapon!=='normal'?t.referenceWeapon:gun?(t.id==='act2_rifle_cart'||/machine_loader|qin_biao/.test(t.id)?'rifle':/river_gunner/.test(t.id)?'carbine':'revolver'):undefined,gunState:attacks?'aim':'reload',intent:attacks?'attack':e.intent.type.toLowerCase(),intentValue:attacks?moveAttack(e.intent):e.intent.type==='Defend'?moveGuard(e.intent):0,intentLabel:attacks?(gun?'射击':'出招'):({Buff:'蓄势',Debuff:'扰乱',Defend:'守势',Unknown:'未明'})[e.intent.type]||'蓄势',intentData:{type:attacks?'attack':e.intent.type.toLowerCase(),damage:attacks?e.intent.damage:0,block:moveGuard(e.intent),hits:e.intent.hits,ifEndNow:e.intent.ifEndNow,firearm:gun&&attacks,pierce:0,label:attacks?(gun?'射击':'出招'):'蓄势'},intentSecondary:captionSecondary(e,gun),theft:theftWarning(e),refBuffs:e.buffs,staggerTurns:0,poison:0,flaw:0,fester:0,crippleTurns:0,blind:0};});
+    const hand=c.hand.map((card,i)=>{const d=sceneAdapter.describeCard(card);const existing=prior?.combat.hand.find(h=>h.refKey===card.key&&!used.has(h.id)&&h.id!==omitted);const id=existing?.id||'reference_card_'+(++cardSerial);used.add(id);const h={id,refKey:card.key,referenceBound:!!card.bound,name:d.name,text:d.text,...(d.referenceFaceText?{referenceFaceText:d.referenceFaceText}:{}),...(d.referenceSynergyTags?{referenceSynergyTags:d.referenceSynergyTags}:{}),cost:card.x?c.energy:Math.max(0,card.cost),referenceEnergyX:card.x,referenceStarsShort:!card.starX&&card.starCost>c.stars,referenceEnergyShort:!card.x&&card.cost>c.energy,referenceStarCost:card.printedStarCost>=0||card.starX?card.starCost:null,referenceStarX:card.starX,referenceStarLabel:regentCopy.ui?.starLabel,baseCost:card.cost,style,type:card.type.toLowerCase(),target:card.target==='AnyEnemy'?'enemy':'self',referenceTarget:card.target,exhaust:card.exhaust,retain:card.retain,playable:model.phase==='Combat'&&model.actions.includes(i),upgraded:card.upgraded,artPath:d.artPath,referenceArtFraming:d.referenceArtFraming,referenceCard:true,referenceRules:model.rules,damage:card.damage,block:card.block,sourceIndex:i};library[h.name]={...h,id:'ref-'+card.key,cardTarget:card.target};return h;});
+    const enemies=c.enemies.map((e,i)=>{const t=enemyTemplate(e,i,model),gun=t.referenceWeapon&&t.referenceWeapon!=='normal'&&t.referenceWeapon!=='blade'||/rifle|gunner|machine_loader|quick_officer/.test(t.behavior||'')||/act[2-5]_elite_(qin_biao|meng_kui)|elite_mack/.test(t.id);const attacks=e.intent.attacks;return {id:'ref-enemy-'+e.actor,refIndex:i,portraitActor:t.id==='act2_cinder_looter'||(t.id==='act2_rifle_cart'&&c.encounter===54&&modern(model.rules))||c.encounter===13||c.encounter===36||c.encounter===72||c.encounter===82?e.actor:undefined,refPortraitFacing:t.referencePortraitFacing,templateId:t.id,baseId:t.id,name:t.name,kind:c.isElite?'nemesis':t.kind||'normal',behavior:t.behavior,hp:e.hp,maxHp:e.maxHp,block:e.block,refSide:isWuxia(model)?(e.buffs.some(b=>b.id==='BackAttackLeft')?'left':e.buffs.some(b=>b.id==='BackAttackRight')?'right':null):null,firearmStage:t.referenceWeapon&&t.referenceWeapon!=='normal'?t.referenceWeapon:gun?(t.id==='act2_rifle_cart'||/machine_loader|qin_biao/.test(t.id)?'rifle':/river_gunner/.test(t.id)?'carbine':'revolver'):undefined,gunState:attacks?'aim':'reload',intent:attacks?'attack':e.intent.type.toLowerCase(),intentValue:attacks?moveAttack(e.intent):e.intent.type==='Defend'?moveGuard(e.intent):0,intentLabel:attacks?(gun?'射击':'出招'):({Buff:'蓄势',Debuff:'扰乱',Defend:'守势',Unknown:'未明'})[e.intent.type]||'蓄势',intentData:{type:attacks?'attack':e.intent.type.toLowerCase(),damage:attacks?e.intent.damage:0,block:moveGuard(e.intent),hits:e.intent.hits,ifEndNow:e.intent.ifEndNow,firearm:gun&&attacks,pierce:0,label:attacks?(gun?'射击':'出招'):'蓄势'},intentSecondary:captionSecondary(e,gun),theft:theftWarning(e),refBuffs:e.buffs,staggerTurns:0,poison:0,flaw:0,fester:0,crippleTurns:0,blind:0};});
     const result={referenceView:true,referenceCurrencyLabel:modern(model.rules)?contentCopy.ui.currencyLabel:undefined,referenceWuxia:isWuxia(model),referencePincer:isWuxia(model)&&c.enemies.some(e=>e.buffs.some(b=>b.id==='BackAttackLeft'||b.id==='BackAttackRight')),referenceFacing:c.facing,referenceRegent:showRegent,referencePrepared:c.prepared,scene:'combat',fixedWidth:1280,fixedHeight:720,timeMs:performance.now(),frameCount:0,viewportScale:1,settings:{...soundSettings,quality:'high'},player:{hp:model.hp,maxHp:model.maxHp,energy:c.energy,maxEnergy:c.maxEnergy,stars:showRegent?c.stars:undefined,starLabel:regentCopy.ui?.starLabel,block:c.block,gold:model.gold,chosenStyle:style,displayName:copy.ui.styles.find(s=>s.id===model.character)?.name,deckSize:model.deck.length,relics:[],refBuffs:c.buffs},combat:{seeded:true,result:'active',hand,enemies,cardLibrary:library,drawPileCount:c.draw.length,discardPileCount:c.discard.length,turn:c.turn+1,actNumber:model.act===3?5:model.act,nodeType:c.isElite?'nemesis':c.isBoss?'gate':'street',encounterId:'reference-'+c.encounter,encounterName:hasContinuity(model)&&c.isElite?C.name(continuityCopy,model.continuity.generation):'第'+model.act+'程',selectedCardId:selected>=0?hand[selected]?.id:null,inspectCardId:null,hoverCardId:null,comboCount:0,comboDiscountUses:0,log:log.slice(-12),playedCards:[],ui:{overlay:null},presentation:{pendingScene:null,transitionMs:0},inspectPresentation:{cardId:null,progress:0,targetVisible:false}},map:{actNumber:model.act===3?5:model.act,currentNodeId:'reference'},nemesis:{pool:[],nextId:1}};
     if(model.act===1&&!c.isBoss&&!PRACTICE){
       result.combat.streetArt=G.render.journeyArt.northStreet(model,routeVisits);
     }
-    if(model===view&&selected>=0&&c.hand[selected]?.firstHits&&model.actions.includes(selected)){
+    if(model===view&&selected>=0&&model.actions.includes(selected)){
       const aimed=c.hand[selected];
-      for(const enemy of enemies)if(enemy.hp>0){
-        const amount=aimed.firstHits[enemy.refIndex];
-        if(Number.isInteger(amount))enemy.aimHit=(aimed.hits>1?'首击 ':'此击 ')+amount+' · 未扣架势';
+      if(aimed?.firstHits)for(const enemy of enemies)if(enemy.hp>0){
+        const i=enemy.refIndex,amount=aimed.firstHits[i],loss=aimed.firstLoss?.[i];
+        if(!Number.isInteger(amount))continue;
+        // Growth cards already have an established per-hit, pre-guard readout.
+        if(aimed.hits||!Number.isInteger(loss))
+          enemy.aimHit=(aimed.hits>1?'首击 ':'此击 ')+amount+' · 未扣架势';
+        else if(enemy.block||loss!==amount)
+          enemy.aimHit='首击 '+amount+' · 失血 '+loss;
+        else if(aimed.damage!==amount){
+          const factors=attackFactors(c,enemy);
+          enemy.aimHit=factors.length===1&&factors[0].length<=4
+            ?'基础 '+aimed.damage+' → '+amount+'（'+factors[0]+'）'
+            :'基础 '+aimed.damage+' · 首击 '+amount;
+        }else enemy.aimHit='首击伤害 '+amount;
       }
     }
     G.scenes.combat.getPlayerStatusChips=s=>buffs(s.player.refBuffs,'player');
@@ -905,7 +949,7 @@
       if(atlas||model.phase==='Map')paths.push(G.render.journeyAtlas.paths[model.act===3?4:model.act-1],'assets/ui/combat_card_red_stamp_gpt4ovip_transparent_02_cropped.png');
       if(model.phase==='Shop'||model.phase==='FakeMerchant')paths.push(G.render.journeyRedesign.art.shop);
       if(model.phase==='Ancient'&&model.ancient.proceed)paths.push(G.render.journeyStory.paths.arrival);
-      const rewardArt=G.render.journeyArt.rewardArt(model);if(rewardArt)paths.push(rewardArt);
+      const rewardArt=eventChoiceArt(model)||G.render.journeyArt.rewardArt(model);if(rewardArt)paths.push(rewardArt);
       if(model.phase==='RelicReward'&&model.rewards){
         const r=model.rewards,A=G.render.assets;
         if(r.card)paths.push(A.getRelicPath('secret_manual'));
@@ -981,6 +1025,9 @@
     return adopted?{...prior,...adopted}:prior;
   }
   const sceneAdapter=KGameSceneAdapter({rules:currentRules,currency:()=>contentCopy.ui.currencyLabel,causes:causalReader,
+    // Only the first signposted shop on the opening map calls out. A
+    // question-mark visit doesn't record its outcome in routeVisits.
+    shopGreeting:v=>v.phase!=='Shop'||!modern(v.rules)||C.shopGreeting(v,routeVisits),
     priorChoice:(story,brief=false)=>{
       const ui=contentCopy.ui;
       if(!brief){
@@ -1004,7 +1051,26 @@
       return {name,origin:'正在使出'};
     },details:c=>cardsReader('招式',[c])});
   const combatTools=[['roundPlaque','战况',combatReader]].map(([key,label,open])=>{const n=el('button',null,'combat-tool-hit');n.type='button';n.ariaLabel=label;n.title=label;n.hidden=true;document.querySelector('#game-shell').append(n);n.onclick=()=>{if(!busy&&!reader.open)open();};return{key,node:n};});
-  function syncCombatTools(){for(const {key,node:n} of combatTools){const b=!PRACTICE&&view?.phase==='Combat'?G.scenes.combat.debugGetLayout()[key]:null,visible=!!b&&!sceneAdapter.active&&!G.render.sceneEntry.active()&&!state?.combat?.presentation?.pendingScene;n.hidden=!visible;if(visible){Object.assign(n.style,{left:b.x/12.8+'%',top:b.y/7.2+'%',width:b.width/12.8+'%',height:b.height/7.2+'%'});n.disabled=busy;}}}
+  function syncCombatTools(){
+    for(const {key,node:n} of combatTools){
+      const b=!PRACTICE&&view?.phase==='Combat'?G.scenes.combat.debugGetLayout()[key]:null;
+      const visible=!!b&&!sceneAdapter.active&&!G.render.sceneEntry.active()&&!state?.combat?.presentation?.pendingScene;
+      n.hidden=!visible;
+      if(!visible)continue;
+      Object.assign(n.style,{left:b.x/12.8+'%',top:b.y/7.2+'%',width:b.width/12.8+'%',height:b.height/7.2+'%'});
+      n.disabled=busy;
+      const c=view.combat,card=c.hand[selected];
+      let hint='';
+      if(!busy&&!c.selection&&!reader.open){
+        hint=playLimit(c);
+        const alert=document.querySelector('#notice');
+        if(hint&&alert.style.display==='block'&&alert.textContent===hint+'。')hint='';
+        else if(!hint&&card?.type==='Attack'&&card.damage>0&&!card.firstHits&&view.actions.includes(selected))
+          hint='牌面为基础伤害 · 点回合查战况';
+      }
+      if(n.dataset.hint!==hint){n.dataset.hint=hint;n.ariaDescription=hint;}
+    }
+  }
   const practice=PRACTICE?KGameBasicPractice({shell:document.querySelector('#game-shell'),canvas,state:()=>state,command:practiceCommand,exit:()=>leavePractice(false),returnLabel:practiceOrigin?'返回流派选择':null}):null;
   function drawWaiting(s,brush){if(!s.referenceWuxia||s.combat.enemies.some(e=>e.hp>0))return;const waiting=s.combat.enemies.map(e=>e.refBuffs.find(b=>b.id==='Reviving'&&b.magnitude>0)).filter(Boolean);const W=G.render.woodcut;waiting.forEach((b,i)=>{const x=990,y=294+i*110,size=window.KGAME_MOBILE?66:58;brush.save();brush.globalAlpha*=.88;brush.beginPath();brush.arc(x,y,size/2,0,Math.PI*2);brush.fillStyle='#29241b';brush.fill();brush.strokeStyle='#ae9672';brush.lineWidth=1.2;brush.stroke();W.text(brush,String(b.magnitude),x,y+9,window.KGAME_MOBILE?31:27,'#d9bd91','center',500,true);W.text(brush,powerName('Reviving'),x,y+size/2+25,window.KGAME_MOBILE?25:21,'#bba889','center',500,true);brush.restore();});}
   // Use the visible playfield, excluding the extended scenery on wide screens.
@@ -1200,7 +1266,9 @@
     cancelPotion();selected=index;makeState();
     const box=G.scenes.combat.getHandLayoutBoxes(state).find(b=>b.index===index);
     const label=['第 '+(index+1)+' 张',textCard(card).name,...combatCosts(card)];
+    if(card.bound)label.push('受缚');
     if(!view.actions.includes(index))label.push(unavailableReason(card));
+    else if(playLimit(view.combat,card))label.push(playLimit(view.combat,card));
     keyboardBox(box,index,false,label.join('，'));
   }
   function chooseOpponent(step=0){
@@ -1210,7 +1278,7 @@
     const prior=boxes.findIndex(b=>b.enemy.refIndex===pointer.enemyIndex);
     const at=prior<0?(step<0?boxes.length-1:0):(prior+step+boxes.length)%boxes.length;
     const box=boxes[at],index=box.enemy.refIndex,e=view.combat.enemies[index];
-    keyboardBox(box,index,true,'对手 '+(at+1)+'，'+box.enemy.name+'，气血 '+e.hp+'，架势 '+e.block);
+    keyboardBox(box,index,true,'对手 '+(at+1)+'，'+box.enemy.name+'，气血 '+e.hp+'，架势 '+e.block+(box.enemy.aimHit?'，'+box.enemy.aimHit:''));
   }
   function showKeyboardPotion(slot){
     potionReader(slot);
@@ -1499,7 +1567,17 @@
       continuity:{...c,milestones:c.milestones.slice(0,current+1)}};
   }
   function storyKey(v=view){return hasContinuity(v)&&v.continuity.storyFloor===v.floor?v.continuity.activeStory:'';}
-  function eventCopy(key,story=storyKey()){const entry=C.event(continuityCopy,copy.events?.[key],story),body=modern(view?.rules)?contentCopy.paragraphs?.[story||key]:null;return body?{...entry,body}:entry;}
+  function eventCopy(key,story=storyKey()){
+    const entry=C.event(continuityCopy,copy.events?.[key],story,view?.continuity?.facts);
+    const body=modern(view?.rules)?contentCopy.paragraphs?.[story||key]:null;
+    return body?{...entry,body}:entry;
+  }
+  function eventChoiceArt(v){
+    if(v.phase!=='TransformSelect'||v.choose.rest||!eventOrigin||v.act!==eventOrigin.act||v.floor!==eventOrigin.floor)return;
+    const {key,story}=eventOrigin;
+    return (modern(v.rules)&&contentArt.events?.[key]?.path)||
+      (story?KGameStoryStage.eventArts[C.eventId(story)]:G.render.journeyStory.placeFor?.(key));
+  }
   function rememberEvent(before,after,action){
     const key=before.eventInfo?.key,definition=action<1000&&before.phase==='Event'&&!isEventResult(before)&&eventCopy(key,storyKey(before));
     if(definition&&(!eventOrigin||eventOrigin.key!==key||eventOrigin.floor!==before.floor)){
@@ -1568,7 +1646,8 @@
       return;
     }
     const origin=eventOrigin,entry=origin&&eventCopy(origin.key,origin.story||''),before=origin?.before,goods=eventGoods();
-    const lines=(before?receipt(before,view):lastReceipt).split('\n').filter(Boolean);
+    const cardLines=isWuxia()&&modern(view.rules)?C.eventCardLines(origin,view.deck):null;
+    const lines=(before?receipt(before,view,cardLines):lastReceipt).split('\n').filter(Boolean);
     const rescues=view.eventInfo.rescues||[];
     if(rescues.length){
       const i=lines.findIndex(l=>/^气血 [+-]/.test(l));
@@ -1586,7 +1665,10 @@
       const note=C.receiptText(record);
       if(record){
         choice=C.choiceName(record,choice);
-        body=C.agreement(record)||body;
+        // Keep the full account for the journal. Here the player just heard it.
+        if(record.receipt?.kind==='study'&&record.receipt.closed&&record.receipt.taken){
+          if(!record.support&&record.choice===0)body='你照着封底的批注练了一遍。';
+        }else body=C.agreement(record)||body;
       }
       if(note){
         const r=record.receipt;
@@ -1607,7 +1689,7 @@
     }
     // eventOrigin is the first decision. For repeatable encounters the final move is
     // already in the replay, including after a reload. Never commit a second history.
-    const last=actions.at(-1)?.action;
+    const last=actions.findLast(x=>x.action<1000)?.action;
     if(origin&&!origin.story&&isWuxia()){
       const current=KGameRules.atLeast(view.rules,14);
       if(current&&origin.key==='RELIC_TRADER'){
@@ -1638,12 +1720,40 @@
           const hpLine=lines.findIndex(s=>/^气血 [+-]/.test(s));
           if(!rescues.length)lines.splice(Math.max(0,hpLine),hpLine<0?0:1,'受伤 −11 气血'+(pickup?'　拾取后气血 '+(pickup>0?'+':'')+pickup:''));
         }
-      }else if(last===3&&['TRIAL','SLIPPERY_BRIDGE','COLOSSAL_FLOWER','ENDLESS_CONVEYOR','DOLL_ROOM'].includes(origin.key)){
+      }else if(origin.key==='ENDLESS_CONVEYOR'&&view.eventInfo.page>0){
+        const count=view.eventInfo.page,cost=count*40;
+        choice='起身离席';deed='';
+        body=(['','一','两','三','四','五','六','七','八','九','十'][count]||count)+'碟菜，共花 '+cost+' 文。';
+        const paid=lines.indexOf('铜钱 -'+cost);
+        if(paid>=0)lines.splice(paid,1);
+        const coins=lines.findIndex(s=>s.startsWith('铜钱 '));
+        if(coins>=0)lines[coins]=lines[coins].replace('铜钱 ','铜钱净变动 ');
+        if(before&&view.gold===before.gold)lines.push('铜钱收支持平');
+        const life=lines.findIndex(s=>/^气血 [+-]/.test(s));
+        if(before&&life>=0)lines[life]='气血　'+before.hp+' → '+view.hp;
+      }else if(origin.key==='TABLET_OF_TRUTH'&&origin.option==='DECIPHER_1'){
+        if(last===1||last===3)choice=view.eventInfo.page>=4?'收拳离开':'就此作罢';
+        if(cardLines?.[0]==='牌组中的招式没有变化。')body='你收了拳，默默离开石碑。';
+        else if(view.eventInfo.page>=4)body='你背对石碑，把这套拳从头到尾打了一遍。';
+        else if(view.eventInfo.page>1)body='你背对石碑，把刚学的几式连起来打了一遍。';
+        deed='';
+        const cost=lines.findIndex(s=>s.startsWith('气血上限 -'));
+        if(before&&cost>=0){
+          lines.splice(cost,1);
+          lines.push('气血上限　'+before.maxHp+' → '+view.maxHp);
+        }
+      }else if(origin.key==='SUNKEN_TREASURY'&&origin.option==='SECOND_CHEST'){
+        deed='';
+        const name=copy.cards.GREED.name,at=lines.indexOf('获得 '+name);
+        if(at>=0)lines[at]='负担牌　'+name+' × 1';
+      }else if((origin.option===null&&['TABLET_OF_TRUTH','AROMA_OF_CHAOS'].includes(origin.key))||
+        (last===3&&['TRIAL','SLIPPERY_BRIDGE','COLOSSAL_FLOWER','ENDLESS_CONVEYOR','DOLL_ROOM'].includes(origin.key))){
         choice='离开';body=deed='';
       }else if(origin.key==='SLIPPERY_BRIDGE'&&last===0){
         choice=entry.options[0].name;body=entry.results.OVERCOME;
-      }else if(origin.key==='ENDLESS_CONVEYOR'&&view.eventInfo.page>0){
-        choice='起身离席';body=deed='';
+      }else if(['AROMA_OF_CHAOS','TABLET_OF_TRUTH','ENDLESS_CONVEYOR'].includes(origin.key)){
+        if(origin.key==='ENDLESS_CONVEYOR'&&cardLines?.[0]==='牌组中的招式没有变化。')body='你站在灶旁，一直看到厨子收了刀。';
+        deed='';
       }
       if(before){
         for(const [kind,old,now] of [['relics',before.relics.map(r=>r.defId),view.relics.map(r=>r.defId)],['potions',before.potions.filter(Boolean),view.potions.filter(Boolean)]]){
@@ -1777,7 +1887,7 @@
       if(!exitConfirmed&&journal.stage)saveReader(exitGame,'仍要退出');
     },0);
   });
-  function receipt(before,after){
+  function receipt(before,after,cardLines=null){
     const lines=[];
     const found=after.phase==='Shop'?cacheGold(before,after):null;
     for(const [key,label] of [['hp','气血'],['maxHp','气血上限'],['gold','铜钱']]){
@@ -1786,7 +1896,38 @@
         lines.push(found?'暗图得 '+found+' 铜钱'+(d!==found?'，本站共得 '+d:''):'暗图已尽，藏银却一文未得。');
       else if(d)lines.push(label+' '+(d>0?'+':'')+d);
     }
-    const count=a=>a.reduce((m,c)=>(m[c.id+':'+c.upgraded]=(m[c.id+':'+c.upgraded]||0)+1,m),{});const b=count(before.deck),a=count(after.deck);for(const c of after.deck){const k=c.id+':'+c.upgraded;if((a[k]||0)>(b[k]||0)){lines.push('获得 '+textCard(c).name);b[k]=(b[k]||0)+1;}}const oldCounts=count(before.deck),newCounts=count(after.deck);for(const c of before.deck){const k=c.id+':'+c.upgraded;if((oldCounts[k]||0)>(newCounts[k]||0)){lines.push('移出 '+textCard(c).name);newCounts[k]=(newCounts[k]||0)+1;}}for(const r of after.relics)if(!before.relics.some(x=>x.defId===r.defId))lines.push('获得旧物 '+item('relics',r.defId).name);const oldPotions=before.potions.filter(Boolean);for(const id of after.potions.filter(Boolean)){const match=oldPotions.indexOf(id);if(match>=0)oldPotions.splice(match,1);else lines.push('获得 '+item('potions',id).name);}return lines.join('\n');}
+    if(cardLines)lines.push(...cardLines);
+    else {
+      const count=deck=>{
+        const counts=new Map();
+        for(const c of deck){
+          const key=c.id+':'+c.upgraded;
+          counts.set(key,(counts.get(key)||0)+1);
+        }
+        return counts;
+      };
+      const excess=(deck,other,label)=>{
+        const total=count(deck),seen=count(other);
+        for(const c of deck){
+          const key=c.id+':'+c.upgraded;
+          if(total.get(key)>(seen.get(key)||0)){
+            lines.push(label+textCard(c).name);
+            seen.set(key,(seen.get(key)||0)+1);
+          }
+        }
+      };
+      excess(after.deck,before.deck,'获得 ');
+      excess(before.deck,after.deck,'移出 ');
+    }
+    for(const r of after.relics)if(!before.relics.some(x=>x.defId===r.defId))lines.push('获得旧物 '+item('relics',r.defId).name);
+    const oldPotions=before.potions.filter(Boolean);
+    for(const id of after.potions.filter(Boolean)){
+      const match=oldPotions.indexOf(id);
+      if(match>=0)oldPotions.splice(match,1);
+      else lines.push('获得 '+item('potions',id).name);
+    }
+    return lines.join('\n');
+  }
   function enemyPoisonFrame(before,after){
     const poison=e=>e.refBuffs.find(b=>b.id==='Poison')?.magnitude||0;
     const enemies=before.combat.enemies.map(actor=>{
@@ -1868,6 +2009,7 @@
       lastReceipt=before.phase==='CardReward'&&action===3
         ?(isLanternOffer(before)?'留下暗门铜钥':'本次未收新招'):receipt(before,next);
       if(before.phase==='Combat'){if(action<before.combat.hand.length&&!before.combat.selection)log.push(textCard(before.combat.hand[action]).name);else if(!before.combat.selection&&action===before.combat.hand.length)log.push('第 '+(before.combat.turn+1)+' 回合结束');}if(before.combat?.isElite&&!next.combat){const entry=nemesis.encounters.find(e=>e.act===before.act&&e.floor===before.floor);if(entry)entry.result=next.hp>0?'胜':'败';}view=next;rememberShop(view);selected=-1;persist();onboarding.observe(view,before,action);
+      const finalRead=next.defeatFight?collectExchange(next):null;
         if(window.KGAME_PRODUCT_MODE&&before.phase==='Combat'&&next.phase!=='Combat')G.audio.finishCombatMusic(journeyScore);
         // The host has already determined these rewards. Decode them while
         // combat feedback plays. No extra requests for unrelated encounters.
@@ -1911,6 +2053,7 @@
         if(pickupAt!==null)journeyResult(before,next,action,true);
         if(window.KGAME_PRODUCT_MODE&&before.phase==='Map'&&next.phase!=='Map')G.audio.playUiCue('travel');
         if(before.phase==='Combat'&&next.phase!=='Combat')await leaveCombat(next,spoilsReady);
+        if(finalRead)await Promise.race([finalRead,new Promise(done=>setTimeout(done,450))]);
         const canvasPhases=['Map','Combat','Shop','Rest','CardReward','RelicReward','Treasure','TransformSelect'];
         const passage=hasContinuity(next)&&C.passage(continuityCopy,storyView(next).continuity,storyReads);
         const atlas=next.phase==='Map'&&!passage;
@@ -1977,6 +2120,7 @@
       view.rules??=LEGACY;copy=copyForRules(view.rules);actions=history.slice();shopStock=restoring?(prior.shopStock||null):null;rememberShop(view);routeVisits=restoring?(prior.routeVisits||[]):[];seenActs=restoring?(prior.seenActs||[]):[];nemesis=restoring?(prior.nemesis||{id:null,encounters:[]}):{id:null,encounters:[]};log=[];eventOrigin=restoring&&prior.eventOrigin?.act===view.act&&prior.eventOrigin?.floor===view.floor?prior.eventOrigin:null;lastReceipt=restoring?(prior.receipt||''):'';selected=-1;
       if(!restoring&&!SAMPLE&&!PRACTICE)onboarding.begin();
       if(!restoredView)persist();
+      if(view.defeatFight)await Promise.race([collectExchange(view),new Promise(done=>setTimeout(done,450))]);
       await KGameSceneHandoff.run(from,view.phase,async()=>{
         await prepareScene(view);
         // The opening art is ready. Read only the first map while the player
@@ -2399,7 +2543,7 @@
     const stop=hasContinuity()&&(view.act===1?
       (view.continuity.replay?continuityCopy.contacts.replay:view.continuity.retryAct?continuityCopy.contacts.retry:continuityCopy.onboarding):
       (modern(currentRules())?continuityCopy.contacts?.[view.act]:null));
-    if(view.ancient.proceed){sceneAdapter.passage(view,{title:copy.ui.ancientTitle,body:(stop?.contactDone??copy.ui.ancientDone)+(lastReceipt?'\n\n'+lastReceipt:''),button:'启程',next:()=>act(view.actions[0])});return;}
+    if(view.ancient.proceed){sceneAdapter.passage(view,{title:copy.ui.ancientTitle,art:view.act===2?G.render.journeyArt.rewardArt(view):undefined,body:(stop?.contactDone??copy.ui.ancientDone)+(lastReceipt?'\n\n'+lastReceipt:''),button:'启程',next:()=>act(view.actions[0])});return;}
     const contact=modern(currentRules())&&view.act===1;
     sceneAdapter.choices(view,{title:copy.ui.ancientTitle,lead:stop?.contactLead??copy.ui.ancientIntro,ancient:contact||view.act===3,contact,goods:view.actions.map(a=>({...sceneAdapter.good('relics',view.ancient.options[a],a),enabled:true})),pick:o=>act(o.action),confirm:'收下旧物'});
   }
@@ -2416,7 +2560,16 @@
     return !battleRewardRoom(view)&&eventOrigin?.act===view.act&&eventOrigin?.floor===view.floor;
   }
   function cardReward(){const shop=view.rewards.shopSource,contact=G.render.journeyArt.openingFollowUp(view),cards=view.rewards.cards.slice(0,3).flatMap((c,i)=>c?[{...c,referenceAction:i}]:[]);if(view.actions.includes(5)&&view.rewards.fourth)cards.push({...view.rewards.fourth,referenceAction:5});const keyOffer=isLanternOffer(view);const offered=!contact&&roomEventOffer();sceneAdapter.choices(view,{title:keyOffer?'暗门铜钥':shop?'铜铸浑仪 · 第 '+(6-view.rewards.left)+' 选':contact?'暗桩招谱':offered&&copy.ui.eventRewardTitle||copy.ui.cardRewardTitle,lead:keyOffer?'收下带往下一程，或将钥匙留下。':shop?'五次选招，可取一式，也可放弃本次。':contact?contactReceipt():[offered?burdenReceipt():'',onboarding.rewardLead(view.actions.includes(3))].filter(Boolean).join('\n'),choiceLabel:keyOffer?'点选钥匙':contact?'选择一式收入牌组':undefined,cards,contact,direct:!contact&&!window.KGAME_MOBILE,battleDraft:!contact&&battleRewardRoom(view),confirm:keyOffer?'收下钥匙':undefined,skipLabel:keyOffer?'留下钥匙':copy.ui.cardRewardSkipLabel,pick:o=>act(o.action),skip:view.actions.includes(3)?()=>act(3):null,extra:view.actions.filter(a=>a>=4&&a!==5).map(a=>({label:({4:'舍牌换取进展',6:'重抽本次候选'})[a]||'继续',run:()=>act(a)}))});}
-  function rewardScreen(){const contact=G.render.journeyArt.openingFollowUp(view),goods=[],r=view.rewards;let action=0;for(const [present,group,id,name,text]of [[r.gold,'relics',0,'铜钱 × '+r.gold,'收进行囊'],[r.potion,'potions',r.potion],[r.relic,'relics',r.relic],[r.card,'relics',0,'招式',copy.ui.rewardEntryDescription]])if(present){const a=action++,o=sceneAdapter.good(group,id,a,0,!id?(name==='招式'?'secret_manual':'heavy_money_bag'):undefined);if(name)Object.assign(o,{name,description:text,confirmLabel:name==='招式'?copy.ui.rewardEntryConfirm:undefined});
+  function rewardScreen(){
+    const contact=G.render.journeyArt.openingFollowUp(view),goods=[],r=view.rewards;
+    const queue=view.eventInfo?.searchQueue;
+    const pending=queue&&[
+      queue.noGold&&queue.gold?'封脉膏在身，收不得铜钱。':queue.gold>1?'铜钱待领 '+queue.gold+' 笔':'',
+      queue.medicine>1?'药待领 '+queue.medicine+' 瓶':'',
+      queue.cards>1?'还能选招 '+queue.cards+' 次':''
+    ].filter(Boolean).join('\n');
+    const skipGoods=()=>queue?confirmRisk('放弃余货','尚未领取的货物都会留在货栈。','放弃余货',()=>act(3),'接着领'):act(3);
+    let action=0;for(const [present,group,id,name,text]of [[r.gold,'relics',0,'铜钱 × '+r.gold,'收进行囊'],[r.potion,'potions',r.potion],[r.relic,'relics',r.relic],[r.card,'relics',0,'招式',copy.ui.rewardEntryDescription]])if(present){const a=action++,o=sceneAdapter.good(group,id,a,0,!id?(name==='招式'?'secret_manual':'heavy_money_bag'):undefined);if(name)Object.assign(o,{name,description:text,confirmLabel:name==='招式'?copy.ui.rewardEntryConfirm:undefined});
       if(name==='招式'&&isLanternOffer(view)){
         const key=copy.cards.LANTERN_KEY;
         Object.assign(o,{name:key.name,description:key.text,text:key.text,confirmLabel:'查看钥匙'});
@@ -2425,7 +2578,13 @@
       const sealed=view.relics.find(r=>item('relics',r.defId).key==='SOZU');
       if(sealed)o.description='身带'+item('relics',sealed.defId).name+'，收不得药。'+o.description;
       else if(view.potions.every(Boolean))o.description='药囊已满，先腾出一格再领取。'+o.description;
-    }goods.push(o);}for(const a of view.actions.filter(a=>a<3&&a>=action))goods.push({...sceneAdapter.good('relics',0,a),name:'招式',description:copy.ui.rewardEntryDescription,confirmLabel:copy.ui.rewardEntryConfirm,enabled:true});if(!goods.length&&view.actions.includes(3))return sceneAdapter.receipt(view,lastReceipt.split('\n').filter(Boolean));sceneAdapter.choices(view,{title:r.shopSource?'熬药铁釜 · 第 '+(6-r.left)+' 份':contact?copy.ui.ancientTitle:roomEventOffer()&&view.eventInfo?.key&&view.eventInfo.key!=='RESULT'&&copy.ui.eventRewardTitle||copy.ui.rewardTitle,lead:r.shopSource?(view.potions.every(Boolean)?'药囊已满。先取舍囊中旧药，再领这一份。':'取用或舍弃此份，五份处理完再回黑市。'):journeyBar?lastReceipt.split('\n').filter(s=>!/^铜钱 \+\d+$/.test(s)).join('\n'):lastReceipt,overview:!r.shopSource,direct:true,goods,contact,pick:o=>act(o.action),confirm:'领取',skip:view.actions.includes(3)?()=>act(3):null,skipLabel:r.shopSource?'舍弃此份':'继续',extra:view.actions.filter(a=>a>=4&&a<=6).map(a=>({label:'丢弃第 '+(a-3)+' 瓶药',run:()=>act(a)}))});}
+    }goods.push(o);}
+    for(const a of view.actions.filter(a=>a<3&&a>=action))goods.push({...sceneAdapter.good('relics',0,a),name:'招式',description:copy.ui.rewardEntryDescription,confirmLabel:copy.ui.rewardEntryConfirm,enabled:true});
+    if(!goods.length&&view.actions.includes(3))return sceneAdapter.receipt(view,lastReceipt.split('\n').filter(Boolean));
+    // A full belt can still be emptied here. A sealed one cannot accept a reward.
+    const canSwap=r.potion&&view.potionActions?.some(a=>a>=1000&&a<1100)&&!view.relics.some(r=>item('relics',r.defId).key==='SOZU');
+    const skipLabel=r.shopSource?'舍弃此份':queue?'放弃余货':(goods.some(o=>o.enabled)||canSwap)?'放弃余下奖励':'继续上路';
+    sceneAdapter.choices(view,{title:r.shopSource?'熬药铁釜 · 第 '+(6-r.left)+' 份':contact?copy.ui.ancientTitle:roomEventOffer()&&view.eventInfo?.key&&view.eventInfo.key!=='RESULT'&&copy.ui.eventRewardTitle||copy.ui.rewardTitle,lead:pending|| (r.shopSource?(view.potions.every(Boolean)?'药囊已满。先取舍囊中旧药，再领这一份。':'取用或舍弃此份，五份处理完再回黑市。'):journeyBar?lastReceipt.split('\n').filter(s=>!/^铜钱 \+\d+$/.test(s)).join('\n'):lastReceipt),overview:!r.shopSource,direct:true,goods,contact,pick:o=>act(o.action),confirm:'领取',skip:view.actions.includes(3)?skipGoods:null,skipLabel,extra:view.actions.filter(a=>a>=4&&a<=6).map(a=>({label:'丢弃第 '+(a-3)+' 瓶药',run:()=>act(a)}))});}
   function shopScreen(){sceneAdapter.show(view,lastReceipt);}
   function restScreen(){sceneAdapter.show(view,lastReceipt);}
   function removalOverview(cards){
@@ -2471,7 +2630,9 @@
     const studying=KGameRules.atLeast(view.rules,14)&&view.choose.kind==='Enchant'&&
       view.eventInfo?.key==='SELF_HELP_BOOK'&&!view.choose.offer.length;
     const study=studying&&copy.enchantments[bookStudies[actions.findLast(m=>m.action<1000)?.action]];
-    const cards=studying?pool.flatMap((c,i)=>view.actions.includes(i)?[{...c,referenceAction:i}]:[]):pool;
+    const transforming=['TransformToRandom','TransformToRandomUpgraded'].includes(view.choose.kind);
+    const cards=studying?pool.flatMap((c,i)=>view.actions.includes(i)?[{...c,referenceAction:i}]:[]):
+      transforming?pool.map(c=>c.type==='Curse'?{...c,selectionNote:'只会换成另一张诅咒'}:c):pool;
     const title=view.choose.optional&&view.choose.offer.length?'磨水琉璃':({Remove:'选择删去的招式',Upgrade:'选择精进的招式',Duplicate:'选择复制的招式',Enchant:'选择附加效果的招式',TransformToRandom:'选择替换的招式'})[view.choose.kind]||'选择招式';
     const contact=G.render.journeyArt.openingFollowUp(view);
     const offer=view.choose.offer.length>0;
@@ -2486,9 +2647,11 @@
     const offerHint=mayStop?'至多再选 '+view.choose.remaining+' 张，随时可收手。':view.choose.optional&&offer?'余 '+pool.length+' 张，可任选，也可就此收手。':offer?(picksLeft>1?'还可选 '+picksLeft+' 张收入牌组。':onboarding.rewardLead(view.choose.optional&&view.actions.includes(pool.length))):'';
     const {healthByPick,pendingHealth}=view.eventInfo||{};
     const injury=healthByPick?'失去 '+pendingHealth.loss+' 气血。先点一式，查看受伤后还剩多少气血。':pendingInjury(pendingHealth);
-    sceneAdapter.choices(view,{title:contact?'暗桩招谱':study?'选择招式 · '+study.name:title,lead:[injury,study&&study.text.replaceAll('{amount}',2),contact?contactReceipt():burdenReceipt(),offerHint].filter(Boolean).join('\n\n'),direct,
+    const backdrop=eventChoiceArt(view),incense=backdrop&&eventOrigin.key==='AROMA_OF_CHAOS';
+    const focus=incense&&view.choose.kind==='Upgrade';
+    sceneAdapter.choices(view,{backdrop,title:incense?'文昌阁 · '+(focus?'抱元守一':'任其散乱'):contact?'暗桩招谱':study?'选择招式 · '+study.name:title,lead:[injury,study&&study.text.replaceAll('{amount}',2),contact?contactReceipt():burdenReceipt(),offerHint].filter(Boolean).join('\n\n'),direct,
       pickNotes:healthByPick?.map(pendingInjury),
-      choiceLabel:contact?(offer?'选择一式收入牌组':title):undefined,
+      choiceLabel:incense?(focus?'选一招精进':'选一招换成随机新招'):contact?(offer?'选择一式收入牌组':title):undefined,
       cards,compareUpgrade:view.choose.kind==='Upgrade',contact,removal,pick:o=>act(o.action),confirm:removal?'确认撤去':contact&&offer?'收入牌组':'确认选择',
       skip:mayStop?()=>act(done):view.choose.optional&&view.actions.includes(pool.length)?()=>act(pool.length):null,skipLabel:offer||mayStop?'就此收手':'跳过'});
   }
@@ -2521,23 +2684,23 @@
       WELLSPRING:'自选撤去 1 张招式。',
       GRAVE_OF_THE_FORGOTTEN:'选一张可修习的消耗牌，令其不再消耗。',
       LOST_WISP:'取走「'+copy.relics.LOST_WISP.name+'」。',
-      SUNKEN_TREASURY:b.gold?'从铁箱取到 '+b.gold+' 铜钱。':'受封脉膏所限，得不到铜钱。',
+      SUNKEN_TREASURY:b.gold?'取走官银，得 '+b.gold+' 文。':'受封脉膏所限，得不到铜钱。',
       THIS_OR_THAT:storyKey()==='root:family'?'救出小满，葛木匠脱身。得一件旧物。':'撬开雕花匣，得一件旧物。',
       PUNCH_OFF:'可领一件旧物。',
-      CRYSTAL_SPHERE:'搜检 6 次。',
+      CRYSTAL_SPHERE:info.search?`可用 ${info.search.credit} 工。掀油布用 ${info.search.lift} 工，拨碎木用 ${info.search.pick} 工。`:'搜检 6 次。',
       TRIAL:info.page===1?(a?(b.upgrades?'自选精进 '+b.upgrades+' 张牌。':'没有可精进的牌。'):'获得两件旧物。'):
           info.page===2?(b.gold?'获得 '+b.gold+' 铜钱。':'受封脉膏所限，得不到铜钱。'):a?'自选 2 张牌换成随机招式。':'连续选取两次招式奖励。'
     };
     const prefix=terms[info.key]||'';
     const summary={
       NORMALITY:'留在手中时，每回合最多出 3 张牌。',
-      GREED:'不可打出，永固。',INJURY:'不可打出。',CLUMSY:'不可打出，虚无。',
+      GREED:'这张牌不能打出，也不能在黑市撤去。',INJURY:'不可打出。',CLUMSY:'不可打出，虚无。',
       GUILTY:'不可打出，5 场交锋后移除。',POOR_SLEEP:'保留，不可打出。',
       REGRET:'回合末在手，每张手牌失 1 气血。',SHAME:'回合末在手，获 1 层脆弱。',
       DOUBT:'回合末在手，获 1 层虚弱。',DECAY:'回合末在手，受 2 点伤害。',
       DEBT:'回合末在手失10铜钱。',SPORE_MIND:(b.card.cost>=0?b.card.cost+' 体力，':'')+'消耗。'
     }[b.card.key]||d.text;
-    const prompt=prefix+'加入「'+d.name+'」× '+b.count+'。';
+    const prompt=info.key==='SUNKEN_TREASURY'?prefix+'牌组添 '+b.count+' 张「'+d.name+'」。':prefix+'加入「'+d.name+'」× '+b.count+'。';
     return {prompt,detail:prompt+summary};
   }
   function eventScreen(){
@@ -2551,10 +2714,32 @@
       body='鬼市上只剩一个蒙面老汉。他把旧物全盖在黑布下，换完才肯揭布。';
       warning=info.trade?.relics?.length?'选一件随身旧物交给他，换来的东西得过了手才知道。':'他没看中你身上的物件。';
     }
+    if(r14&&info.key==='SYMBIOTE'&&!view.actions.includes(0))
+      warning=e.options.find(o=>o.id==='APPROACH_LOCKED')?.text;
     if(r14&&info.key==='TRIAL'&&!page)warning='接令后须裁断一桩案子，可能有负担牌入组。';
-    if(r14&&info.key==='ENDLESS_CONVEYOR'&&info.page>0&&eventOrigin?.key===info.key){
-      const bought=eventGoods().find(g=>g.group==='potions'&&lastReceipt.split('\n').includes('获得 '+g.name));
-      if(bought)body='已入囊 · '+bought.name+'\n'+body;
+    const meal=info.key==='ENDLESS_CONVEYOR',tablet=info.key==='TABLET_OF_TRUTH';
+    const noUpgrade=(meal||tablet)&&!view.deck.some(c=>c.upgrade);
+    if(tablet&&info.page>1){
+      body=({2:'第二段刻在碑侧。你照着走了一趟，回到碑前，额上的汗已滴到了石头上。',
+        3:'碑背还有一行小字。你蹲下去看，起身时眼前一黑，忙扶住了碑角。',
+        4:'碑文到此为止。你慢慢松开扶碑的手，掌心里尽是石屑。'})[info.page]||body;
+    }
+    if(tablet&&info.page&&eventOrigin?.key===info.key){
+      const learned=C.eventCardLines(eventOrigin,view.deck);
+      if(learned?.length){
+        const names=learned.filter(l=>l.startsWith('精进　')).map(l=>l.split(' → ')[1]);
+        body+='\n'+(names.length?'已精进　'+names.join('、'):learned[0]);
+      }
+    }
+    if(meal){
+      const bottle=info.value0===5;
+      if(!info.page)body+=bottle?'伙计在碟边搁下一只小瓶。\n“菜在这儿吃，这瓶留着路上用。一共四十文。”':'\n伙计揭了笼屉。“一碟四十文。您尝过了，我再端下一碟。”';
+      else {
+        const bought=eventOrigin?.key===info.key&&eventGoods().find(g=>g.group==='potions'&&lastReceipt.split('\n').includes('获得 '+g.name));
+        if(bought)body=(bought.name===copy.potions.FIRE_POTION.name?'伙计把油灯挪远了些。“这是猛火油，收好了，别洒出来。”':'伙计递过一只小瓶。“塞子给您摁紧了。”')+'\n'+bought.name+'已收入药囊。';
+        else if(info.page%2)body='伙计撤了空碟，抹了抹桌上的油星。“再来一碟？”';
+      }
+      if(!view.actions.includes(0)&&!bottle&&view.gold<40)warning='再点一碟还差 '+(40-view.gold)+' 文。';
     }
     const payout=(amount,verb='收下')=>amount?verb+' '+amount+' 铜钱。':'受封脉膏所限，得不到铜钱。';
     const historian=r14&&info.key==='WAR_HISTORIAN_REPY';
@@ -2570,10 +2755,13 @@
     if(r14&&info.key==='ENDLESS_CONVEYOR'&&info.value0===5&&!view.actions.includes(0)){
       const sealed=view.relics.find(r=>item('relics',r.defId).key==='SOZU');
       if(sealed)warning='这一碟附一瓶药。身带'+item('relics',sealed.defId).name+'，无法收药。';
-      else if(view.gold<40)warning='这一碟附一瓶药，还差 '+(40-view.gold)+' 铜钱。';
-      else if(view.potions.every(Boolean))options.push({action:'bag',label:'整理药囊',detail:'药囊已满。腾出一格后可花 40 铜钱买药，尚未扣钱。',run:()=>potionReader()});
+      else if(view.gold<40)warning='这一碟附一瓶药，还差 '+(40-view.gold)+' 文。';
+      else if(view.potions.every(Boolean))options.push({action:'bag',label:'整理药囊',detail:'药囊已满。腾出一格再点菜，尚未扣钱。',run:()=>potionReader()});
     }
     for(const a of view.actions){
+      // Once training or dining has started, both exits do the same thing.
+      // Keep action 3 valid for existing replays, but only show the named exit.
+      if((tablet||meal)&&info.page>0&&a===3&&view.actions.includes(1))continue;
       // Locked copy variants describe disabled versions of an option; they are not
       // additional rule actions and must not shift later paid choices or the exit.
       let o=page?.offers?.[info.offer?.[a]]||page?.options?.[a]||eventOption(view,e,a),name=a===3?'离开':result?'继续':o?.name||'继续',text=result?'':format(o?.text),risk=!page?o?.risk:null;
@@ -2645,7 +2833,7 @@
         risk=null;
       }
       if(info.key==='SLIPPERY_BRIDGE'&&a===0){text='失去 '+textCard(view.deck[info.value0]||{}).name+'。';risk=null;}
-      if(info.key==='SLIPPERY_BRIDGE'&&a===1){text='暂时保住图谱，重新决定风会卷走哪张牌。';risk=null;}
+      if(info.key==='SLIPPERY_BRIDGE'&&a===1){text='暂时护住这页。随机重抽，仍可能抽到同一张牌。';risk=null;}
       if(info.key==='ABYSSAL_BATHS'&&a===0){text='气血上限与当前气血各增加2，随后受伤，失去'+(3+info.page)+'点气血。';risk=null;}
       if(info.key==='COLOSSAL_FLOWER'&&a===0){
         if(info.page)name=info.goldGain===0?'离开':'收钱离开';
@@ -2656,8 +2844,21 @@
         else text=info.deeperGoldGain==null?'继续往里探，可取的铜钱增至'+[75,135][info.page]+'。':
           '继续往里探，'+payout(info.deeperGoldGain,'下回可取');
       }
-      if(info.key==='TABLET_OF_TRUTH'&&a===0){text='失去 '+info.cost+' 气血上限。'+(info.page===4?'精进全部可精进的牌。':'随机精进1张牌。')+(info.cost>=view.maxHp?'此选择将结束本局。':'');risk=null;}
-      if(info.key==='ENDLESS_CONVEYOR'&&a===0){text='支付40铜钱。'+({1:'气血上限与当前气血增加4。',2:'随机精进1张牌。',3:'选择将1张牌替换为随机牌。',4:'获得1张杂学牌。',5:'获得1瓶药。',6:'恢复10气血。',7:info.goldGain==null?'获得75铜钱。':payout(info.goldGain,'获得'),8:'获得特殊招式。'})[info.value0];risk=null;}
+      if(info.key==='AROMA_OF_CHAOS'&&a<2)text=a?'自选 1 张牌精进。':'自选 1 张牌，换成随机新牌。';
+      if(tablet&&a===1&&info.page>=4&&!view.actions.includes(0)){name='收拳离开';text='';}
+      if(tablet&&a===0){
+        const cap=view.maxHp-info.cost,clamp=cap<view.hp?'，当前气血 '+view.hp+' → '+cap:'';
+        const increase=noUpgrade?'没有可精进的牌。':info.page===4?'精进全部可精进的牌。':'随机'+(info.page?'再':'')+'精进 1 张牌。';
+        text=cap<=0?'这一段要耗 '+info.cost+' 点气血上限。上限将降至 1，气血归零，此行到此为止。':
+          '气血上限 '+view.maxHp+' → '+cap+clamp+'，'+increase+(info.page?'':'往后每段代价更高，读过这段就不能在此养伤。');
+        risk=null;
+      }
+      if(meal&&a===1&&!info.page&&noUpgrade)text='不花钱。没有可精进的牌，看完便离开。';
+      if(meal&&a===0){
+        name=info.page?'再来一碟':'点这碟菜';
+        text='花 40 文'+({1:'，气血上限与当前气血各加 4 点。',2:noUpgrade?'。没有可精进的牌，仍要付钱。':'，随机精进 1 张牌。',3:'，自选 1 张牌换成随机新牌。',4:'，得 1 张杂学牌。',5:r14?'。随菜得 1 瓶药，收入药囊。':'。随菜附 1 瓶药。',6:'，恢复 10 点气血。',7:info.goldGain==null?'，得 75 文。':'。'+payout(info.goldGain,'获得'),8:'，得一式特殊招式。'})[info.value0];
+        risk=null;
+      }
       if(r14&&info.key==='THE_LANTERN_KEY'){
         if(!info.page&&a===0)text='交还钥匙，'+payout(info.goldGain??100);
         if((!info.page&&a===1)||(info.page===1&&a===0))
@@ -2669,7 +2870,11 @@
         risk=null;
       }
       if(info.key==='LUMINOUS_CHOIR'&&a===1)text+=' 支付 '+info.value0+' 铜钱。';
-      if(info.key==='CRYSTAL_SPHERE'&&a===0){if(storyKey())text=text.replaceAll('{cost}',info.value0);else text+=' 支付 '+info.value0+' 铜钱。';}
+      if(info.key==='CRYSTAL_SPHERE'&&a===0){
+        if(info.search)text=`付 ${info.value0} 文工钱，可用 ${info.search.cash} 工。掀油布用 ${info.search.lift} 工，拨碎木用 ${info.search.pick} 工。`;
+        else if(storyKey())text=text.replaceAll('{cost}',info.value0);
+        else text+=' 支付 '+info.value0+' 铜钱。';
+      }
       if(info.key==='WHISPERING_HOLLOW'&&a===0)text='支付 '+info.value0+' 铜钱，获得2瓶药。';
       // Clarify an interception already offered by this option. Nothing
       // about an undiscovered reunion or a different route is previewed.
@@ -2684,17 +2889,20 @@
         }
         else{name='离开';text='';risk=null;}
       }
-      if(r14&&info.key==='SELF_HELP_BOOK'&&a===1){
-        // Since r14 the rule checks actual block gain, not the Skill tag.
-        const e=copy.enchantments.NIMBLE;
-        text='为能获得架势的招式附加「'+e.name+'」。'+e.text.replaceAll('{amount}',2);
+      if(r14&&info.key==='SELF_HELP_BOOK'&&a<3){
+        // Since r14, the middle option checks actual block gain, not the Skill tag.
+        const skill=copy.enchantments[bookStudies[a]].name;
+        text=['选1张攻击牌，伤害加2点。','选1张能获得架势的牌，架势加2点。',
+          '选1张心法牌，首次打出抽2张。'][a];
+        if(storyKey())text='「'+skill+'」'+text;
+        else name+=' · '+skill;
       }else if(storyKey()&&info.key==='SELF_HELP_BOOK'&&a<3){
         const e=copy.enchantments[bookStudies[a]];
         text=text.replaceAll('{enchant}',e.name)+' '+e.text.replaceAll('{amount}',2);
       }
+      // A voluntary departure says nothing about cards in the deck.
+      if(info.key==='SELF_HELP_BOOK'&&a===3&&(storyKey()||r14&&view.actions.some(id=>id<3)))text='';
       if(storyKey()){
-        // NO_OPTIONS describes an unusable book, not an optional departure.
-        if(info.key==='SELF_HELP_BOOK'&&a===3)text='';
         if(r14&&info.key==='POTION_COURIER'&&a<2){
           const sealed=view.relics.find(r=>item('relics',r.defId).key==='SOZU');
           const offer=a===0?'「'+copy.potions.FOUL_POTION.name+'」3 瓶':'随机罕见药物 1 瓶';
@@ -2759,17 +2967,37 @@
   function bundleScreen(){const contact=G.render.journeyArt.openingFollowUp(view),selected=Math.max(0,view.bundle.selected);sceneAdapter.choices(view,{title:contact?'暗桩招谱':'选取一组招式',contact,lead:(contact&&contactReceipt()?contactReceipt()+'\n\n':'')+'第 '+(selected+1)+' 组'+(view.bundle.selected<0?' · 尚未选定':''),cards:view.bundle.cards.slice(selected*3,selected*3+3),group:true,pick:()=>act(2),confirm:'收下整组',extra:[0,1].map(i=>({label:(i===view.bundle.selected?'✓ ':'')+'第 '+(i+1)+' 组',run:()=>act(i)}))});}
   function fakeMerchantScreen(){sceneAdapter.show(view,lastReceipt);}
   let sphereTool=0;
-  function sphereScreen(){clearSurface(eventCopy('CRYSTAL_SPHERE')?.name||'探查藏物',[lastReceipt?'':burdenReceipt(),'还可探查 '+view.sphere.remaining+' 次'].filter(Boolean).join('　'));const row=el('div',null,'actions');button((sphereTool===0?'✓ ':'')+'大范围',()=>{sphereTool=0;sphereScreen();},row);button((sphereTool===121?'✓ ':'')+'小范围',()=>{sphereTool=121;sphereScreen();},row);surface.append(row);const grid=el('div',null,'sphere');for(let y=0;y<11;y++)for(let x=0;x<11;x++){const a=x*11+y,type=view.sphere.cells[a];button(({hidden:'·',empty:' ',Gold:'钱',CardReward:'牌',Potion:'药',Relic:'物',Curse:'负'})[type]||'·',()=>act(a+sphereTool),grid,!view.actions.includes(a+sphereTool));}surface.append(grid);}
+  function sphereScreen(){
+    if(view.sphere.total){
+      clearSurface();
+      surface.replaceChildren();
+      return KGameDepot.show({view,surface,el,button,act,title:eventCopy('CRYSTAL_SPHERE')?.name||'货栈搜检',
+        receipt:lastReceipt||burdenReceipt()});
+    }
+    clearSurface(eventCopy('CRYSTAL_SPHERE')?.name||'探查藏物',[lastReceipt?'':burdenReceipt(),'还可探查 '+view.sphere.remaining+' 次'].filter(Boolean).join('　'));const row=el('div',null,'actions');button((sphereTool===0?'✓ ':'')+'大范围',()=>{sphereTool=0;sphereScreen();},row);button((sphereTool===121?'✓ ':'')+'小范围',()=>{sphereTool=121;sphereScreen();},row);surface.append(row);const grid=el('div',null,'sphere');for(let y=0;y<11;y++)for(let x=0;x<11;x++){const a=x*11+y,type=view.sphere.cells[a];button(({hidden:'·',empty:' ',Gold:'钱',CardReward:'牌',Potion:'药',Relic:'物',Curse:'负'})[type]||'·',()=>act(a+sphereTool),grid,!view.actions.includes(a+sphereTool));}surface.append(grid);}
   function aftermaths(){return hasContinuity()?C.aftermaths(continuityCopy,view.continuity,copy,id=>potionDefs.get(id)?.rarity||''):[];}
-  // Describe the opening party and the last player decision. Summons and
-  // effects can change the fight, so neither is attributed the killing blow.
+  // A final roster is not proof of a killing blow. The exchange is an
+  // unregistered read of this exact journal; never store it in a save.
+  const exchanges=new WeakMap();
+  async function collectExchange(v){
+    if(!v.defeatFight||v.won||PRACTICE||SAMPLE||actions.length!==v.revision)return;
+    try{
+      const {exchange:x}=await replaySave({character:v.character,seed:v.seed,rules:v.rules,ascension:v.ascension,initialContinuity,actions},'read-last-exchange');
+      if(x&&v===view&&x.turn===v.defeatFight.turn&&x.hp===v.hp&&x.revision===v.revision&&x.combatHp===0){
+        const model={...v,combat:v.defeatFight.opening};
+        exchanges.set(v,{x,...C.finishLine(x,foe=>enemyTemplate(foe,foe.slot,model).name,id=>item('cards',id).name)});
+      }
+    }catch{/* The ending is still readable. The detailed reader can retry. */}
+  }
   function lastFight(){
     const f=view.defeatFight;
-    if(!f||view.won||view.phase!=='Complete'||!f.opening.foes.length)return '';
-    const model={...view,combat:f.opening};
-    const names=f.opening.foes.map((e,i)=>enemyTemplate(e,i,model).name);
-    const who=names.length===1?names[0]:new Set(names).size===1?names[0]+' × '+names.length:names[0]+'等'+names.length+'人';
-    return '对阵'+who+'，撑到第 '+f.turn+' 回合。开战时气血 '+f.opening.hp+' 点，最后行动前 '+f.hpBefore+' 点。';
+    if(!f||view.won||view.phase!=='Complete')return '';
+    return exchanges.get(view)?.detail||'第 '+f.turn+' 回合　开战气血 '+f.opening.hp+'，最后行动前 '+f.hpBefore+'。';
+  }
+  function digRecord(){
+    const d=view.defeatEvent;
+    if(!d?.dug||view.won)return '';
+    return '抄家废冢　徒手深刨\n气血 '+d.hpBefore+' → '+view.hp+(d.found?'　所得旧物　'+item('relics',d.found).name:'');
   }
   function outcomeText(){
     if(!hasContinuity())return view.hp>0&&view.won?copy.ui.victory:copy.ui.defeat;
@@ -2785,6 +3013,7 @@
       const place=eventCopy(info.key,info.story||'')?.name;
       const injury=({'root:family':words.family,'root:school':words.school,'root:transport':words.transport})[info.story];
       const progress=c.milestones.includes(4)?words.verified:c.milestones.includes(1)?words.carrying:again?words.outside:words.before;
+      if(info.dug)return (info.found?'你徒手刨开碎瓷和断刀，摸到了底下那件旧物。':'你徒手往碎瓷和断刀底下刨去。')+'你伤得太重，没能走出废冢。\n'+progress+(c.replay?'\n'+words.retold:'');
       text=(injury||words.event.replace('{事}',place))+progress;
     }else if(c.milestones.includes(4)&&!(view.act===3&&view.defeatFight?.opening.isBoss)){
       text=words.road;
@@ -2798,10 +3027,10 @@
     const source=pursuitSource();
     if(!source)return '';
     const archive=!runHistory().includes(source),digits='〇一二三四五六七八九十',station=stationAt(source.act,source.floor,source,archive);
-    const act=(archive?'旧卷':'此行')+digits[source.act]+'程';
+    const act=(archive?'旧卷':'此行')+'第'+digits[source.act]+'程';
     if(station===null)return act;
     const num=station<=10?digits[station]:station<20?'十'+digits[station-10]:String(station);
-    return act+num+'站';
+    return act+'第'+num+'站';
   }
   function runHistory(){
     // Inherit() takes at most 32 battles. New battles are appended and are never trimmed mid-run.
@@ -2820,7 +3049,7 @@
     const head=C.name(continuityCopy,e.generation);
     return head+(e.disrupted?'当值。':'签令。')+pursuitOpponents(e);
   }
-  function pursuitLines(){return runHistory().map(e=>pursuitRecord(e)+' '+journeyPlace(e)+' · '+(e.won?'胜':'败')+' · '+e.turns+' 回合 · 气血 '+e.hp+(e.lastCard?' · '+item('cards',e.lastCard).name:'')+(e.disrupted?' · '+continuityCopy.ui.supportUsed:''));}
+  function pursuitLines(){return runHistory().map(e=>pursuitRecord(e)+' '+journeyPlace(e)+' · '+(e.won?'胜':'败')+' · '+e.turns+' 回合 · 气血 '+e.hp+(e.lastCard?' · '+item('cards',e.lastCard).name:'')+(C.observedStyle(e)?' · '+contentCopy.types[e.memory]:'')+(e.disrupted?' · '+continuityCopy.ui.supportUsed:''));}
   function causalReader(story){
     const ui=contentCopy.ui,c=view.continuity;
     showReader(ui.causeTitle,p=>{
@@ -2872,7 +3101,7 @@
     box.onclose=()=>{reportDialog.removeEventListener('close',dismiss);box.remove();};
     box.showModal();
     try{
-      const {exchange:x}=await replaySave({character:view.character,seed:view.seed,rules:view.rules,ascension:view.ascension,initialContinuity,actions},'read-last-exchange');
+      const x=exchanges.get(view)?.x||(await replaySave({character:view.character,seed:view.seed,rules:view.rules,ascension:view.ascension,initialContinuity,actions},'read-last-exchange')).exchange;
       if(!box.open||!reportDialog.open||view!==original)return;
       if(!x||x.turn!==view.defeatFight.turn||x.revision!==view.revision||x.hp!==view.hp)throw Error('unavailable');
       const model={...view,combat:view.defeatFight.opening},o=x.opening;
@@ -2881,6 +3110,8 @@
       const card=c=>item('cards',c.id).name+(c.upgraded?'⁺':'');
       const target=s=>s.target?'　对'+foe(s.target):'';
       const paper=document.createDocumentFragment();
+      const start=view.defeatFight.opening;
+      paper.append(el('p','开场对手　'+start.foes.map((e,i)=>enemyTemplate(e,i,model).name).join('、')+'　开战气血 '+start.hp+'　最后行动前 '+view.defeatFight.hpBefore,'exchange-opening'));
       paper.append(el('p',['起手','气血 '+o.hp,'架势 '+o.block,'体力 '+o.energy,facing(o.facing)].filter(Boolean).join('　'),'exchange-opening'),
         el('p',o.hand.length?o.hand.map(card).join('、'):'手中无牌','exchange-hand'));
       for(const {kind,subject:s,changes} of x.steps){
@@ -2932,14 +3163,18 @@
       player:{relics:view.relics.map(r=>sceneAdapter.good('relics',r.defId,-1).id)}}:structuredClone(sceneAdapter.state);
     s.runReport={active:true,outcome:victory?'victory':'defeat',title,verdict:title,styleName:copy.ui.styles.find(x=>x.id===view.character)?.name,prompt:outcomeText(),
       summaryRows:[{label:'止步',value:journeyPlace(view)},{label:'牌组',value:view.deck.length+' 张'},{label:'随身旧物',value:view.relics.length+' 件'},{label:'铜钱',value:view.gold},{label:'气血',value:view.hp+' / '+view.maxHp}],
-      ...(hasContinuity()?{sections:KGameCausality.reportSections({...view,lastFight:lastFight(),continuity:{...view.continuity,history:runHistory()}},continuityCopy,copy,contentCopy.ui,id=>potionDefs.get(id)?.rarity||'',id=>cardDefs.get(id)?.type,pursuitRecord),detailTitle:contentCopy.ui.ledger.details}:{}),
+      ...(hasContinuity()?{sections:KGameCausality.reportSections({...view,continuity:{...view.continuity,history:runHistory()}},continuityCopy,copy,contentCopy.ui,id=>potionDefs.get(id)?.rarity||'',pursuitOpponents,id=>item('cards',id).name,contentCopy.types),detailTitle:contentCopy.ui.ledger.details}:{}),
       detailLines:hasContinuity()?[...view.continuity.milestones.map(m=>continuityCopy.ui.progress[m-1]),...aftermaths(),...pursuitLines()]:nemesis.encounters.map(e=>journeyPlace(e,false,true)+' · '+e.result)};
     // Keep the first line tied to this run, even when history includes a predecessor.
     const finalFight=lastFight();
     if(finalFight){
-      s.runReport.highlight='力尽　'+finalFight;
-      if(s.runReport.sections)s.runReport.sections[0].lines=s.runReport.sections[0].lines.filter(line=>line!==finalFight);
+      s.runReport.highlight=finalFight;
+      s.runReport.prompt='';
+    }else if(digRecord()){
+      s.runReport.highlight=digRecord();
+      s.runReport.prompt='';
     }else if(victory&&hasContinuity()&&view.continuity.milestones.includes(5)){
+      s.runReport.prompt='南边的内应接到口信，陆续撤走了。';
       s.runReport.highlight='渡口　'+C.chief(continuityCopy,view.continuity.generation)+'赶到跳板时，快船已经离岸。';
     }
     const relics=new Map(view.relics.map(r=>{const d=sceneAdapter.good('relics',r.defId,-1);return [d.id,d];}));
@@ -2992,8 +3227,9 @@
   }
   function completeScreen(){
     const victory=view.hp>0&&view.won;
-    const note=lastFight()||journeyPlace(view)+' · 牌组 '+view.deck.length+' 张 · 铜钱 '+view.gold;
-    sceneAdapter.passage(view,{title:victory?copy.ui.resultTitle:copy.ui.defeatTitle,body:outcomeText()+'\n\n'+note,
+    const note=exchanges.get(view)?.summary||(view.defeatFight?journeyPlace(view)+' · 第 '+view.defeatFight.turn+' 回合':journeyPlace(view)+(view.defeatEvent?' · '+eventCopy(view.defeatEvent.key,view.defeatEvent.story||'')?.name:''));
+    const story=outcomeText();
+    sceneAdapter.passage(view,{title:victory?copy.ui.resultTitle:copy.ui.defeatTitle,body:view.defeatFight?note+'\n\n'+story:story+'\n\n'+note,
       art:victory?G.render.journeyStory.paths.victory:G.render.journeyStory.paths.defeat,button:'查看本局结算',next:()=>openRunReport()});
   }
   function renderPotions(){const filled=view.potions.filter(Boolean).length;if(filled)button('药囊 · '+filled,potionReader,document.querySelector('#potionbar'));}
@@ -3030,6 +3266,16 @@
         const box=el('section',null,'potion-entry');box.dataset.potionSlot=i;box.hidden=i!==slot;
         if(!id){box.append(el('h3','空位'));pages.append(box);return;}
         let useText=d.text;
+        if(d.key==='FIRE_POTION'&&view.phase==='Combat'){
+          for(const enemy of view.combat.enemies){
+            if(enemy.hp<=0)continue;
+            const shell=enemy.buffs?.find(b=>b.id==='HardenedShell');
+            if(!shell)continue;
+            const left=Math.max(0,shell.magnitude);
+            const target=state?.combat?.enemies.find(e=>e.refIndex===view.combat.enemies.indexOf(enemy));
+            useText+='\n'+(target?.name||'对手')+'的护心重甲也挡猛火油。'+(left?'本回合至多再扣 '+left+' 点气血。':'本回合已到上限，猛火油伤不了他。');
+          }
+        }
         if(KGameRules.atLeast(view.rules,14)&&d.key==='FOUL_POTION'){
           if(view.phase==='FakeMerchant'&&view.actions.includes(6))
             useText='在假贩摊前掷出就要交手。打赢后可取摊布和摊上未售的旧物。';
@@ -3068,7 +3314,7 @@
       const c=view.continuity,ui=continuityCopy.ui;
       const folio=el('div',null,'pursuit-folio'),identity=el('aside',null,'pursuit-identity'),body=el('div',null,'pursuit-content');
       const head=C.chief(continuityCopy,c.generation),origin=window.KGameEra?.origin(head);
-      identity.append(el('span','现任追缉头目','pursuit-eyebrow'),el('h3',head),...(origin?[el('p',origin,'pursuit-origin')]:[]),el('p','第 '+(c.generation+1)+' 任'),el('p','已败退 '+c.defeats+' / 3 次','pursuit-count'));
+      identity.append(el('span','现任追缉头目','pursuit-eyebrow'),el('h3',head),...(origin?[el('p',origin,'pursuit-origin')]:[]),el('p','第 '+(c.generation+1)+' 任'),el('p','任内追兵败退 '+c.defeats+' / 3 次','pursuit-count'));
       const rule=el('details',null,'pursuit-rule');rule.append(el('summary','什么时候换头目'),el('p',ui.retirement));
       window.KGameAscension?.pursuit(identity,view.ascension??0);
       body.tabIndex=0;body.setAttribute('aria-label','报录正文');
@@ -3082,7 +3328,9 @@
       const source=pursuitSource();
       if(c.memory&&source){
         const when=pursuitSourceLabel();
-        intel.append(el('p',when+'，'+C.chief(continuityCopy,source.generation)+'记下的招路是「'+contentCopy.types[c.memory]+'」。'));
+        const writer=C.chief(continuityCopy,source.generation);
+        if(source.generation<c.generation)intel.append(el('p',head+'沿用'+writer+'的旧报。'));
+        intel.append(el('p',when+'　'+(source.generation<c.generation?'所记招路':writer+'记下的招路')+'　'+contentCopy.types[c.memory]));
       }
       if(blocked){const support=el('div',null,'pursuit-support');support.append(el('strong',newUi.supportTitle));for(const line of KGameCausality.support(view,continuityCopy,newUi,runHistory()))support.append(el('p',line));intel.append(support);}
       if(active)intel.append(el('p',newUi.actualEnemiesTitle+'：'+state.combat.enemies.filter(e=>e.hp>0).map(e=>e.name).join('、')));
@@ -3090,9 +3338,9 @@
       else if(!finished){
         if(!blocked&&!(c.memory&&source))intel.append(el('p',c.memory?contentCopy.memoryPending[c.memory]:newUi.noUsableMemory));
         if(view.phase==='Map'&&view.nextEliteSize)intel.append(el('p',view.nextEliteSize===1?'这一路若碰上强敌，开场只有一个对手。':'这一路若碰上强敌，开场得对付'+(['','一','两','三','四'][view.nextEliteSize]||view.nextEliteSize)+'个人。'));
-        else intel.append(el('p',newUi.pendingDeployment));
+        else if(!source&&!view.combat&&!blocked)intel.append(el('p',newUi.pendingDeployment));
       }
-      const explanation=el('details',null,'pursuit-rule');explanation.append(el('summary',c.memory?'旧报 · '+({Attack:'攻击招式',Skill:'技艺周旋',Power:'久战蓄势'})[c.memory]:'调防依据'));
+      const explanation=el('details',null,'pursuit-rule');explanation.append(el('summary',c.memory?'旧报怎么记':'调防依据'));
       if(active&&c.activePreparation)explanation.append(el('p',KGameCausality.fmt(newUi.historyPrior,{type:contentCopy.types[c.activePreparation]})));
       explanation.append(el('p',newUi.automaticActions));
       if(source&&source.generation<c.generation)explanation.append(el('p',ui.inherited));
@@ -3106,8 +3354,8 @@
         const entry=el('article',null,'pursuit-entry'),head=el('header');head.append(el('strong',C.name(continuityCopy,e.generation)+(e.disrupted?'当值':'签令')),el('span',e.won?'追兵败退':'此战失利','pursuit-result'));entry.append(head);
         entry.append(el('p',(here.includes(e)?'此行':'旧卷')+' · '+journeyPlace(e,!here.includes(e))+'　'+e.turns+' 回合　战后气血 '+e.hp,'pursuit-place'));
         const foes=pursuitOpponents(e);if(foes)entry.append(el('p',foes));
-        if(e.lastCard)entry.append(el('p','末招：'+item('cards',e.lastCard).name));
-        for(const line of KGameCausality.history(e,contentCopy))entry.append(el('p',line,'pursuit-record-note'));
+        if(e.lastCard)entry.append(el('p','末招　'+item('cards',e.lastCard).name));
+        for(const line of KGameCausality.history(e,contentCopy,source===e&&e===c.history.at(-1)?c.memory:''))entry.append(el('p',line,'pursuit-record-note'));
         history.append(entry);
       }
       // Each leaf keeps a whole encounter together. Long explanations can

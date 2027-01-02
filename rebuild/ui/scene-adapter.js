@@ -138,7 +138,7 @@ window.KGameSceneAdapter = function(hooks){
 
     if(kind==='map'){
       const m=state.map,s=document.createElement('span');s.className='atlas-live';
-      s.setAttribute('role','status');s.textContent='第 '+(page+1)+' 段。'+(m.referencePin?.caption||'')+' '+m.referenceProgress;
+      s.setAttribute('role','status');s.textContent='第 '+(page+1)+' 段。'+(m.referencePin?.caption||'')+' '+m.referenceProgress+' '+(m.referencePin?.cost||'');
       layer.append(s);
     }
     if(kind==='map'&&state.map.referenceOrder&&window.KGamePursuit){
@@ -219,6 +219,7 @@ window.KGameSceneAdapter = function(hooks){
   const GOODS_PER_PAGE=3;
   function stock(){
     const per=S.getRemovePageSize(),known=hooks.stock()||{};
+    state.shop.referenceGreeting=hooks.shopGreeting?.(model);
     const all=model.phase==='FakeMerchant'?[]:model.shop.cards.map((c,i)=>({...((c||known.cards?.[i])?card(c||known.cards[i],i):{name:'已售出',referenceEmpty:true}),price:model.shop.prices[i],action:i,sold:!c}));
     const shelf=(group,ids,prior,offset)=>ids.map((id,i)=>({...((id||prior?.[i])?good(group,id||prior[i],offset+i,model.phase==='FakeMerchant'?model.fakeMerchant.price:model.shop.prices[offset+i]):{name:group==='potions'?'药品':'旧物',referenceEmpty:true,action:offset+i,group}),sold:!id}));
     const goods=model.phase==='FakeMerchant'?shelf('relics',model.fakeMerchant.stock,known.relics,0):[...shelf('relics',model.shop.relics,known.relics,7),...shelf('potions',model.shop.potions,known.potions,10)];
@@ -419,7 +420,7 @@ window.KGameSceneAdapter = function(hooks){
     // The selection is still recorded first so the settling motion knows which item was taken.
     r.options.forEach((o,i)=>{
       const group=r.removal?.groups.find(g=>g.at.includes(o.action));
-      const name=group?group.label+'，第 '+(o.action+1)+' 张，撤后同式余 '+(group.at.length-1)+' 张':eventData.pickNotes?.[o.action]?o.name+'，'+eventData.pickNotes[o.action]:o.name;
+      const name=group?group.label+'，第 '+(o.action+1)+' 张，撤后同式余 '+(group.at.length-1)+' 张':eventData.pickNotes?.[o.action]?o.name+'，'+eventData.pickNotes[o.action]:o.selectionNote?o.name+'，'+o.selectionNote:o.name;
       hit(name,choiceBox(i),()=>{if(r.referenceGroup)return hooks.details(o,choiceBox(i));choose(o,i);if(r.referenceDirect)eventData.pick(o);},!o.enabled,'choice-'+o.action,held=>hooks.details(o,choiceBox(i),held));
     });
     if(!r.referenceDirect&&!r.referenceUpgrade)hit(r.referenceConfirmLabel,r.referenceAncient||r.referenceContact?G.render.referencePolish.confirm:R.boxes.confirm,()=>eventData.pick(r.options[r.reviewSelectedIndex]),r.referenceGroup?!model.actions.includes(2):r.reviewSelectedIndex==null);
@@ -515,14 +516,15 @@ window.KGameSceneAdapter = function(hooks){
     }else return false;
     buildControls();return true;
   }
-  function choices(v,{title,lead='',cards,goods,pick,skip,skipLabel='跳过',confirm='带走此式',extra=[],group=false,compareUpgrade=false,ancient=false,contact=false,choiceLabel,selectionHint,removal=null,pickNotes=null,overview=false,battleDraft=false,direct=false}){
-    activate(v,'reward');page=0;const all=cards?cards.map((c,i)=>({...card(c,i),referenceUpgrade:compareUpgrade?upgrade(c):null,action:c.referenceAction??i,enabled:group||v.actions.includes(c.referenceAction??i)})):goods;
+  function choices(v,{title,backdrop,lead='',cards,goods,pick,skip,skipLabel='跳过',confirm='带走此式',extra=[],group=false,compareUpgrade=false,ancient=false,contact=false,choiceLabel,selectionHint,removal=null,pickNotes=null,overview=false,battleDraft=false,direct=false}){
+    activate(v,'reward');if(backdrop)state.referenceEventArt=state.referenceRewardArt=backdrop;
+    page=0;const all=cards?cards.map((c,i)=>({...card(c,i),referenceUpgrade:compareUpgrade?upgrade(c):null,action:c.referenceAction??i,enabled:group||v.actions.includes(c.referenceAction??i)})):goods;
     // Direct choices take effect on the press itself, like spoils and card drafts in the reference game.
     direct=direct&&!group&&!compareUpgrade&&!ancient;
     // One instruction per page: the row above the choices says how to choose; a title that already
     // says it (选择…的招式) leaves the row empty. Touch adds the long-press reading here instead of a second line
     // over the art. Nothing is repeated under the choices until one is picked (已选 · …).
-    choiceLabel??=group?'整组三式':direct?(cards?'点牌即收':'点选即收'):/^选择/.test(title)?'':cards?'点选一张':'点选一件';
+    choiceLabel??=group?'整组三式':direct?(cards?'点牌即收，右键细读':'点选即收'):/^选择/.test(title)?'':cards?'点选一张':'点选一件';
     if(window.KGAME_MOBILE)choiceLabel=choiceLabel?choiceLabel+'，长按细读':'长按牌面细读';
     selectionHint??='';
     const lootSlots=overview&&!contact&&all.length<=4&&new Set(all.map(o=>o.id)).size===all.length?spoilsSlots(v,all):null;
@@ -544,7 +546,9 @@ window.KGameSceneAdapter = function(hooks){
     const received=collected&&v.id!=null&&lastCollectedRun===v.id?
       {options:former.options,index:former.reviewSelectedIndex,heading:former.referenceHeading}:null;
     if(collected)lastCollectedRun=v.id;
-    activate(v,'reward');state.reward={options:[],received,referenceDraftReceipt:!!fromDraft,referenceDraftLead:fromDraft?former.referenceLead:null};state.reviewReceipt={kind:'reward',title:lines.includes('本次未收新招')?'收招上路':'清点行囊',cardName:lines.find(x=>x.startsWith('获得 '))?.slice(3),lines:lines.length?lines:['气血 '+v.hp+' / '+v.maxHp,'铜钱 '+v.gold+' · 招式 '+v.deck.length+' 张'],lockMs:0};buildControls();}
+    const empty=v.phase==='Treasure'&&v.emptyChest;
+    if(empty)lines=['炼银坩埚　首个木箱为空。',...lines];
+    activate(v,'reward');state.reward={options:[],received,referenceDraftReceipt:!!fromDraft,referenceDraftLead:fromDraft?former.referenceLead:null};state.reviewReceipt={kind:'reward',caption:empty?'你把箱子翻了个底朝天，连一文钱也没倒出来。':'',title:empty?'空木箱':lines.includes('本次未收新招')?'收招上路':'清点行囊',cardName:lines.find(x=>x.startsWith('获得 '))?.slice(3),lines:lines.length?lines:['气血 '+v.hp+' / '+v.maxHp,'铜钱 '+v.gold+' · 招式 '+v.deck.length+' 张'],lockMs:0};buildControls();}
   function result(v,{next,...data}){activate(v,'result');state.scene='event';state.referenceResult={...data,act:v.act};eventData={next};if(!storyStage.result(v,{...data,next}))storyStage.hide();buildControls();}
   function mapControls(){
     const m=state.map,scale=Math.min(window.innerWidth/1280,window.innerHeight/720);
@@ -566,7 +570,7 @@ window.KGameSceneAdapter = function(hooks){
     const n=m.nodes.find(n=>n.id===m.previewNodeId);
     if(n&&m.reachableNodeIds.includes(n.id)){
       const b=G.scenes.map.getPreviewConfirmBox(),h=Math.max(b.height,touch);
-      hit('前往此处',{...b,y:b.y+b.height-h,height:h},()=>hooks.commit(n.action),false,'route-confirm',null,n.referenceCaption);
+      hit(n.referenceTravelLabel||'前往此处',{...b,y:b.y+b.height-h,height:h},()=>hooks.commit(n.action),false,'route-confirm',null,n.referenceCaption);
     }
     const nav=(id,label,name,x,delta,disabled)=>{
       const b=box(x,650,84,52),h=Math.max(b.height,touch);

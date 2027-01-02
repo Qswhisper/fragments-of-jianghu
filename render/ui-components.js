@@ -1960,6 +1960,20 @@ G.render.ui = G.render.ui || {};
       ctx.restore();
     }
 
+    // The tab belongs to this particular hand instance, not the card library.
+    // Anchor it above the exposed fee so a narrow fan still shows both marks.
+    if (isCombatHand && sourceCard && sourceCard.referenceBound) {
+      ctx.save();
+      var tabX = costCenterX - 11, tabY = y - (card.accentStroke ? 27 : 22);
+      ctx.fillStyle = '#672d21';
+      ctx.fillRect(tabX,tabY,22,23);
+      ctx.strokeStyle = '#c69968';
+      ctx.strokeRect(tabX+.5,tabY+.5,21,22);
+      drawLabel(ctx, '缚', costCenterX, tabY+11, {
+        size:16, color:'#ffe1aa', align:'center', weight:'700', shadow:false, fontFamily:getUiBodyFontFamily()
+      });
+      ctx.restore();
+    }
     if (cardSeal) {
       var sealY = artY + 1;
       if (isCombatHand && payment.referenceStarCost != null) sealY = Math.max(sealY, costCenterY + 12);

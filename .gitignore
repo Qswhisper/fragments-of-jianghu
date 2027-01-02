@@ -845,6 +845,7 @@ archive/
 /assets/cards/march-revival-20261128/97-compact.png
 /assets/cards/march-revival-20261128/98-compile-driver.png
 /assets/cards/march-revival-20261128/99-conflagration.png
+/assets/cards/polish-20270101/thunder.png
 /assets/cards/s6-content-20261111/combo-breath.png
 /assets/cards/s6-content-20261111/combo-guard.png
 /assets/cards/s6-content-20261111/combo-heavy.png
@@ -1040,6 +1041,8 @@ archive/
 /assets/era-1911/sight-platform.jpg
 /assets/era-1911/sights-cover.jpg
 /assets/fonts/bundled-fonts.js
+/assets/items-20261128/polish-20270101/tiger.png
+/assets/items-20261128/polish-20270101/wraps.png
 /assets/items-20261128/potion-1-ashwater.png
 /assets/items-20261128/potion-10-colorless-potion.png
 /assets/items-20261128/potion-11-cosmic-concoction.png
@@ -1431,6 +1434,8 @@ archive/
 /assets/journey/encounters-20261215/ring.jpg
 /assets/journey/encounters-20261216/study.webp
 /assets/journey/encounters-20261216/tea.webp
+/assets/journey/encounters-20270102/glass-hall.png
+/assets/journey/encounters-20270102/school-manual.png
 /assets/journey/ending-gpt4k-20261110/scroll-delivered.png
 /assets/journey/entry-20261002/preparation-blade-v1.png
 /assets/journey/entry-20261002/title-empty-v1.png
@@ -1489,6 +1494,7 @@ archive/
 /assets/journey/north-20261215/satchel.webp
 /assets/journey/north-20261215/street.webp
 /assets/journey/north-20261215/study.webp
+/assets/journey/polish-20270101/under-counter.png
 /assets/journey/redesign-20261005/arrival-alley.png
 /assets/journey/redesign-20261005/reward-ground.png
 /assets/journey/redesign-20261005/shop-interior.png
@@ -1756,6 +1762,7 @@ archive/
 /assets/ui/combat_background_checkpoint_gpt15_01.png
 /assets/ui/combat_background_ruined_street_gpt4ovip_01.png
 /assets/ui/combat_card_red_stamp_gpt4ovip_transparent_02_cropped.png
+/assets/ui/combat_card_torn_rice_paper_gpt4ovip_01.png
 /assets/ui/combat_card_torn_rice_paper_gpt4ovip_transparent_01.png
 /assets/ui/combat_end_turn_rosewood_block_gpt4ovip_01.png
 /assets/ui/combat_ground_muddy_earth_foreground_gpt4ovip_cutout_clean_01.png

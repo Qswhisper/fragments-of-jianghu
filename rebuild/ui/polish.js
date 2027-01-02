@@ -67,7 +67,7 @@ G.render.referencePolish=(()=>{
     if(lines.length){const facts=e('div',null,'result-facts');lines.forEach(line=>facts.append(e('p',line)));p.append(facts);}
     for(const [i,g] of (r.goods||[]).entries()){
       const entry=e('article',null,'result-good'),body=e('div'),img=receiptPicture(g,i)?.img;
-      body.append(e('h3','获得 · '+g.name),e('p',g.description));
+      body.append(e('h3',r.eventKey==='ENDLESS_CONVEYOR'&&g.group==='potions'?'带走'+g.name+' 1 瓶':'获得 · '+g.name),e('p',g.description));
       const blank=e('span');
       if(img&&(!img.complete||img.naturalWidth)){
         img.onerror=()=>img.replaceWith(blank);entry.append(img);
@@ -120,7 +120,7 @@ G.render.referencePolish=(()=>{
     book.classList.add('illustrated-ledger');content.closest('dialog').style.setProperty('--outcome-art','url("/'+art+'")');
     recap.prepend(hero.querySelector('.ledger-numbers'));
     // Keep the original composition; read the ending prose below the ledger numbers.
-    const prose=recap.querySelector('p:not(.ledger-highlight)');if(prose)prose.classList.add('ledger-ending-prose');
+    const prose=recap.querySelector(':scope > p:not(.ledger-highlight)');if(prose)prose.classList.add('ledger-ending-prose');
     recap.querySelector('h2').remove();
     const leaf=document.createElement('div');leaf.className='ledger-leaf';
     leaf.append(book.querySelector('.ledger-tabs'),book.querySelector('.ledger-pages'));book.append(hero,leaf);

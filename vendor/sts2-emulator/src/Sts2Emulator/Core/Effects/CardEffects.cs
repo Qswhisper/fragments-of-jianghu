@@ -4619,29 +4619,74 @@ public static class CardEffects
         return WuxiaRules.Mechanics ? BuffSystem.CapIncomingDamage(damage, target.Buffs) : damage;
     }
 
-    // Only the five attacks whose live per-copy values we expose. This is the
-    // current first hit against each visible target, not simulated card play.
-    internal static int[]? GrowthAttackForecast(CombatState state, CardInstance card)
+    // Quote a known first attack against each visible opponent, never play a card
+    // to discover a number. Only quote explicitly supported damage paths.
+    // Printed damage alone cannot identify a conditional or random hit.
+    internal static (int[] Hits, int[] Loss)? FirstHitForecast(CombatState state, CardInstance card)
     {
         var def = GeneratedData.Cards.Get(card.DefId);
-        if (def.Entry is not ("RAMPAGE" or "KINGLY_PUNCH" or "THRASH" or "MAUL" or "MURDER"))
-            return null;
-        // Pen Nib counts the attack about to be played. Never arm the real relic.
-        if (state.Relics.Any(r => r.DefId == RelicEffects.PenNib))
+        bool growth = def.Entry is "RAMPAGE" or "KINGLY_PUNCH" or "THRASH" or "MAUL" or "MURDER";
+        if (!growth)
+        {
+            if (WuxiaCardResolution.EffectiveTarget(def, state) != CardTarget.AnyEnemy ||
+                def.Type != CardType.Attack || def.HasEnergyCostX || def.HasStarCostX)
+                return null;
+            if (def.Name is not (
+                "StrikeIronclad" or "StrikeSilent" or "StrikeRegent" or "StrikeDefect" or
+                "Bash" or "Break" or "Anger" or "Bludgeon" or "Headbutt" or "PommelStrike" or
+                "SetupStrike" or "MoltenFist" or "Feed" or "Mangle" or "Pillage" or
+                "Neutralize" or "Shiv" or "Backstab" or "Assassinate" or "PoisonedStab" or
+                "Predator" or "Slice" or "SuckerPunch" or "Suppress" or "LeadingStrike" or
+                "DaggerThrow" or "Pounce" or "Strangle" or "SeekerStrike" or "Bolas" or
+                "Dash" or "IronWave" or
+                "FallingStar" or "SovereignBlade" or "CollisionCourse" or "WroughtInWar" or
+                "KinglyKick" or "Comet" or "GammaBlast" or "BeatIntoShape" or
+                "AdaptiveStrike" or "MomentumStrike" or "Synthesis"))
+                return null;
+        }
+        // Guard earned before the strike can trigger a random attack. Do not
+        // choose a target or promise a result against a possibly altered guard.
+        int stars = CombatEngine.EffectiveStarCost(card, state);
+        int energy = CombatEngine.EffectiveCost(card, state);
+        int child = stars > 0 ? BuffSystem.Get(state.PlayerBuffs, BuffId.ChildOfTheStars) : 0;
+        int spirit = CombatEngine.IsEtherealForPowers(state, card)
+            ? BuffSystem.Get(state.PlayerBuffs, BuffId.SpiritOfAsh) : 0;
+        int danse = energy >= 2 ? BuffSystem.Get(state.PlayerBuffs, BuffId.DanseMacabre) : 0;
+        bool guardFirst = def.Name is "Dash" or "IronWave";
+        bool gainsGuard = guardFirst || child > 0 || spirit > 0 || danse > 0 ||
+            state.Relics.Any(r => (energy >= 2 && r.DefId == RelicEffects.IntimidatingHelmet) ||
+                                  (stars > 0 && r.DefId == RelicEffects.GalacticDust));
+        if (gainsGuard && BuffSystem.Get(state.PlayerBuffs, BuffId.Juggernaut) > 0) return null;
+        // A start-of-play star gain can also hit before the chosen attack.
+        if (BuffSystem.Get(state.PlayerBuffs, BuffId.TheSealedThrone) > 0 &&
+            BuffSystem.Get(state.PlayerBuffs, BuffId.BlackHole) > 0) return null;
+
+        // Star payment (Mini Regent), Pen Nib and guard precede the first hit.
+        // Their counters and any Strength granted must stay on a detached copy.
+        if (stars > 0 || gainsGuard || state.Relics.Any(r => r.DefId == RelicEffects.PenNib))
         {
             state = state.Clone();
+            if (child > 0) GainBlock(state, child * stars, null);
+            if (stars > 0) RelicEffects.ApplyAfterStarsSpent(state, stars, null);
             RelicEffects.BeforeCardPlayedRelics(state, def);
+            RelicEffects.ApplyBeforeCardPlayedRares(state, energy, null);
+            if (danse > 0) GainBlock(state, danse, null);
+            if (spirit > 0) GainBlock(state, spirit, null);
+            if (guardFirst) GainBlock(state, Blk(def, card.Upgraded, card), null);
         }
         int amount = def.Id == SI.Murder
             ? DmgFrom(state, MurderDamage(state, card.Upgraded), def, card)
-            : GrownDamage(state, def, card.Upgraded, card);
+            : def.Name == "Shiv" ? ShivDamage(state, def, card.Upgraded, card)
+            : growth || def.Id == SovereignBladeId ? GrownDamage(state, def, card.Upgraded, card)
+            : Dmg(state, def, card.Upgraded, card);
         bool first = state.AttackCardsPlayedThisTurn == 0;
         bool skull = state.Relics.Any(r => r.DefId == RelicEffects.RedSkull);
         int Against(EnemyState e)
         {
             if (e.Hp <= 0) return 0;
+            int baseHit = def.Id == SovereignBladeId ? ConqueredDamage(e, amount) : amount;
             if (!skull || BuffSystem.Get(e.Buffs, BuffId.Thorns) <= 0)
-                return HitBeforeBlock(state, e, amount, first);
+                return HitBeforeBlock(state, e, baseHit, first);
 
             // Thorns can change Strength between computing the attack base
             // and hitting this opponent. Do not read a draw pile, roll a
@@ -4655,17 +4700,22 @@ public static class CardEffects
                 BlockGainsThisTurn = state.BlockGainsThisTurn,
                 VambraceSpent = state.VambraceSpent, PaelsLegionCooldown = state.PaelsLegionCooldown,
             };
-            int energy = CombatEngine.EffectiveCost(card, state);
-            if (energy >= 2)
-            {
-                RelicEffects.ApplyBeforeCardPlayedRares(scratch, energy, null);
-                int danse = BuffSystem.Get(scratch.PlayerBuffs, BuffId.DanseMacabre);
-                if (danse > 0) GainBlock(scratch, danse, (Random?)null);
-            }
             TriggerEnemyThorns(scratch, e);
-            return HitBeforeBlock(scratch, e, amount, first);
+            return HitBeforeBlock(scratch, e, baseHit, first);
         }
-        return state.Enemies.Select(Against).ToArray();
+
+        var hits = state.Enemies.Select(Against).ToArray();
+        var loss = new int[hits.Length];
+        for (int i = 0; i < hits.Length; i++)
+        {
+            var enemy = state.Enemies[i];
+            if (enemy.Hp <= 0 || hits[i] <= enemy.Block) continue;
+            int unblocked = RelicEffects.BootDamageFloor(state, hits[i] - enemy.Block);
+            // DefendEnemyAttack spends shell / slippery charges. Only a private
+            // copy may pay them when displaying this hit.
+            loss[i] = Math.Min(enemy.Hp, WuxiaRules.DefendEnemyAttack(enemy.Clone(), unblocked));
+        }
+        return (hits, loss);
     }
 
     private static int DealDamageToEnemy(CombatState state, EnemyState target, int amount) =>

@@ -1449,21 +1449,28 @@ public static class RunMapGenerator
     /// draws is free however many charges are left, which is why the relic can be held
     /// for a whole act without moving its counter.
     /// </summary>
-    private static void SpendFreeTravelIfUnconnected(RunState state, (int Col, int Row) coord)
+    private static int TravelBootsIndex(RunState state, (int Col, int Row) coord)
     {
-        if (
-            !state.MapNodes.TryGetValue(state.CurrentMapCoord, out var from)
-            || from.Children.Contains(coord)
-        )
-        {
-            return;
-        }
+        if (state.AwaitingActStartNode ||
+            !state.MapNodes.TryGetValue(state.CurrentMapCoord, out var from) ||
+            from.Children.Contains(coord))
+            return -1;
 
         int index = state.Relics.FindIndex(relic => relic.DefId == RunConstants.RelicWingedBoots);
-        if (index < 0 || state.Relics[index].Counter >= RunConstants.WingedBootsTravels)
-        {
-            return;
-        }
+        return index >= 0 && state.Relics[index].Counter < RunConstants.WingedBootsTravels ? index : -1;
+    }
+
+    // Only quote destinations from AvailableDestinations. Null means a free step.
+    internal static int? BootsLeftAfterTravel(RunState state, (int Col, int Row) coord)
+    {
+        int index = TravelBootsIndex(state, coord);
+        return index < 0 ? null : RunConstants.WingedBootsTravels - state.Relics[index].Counter - 1;
+    }
+
+    private static void SpendFreeTravelIfUnconnected(RunState state, (int Col, int Row) coord)
+    {
+        int index = TravelBootsIndex(state, coord);
+        if (index < 0) return;
 
         state.Relics[index] = state.Relics[index] with
         {
